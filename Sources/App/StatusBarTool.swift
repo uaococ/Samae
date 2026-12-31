@@ -24,7 +24,7 @@ struct StatusBarTool: View {
             } header: {
                 Text(L("Preview"))
             }
-            .samaeBannerRow()
+            .themedCard()
 
             StatusPresets()
             Section {

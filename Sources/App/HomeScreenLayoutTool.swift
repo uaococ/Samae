@@ -178,7 +178,7 @@ struct HomeScreenLayoutTool: View {
                 } header: {
                     Text(L("Preview"))
                 }
-                .samaeBannerRow()
+                .themedCard()
 
                 Section {
                     PhotosPicker(selection: $wallpaperItem, matching: .images) {

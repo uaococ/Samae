@@ -122,7 +122,7 @@ struct SamaeTerminusSpringBoardTweakTool: View {
             Section(L("Preview")) {
                 SpringBoardAppearancePreview(kind: kind)
             }
-            .samaeBannerRow()
+            .themedCard()
 
             Section {
                 Button {
