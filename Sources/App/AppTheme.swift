@@ -132,49 +132,104 @@ enum ThemeStyle {
     }
 }
 
-/// Theme-tinted backdrop for ordinary pages. Settings can opt into a flat reference gray.
+/// Shared solid backdrop for every page, including the navigation and status-bar safe areas.
 struct ThemeBackground: View {
     let themeID: String
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
-        let theme = AppThemeStore.theme(for: themeID)
-        ZStack {
-            Color(uiColor: .systemGroupedBackground)
-            if !reduceTransparency {
-                RadialGradient(colors: [theme.swatch.first!.opacity(scheme == .dark ? 0.32 : 0.22),
-                                        theme.swatch.last!.opacity(0.09),
-                                        Color.clear],
-                               center: .top, startRadius: 0, endRadius: 620)
-                LinearGradient(colors: [theme.accent.opacity(0.09),
-                                        Color.clear,
-                                        theme.swatch.last!.opacity(0.14)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-            }
+        ThemeStyle.flatBackground
+            .ignoresSafeArea()
+    }
+}
+
+struct SamaeScrollablePageHeader: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.largeTitle.weight(.bold))
+            .foregroundStyle(.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 18)
+            .padding(.top, 8)
+            .padding(.bottom, 8)
+            .listRowInsets(EdgeInsets())
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+    }
+}
+
+struct SamaeSearchField: View {
+    @Binding var text: String
+    let prompt: String
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+            TextField(L(prompt), text: $text)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
         }
-        .ignoresSafeArea()
+        .font(.body)
+        .padding(.horizontal, 14)
+        .frame(height: 44)
+        .background(Color.white, in: Capsule())
+        .padding(.horizontal, 18)
+        .padding(.bottom, 8)
+        .listRowInsets(EdgeInsets())
+        .listRowSeparator(.hidden)
+        .listRowBackground(Color.clear)
     }
 }
 
 struct ThemedCard: ViewModifier {
     func body(content: Content) -> some View {
-        content.listRowBackground(Color.white)
+        content
+            .listRowBackground(Color.white)
+            .labelStyle(SamaeMonochromeLabelStyle())
+    }
+}
+
+struct SamaeMonochromeLabelStyle: LabelStyle {
+    @Environment(\.samaeInterfaceSize) private var interfaceSize
+
+    func makeBody(configuration: Configuration) -> some View {
+        let size = interfaceSize.points(42)
+        let shape = RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
+        HStack(spacing: interfaceSize.points(12)) {
+            configuration.icon
+                .font(.system(size: size * 0.43, weight: .semibold))
+                .symbolRenderingMode(.monochrome)
+                .foregroundStyle(Color.black)
+                .frame(width: size, height: size)
+                .background(Color.white, in: shape)
+                .overlay(shape.stroke(Color.black.opacity(0.09), lineWidth: 0.75))
+                .accessibilityHidden(true)
+            configuration.title
+        }
     }
 }
 
 extension View {
     func themedScreenBackground(_ themeID: String, flatBackground: Bool = false) -> some View {
         scrollContentBackground(.hidden)
-            .background {
-                if flatBackground {
-                    ThemeStyle.flatBackground
-                } else {
-                    ThemeBackground(themeID: themeID)
-                }
-            }
+            .background { ThemeBackground(themeID: themeID) }
             .tint(AppThemeStore.fixedTheme.accent)
             .accentColor(AppThemeStore.fixedTheme.accent)
+            .labelStyle(SamaeMonochromeLabelStyle())
+            .toolbar(.visible, for: .navigationBar)
+            .toolbarBackground(ThemeStyle.flatBackground, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
+
+    func samaeHomeScreen() -> some View {
+        scrollContentBackground(.hidden)
+            .background(ThemeStyle.flatBackground.ignoresSafeArea())
+            .tint(AppThemeStore.fixedTheme.accent)
+            .accentColor(AppThemeStore.fixedTheme.accent)
+            .labelStyle(SamaeMonochromeLabelStyle())
+            .toolbar(.hidden, for: .navigationBar)
     }
 
     func themedCard() -> some View { modifier(ThemedCard()) }

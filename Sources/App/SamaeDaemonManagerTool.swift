@@ -260,10 +260,8 @@ struct SamaeDaemonManagerTool: View {
             SamaeDaemonGroupDetail(model: model, group: group)
         } label: {
             HStack(alignment: .top, spacing: 12) {
-                Image(systemName: group.symbol.isEmpty ? "gearshape.2" : group.symbol)
-                    .font(.title3)
-                    .foregroundStyle(group.advanced ? .orange : .indigo)
-                    .frame(width: 28)
+                SamaeIconBadge(icon: group.symbol.isEmpty ? "gearshape.2" : group.symbol,
+                               tint: group.advanced ? .orange : .indigo, size: 36)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(group.title).font(.body.weight(.medium))
                     Text(group.summary)

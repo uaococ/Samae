@@ -28,13 +28,17 @@ struct SamaeCategoryList: View {
             search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.detail.localizedCaseInsensitiveContains(search)
         }
         List {
+            SamaeScrollablePageHeader(title: L(titleKey))
+            SamaeSearchField(text: $query, prompt: "Search options")
             if results.isEmpty {
                 ContentUnavailableView.search(text: search)
                     .listRowBackground(Color.clear)
             } else {
                 Section {
                     ForEach(results) { entry in
-                        NavigationLink { entry.destination } label: {
+                        NavigationLink {
+                            entry.destination.toolbar(.visible, for: .navigationBar)
+                        } label: {
                             ToolRow(icon: entry.icon, tint: entry.tint, title: entry.title, detail: entry.detail)
                         }
                     }
@@ -42,8 +46,7 @@ struct SamaeCategoryList: View {
                 .themedCard()
             }
         }
-        .samaeSearch(text: $query, prompt: "Search options")
-        .navigationTitle(L(titleKey))
-        .themedScreenBackground(AppThemeStore.fixedThemeID)
+        .scrollDismissesKeyboard(.interactively)
+        .samaeHomeScreen()
     }
 }

@@ -158,9 +158,7 @@ struct IconThemeTool: View {
                 .disabled(model.busy)
                 ForEach(model.presets) { preset in
                     HStack(spacing: 12) {
-                        Image(systemName: "rectangle.on.rectangle.angled")
-                            .foregroundStyle(.secondary)
-                            .frame(width: 30)
+                        SamaeIconBadge(icon: "rectangle.on.rectangle.angled", tint: .gray, size: 34)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(preset.name).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
                             Text(preset.date.formatted(date: .abbreviated, time: .shortened))

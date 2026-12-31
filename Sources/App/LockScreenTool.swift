@@ -674,9 +674,7 @@ struct LockScreenTool: View {
                     }
                 } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "square.stack.fill")
-                            .foregroundStyle(.blue)
-                            .accessibilityHidden(true)
+                        SamaeIconBadge(icon: "square.stack.fill", tint: .blue, size: 36)
                         Text(verbatim: item.name)
                             .foregroundStyle(.primary)
                             .fixedSize(horizontal: false, vertical: true)

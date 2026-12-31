@@ -219,10 +219,7 @@ struct SamaeAppDecryptTool: View {
             Section {
                 ForEach(visibleIPAs) { ipa in
                     HStack(spacing: 12) {
-                        Image(systemName: "doc.zipper")
-                            .font(.title3)
-                            .foregroundStyle(.blue)
-                            .frame(width: 36, height: 36)
+                        SamaeIconBadge(icon: "doc.zipper", tint: .blue, size: 36)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(ipa.name)
                                 .font(.callout.weight(.medium))

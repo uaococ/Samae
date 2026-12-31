@@ -220,7 +220,9 @@ struct ToolsView: View {
     @ViewBuilder
     private func row(_ tool: ToolDef) -> some View {
         if tool.enabled {
-            NavigationLink { tool.destination } label: {
+            NavigationLink {
+                tool.destination.toolbar(.visible, for: .navigationBar)
+            } label: {
                 ToolRow(icon: tool.icon, tint: tool.tint, title: tool.title, detail: tool.detail)
             }
             .themedCard()
@@ -241,6 +243,8 @@ struct ToolsView: View {
         let showRefresh = matches(L("Utilities"), L("Refresh SpringBoard"), L("Reload the home screen to apply system changes"))
 
         return List {
+            SamaeScrollablePageHeader(title: L("Tools"))
+            SamaeSearchField(text: $query, prompt: "Search tools")
             ForEach(results) { group in
                 let showRefreshInGroup = showRefresh && group.title == "Utilities"
                 if !group.tools.isEmpty || showRefreshInGroup {
@@ -262,9 +266,8 @@ struct ToolsView: View {
                     .listRowBackground(Color.clear)
             }
         }
-        .samaeSearch(text: $query, prompt: "Search tools")
-        .navigationTitle(L("Tools"))
-        .themedScreenBackground(AppThemeStore.fixedThemeID)
+        .scrollDismissesKeyboard(.interactively)
+        .samaeHomeScreen()
     }
 }
 
@@ -297,10 +300,9 @@ struct ToolRow: View {
 
 struct SamaeIconBadge: View {
     let icon: String
-    let tint: Color
+    let tint: Color // Kept for existing call sites; option-row icons are intentionally monochrome.
     var size: CGFloat = 42
     var asset: String? = nil
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.samaeInterfaceSize) private var interfaceSize
 
     private var badgeSize: CGFloat { interfaceSize.points(size) }
@@ -308,18 +310,12 @@ struct SamaeIconBadge: View {
     var body: some View {
         let cornerRadius = badgeSize * 0.27
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        Group {
-            if IconStyleSetting.isEnabled && !reduceTransparency {
-                symbol
-                    .foregroundStyle(tint)
-                    .samaeGlassSurface(cornerRadius: cornerRadius, tint: tint.opacity(0.35))
-            } else {
-                symbol
-                    .foregroundStyle(.white)
-                    .background(tint, in: shape)
-            }
-        }
-        .accessibilityHidden(true)
+        symbol
+            .symbolRenderingMode(.monochrome)
+            .foregroundStyle(Color.black)
+            .background(Color.white, in: shape)
+            .overlay(shape.stroke(Color.black.opacity(0.09), lineWidth: 0.75))
+            .accessibilityHidden(true)
     }
 
     private var symbol: some View {
@@ -330,7 +326,7 @@ struct SamaeIconBadge: View {
             } else {
                 Image(systemName: icon)
                     .font(.system(size: badgeSize * 0.43, weight: .semibold))
-                    .symbolRenderingMode(.hierarchical)
+                    .symbolRenderingMode(.monochrome)
             }
         }
         .frame(width: badgeSize, height: badgeSize)

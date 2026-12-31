@@ -217,11 +217,7 @@ struct LiquidGlassTool: View {
     @ViewBuilder
     private func glassRow(_ icon: String, _ tint: Color, _ title: String, _ detail: String) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(tint)
-                .frame(width: 28, height: 28)
-                .samaeGlassSurface(cornerRadius: 7, tint: tint.opacity(0.25))
+            SamaeIconBadge(icon: icon, tint: tint, size: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).foregroundStyle(.primary)
                 if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(.secondary) }

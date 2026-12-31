@@ -140,6 +140,7 @@ struct SettingsView: View {
 
     var body: some View {
         List {
+            SamaeScrollablePageHeader(title: L("Settings"))
             if !model.isTerminusMode && Hotd0g.bundleMismatch() {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
@@ -239,6 +240,7 @@ struct SettingsView: View {
                 }
                 NavigationLink {
                     SandboxTokenView()
+                        .toolbar(.visible, for: .navigationBar)
                 } label: {
                     ToolRow(icon: "key.horizontal.fill", tint: .teal,
                             title: L("Sandbox Token"),
@@ -286,13 +288,6 @@ struct SettingsView: View {
             }
             .themedCard()
 
-            Section(L("About")) {
-                LabeledContent(L("Supported OS"), value: Brand.osRange)
-                LabeledContent("iOS", value: UIDevice.current.systemVersion)
-                LabeledContent(L("Version"), value: "\(Brand.version) (\(Brand.build))")
-            }
-            .themedCard()
-
             Section(L("App Data")) {
                 NavigationLink { BackupsView() } label: {
                     ToolRow(icon: "clock.arrow.circlepath", tint: .purple, title: L("Backups"),
@@ -323,9 +318,18 @@ struct SettingsView: View {
             }
             .themedCard()
 
+            Text("\(L("Version")) \(Brand.version) (\(Brand.build))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
+                .listRowInsets(EdgeInsets())
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+
         }
-        .navigationTitle(L("Settings"))
-        .themedScreenBackground(AppThemeStore.fixedThemeID, flatBackground: true)
+        .samaeHomeScreen()
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 lifecycleRefresh &+= 1

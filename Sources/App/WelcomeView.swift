@@ -105,11 +105,7 @@ struct WelcomeView: View {
 
     private func featureRow(_ icon: String, _ tint: Color, _ title: String, _ detail: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(tint)
-                .frame(width: 30, height: 30)
-                .samaeGlassSurface(cornerRadius: 8, tint: tint.opacity(0.35))
+            SamaeIconBadge(icon: icon, tint: tint, size: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.medium))
                 Text(detail).font(.footnote).foregroundStyle(.secondary)
