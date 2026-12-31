@@ -20,6 +20,15 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "3.9.1.1",
+          "buildVersion": "37",
+          "date": "2026-12-31",
+          "downloadURL": "https://github.com/uaococ/Samae/releases/download/3.9.1.1/Samae_3.9.1.1.ipa",
+          "size": 21331938,
+          "minOSVersion": "26.0",
+          "maxOSVersion": "27.9"
+        },
+        {
           "version": "3.8.8",
           "date": "2026-12-31",
           "localizedDescription": "• JinSB 1.0.14 runtime safety & speed fix for the Samae Native Runtime\n• No freeze when closing inside a hook — if Samae disappears mid-hook, the dead-man source completes the held exception and SpringBoard keeps running; late hook returns are forwarded on to the hooked method's caller\n• Faster injection — the injector lock polls every 3 ms (was 50 ms), reuses the previous stack slot, checks fewer candidate threads, and uses larger hook-selector storage\n• One Terminus engine, unchanged — the 1.0.14 fix is limited to the hook/injector layer; Samae's single engine and native sources stay as they are\n• Experimental: requires arm64e and iOS 27.0–27.2.1; a bad hook can freeze or restart SpringBoard",
