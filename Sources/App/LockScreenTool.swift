@@ -194,7 +194,7 @@ struct LockScreenTool: View {
                 themeImport.present(diagnosticContext: "\(Brand.name) \(Brand.version) build=\(Brand.build)")
             } label: {
                 actionLabel(L("Import Theme"), systemImage: "square.and.arrow.down")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle(prominent: true))
             .controlSize(.large)
@@ -204,7 +204,7 @@ struct LockScreenTool: View {
                 showPasscodeRepo = true
             } label: {
                 actionLabel(L("Browse Passcode Themes"), systemImage: "square.grid.2x2")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle())
             .controlSize(.large)
@@ -259,7 +259,7 @@ struct LockScreenTool: View {
                     themeImport.clearFeedback()
                 } label: {
                     actionLabel(L("Remove all keys"), systemImage: "xmark.circle")
-                        .frame(maxWidth: .infinity)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(SamaeActionStyle())
                 .controlSize(.large)
@@ -368,7 +368,7 @@ struct LockScreenTool: View {
                 createKeypadBackup()
             } label: {
                 actionLabel(hasSavedArtwork ? L("Update backup") : L("Create backup"), systemImage: "externaldrive.badge.plus")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle())
             .controlSize(.large)
@@ -388,7 +388,7 @@ struct LockScreenTool: View {
                 confirmKeypadRestore = true
             } label: {
                 actionLabel(L("Restore original passcode theme"), systemImage: "arrow.uturn.backward")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle())
             .controlSize(.large)
@@ -415,7 +415,7 @@ struct LockScreenTool: View {
                 confirmClearTelephony = true
             } label: {
                 actionLabel(L("Clear Telephony folder"), systemImage: "trash")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle())
             .controlSize(.large)

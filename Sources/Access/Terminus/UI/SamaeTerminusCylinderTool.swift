@@ -181,7 +181,7 @@ struct SamaeTerminusCylinderTool: View {
                 }
             }
         }
-        .samaeSearch(text: $query, prompt: "Search effects")
+        .samaeSearch(text: $query, prompt: L("Search effects"))
         .navigationTitle(L("Cylinder"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)

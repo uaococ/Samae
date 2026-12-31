@@ -100,7 +100,7 @@ struct DialerThemeTool: View {
                         themeImport.clearFeedback()
                     } label: {
                         Label(L("Discard changes"), systemImage: "xmark.circle")
-                            .frame(maxWidth: .infinity)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(SamaeActionStyle())
                 } else if !current.isEmpty {
@@ -110,7 +110,7 @@ struct DialerThemeTool: View {
                         selectedTheme = nil
                     } label: {
                         Label(L("Edit current keys"), systemImage: "pencil")
-                            .frame(maxWidth: .infinity)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(SamaeActionStyle())
                 }
@@ -263,7 +263,7 @@ struct DialerThemeTool: View {
                 themeImport.present(diagnosticContext: "dialer")
             } label: {
                 Label(L("Import Theme"), systemImage: "square.and.arrow.down")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle(prominent: true))
             .controlSize(.large)
@@ -271,7 +271,7 @@ struct DialerThemeTool: View {
                 showPasscodeRepo = true
             } label: {
                 Label(L("Browse Passcode Themes"), systemImage: "square.grid.2x2")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle())
             .controlSize(.large)
@@ -279,7 +279,7 @@ struct DialerThemeTool: View {
                 showPasscodeThemes = true
             } label: {
                 Label(L("Use a saved passcode theme"), systemImage: "circle.grid.3x3")
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(SamaeActionStyle())
             .controlSize(.large)

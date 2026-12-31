@@ -167,7 +167,7 @@ struct SamaeAppDecryptTool: View {
                         guard model.available, app.isTerminusUser else { return }
                         pendingApp = target
                     } label: {
-                        HStack(spacing: 12) {
+                        HStack(alignment: .center, spacing: 12) {
                             AppIconView(bundleID: target.bundleID, name: target.name, size: 46)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(target.name)
@@ -186,6 +186,7 @@ struct SamaeAppDecryptTool: View {
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.tertiary)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 2)
                         .contentShape(Rectangle())
                     }

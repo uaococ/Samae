@@ -262,8 +262,8 @@ struct SamaeDaemonManagerTool: View {
                 SamaeIconBadge(icon: group.symbol.isEmpty ? "gearshape.2" : group.symbol,
                                tint: group.advanced ? .orange : .indigo, size: 36)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(group.title).font(.body.weight(.medium))
-                    Text(group.summary)
+                    Text(L(group.title)).font(.body.weight(.medium))
+                    Text(L(group.summary))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     if model.groupPartiallyDisabled(group) {
@@ -339,10 +339,10 @@ private struct SamaeDaemonGroupDetail: View {
     var body: some View {
         List {
             Section {
-                Text(group.summary)
+                Text(L(group.summary))
                     .font(.callout)
                 if !group.caution.isEmpty {
-                    Label(group.caution, systemImage: "exclamationmark.triangle.fill")
+                    Label(L(group.caution), systemImage: "exclamationmark.triangle.fill")
                         .font(.footnote)
                         .foregroundStyle(.orange)
                 }
@@ -380,7 +380,7 @@ private struct SamaeDaemonGroupDetail: View {
                 Text(L("Disabled entries take effect after a restart. Enabling removes the label from launchd's disabled list."))
             }
         }
-        .navigationTitle(group.title)
+        .navigationTitle(L(group.title))
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             if model.hasChanges {
@@ -403,7 +403,7 @@ private struct SamaeDaemonGroupDetail: View {
             }
             Button(L("Cancel"), role: .cancel) {}
         } message: {
-            Text(group.caution)
+            Text(L(group.caution))
         }
         .alert(L("Disable this service?"), isPresented: Binding(
             get: { pendingLabelDisable != nil },
@@ -417,7 +417,7 @@ private struct SamaeDaemonGroupDetail: View {
             }
             Button(L("Cancel"), role: .cancel) { pendingLabelDisable = nil }
         } message: {
-            Text(group.caution)
+            Text(L(group.caution))
         }
     }
 

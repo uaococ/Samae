@@ -111,7 +111,6 @@ struct ToolsView: View {
                         title: L("System Caches"), detail: L("Free space from system cache folders"),
                         destination: AnyView(SystemCachesView())),
             ]),
-            ToolGroup(title: L("Utilities"), tools: []),
         ]
         // Tweak Sources and Samae Native Runtime both run through the
         // Terminus/native engine, which is available only on iOS 27.0 through
@@ -246,19 +245,20 @@ struct ToolsView: View {
             SamaeScrollablePageHeader(title: L("Tools"))
             SamaeSearchField(text: $query, prompt: L("Search tools"))
             ForEach(results) { group in
-                let showRefreshInGroup = showRefresh && group.title == L("Utilities")
-                if !group.tools.isEmpty || showRefreshInGroup {
+                if !group.tools.isEmpty {
                     Section(L(group.title)) {
-                        if showRefreshInGroup {
-                            Button { model.respring() } label: {
-                                ToolRow(icon: "arrow.triangle.2.circlepath", tint: .purple,
-                                        title: L("Refresh SpringBoard"),
-                                        detail: L("Reload the home screen to apply system changes"))
-                            }
-                            .themedCard()
-                        }
                         ForEach(group.tools) { row($0) }
                     }
+                }
+            }
+            if showRefresh {
+                Section {
+                    Button { model.respring() } label: {
+                        ToolRow(icon: "arrow.triangle.2.circlepath", tint: .purple,
+                                title: L("Refresh SpringBoard"),
+                                detail: L("Reload the home screen to apply system changes"))
+                    }
+                    .themedCard()
                 }
             }
             if !showRefresh && results.allSatisfy({ $0.tools.isEmpty }) {

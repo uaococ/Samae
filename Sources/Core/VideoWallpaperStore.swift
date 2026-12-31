@@ -96,7 +96,7 @@ enum VideoWallpaperStore {
     /// to this device and installs it into PosterBoard's Collections provider.
     @discardableResult
     static func importVideo(from url: URL, autoReverses: Bool,
-                            label: String = "Video wallpaper",
+                            label: String = L("Video wallpaper"),
                             log: (String) -> Void = { _ in }) async throws -> String {
         if await isVideoTooLong(at: url) { throw VideoWallpaperError.tooLong(maxDurationSecs) }
         let version = PosterStore.activeCollectionsVersion(log: log)

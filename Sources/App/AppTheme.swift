@@ -111,6 +111,7 @@ enum ThemeStyle {
     static let defaultCardOpacity = 1.0
     static let defaultBannerOpacity = 0.2
     static let flatBackground = Color(red: 242.0 / 255.0, green: 242.0 / 255.0, blue: 242.0 / 255.0)
+    static let searchFieldBackground = Color(red: 237.0 / 255.0, green: 237.0 / 255.0, blue: 237.0 / 255.0)
 
     static func cardColor(themeID: String, override: String) -> Color { .white }
     static func surfaceOpacity(_ value: Double, reduceTransparency: Bool) -> Double { 1 }
@@ -150,8 +151,8 @@ struct SamaeScrollablePageHeader: View {
             .font(.largeTitle.weight(.bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // The List's inset-grouped card rail is already applied to this row.
-            .padding(.horizontal, 0)
+            // List text is inset farther than the card background; cancel that inset.
+            .padding(.horizontal, -SamaeCardLayout.horizontalInset)
             .padding(.top, 8)
             .padding(.bottom, 8)
             .listRowInsets(EdgeInsets())
@@ -166,8 +167,8 @@ struct SamaeSearchField: View {
 
     var body: some View {
         SamaeSearchInput(text: $text, prompt: prompt)
-            .samaeGlassCapsule(interactive: false)
-            .padding(.horizontal, 0)
+            .background(ThemeStyle.searchFieldBackground, in: Capsule())
+            .padding(.horizontal, -SamaeCardLayout.horizontalInset)
             .padding(.bottom, 8)
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
@@ -212,7 +213,7 @@ private struct SamaeSafeAreaSearchField: View {
 
     var body: some View {
         SamaeSearchInput(text: $text, prompt: prompt)
-            .samaeGlassCapsule(interactive: false)
+            .background(ThemeStyle.searchFieldBackground, in: Capsule())
             .padding(.horizontal, SamaeCardLayout.horizontalInset)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity)
@@ -259,6 +260,7 @@ extension View {
             .toolbar(.visible, for: .navigationBar)
             .toolbarBackground(ThemeStyle.flatBackground, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.light, for: .navigationBar)
     }
 
     func samaeHomeScreen() -> some View {

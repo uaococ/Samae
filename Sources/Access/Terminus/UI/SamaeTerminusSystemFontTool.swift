@@ -635,6 +635,10 @@ struct SamaeTerminusSystemFontTool: View {
                                     .textInputAutocapitalization(.never)
                                     .autocorrectionDisabled()
                             }
+                            .padding(.horizontal, 14)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 44)
+                            .background(ThemeStyle.searchFieldBackground, in: Capsule())
                         }
                     }
 

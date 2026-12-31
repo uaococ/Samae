@@ -3,665 +3,665 @@
     {
       "version": "3.9.3",
       "date": "2026-12-31",
-      "notes": "# Samae 3.9.3\n\nPort JinSB 2.0.1 through 2.1.2 onto Samae Native Runtime; keep 3.9.2's Icon Themes fixes.\n\n## New compiled tweaks\n\n- RealActionButton: separate actions for one and two presses of the Action button; holding it keeps the iOS action.\n- ClipLog: history of copied text and images, opened by a swipe up from the keyboard or the Action button. It reads the pasteboard off SpringBoard's main thread.\n- Themes: SnowBoard and Anemone icon themes from Documents/Themes, with their own settings.\n\n## Tweaks\n\n- Atria adds switches for Home Screen, folder and App Library labels, welcome text and weather icon, and falls back to the stock App Library layout provider when it arrives late.\n- 2nd leaves two-line clock text alone; NetHUD applies the final colour in a burst of one-line updates.\n\n## Injection and battery\n\n- App injection finds the target's system libraries when they have their own shared-cache address, and relocates shared-cache pointers in both directions.\n- The lock swap checks the known 27.0.1 stack depth first, shortening the time the task lock is held.\n- The early iOS 27.0 beta ANE post-store reject (Program load failure 0x10004) is accepted.\n- The call pump sleeps until the target wakes it; tweak and JavaScript timers rest while the display is off; the keep-alive assertion asks RunningBoard for stronger termination resistance and a jetsam rank.\n\n## Cleanup and controls\n\n- Loaded and compiled ANE models are remembered and their copies purged after the kernel session. The Log tab's trash button asks iOS to run its dangling-model cleanup and logs free space for ten minutes; iOS keeps copies younger than a day.\n- The Log tab's gear button adds Inject when runtime opens and Return to Home Screen. These apply after you start Samae Native mode.\n- The standalone JinSB background Inject Shortcuts action is not included: Samae's native runtime is an explicit per-run choice and must release Terminus first.\n\n## Chinese Font Overwrite\n\n- The missing 232-face PingFangUI-names.json resource is now bundled. Chinese font preparation reports missing, unreadable or invalid resources specifically, and the IPA build verifies the table from the packaged archive.\n\n## Terminus on iPhone 11\n\n- The iPhone 11 on iOS 27.0.1 (24A446) derives redirected A13 planes (reads 237/238, writes 93/94), but the native H12 read model is baked for the legacy planes. The redirect target now uses the generic read graph, the H12 one-map zero graph, the H12 compiler-clone transport and max-write completion acceptance, with the exact-write caller procedure at plane 163.\n- Without the clone transport the max-write model failed with ANE error 53 (\"no memory\"), so the acknowledgement cache never redirected. This path now reaches a live KRW session and the Terminus sandbox tokens on a physical iPhone 11.\n- A failed start reports the engine's actual error instead of only the generic kernelcache/network suggestion.\n\n## Build\n\n- Version **3.9.3 (38)**, arm64e.\n\n## Important\n\n- Terminus kernel access on iPhone 11 / 24A446 was validated on a physical device. The rest of this release has compile and static checks only. The native runtime remains experimental and can freeze or restart SpringBoard or an app.\n\n",
+      "notes": "# Samae 3.9.3\n\n将 JinSB 2.0.1 至 2.1.2 移植到 Samae Native Runtime；同时保留 3.9.2 的图标主题修复。\n\n## 新增编译型调整\n\n- RealActionButton：为按一下和按两下 Action button 分别设置操作；按住则保留 iOS 操作。\n- ClipLog：记录复制过的文本和图像，可从键盘向上滑动或通过 Action button 打开。它会在 SpringBoard 的主线程之外读取粘贴板。\n- 主题：从 Documents/Themes 使用 SnowBoard 和 Anemone 图标主题，并提供各自的设置。\n\n## 调整\n\n- Atria 为 Home Screen、文件夹和 App Library 标签、欢迎文字及天气图标添加开关；如果 App Library 布局提供程序延迟出现，则回退到系统自带的提供程序。\n- 2nd 不再改动两行时钟文字；NetHUD 通过一连串单行更新应用最终颜色。\n\n## 注入与电池\n\n- 当目标应用拥有自己的共享缓存地址时，应用注入会找到目标的系统库，并对两个方向的共享缓存指针进行重定位。\n- 锁交换会先检查已知的 27.0.1 堆栈深度，从而缩短任务锁的持有时间。\n- 早期 iOS 27.0 beta 的 ANE 存储后拒绝（Program load failure 0x10004）现在会被接受。\n- 调用泵会休眠，直到目标唤醒它；显示屏关闭时，调整项计时器和 JavaScript 计时器会暂停；保活断言会向 RunningBoard 请求更强的终止抗性和 jetsam 排名。\n\n## 清理与控制\n\n- 系统会记住已加载和已编译的 ANE 模型，并在内核会话结束后清理其副本。Log 标签页的垃圾桶按钮会请求 iOS 执行悬空模型清理，并记录十分钟内的可用空间；iOS 会保留不到一天的副本。\n- Log 标签页的齿轮按钮会在运行时打开时添加 Inject 和 Return to Home Screen。这些操作会在你启动 Samae Native 模式后生效。\n- 不包含独立的 JinSB 后台 Inject Shortcuts 操作：Samae 的原生运行时是每次运行时明确选择的，并且必须先释放 Terminus。\n\n## Chinese Font Overwrite\n\n- 现在已随包提供缺失的 232-face PingFangUI-names.json 资源。中文字体准备过程会明确报告缺失、无法读取或无效的资源，IPA 构建还会从打包存档中验证该表。\n\n## Terminus on iPhone 11\n\n- iOS 27.0.1（24A446）上的 iPhone 11 会派生重定向的 A13 平面（读取 237/238，写入 93/94），但原生 H12 读取模型是按旧平面编译固化的。现在，重定向目标使用通用读取图、H12 单映射零图、H12 编译器克隆传输和最大写入完成接受逻辑，并在平面 163 使用精确写入调用方过程。\n- 如果没有克隆传输，最大写入模型会失败并返回 ANE error 53（\"no memory\"），因此确认缓存始终无法重定向。现在，这条路径可以在实体 iPhone 11 上进入有效的 KRW 会话和 Terminus 沙盒令牌。\n- 启动失败时现在会报告引擎的实际错误，而不再只显示通用的 kernelcache/network 建议。\n\n## 构建\n\n- 版本 **3.9.3 (38)**，arm64e。\n\n## 重要提示\n\n- Terminus 在 iPhone 11 / 24A446 上的内核访问已在实体设备上验证。本版本其余部分仅进行了编译和静态检查。原生运行时仍处于实验阶段，可能导致 SpringBoard 或某个应用冻结或重启。\n\n",
       "items": [
         {
           "icon": "hand.tap",
-          "title": "Action button and clipboard",
-          "detail": "RealActionButton chooses actions for one and two presses. ClipLog keeps copied text and images and opens from the keyboard or the Action button."
+          "title": "Action button 和剪贴板",
+          "detail": "RealActionButton 会为按一下和按两下选择不同操作。ClipLog 会保留复制的文本和图像，并可从键盘或 Action button 打开。"
         },
         {
           "icon": "paintpalette",
-          "title": "Icon themes",
-          "detail": "Themes applies SnowBoard or Anemone icon themes from Documents/Themes."
+          "title": "图标主题",
+          "detail": "Themes 会从 Documents/Themes 应用 SnowBoard 或 Anemone 图标主题。"
         },
         {
           "icon": "bolt",
-          "title": "Safer injection",
-          "detail": "Apps with their own shared-cache address work, the 27.0.1 lock is held for less time, and early 27.0 beta ANE errors are handled."
+          "title": "更安全的注入",
+          "detail": "拥有独立共享缓存地址的应用现在可以正常工作，27.0.1 锁的持有时间缩短，早期 27.0 beta 的 ANE 错误也会得到处理。"
         },
         {
           "icon": "battery.25percent",
-          "title": "Lower battery use",
-          "detail": "The call pump sleeps until woken and tweak timers rest while the display is off."
+          "title": "降低电池消耗",
+          "detail": "调整项计时器在显示屏关闭时会暂停。"
         },
         {
           "icon": "trash",
-          "title": "Clean old ANE models",
-          "detail": "Loaded model copies are purged after the kernel session, and a trash button asks iOS to clean older copies in System Data."
+          "title": "清理旧 ANE 模型",
+          "detail": "内核会话结束后会清理已加载模型的副本，垃圾桶按钮会请求 iOS 清理 System Data 中较旧的副本。"
         },
         {
           "icon": "textformat.abc",
-          "title": "Chinese Font Overwrite fixed",
-          "detail": "The missing PingFangUI-names.json resource is bundled, verified in the IPA build and reported specifically if it cannot be used."
+          "title": "Chinese Font Overwrite 已修复",
+          "detail": "缺失的 PingFangUI-names.json 资源已随包提供，会在 IPA 构建中验证；如果无法使用，也会明确报告。"
         },
         {
           "icon": "cpu",
-          "title": "Terminus on iPhone 11",
-          "detail": "The A13 redirect carrier now starts Terminus on iPhone 11 / 24A446, validated on a physical device. A failed start reports the real engine error."
+          "title": "iPhone 11 上的 Terminus",
+          "detail": "A13 重定向载体现在可以在 iPhone 11 / 24A446 上启动 Terminus，且已在实体设备上验证。启动失败时会报告真实的引擎错误。"
         }
       ]
     },
     {
       "version": "3.9.2",
       "date": "2026-12-31",
-      "notes": "# Samae 3.9.2\n\nIcon Themes: reach non-removable system apps and finish a batch after one icon is skipped.\n\n## Fix\n\n- Settings (com.apple.Preferences, Preferences.app) is a non-removable system app in /Applications; the real-icon engine only searched the user-app containers. App lookup now searches the container roots first and then /Applications and /System/Applications for Assets.car, bundle paths and icon loading, while a container copy still wins when both exist.\n- A failed icon no longer aborts the rest of an Icon Themes batch. Every failure is logged and reported, progress uses the real position, successful records stay restorable, and a partial batch still offers Refresh SpringBoard.\n- /Applications is treated as sealed system-volume storage, so the real-icon writer uses the kernel in-place mapping. If a rebuilt Assets.car cannot fit in the original file, that app is reported as failed and the batch continues.\n- The CoreUI icon engine's failure details are now English instead of mixed English and Chinese.\n\n## Build\n\n- Version **3.9.2 (37)**, arm64e.\n\n## Important\n\n- Compile and static verification only; no physical device was available.\n\n",
+      "notes": "# Samae 3.9.2\n\n图标主题：现在可以触及不可移除的系统应用，并且跳过一个图标后仍能完成批处理。\n\n## 修复\n\n- Settings（com.apple.Preferences、Preferences.app）是 /Applications 中不可移除的系统应用；真实图标引擎之前只搜索用户应用容器。现在，应用查找会先搜索容器根目录，然后搜索 /Applications 和 /System/Applications 中的 Assets.car、bundle 路径及图标加载位置；如果两处都存在，仍优先使用容器副本。\n- 图标失败不再中止其余的 Icon Themes 批处理。每次失败都会记录并报告，进度使用实际位置，成功记录仍可恢复，部分批处理仍会提供 Refresh SpringBoard。\n- /Applications 会被视为密封系统卷存储，因此真实图标写入器使用内核原地映射。如果重建的 Assets.car 无法放入原始文件，则会将该应用报告为失败，并继续处理批次。\n- CoreUI 图标引擎的失败详情现在统一使用英文，不再中英混杂。\n\n## 构建\n\n- 版本 **3.9.2 (37)**，arm64e。\n\n## 重要提示\n\n- 仅进行了编译和静态验证；没有可用的实体设备。\n\n",
       "items": [
         {
           "icon": "app.badge.checkmark",
-          "title": "Settings icons covered",
-          "detail": "The real-icon engine now checks /Applications and /System/Applications after user-app containers, so com.apple.Preferences can be themed."
+          "title": "Settings 图标已覆盖",
+          "detail": "真实图标引擎现在会在用户应用容器之后检查 /Applications 和 /System/Applications，因此可以为 com.apple.Preferences 应用主题。"
         },
         {
           "icon": "arrow.triangle.2.circlepath",
-          "title": "Batch continues",
-          "detail": "One failed icon no longer aborts the batch. The alert shows the applied count and every failed app, and partial success still offers Refresh SpringBoard."
+          "title": "批处理会继续",
+          "detail": "单个图标失败不再中止批处理。提示会显示已应用数量和每个失败的应用，部分成功时仍会提供 Refresh SpringBoard。"
         },
         {
           "icon": "text.bubble",
-          "title": "Clearer errors",
-          "detail": "CoreUI icon-engine error details are now English instead of mixed English and Chinese."
+          "title": "错误信息更清晰",
+          "detail": "CoreUI 图标引擎的错误详情现在使用英文，不再中英混杂。"
         }
       ]
     },
     {
       "version": "3.9.1",
       "date": "2026-12-31",
-      "notes": "# Samae 3.9.1\n\nFix the duplicate Tools row reported on 3.8.8.\n\n## Fix\n\n- Tools rows used only their SF Symbol as the SwiftUI identity. In App Tweaks, \"Real App Icon\" and \"3 App Bypass\" both use app.badge.checkmark, so SwiftUI could draw Real App Icon twice and leave 3 App Bypass out. Row identity now includes icon, title and detail; all 39 tools across 10 sections appear once.\n- Credits project rows now identify by name and URL. Contributors whose projects share one repository link (34306 and kolbicz) no longer share a row identity.\n- No runtime behavior changed in this patch; the 3.9.0 JinSB 2.0 runtime and iOS 27.0–27.2.1 gate remain as released.\n\n## Build\n\n- Version **3.9.1 (36)**, arm64e.\n\n",
+      "notes": "# Samae 3.9.1\n\n修复 3.8.8 中报告的 Tools 重复行问题。\n\n## 修复\n\n- Tools 行仅将其 SF Symbol 作为 SwiftUI 标识。在 App Tweaks 中，\"Real App Icon\" 和 \"3 App Bypass\" 都使用 app.badge.checkmark，因此 SwiftUI 可能绘制两次 Real App Icon，并遗漏 3 App Bypass。现在行标识包含图标、标题和详细信息；10 个分区中的全部 39 个工具均只显示一次。\n- Credits 项目行现在按名称和 URL 区分。项目共用一个仓库链接的贡献者（34306 和 kolbicz）不再共用行标识。\n- 此补丁未更改运行时行为；3.9.0 JinSB 2.0 运行时和 iOS 27.0–27.2.1 版本门控仍按发布版本保留。\n\n## 构建\n\n- 版本 **3.9.1 (36)**，arm64e。\n\n",
       "items": [
         {
           "icon": "checklist",
-          "title": "No duplicate Tools rows",
-          "detail": "Real App Icon and 3 App Bypass share a symbol; Tools row identities now use icon, title and detail, so every row shows once."
+          "title": "Tools 不再出现重复行",
+          "detail": "Real App Icon 和 3 App Bypass 共用一个符号；现在 Tools 行标识使用图标、标题和详细信息，因此每一行只显示一次。"
         },
         {
           "icon": "tag",
-          "title": "Distinct credit rows",
-          "detail": "Credits projects identify by name and URL, so projects sharing a repository link keep separate rows."
+          "title": "独立的致谢项目行",
+          "detail": "Credits 项目按名称和 URL 区分，因此共用仓库链接的项目仍会显示为独立行。"
         },
         {
           "icon": "checkmark.shield",
-          "title": "Catalog audit added",
-          "detail": "Every Tools section, the App Tweaks rows and credit project IDs are checked. No runtime behavior changed."
+          "title": "新增目录审查",
+          "detail": "现在会检查每个 Tools 分区、App Tweaks 行以及致谢项目 ID。运行时行为未改变。"
         }
       ]
     },
     {
       "version": "3.9.0",
       "date": "2026-12-31",
-      "notes": "# Samae 3.9.0\n\nJinSB 2.0 native runtime with tweaks inside apps, and a strict iOS 27.0–27.2.1 gate for every Terminus surface.\n\n## New\n\n- Samae Native Runtime now has JinSB 2.0's Apps tab. After SpringBoard is injected, choose Facebook, YouTube, X or TikTok and tap Inject to run installed source tweaks inside that app. Each entered app gets its own isolated engine copy (three per run), and the tweaks last until the app is closed.\n- The built-in source adds Facebook Plus Lite 1.1, YouTube Lite 1.0, X Lite 1.0 and TikTok Lite 1.0. The script API adds always() and filter(); package.json accepts an app bundle identifier, and tools/make_source.py and source_template carry it.\n- Safer injection: the sleeping helper thread is marked TH_OPT_IDLE so an iOS CPU-time query cannot freeze the phone, the swap stack depth is remembered, the arm64e slice is checked, only idle target threads are armed, the target is stopped while its threads are examined, and an app that ends is handled.\n- The native log now rotates at 4 MB to samae_native_log_old.txt and the in-memory log is capped at 1.5 MB.\n\n## Changed\n\n- Every Terminus tool group, the Tweak Sources entry and the Samae Native Runtime entry are hidden whenever the iOS version/build is outside 27.0–27.2.1. The C kernel gate remains the hard limit; iOS 26 and 27.3+ keep their non-Terminus access routes.\n- JinSB 2.0, the app engine and the app tweak sources are credited in the notice, third-party notices, README and in-app credits.\n\n## Build\n\n- Version **3.9.0 (35)**, arm64e.\n\n## Important\n\n- Compile and static verification only; no physical device was available. The native runtime remains experimental and can freeze or restart SpringBoard or an app.\n\n",
+      "notes": "# Samae 3.9.0\n\nJinSB 2.0 原生运行时，支持在 App 内使用 tweaks；所有 Terminus 界面均严格限制在 iOS 27.0–27.2.1。\n\n## 新增\n\n- Samae Native Runtime 现在拥有 JinSB 2.0 的 Apps 标签页。注入 SpringBoard 后，选择 Facebook、YouTube、X 或 TikTok，点按 Inject，即可在该 App 内运行已安装的 source tweaks。每个进入的 App 都会获得独立的引擎副本（每次运行三个），这些 tweaks 会持续到 App 关闭为止。\n- 内置 source 新增 Facebook Plus Lite 1.1、YouTube Lite 1.0、X Lite 1.0 和 TikTok Lite 1.0。脚本 API 新增 always() 和 filter()；package.json 接受 App bundle identifier，tools/make_source.py 和 source_template 也会携带该标识符。\n- 更安全的注入：休眠中的辅助线程标记为 TH_OPT_IDLE，因此 iOS CPU-time 查询不会冻结手机；系统会记住 swap stack depth，检查 arm64e slice，只对处于空闲状态的目标线程进行准备，并在检查目标线程期间暂停目标进程，同时处理已经结束的 App。\n- 原生日志现在会在达到 4 MB 时轮换为 samae_native_log_old.txt，内存中的日志上限为 1.5 MB。\n\n## 更改\n\n- 当 iOS 版本/构建号不在 27.0–27.2.1 范围内时，所有 Terminus 工具组、Tweak Sources 条目和 Samae Native Runtime 条目都会隐藏。C 内核门控仍是硬性限制；iOS 26 和 27.3+ 仍保留其非 Terminus 访问路径。\n- JinSB 2.0、App 引擎和 App tweak source 已在通知、第三方通知、README 及 App 内致谢中列出。\n\n## 构建\n\n- 版本 **3.9.0 (35)**，arm64e。\n\n## 重要提示\n\n- 仅进行了编译和静态验证；没有可用的实体设备。原生运行时仍属实验性功能，可能导致 SpringBoard 或 App 冻结或重启。\n\n",
       "items": [
         {
           "icon": "apps.iphone",
-          "title": "Tweaks inside apps",
-          "detail": "The native runtime's Apps tab injects installed source tweaks into Facebook, YouTube, X and TikTok after SpringBoard is injected."
+          "title": "在 App 内运行 tweaks",
+          "detail": "原生运行时的 Apps 标签页会在注入 SpringBoard 后，将已安装的 source tweaks 注入 Facebook、YouTube、X 和 TikTok。"
         },
         {
           "icon": "shippingbox.fill",
-          "title": "Built-in app tweaks",
-          "detail": "Facebook Plus Lite, YouTube Lite, X Lite and TikTok Lite ship in the Samae source. always() and filter() are added to the script API."
+          "title": "内置 App tweaks",
+          "detail": "Samae source 内置 Facebook Plus Lite、YouTube Lite、X Lite 和 TikTok Lite，并在脚本 API 中加入 always() 和 filter()。"
         },
         {
           "icon": "shield.lefthalf.filled",
-          "title": "Safer injection",
-          "detail": "The helper thread is idle during the task lock, the arm64e slice is checked, and only idle app threads are armed after the app is stopped."
+          "title": "更安全的注入",
+          "detail": "辅助线程在任务锁期间处于空闲状态，会检查 arm64e slice，并且仅在停止 App 后对处于空闲状态的 App 线程执行准备操作。"
         },
         {
           "icon": "doc.text",
-          "title": "Bounded log",
-          "detail": "The native log rotates at 4 MB and the in-memory log is capped, so long runs stay small."
+          "title": "有上限的日志",
+          "detail": "原生日志会在达到 4 MB 时轮换，内存日志也有大小上限，因此长时间运行时占用仍然较小。"
         },
         {
           "icon": "eye.slash",
-          "title": "Terminus shown only on 27.0–27.2.1",
-          "detail": "All Terminus tools, Tweak Sources and Samae Native Runtime are hidden on iOS 26 and iOS 27.3+, while the kernel gate remains enforced."
+          "title": "仅在 27.0–27.2.1 显示 Terminus",
+          "detail": "在 iOS 26 和 iOS 27.3+ 上，所有 Terminus 工具、Tweak Sources 和 Samae Native Runtime 都会隐藏，同时继续执行内核门控。"
         },
         {
           "icon": "checkmark.shield",
-          "title": "Credits and validation",
-          "detail": "JinSB 2.0 and the app tweak sources are credited. This build has compile and static checks only."
+          "title": "致谢与验证",
+          "detail": "JinSB 2.0 和 App tweak source 已列出致谢。本构建仅经过编译和静态检查。"
         }
       ]
     },
     {
       "version": "3.8.9",
       "date": "2026-12-31",
-      "notes": "# Samae 3.8.9\n\nTerminus and tweak fixes from the upstream Terminus project after 3.8.8.\n\n## Fix\n\n- On a Terminus target, the old iOS 26 RemoteCall engine is refused for every process, SpringBoard included. A build without a named Duo target now refuses SpringBoard tweaks instead of using the A13 task_exc_guard slot or iOS 26 layout offsets.\n- iPhone 12 mini, 12, 12 Pro and 12 Pro Max on 24A435 and 24A437 alias the byte-identical 24A446 RemoteCall target. The support matrix admits eight more pairs by default (161 supported, 11 Experimental).\n- Hide Home Bar uses MTLumaDodgePillSettings on iOS 27: it sets the phone and iPad heights, relayouts the Lock Screen bar and restores both in session. The old MaterialKit page-zeroing path and the unused file-page zero helper are removed.\n- Home Layout Extras accepts negative Home extra values down to -40 pt, clamped before the status bar, screen sides and bottom labels. The per-page fallback refuses outward movement.\n- On A13, CarPlay and thermalmonitord open named legacy sessions, thermalmonitord targets its main thread and Powercuff skips the Duo thread override. The device-tweaks UI offers both tools whenever a named session route exists.\n- Cylinder moves to the Cylinder-Reborn v1.2.1 engine: it finds every Home Screen view, reads the real cell grid, defers per-page icon work until a swipe starts, handles tilted effects, restores edge antialiasing and uses the faster flick path. The Suck and icon_random Lua scripts get their upstream edge-case fixes.\n- The upstream project's own UI, localization, log-color and LiveWP/Gravity Lite work is not ported, and the A13 Live Tweaks removal does not apply because Samae's Live Tweaks are Duo-only.\n\n## Build\n\n- Version **3.8.9 (34)**, arm64e.\n\n## Important\n\n- Compile and static verification only; no physical device was available. Terminus tweaks remain experimental.\n\n",
+      "notes": "# Samae 3.8.9\n\n3.8.8 之后同步上游 Terminus 项目的修复，以及 tweak 修复。\n\n## 修复\n\n- 在 Terminus 目标上，旧版 iOS 26 RemoteCall 引擎对所有进程（包括 SpringBoard）都会被拒绝。没有命名 Duo 目标的构建现在会拒绝 SpringBoard tweak，而不是使用 A13 的 task_exc_guard 槽位或 iOS 26 的布局偏移。\n- iPhone 12 mini、12、12 Pro 和 12 Pro Max 在 24A435 与 24A437 上会映射到字节完全相同的 24A446 RemoteCall 目标。支持矩阵默认新增 8 组组合（共支持 161 组，另有 11 组 Experimental）。\n- Hide Home Bar 在 iOS 27 上使用 MTLumaDodgePillSettings：设置 iPhone 和 iPad 的高度，重新布局锁定屏幕栏，并在会话中恢复两者。旧的 MaterialKit 页面归零路径和未使用的文件页归零辅助函数已移除。\n- Home Layout Extras 支持将 Home extra 值设为负数，最低至 -40 pt，并在状态栏、屏幕边缘和底部标签之前进行限制。每页回退机制会拒绝向外移动。\n- 在 A13 上，CarPlay 和 thermalmonitord 会打开命名的旧版会话，thermalmonitord 以其主线程为目标，而 Powercuff 会跳过 Duo 线程覆盖。只要存在命名会话路径，设备 tweak 界面就会提供这两个工具。\n- Cylinder 改用 Cylinder-Reborn v1.2.1 引擎：查找每个主屏幕视图，读取实际网格，延迟到滑动开始后再处理每页图标，处理倾斜效果，恢复边缘抗锯齿，并使用更快的滑动路径。Suck 和 icon_random Lua 脚本也同步了上游对边界情况的修复。\n- 未移植上游项目自身的 UI、本地化、日志颜色以及 LiveWP/Gravity Lite 工作；A13 Live Tweaks 的移除也不适用，因为 Samae 的 Live Tweaks 仅支持 Duo。\n\n## 构建\n\n- 版本 **3.8.9 (34)**，arm64e。\n\n## 重要提示\n\n- 仅完成编译和静态验证；没有可用的实体设备。Terminus tweaks 仍处于 Experimental 状态。\n\n",
       "items": [
         {
           "icon": "shield.lefthalf.filled",
-          "title": "RemoteCall fails closed",
-          "detail": "No legacy iOS 26 engine on Terminus targets. SpringBoard tweaks refuse a build without a named Duo target."
+          "title": "RemoteCall 安全拒绝",
+          "detail": "Terminus 目标不使用旧版 iOS 26 引擎。没有命名 Duo 目标的构建会拒绝 SpringBoard tweaks。"
         },
         {
           "icon": "iphone.gen3",
-          "title": "iPhone 12 release builds",
-          "detail": "iPhone 12 mini, 12, 12 Pro and 12 Pro Max on 24A435/24A437 alias the 24A446 target and are admitted by default."
+          "title": "iPhone 12 发布版构建",
+          "detail": "iPhone 12 mini、12、12 Pro 和 12 Pro Max 在 24A435/24A437 上会映射到 24A446 目标，并默认获得支持。"
         },
         {
           "icon": "rectangle.bottomthird.inset.filled",
-          "title": "Hide Home Bar without a respring",
-          "detail": "Sets MTLumaDodgePillSettings heights in SpringBoard, relayouts the Lock Screen bar and restores both in session."
+          "title": "无需 respring 即可隐藏主屏幕栏",
+          "detail": "在 SpringBoard 中设置 MTLumaDodgePillSettings 高度，重新布局锁定屏幕栏，并在会话中恢复两者。"
         },
         {
           "icon": "square.grid.3x3",
-          "title": "Negative Home margins",
-          "detail": "Home Layout Extras moves icons outward down to -40 pt and stops before the status bar, screen edge and bottom labels."
+          "title": "主屏幕负边距",
+          "detail": "Home Layout Extras 可将图标向外移动至 -40 pt，并在状态栏、屏幕边缘和底部标签之前停止。"
         },
         {
           "icon": "car.fill",
-          "title": "A13 CarPlay and Powercuff",
-          "detail": "CarPlay and thermalmonitord use named legacy sessions; thermalmonitord uses its main thread and Powercuff skips the Duo override."
+          "title": "A13 CarPlay 与 Powercuff",
+          "detail": "CarPlay 和 thermalmonitord 使用命名的旧版会话；thermalmonitord 使用其主线程，Powercuff 跳过 Duo 覆盖。只要存在命名会话路径，设备 tweak 界面就会提供这两个工具。"
         },
         {
           "icon": "sparkles",
           "title": "Cylinder-Reborn v1.2.1",
-          "detail": "Tidy per-page work, real grid detection, tilted effects, faster flicks and the Suck and icon_random Lua fixes."
+          "detail": "优化每页处理、检测实际网格、支持倾斜效果、加快滑动，并修复 Suck 和 icon_random Lua 脚本。"
         },
         {
           "icon": "checkmark.shield",
-          "title": "Scope and validation",
-          "detail": "Upstream-specific UI and theme work was not ported. This build has compile and static checks only."
+          "title": "范围与验证",
+          "detail": "未移植上游项目自身的 UI、本地化、日志颜色以及 LiveWP/Gravity Lite 功能。此构建仅完成编译和静态检查。"
         }
       ]
     },
     {
       "version": "3.8.8",
       "date": "2026-12-31",
-      "notes": "# Samae 3.8.8\n\nJinSB 1.0.14 runtime safety and speed fix for Samae Native Runtime.\n\n## Fix\n\n- If Samae is closed while SpringBoard is inside a hook, the dead-man source now completes the held exception and SpringBoard runs on. Hook calls return through a per-depth gate, so a late return reaches the hooked method's caller instead of leaving SpringBoard waiting.\n- Injector lock polling drops from 50 ms to 3 ms, the previous stack slot is reused and the candidate thread limit drops from seven to three. Hook selector storage grows from 128 to 768 bytes.\n- JinSB 1.0.14 only changes Hook.m and Inject.m. Samae's single Terminus engine, Samae naming, native sources and credits are unchanged.\n\n## Important\n\n- Experimental. Requires arm64e and iOS 27.0-27.2.1. A bad hook can freeze or restart SpringBoard. This build has compile and static verification only.\n\n## Build\n\n- Version **3.8.8 (33)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.8\n\nJinSB 1.0.14 运行时安全性与速度修复，适用于 Samae Native Runtime。\n\n## 修复\n\n- 如果 SpringBoard 正处于 hook 内部时 Samae 被关闭，dead-man source 现在会完成当前暂存的异常，让 SpringBoard 继续运行。Hook 调用会通过按深度设置的门返回，因此延迟返回会到达被 hook 方法的调用方，而不会让 SpringBoard 一直等待。\n- Injector 锁轮询间隔从 50 ms 降至 3 ms，复用之前的栈槽位，候选线程上限从 7 降至 3。Hook selector 存储空间从 128 字节增至 768 字节。\n- JinSB 1.0.14 仅修改 Hook.m 和 Inject.m。Samae 的单一 Terminus 引擎、Samae 命名、原生源代码和致谢内容均未改变。\n\n## 重要提示\n\n- Experimental。需要 arm64e 和 iOS 27.0-27.2.1。错误的 hook 可能导致 SpringBoard 卡死或重启。此构建仅完成编译和静态验证。\n\n## 构建\n\n- 版本 **3.8.8 (33)**，arm64e。\n\n",
       "items": [
         {
           "icon": "snowflake",
-          "title": "No freeze when closing inside a hook",
-          "detail": "JinSB 1.0.14 completes the held exception if Samae disappears and forwards late hook returns on to SpringBoard."
+          "title": "在 hook 内关闭时不再卡死",
+          "detail": "如果 Samae 退出，JinSB 1.0.14 会完成当前暂存的异常，并将延迟返回的 hook 调用继续转交给 SpringBoard。"
         },
         {
           "icon": "hare.fill",
-          "title": "Shorter injection lock",
-          "detail": "The injector polls the helper lock every 3 ms, reuses the previous stack slot and checks fewer candidate threads."
+          "title": "更短的注入锁等待",
+          "detail": "Injector 每 3 ms 轮询一次辅助锁，复用之前的栈槽位，并检查更少的候选线程。"
         },
         {
           "icon": "cpu.fill",
-          "title": "One Terminus, unchanged",
-          "detail": "The 1.0.14 fix is limited to the hook/injector layer. Samae's single engine and Samae-native sources stay as they are."
+          "title": "单一 Terminus，保持不变",
+          "detail": "1.0.14 修复仅限于 hook/injector 层。Samae 的单一引擎和 Samae 原生源代码保持不变。"
         }
       ]
     },
     {
       "version": "3.8.7",
       "date": "2026-12-31",
-      "notes": "# Samae 3.8.7\n\nOne Terminus, Samae naming and native sources.\n\n## Changed\n\n- Removed JinSB's duplicate terminus/ engine and its templates. The native runtime now opens and closes Samae's single newer Terminus engine through SamaeNativeKernel. There is no second engine, second template set or duplicate kernel setup.\n- Merged the native runtime into the Samae app as Samae Native Runtime. Paths and UI use Samae naming. It stays opt-in, process-scoped and mutually exclusive with Samae's Terminus route for the run.\n- Removed the duplicate native Cylinder and its Lua copy. Samae's existing Cylinder remains.\n- Tweak Sources now uses the source_template format and the native JavaScript runtime. Added source_template/, the built-in source/ folder and tools/make_source.py. Built-in package IDs use the com.hitori.samae prefix and the source is named Samae. Installed copies of the bundled JavaScript tweaks are migrated from the old JinSB IDs.\n- Removed the old Samae RepoTweaks source engine and the Live Tweaks downloaded-JS toggle. Existing built-in RemoteCall tools remain for a later pass.\n\n## Credit\n\n- JinSB's runtime, tweaks and source format are included with the author's permission and remain credited in the notices, README and Credits screen.\n\n## Important\n\n- Experimental native hooks. Requires arm64e and iOS 27.0-27.2.1. A bad hook can freeze or restart SpringBoard. This build has compile and static verification only.\n\n## Build\n\n- Version **3.8.7 (32)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.9\n\nTerminus 以及 3.8.8 之后来自上游 Terminus 项目的调整修复。\n\n## 修复\n\n- 在 Terminus 目标上，所有进程（包括 SpringBoard）都拒绝使用旧版 iOS 26 RemoteCall 引擎。没有命名 Duo 目标的构建现在会拒绝 SpringBoard 调整，而不是使用 A13 的 task_exc_guard 槽位或 iOS 26 布局偏移量。\n- 24A435 和 24A437 上的 iPhone 12 mini、12、12 Pro 以及 12 Pro Max 会将字节完全相同的 24A446 RemoteCall 目标视为别名。默认情况下，支持矩阵会再接纳八组配对（支持 161 组，Experimental 11 组）。\n- Hide Home Bar 在 iOS 27 上使用 MTLumaDodgePillSettings：它会设置 iPhone 和 iPad 的高度，重新布局锁定屏幕栏，并在会话中恢复两者。旧的 MaterialKit 页面归零路径和未使用的文件页归零辅助函数已移除。\n- Home Layout Extras 接受低至 -40 pt 的负 Home extra 值，并在状态栏、屏幕两侧和底部标签之前进行限制。分页回退逻辑会拒绝向外移动。\n- 在 A13 上，CarPlay 和 thermalmonitord 会打开命名的旧版会话，thermalmonitord 以其主线程为目标，而 Powercuff 会跳过 Duo 线程覆盖。只要存在命名会话路径，设备调整界面就会提供这两个工具。\n- Cylinder 已切换到 Cylinder-Reborn v1.2.1 引擎：它会查找每个主屏幕视图，读取真实的网格，直到滑动开始后才执行逐页图标处理，支持倾斜效果，恢复边缘抗锯齿，并使用更快的轻扫路径。Suck 和 icon_random Lua 脚本也获得了上游项目针对边界情况的修复。\n- 上游项目自身的 UI、本地化、日志颜色以及 LiveWP/Gravity Lite 工作未移植；由于 Samae 的 Live Tweaks 仅支持 Duo，A13 Live Tweaks 的移除也不适用。\n\n## 构建\n\n- 版本 **3.8.9 (34)**，arm64e。\n\n## 重要提示\n\n- 仅经过编译和静态验证；未进行实体设备验证。\n\n- Terminus 调整仍处于实验阶段。\n\n",
       "items": [
         {
           "icon": "cpu.fill",
-          "title": "One Terminus",
-          "detail": "The duplicate Terminus engine is gone. Native hooks now run on Samae's single Terminus core."
+          "title": "RemoteCall 安全失败",
+          "detail": "Terminus 目标不再使用旧版 iOS 26 引擎。没有命名 Duo 目标的构建会拒绝 SpringBoard 调整。"
         },
         {
           "icon": "bolt.fill",
-          "title": "Samae Native Runtime",
-          "detail": "Compiled into the app instead of a separate framework, with Samae naming and MilkyWay, Atria, DuoMirror, Dock5, 2nd and NetHUD."
+          "title": "iPhone 12 发布版构建",
+          "detail": "24A435/24A437 上的 iPhone 12 mini、12、12 Pro 和 12 Pro Max 会将 24A446 目标视为别名，并默认获准使用。"
         },
         {
           "icon": "shippingbox.fill",
-          "title": "Native Tweak Sources",
-          "detail": "Sources use source_template and the native JavaScript runtime. Built-in package IDs and the source now use Samae naming."
+          "title": "隐藏底部横条，无需重启 SpringBoard",
+          "detail": "在 SpringBoard 中设置 MTLumaDodgePillSettings 的高度，重新布局锁定屏幕栏，并在会话中恢复两者。"
         }
       ]
     },
     {
       "version": "3.8.6",
       "date": "2026-12-31",
-      "notes": "# Samae 3.8.6\n\nJinSB 1.0.13 embedded as an opt-in native hook runtime.\n\n## New\n\n- **Tools → Tweaks & Sources → JinSB Native Runtime** opens JinSB's log, tweak and source tabs. The embedded framework includes the native hook runtime, MilkyWay, Atria, DuoMirror, Dock5, 2nd, NetHUD, Cylinder and the built-in JavaScript source (ClearDock, LabelFade, NoPageDots).\n- Starting native mode stops Samae Live Tweaks and releases Samae's Terminus kernel session. Samae's Terminus route stays off for the rest of the run, because both engines use SpringBoard's exception/hook channel.\n- Samae's own Terminus core is unchanged. The runtime is a separate JinSBNative.framework with its own Mach-O header, tweak sections and resources.\n\n## Important\n\n- Native mode is process-scoped. JinSB cannot remove its hooks without ending the Samae process; closing the JinSB screen after injection does not remove them. Terminate Samae to return to normal Samae/Terminus; the next launch starts in normal mode. applicationWillTerminate asks JinSB to remove all hooks first.\n- Requires arm64e and iOS 27.0-27.2.1. This build has compile and static validation only; no physical-device validation was possible. A bad hook can freeze or restart SpringBoard.\n- The runtime, MilkyWay, DuoMirror, NetHUD, 2nd, Dock5 and JavaScript source have no explicit upstream licence at tag 1.0.13 and are included under the author's stated permission, confirmed by the user. Atria is GPL-3.0, Cylinder is AGPL-3.0, the Cylinder scripts and Lua are MIT, and libgrabkernel2 and partial are MIT.\n\n## Build\n\n- Version **3.8.6 (31)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.8\n\nJinSB 1.0.14 运行时安全性和速度修复，适用于 Samae Native Runtime。\n\n## 修复\n\n- 如果 Samae 在 SpringBoard 处于 hook 内部时关闭，dead-man 源现在会完成被持有的异常，让 SpringBoard 继续运行。Hook 调用会通过按调用深度划分的门控返回，因此延迟返回会到达被 hook 方法的调用者，而不会让 SpringBoard 一直等待。\n- 注入器锁轮询间隔从 50 ms 降至 3 ms，复用之前的栈槽位，候选线程上限从七个降至三个。Hook 选择器存储空间从 128 字节增至 768 字节。\n- JinSB 1.0.14 只修改 Hook.m 和 Inject.m。Samae 的单一 Terminus 引擎、Samae 命名、原生源代码和署名均未改变。\n\n## 重要提示\n\n- 实验性功能。需要 arm64e 和 iOS 27.0-27.2.1。错误的 hook 可能导致 SpringBoard 冻结或重启。此构建仅经过编译和静态验证。\n\n## 构建\n\n- 版本 **3.8.8 (33)**，arm64e。\n\n",
       "items": [
         {
           "icon": "bolt.fill",
-          "title": "JinSB Native Runtime",
-          "detail": "An opt-in embedded runtime brings MilkyWay, Atria, DuoMirror, Dock5, 2nd, NetHUD, Cylinder and more to Samae."
+          "title": "在 hook 内关闭也不会冻结",
+          "detail": "如果 Samae 消失，JinSB 1.0.14 会完成被持有的异常，并将延迟返回的 hook 调用继续转发给 SpringBoard。"
         },
         {
           "icon": "lock.shield.fill",
-          "title": "One SpringBoard hook channel",
-          "detail": "Starting native mode releases Samae's Terminus session and keeps Samae's Terminus routes off for the rest of the run."
+          "title": "更短的注入锁持有时间",
+          "detail": "注入器每 3 ms 轮询一次辅助锁，复用之前的栈槽位，并检查更少的候选线程。"
         },
         {
           "icon": "exclamationmark.triangle.fill",
-          "title": "Experimental, session-scoped",
-          "detail": "JinSB hooks stay until Samae is terminated. It needs arm64e and iOS 27.0-27.2.1, and a bad hook can freeze or restart SpringBoard."
+          "title": "单一 Terminus，保持不变",
+          "detail": "1.0.14 修复仅限于 hook/注入器层。Samae 的单一引擎和 Samae 原生源代码保持不变。"
         }
       ]
     },
     {
       "version": "3.8.5",
       "date": "2026-12-31",
-      "notes": "# Samae 3.8.5\n\nJinSB 1.0.13 pulled and the GPL-3.0 Terminus beta fixes ported.\n\n## Fix\n\n- The KASLR function-start scan now recognises directly-called functions without a bti c landing pad, and the host-statistics scan accepts the iOS 27.0 beta umaddl signature.\n- iOS 27.0 beta 1 and beta 2 builds 24A5355q and 24A5370h are rejected before kernel work. Their ANE driver takes two more objects from the forged context.\n- JinSB 1.0.9-1.0.13 runtime changes were reviewed. At 3.8.5 the native hook runtime, MilkyWay, Atria and DuoMirror were not included yet; 3.8.6 adds them as an opt-in framework after the author's permission was confirmed.\n- Existing 3.8.4 Terminus timing, 5 App Dock, PosterBoard and access fixes are unchanged.\n\n## Build\n\n- Version **3.8.5 (30)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.5\n\n已引入 JinSB 1.0.13，并移植 GPL-3.0 Terminus beta 修复。\n\n## 修复\n\n- KASLR 函数起始位置扫描现在可以识别没有 bti c 落点、但被直接调用的函数；主机统计扫描也接受 iOS 27.0 beta 的 umaddl 签名。\n- iOS 27.0 beta 1 和 beta 2 的构建版本 24A5355q、24A5370h 会在进行内核操作前被拒绝。它们的 ANE 驱动会从伪造的上下文中额外获取两个对象。\n- 已审查 JinSB 1.0.9–1.0.13 的运行时变更。在 3.8.5 中，原生 hook 运行时、MilkyWay、Atria 和 DuoMirror 尚未包含；3.8.6 会在确认获得作者许可后，将它们作为可选启用的框架加入。\n- 现有的 3.8.4 Terminus 时序、5 App Dock、PosterBoard 和访问修复保持不变。\n\n## 构建\n\n- 版本 **3.8.5 (30)**，arm64e。\n\n",
       "items": [
         {
           "icon": "arrow.triangle.2.circlepath",
-          "title": "JinSB 1.0.13 Terminus fixes",
-          "detail": "Beta function-start and host-statistics signatures are recognised, and the unsafe iOS 27.0 beta 1/2 builds are blocked."
+          "title": "JinSB 1.0.13 Terminus 修复",
+          "detail": "现在可以识别 beta 版本的函数起始位置和主机统计签名，并阻止不安全的 iOS 27.0 beta 1/2 构建版本。"
         },
         {
           "icon": "lock.shield.fill",
-          "title": "Native runtime deferred",
-          "detail": "At 3.8.5 the native hook runtime, MilkyWay, Atria and DuoMirror were not included; 3.8.6 adds them as an opt-in framework."
+          "title": "原生运行时延期加入",
+          "detail": "在 3.8.5 中，原生 hook 运行时、MilkyWay、Atria 和 DuoMirror 尚未包含；3.8.6 会将它们作为可选启用的框架加入。"
         }
       ]
     },
     {
       "version": "3.8.4",
       "date": "2026-12-30",
-      "notes": "# Samae 3.8.4\n\nTerminus store timing and the JinSB porting audit.\n\n## Fix\n\n- Ported JinSB's GPL-3.0 Terminus store-visibility calibration. After three successful probes, Samae can shorten the fixed 1.2 s store wait and 1.5 s unload delay to the measured device bound. Incomplete or inconclusive probes keep the original waits; --no-store-calibration disables it.\n- Added the visibility wait after the socket receive tail install, before the next kernel send can consume a stale tail.\n- The standalone 5 App Dock action now uses SBCustomizer's all-scene Dock patch for counts 4-7, including the iPhone Duo's floating Docks, without changing the Home Screen grid.\n\n## JinSB audit\n\n- Samae already had Cylinder, ClearDock, NoPageDots, network speed, Atria-style layout setters and the floating-Dock five-icon path.\n- Samae's Terminus core is newer than JinSB's and was not replaced. JinSB's native hook runtime and MilkyWay, DuoMirror Reachability, exact two-line 2nd and partial LabelFade were not copied in 3.8.4; those features need a new hook channel and, except Atria, have no explicit license in the reviewed tag. 3.8.6 adds an opt-in embedded native runtime.\n- Details are in docs/jinsb-review.md.\n\n## Build\n\n- Version **3.8.4 (29)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.4\n\nTerminus 存储时序与 JinSB 移植审查。\n\n## 修复\n\n- 已移植 JinSB 的 GPL-3.0 Terminus 存储可见性校准功能。完成三次成功探测后，Samae 可以根据测得的设备边界，将固定的 1.2 s 存储等待时间和 1.5 s 卸载延迟缩短。探测不完整或结果不确定时，会保留原有等待时间；--no-store-calibration 可将其禁用。\n- 在安装 socket 接收尾部后、下一次内核发送可能使用过期尾部之前，增加了可见性等待。\n- 独立的 5 App Dock 操作现在在图标数量为 4–7 个时使用 SBCustomizer 的全场景 Dock 补丁，其中包括 iPhone Duo 的浮动 Docks，同时不会改变主屏幕网格。\n\n## JinSB 审查\n\n- Samae 已经具备 Cylinder、ClearDock、NoPageDots、网速显示、Atria 风格的布局设置器以及浮动 Dock 五图标路径。\n- Samae 的 Terminus 核心比 JinSB 更新，因此没有替换。JinSB 的原生 hook 运行时和 MilkyWay、DuoMirror Reachability、恰好显示两行的 2nd 以及部分 LabelFade 没有在 3.8.4 中复制；这些功能需要新的 hook 通道，而且除 Atria 外，在经过审查的版本标签中都没有明确许可证。3.8.6 会加入一个可选启用的嵌入式原生运行时。\n- 详细信息见 docs/jinsb-review.md。\n\n## 构建\n\n- 版本 **3.8.4 (29)**，arm64e。\n\n",
       "items": [
         {
           "icon": "speedometer",
-          "title": "Calibrated Terminus waits",
-          "detail": "Samae measures whether kernel stores are visible on return and shortens the fixed waits only after three successful probes."
+          "title": "经过校准的 Terminus 等待时间",
+          "detail": "Samae 会测量内核存储内容在返回时是否可见，只有在三次探测均成功后才会缩短固定等待时间。"
         },
         {
           "icon": "wrench.adjustable.fill",
-          "title": "Safer socket setup",
-          "detail": "The receive tail is now confirmed visible before the next kernel socket send uses it."
+          "title": "更安全的 socket 设置",
+          "detail": "现在会先确认接收尾部已可见，再让下一次内核 socket 发送使用它。"
         },
         {
           "icon": "rectangle.bottomthird.inset.filled",
-          "title": "5 App Dock on the Duo",
-          "detail": "The standalone five-icon action now uses the all-scene floating-Dock patch without touching the Home Screen grid."
+          "title": "Duo 上的 5 App Dock",
+          "detail": "独立的五图标操作现在使用全场景浮动 Dock 补丁，不会改动主屏幕网格。"
         },
         {
           "icon": "text.magnifyingglass",
-          "title": "JinSB audit",
-          "detail": "Most JinSB features already existed in Samae. The newer Terminus core was kept, and the hook-runtime features were not imported."
+          "title": "JinSB 审查",
+          "detail": "JinSB 的大多数功能已存在于 Samae 中。保留了更新的 Terminus 核心，未引入这些 hook 运行时功能。"
         }
       ]
     },
     {
       "version": "3.8.3",
       "date": "2026-12-30",
-      "notes": "# Samae 3.8.3\n\nPosterBoard stays on Terminus when the Terminus route is active.\n\n## Fix\n\n- PosterBoard's native .tendies importer, remove/reset actions, Studio PosterBoard Bridge, installed-poster manager and C/CSStore reader all use Samae's shared access path.\n- SamaeAccess checks an active Terminus session before any hotd0g carrier discovery, so PosterBoard reads and writes through the Terminus tokens while Terminus is active.\n- The C/CSStore bridge no longer hardcodes hotd0g in its method label. PosterBoard imports now log the active route, for example (access: Terminus sandbox).\n- No separate PosterBoard access stack was added. When Terminus cannot run, the shared hotd0g/Splork fallback is still used.\n\n## Build\n\n- Version **3.8.3 (28)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.3\n\n当 Terminus 路径处于活动状态时，PosterBoard 继续使用 Terminus。\n\n## 修复\n\n- PosterBoard 的原生 .tendies 导入器、移除/重置操作、Studio PosterBoard Bridge、已安装海报管理器以及 C/CSStore 读取器，现都使用 Samae 的共享访问路径。\n- SamaeAccess 会在进行任何 hotd0g 载体发现之前检查是否存在活动的 Terminus 会话，因此 PosterBoard 会在 Terminus 活动时通过 Terminus 令牌进行读写。\n- C/CSStore Bridge 不再在方法标签中硬编码 hotd0g。PosterBoard 导入现在会记录活动路径，例如（访问：Terminus sandbox）。\n- 未添加独立的 PosterBoard 访问栈。Terminus 无法运行时，仍会使用共享的 hotd0g/Splork 回退路径。\n\n## 构建\n\n- 版本 **3.8.3 (28)**，arm64e。\n\n",
       "items": [
         {
           "icon": "photo.on.rectangle.angled",
-          "title": "PosterBoard follows Terminus",
-          "detail": "The native importer, Studio PosterBoard bridge, installed-poster manager and CSStore reader all use the shared Terminus-first access path."
+          "title": "PosterBoard 跟随 Terminus",
+          "detail": "原生导入器、Studio PosterBoard Bridge、已安装海报管理器和 CSStore 读取器现在都使用共享的 Terminus 优先访问路径。"
         },
         {
           "icon": "checkmark.seal.fill",
-          "title": "Correct route reporting",
-          "detail": "The C/CSStore bridge now reports Terminus sandbox instead of a hardcoded hotd0g label, and PosterBoard imports log the active route."
+          "title": "正确的路径报告",
+          "detail": "C/CSStore Bridge 现在报告 Terminus sandbox，而不是硬编码的 hotd0g 标签；PosterBoard 导入也会记录活动路径。"
         }
       ]
     },
     {
       "version": "3.8.2",
       "date": "2026-12-30",
-      "notes": "# Samae 3.8.2\n\nTerminus-first access and a Terminus app-icon route when WebClips is unavailable.\n\n## Access\n\n- Wallet, Call Recording Tones, status bar and preference tools now report Terminus sandbox when Terminus tokens cover their files. The I/O was already using those tokens; it is no longer mislabeled as hotd0g.\n- Icon Themes no longer depends on the hotd0g/VoiceShortcuts XPC grant while Terminus is active. When the signed app cannot directly open Apple's WebClips storage class, Samae uses its Terminus-native real-app-icon engine instead.\n- A switch in Icon Themes lets you return to WebClips. The app also declares the WebClips entitlements, so a signer that preserves them can use WebClips directly.\n- Terminus real icons have their own record type, so Restore and Remove custom icons restore the correct original. Existing WebClips must be restored before switching an app to a real icon.\n\n## Limits\n\n- Terminus real-icon mode replaces the app's actual icon, so Hide labels and Hide original do not apply. Apps without an Assets.car cannot be themed in this mode.\n- Other WebClips-based tools still need the signed WebClips entitlement or a working helper grant.\n\n## Build\n\n- Version **3.8.2 (27)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.2\n\n以 Terminus 优先的访问方式，以及 WebClips 不可用时通过 Terminus 访问应用图标的路径。\n\n## 访问\n\n- 当 Terminus 令牌覆盖相关文件时，Wallet、Call Recording Tones、状态栏和偏好设置工具现在会报告 Terminus sandbox。此前 I/O 已经使用这些令牌，只是不再被错误标记为 hotd0g。\n- Terminus 活动时，Icon Themes 不再依赖 hotd0g/VoiceShortcuts XPC 授权。当签名应用无法直接打开 Apple 的 WebClips 存储类别时，Samae 会改用其基于 Terminus 的原生真实应用图标引擎。\n- Icon Themes 中新增了一个开关，可让你返回 WebClips。应用还声明了 WebClips entitlement，因此保留这些 entitlement 的签名方可以直接使用 WebClips。\n- Terminus 真实图标使用独立的记录类型，因此 Restore 和 Remove custom icons 会恢复正确的原始图标。将应用切换为真实图标前，必须先恢复现有的 WebClips。\n\n## 限制\n\n- Terminus 真实图标模式会替换应用的实际图标，因此 Hide labels 和 Hide original 不适用。没有 Assets.car 的应用无法在此模式下进行主题化。\n- 其他基于 WebClips 的工具仍需要签名应用具备 WebClips entitlement 或可用的辅助授权。\n\n## 构建\n\n- 版本 **3.8.2 (27)**，arm64e。\n\n",
       "items": [
         {
           "icon": "terminal.fill",
-          "title": "Terminus-first file access",
-          "detail": "Wallet and other tools now report the Terminus sandbox when its tokens are active instead of mislabeling direct I/O as hotd0g."
+          "title": "以 Terminus 优先的文件访问",
+          "detail": "Wallet 和其他工具现在会在 Terminus 令牌处于活动状态时报告 Terminus sandbox，而不是将直接 I/O 错误标记为 hotd0g。"
         },
         {
           "icon": "paintpalette.fill",
-          "title": "Icon Themes without the hotd0g XPC grant",
-          "detail": "When WebClips is not directly authorized, Icon Themes replaces the real app icon through Terminus. The switch can restore the WebClips route."
+          "title": "无需 hotd0g XPC 授权的 Icon Themes",
+          "detail": "WebClips 无法直接获得授权时，Icon Themes 会通过 Terminus 替换真实应用图标。使用该开关可以恢复 WebClips 路径。"
         },
         {
           "icon": "exclamationmark.triangle.fill",
-          "title": "Clear limits for real-icon mode",
-          "detail": "Real-icon mode cannot hide labels or handle apps without an Assets.car. Existing WebClips must be restored before switching that app."
+          "title": "清晰的真实图标模式限制",
+          "detail": "真实图标模式无法隐藏标签，也无法处理没有 Assets.car 的应用。切换该应用前，必须先恢复现有的 WebClips。"
         }
       ]
     },
     {
       "version": "3.8.1",
       "date": "2026-12-30",
-      "notes": "# Samae 3.8.1\n\nStatus bar reset/restore crash fix for iOS 27.3.\n\n## Fix\n\n- Reset status bar and Restore original status bar no longer crash when the live status-bar refresh fails. The in-app SystemStatus helper was freeing its returned NSError before the caller read it; it now returns a valid error and shows the reboot guidance.\n- Samae now checks the signed app's status-bar publisher entitlements before attempting the in-process update. It no longer reports a false Restart SpringBoard success when the entitlement is missing. Terminus devices on iOS 27.0–27.2.1 still use SpringBoard's entitled publisher as a fallback.\n- On iOS 27.3 without those entitlements, reset/restore completes the file cleanup and asks for a reboot. Restart SpringBoard appears only when the live domain can actually be refreshed.\n\n## Build\n\n- Version **3.8.1 (26)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.1\n\n修复 iOS 27.3 上状态栏重置/恢复时的崩溃问题。\n\n## 修复\n\n- 重置状态栏和恢复原始状态栏在实时状态栏刷新失败时不再崩溃。应用内的 SystemStatus 辅助工具此前会在调用方读取返回的 NSError 之前将其释放；现在会返回有效错误，并显示重启提示。\n- Samae 现在会在尝试进程内更新前检查签名应用的状态栏发布者授权。缺少授权时，不再错误地报告重启 SpringBoard 成功。iOS 27.0–27.2.1 上的 Terminus 设备仍会使用 SpringBoard 已获授权的发布者作为后备方案。\n- 在 iOS 27.3 上，如果缺少这些授权，重置/恢复会完成文件清理并请求重启设备。只有在实时域确实可以刷新时，才会显示 Restart SpringBoard。\n\n## 构建\n\n- 版本 **3.8.1 (26)**，arm64e。\n\n",
       "items": [
         {
           "icon": "bandage.fill",
-          "title": "Reset/restore crash fixed",
-          "detail": "The live status-bar helper now returns a valid NSError instead of a freed one, so reset and restore no longer crash on iOS 27.3."
+          "title": "重置/恢复崩溃已修复",
+          "detail": "实时状态栏辅助工具现在会返回有效的 NSError，而不是已释放的 NSError，因此在 iOS 27.3 上重置和恢复不再崩溃。"
         },
         {
           "icon": "checkmark.shield.fill",
-          "title": "Accurate restart prompt",
-          "detail": "Samae checks the publisher entitlement before the in-app update and offers Restart SpringBoard only when the live domain can actually be refreshed."
+          "title": "准确的重启提示",
+          "detail": "Samae 会在应用内更新前检查发布者授权，并且仅在实时域确实可以刷新时提供 Restart SpringBoard。"
         }
       ]
     },
     {
       "version": "3.8.0",
       "date": "2026-12-30",
-      "notes": "# Samae 3.8.0\n\nApplicable Terminus Beta 8 updates, plus the 3.7.3 status bar fix.\n\n## Stability\n\n- The Live Tweaks cooperative PAC signer now sleeps between requests instead of spinning a CPU core, and an early-returning SpringBoard run loop is retried within the hold limit. This is the Beta 8 fix for background heat and restarts with kernel access open.\n- FastLockX Lite now uses the corrected awake/locked gate and the native SpringBoard auto-dismiss engine after Face ID authentication. The unlock-options over-release is removed. This path remains experimental.\n- Current Terminus main was reviewed after the vendored baseline. Its newer commits are a source-reduction/offset rewrite that would remove APIs Samae relies on, and its KASLR memory-pressure improvement is already present. The Terminus core is unchanged on this pass.\n\n## Fixes\n\n- Call Recording Tones now generate silence matching each device tone's container, sample rate, channel count and duration, verify that the written file still decodes as silence, and leave a newer stock tone from an iOS update untouched on restore.\n- Carrier Alias now matches across a trailing line break and adds the exact raw carrier-name rule SpringBoard requires.\n- MobileGestalt region edits change only an existing RegionInfo key and never add a missing one.\n- Hide Dock Background now works on both iPhone Duo floating Docks.\n- The iPhone 12 mini and 12 Pro Max are admitted on 27.0.1 (24A446), with upstream validation records for the iPhone 13 Pro Max 24A446 and iPhone 15 Pro 24B156 profiles.\n\n## Build\n\n- Version **3.8.0 (25)**, arm64e.\n\n",
+      "notes": "# Samae 3.8.0\n\n适用于 Terminus Beta 8 的更新，以及 3.7.3 的状态栏修复。\n\n## 稳定性\n\n- Live Tweaks 协作式 PAC 签名器现在会在请求之间休眠，而不是持续占用一个 CPU 核心；提前返回的 SpringBoard 运行循环也会在保持时限内重试。这是 Beta 8 针对后台发热以及内核访问保持开启时发生重启问题的修复。\n- FastLockX Lite 现在会在 Face ID 认证后使用已修正的唤醒/锁定状态闸门和原生 SpringBoard 自动关闭引擎。解锁选项的过度释放问题已移除。此路径仍处于实验阶段。\n- 在厂商代码基线之后，我们审查了当前的 Terminus 主分支。其较新的提交是一次源码精简/偏移量重写，会移除 Samae 所依赖的 API；而其 KASLR 内存压力改进已经存在。此次未更改 Terminus 核心。\n\n## 修复\n\n- Call Recording Tones 现在会生成与每种设备音调的容器、采样率、声道数和时长相匹配的静音，验证写入的文件仍可解码为静音，并在恢复时保留 iOS 更新带来的较新系统音调。\n- Carrier Alias 现在可以跨越末尾换行符进行匹配，并添加 SpringBoard 所要求的精确原始运营商名称规则。\n- MobileGestalt 区域编辑只会修改现有的 RegionInfo 键，绝不会添加缺失的键。\n- Hide Dock Background 现在在两种 iPhone Duo 浮动 Dock 上都能正常工作。\n- iPhone 12 mini 和 12 Pro Max 在 27.0.1 (24A446) 上获准使用；同时保留了针对 iPhone 13 Pro Max 24A446 和 iPhone 15 Pro 24B156 配置的上游验证记录。\n\n## 构建\n\n- 版本 **3.8.0 (25)**，arm64e。\n\n",
       "items": [
         {
           "icon": "bolt.slash.fill",
-          "title": "Live Tweaks stability",
-          "detail": "The cooperative signer sleeps instead of holding a CPU core, and interrupted session releases retry within the hold limit."
+          "title": "Live Tweaks 稳定性",
+          "detail": "协作式签名器会休眠，而不是持续占用 CPU 核心；中断的会话释放操作会在保持时限内重试。"
         },
         {
           "icon": "faceid",
-          "title": "FastLockX auto-unlock",
-          "detail": "The corrected screen-state gate and native SpringBoard auto-dismiss engine are ported for the experimental Face ID unlock path."
+          "title": "FastLockX 自动解锁",
+          "detail": "已为实验性的 Face ID 解锁路径移植修正后的屏幕状态闸门和原生 SpringBoard 自动关闭引擎。"
         },
         {
           "icon": "speaker.slash.fill",
-          "title": "Matched call-tone silence",
-          "detail": "Disclosure tones now match the device's own audio and verify after writing. Restore leaves newer stock tones alone."
+          "title": "匹配设备提示音的静音",
+          "detail": "生成的静音现在会匹配设备自身提示音的音频，并在写入后进行验证。恢复时会保留较新的系统音调。"
         },
         {
           "icon": "iphone.gen3",
-          "title": "More device and tweak fixes",
-          "detail": "Carrier names with a line break, RegionInfo key safety, both iPhone Duo Dock backgrounds, and iPhone 12 mini/Pro Max support on 24A446."
+          "title": "更多设备和调整修复",
+          "detail": "修复带换行符的运营商名称匹配、RegionInfo 键的安全处理和两种 iPhone Duo 浮动 Dock 背景，并支持 iPhone 12 mini/Pro Max 使用 24A446。"
         }
       ]
     },
     {
       "version": "3.7.3",
       "date": "2026-12-30",
-      "notes": "# Samae 3.7.3\n\nStatus bar hide/restore fix for iOS 26 through 27.3.\n\n## Fix\n\n- Applying a status bar change now replaces the live status-bar-overrides domain before restarting SpringBoard, so a previously hidden icon cannot win the startup merge after you turn the hide off.\n- Restore and reset clear the live domain too. Deleting the archive no longer lets the old override come back after a respring.\n- The archive path is now used starting with iOS 26, and Hide Icons is available on iOS 26 as well as iOS 27.\n- Apply, restore and reset offer **Restart SpringBoard** when the live update succeeded. If the live domain could not be refreshed, Samae asks for a reboot instead of a respring that would restore the old state.\n- SpringBoard, UIKit, GlobalPreferences and SystemStatus cfprefsd caches are flushed after every status-bar change.\n\n## Signing\n\n- The direct publisher uses the status-bar-overrides SystemStatus entitlements declared in `Samae.entitlements`. If your signer drops them, Terminus builds fall back to SpringBoard's entitled publisher on iOS 27.0–27.2.1; other routes ask for a reboot.\n\n## Build\n\n- Version **3.7.3 (24)**, arm64e.\n\n",
+      "notes": "# Samae 3.7.3\n\n适用于 iOS 26 至 27.3 的状态栏隐藏/恢复修复。\n\n## 修复\n\n- 应用状态栏更改时，现在会在重启 SpringBoard 前替换实时 status-bar-overrides 域，因此关闭隐藏后，之前隐藏的图标不会在启动合并过程中重新生效。\n- 恢复和重置也会清除实时域。删除归档不再导致旧的覆盖设置在 respring 后重新出现。\n- 从 iOS 26 开始即可使用归档路径，Hide Icons 在 iOS 26 和 iOS 27 上均可用。\n- 如果实时更新成功，应用、恢复和重置操作会提供 **Restart SpringBoard**。如果无法刷新实时域，Samae 会要求重启设备，而不是执行会恢复旧状态的 respring。\n- 每次状态栏更改后，都会刷新 SpringBoard、UIKit、GlobalPreferences 和 SystemStatus 的 cfprefsd 缓存。\n\n## 签名\n\n- 直接发布器使用 `Samae.entitlements` 中声明的 status-bar-overrides SystemStatus 权限。如果你的签名工具将其丢弃，Terminus 构建会在 iOS 27.0–27.2.1 上回退到 SpringBoard 获得授权的发布器；其他路径会要求重启设备。\n\n## 构建\n\n- 版本 **3.7.3 (24)**，arm64e。\n\n",
       "items": [
         {
           "icon": "battery.75percent",
-          "title": "Hide and unhide stick",
-          "detail": "The live status-bar-overrides domain is replaced on apply, so turning a hide off no longer brings the old icon back after SpringBoard restarts."
+          "title": "隐藏与取消隐藏保持一致",
+          "detail": "应用时会替换实时 status-bar-overrides 域，因此关闭隐藏后，SpringBoard 重启不会再让旧图标重新出现。"
         },
         {
           "icon": "arrow.clockwise.circle.fill",
-          "title": "Restart SpringBoard prompt",
-          "detail": "Successful applies offer Restart SpringBoard. If the live domain cannot be refreshed, Samae asks for a reboot instead of a respring that cannot work."
+          "title": "重启 SpringBoard 提示",
+          "detail": "应用成功后会提供 Restart SpringBoard。如果无法刷新实时域，Samae 会要求重启设备，而不是执行无法生效的 respring。"
         },
         {
           "icon": "checkmark.seal.fill",
-          "title": "iOS 26 and cfprefs refresh",
-          "detail": "The archive path and Hide Icons now cover iOS 26, and related cfprefsd caches are flushed after every status-bar change."
+          "title": "支持 iOS 26 并刷新 cfprefs",
+          "detail": "归档路径和 Hide Icons 现在覆盖 iOS 26，并且每次状态栏更改后都会刷新相关 cfprefsd 缓存。"
         }
       ]
     },
     {
       "version": "3.7.2",
       "date": "2026-12-30",
-      "notes": "# Samae 3.7.2\n\nMobileGestalt write fix for Terminus devices.\n\n## Fix\n\n- MobileGestalt cache writes on the Terminus route now use the shared Terminus file backend: it requests the exact SystemGroup sandbox extension, clears lock flags, uses the APFS ownership helper only when needed, and restores the owner.\n- A failed SystemGroup path grant is no longer cached for the rest of the app launch, so retrying after Test Access or returning to the foreground can acquire the extension again.\n- Failed writes report the specific Terminus/file error. If a temporary ownership change cannot be restored, the backend reports that failure instead of claiming success.\n- The 3.5 SystemGroup extension is required. Builds from 3.2.1 and earlier cannot write the MobileGestalt cache on Terminus; update to 3.7.2.\n\n## Build\n\n- Version **3.7.2 (23)**, arm64e.\n\n",
+      "notes": "# Samae 3.7.2\n\nTerminus 设备的 MobileGestalt 写入修复。\n\n## 修复\n\n- Terminus 路径上的 MobileGestalt 缓存写入现在使用共享的 Terminus 文件后端：请求准确的 SystemGroup 沙盒扩展，清除锁定标志，仅在需要时使用 APFS 所有权辅助程序，并恢复所有者。\n- SystemGroup 路径授权失败不再缓存至本次应用启动结束，因此在 Test Access 后重试或返回前台时，可以再次获取该扩展。\n- 写入失败会报告具体的 Terminus/文件错误。如果临时所有权更改无法恢复，后端会报告该失败，而不是声称操作成功。\n- 必须使用 3.5 SystemGroup 扩展。3.2.1 及更早版本的构建无法在 Terminus 上写入 MobileGestalt 缓存；请更新到 3.7.2。\n\n## 构建\n\n- 版本 **3.7.2 (23)**，arm64e。\n\n",
       "items": [
         {
           "icon": "wrench.and.screwdriver.fill",
-          "title": "MobileGestalt writes fixed",
-          "detail": "Terminus writes now use the path grant plus the APFS-safe file backend, with retries and owner restore."
+          "title": "MobileGestalt 写入已修复",
+          "detail": "Terminus 写入现在使用路径授权和兼容 APFS 的文件后端，并支持重试及所有者恢复。"
         }
       ]
     },
     {
       "version": "3.7.1",
       "date": "2026-12-30",
-      "notes": "# Samae 3.7.1\n\nSpringBoard key cleanup.\n\n## Duplicate switches removed\n\n- Hidden SpringBoard Settings no longer repeats nine switches that System Tweaks already provides: Show Touches, Show Build Version, Metal HUD in All Apps, Disable Low Battery Alerts, Disable Breadcrumbs, Disable Lock After Respring, Play Sound on Paste, System Paste Notifications and App Store Debug Gesture.\n- Notes Debug Mode and Reduce Motion remain on the hidden page because they aren't in the central catalog.\n\n## Unique identifiers\n\n- Feedback Assistant and Performance Trace visibility switches now have unique internal IDs while still writing the real `SBIconVisibility` preference key to their existing domains.\n- Regression coverage checks the SpringBoard catalog and the hidden quick switches for duplicates.\n\n## Build\n\n- Version **3.7.1 (22)**, arm64e.\n\n",
+      "notes": "# Samae 3.7.1\n\n清理 SpringBoard 键。\n\n## 移除重复开关\n\n- 隐藏的 SpringBoard 设置不再重复提供系统调整中已有的九个开关：显示触控、显示构建版本、所有 App 中的 Metal HUD、停用低电量提醒、停用面包屑、停用重启 SpringBoard 后锁定、粘贴时播放声音、系统粘贴通知和 App Store 调试手势。\n- Notes 调试模式和减少动态效果仍保留在隐藏页面，因为中央目录中没有这两项。\n\n## 唯一标识符\n\n- Feedback Assistant 和性能追踪的可见性开关现在使用唯一的内部 ID，同时仍会将真实的 `SBIconVisibility` 偏好键写入各自原有的域。\n- 回归覆盖会检查 SpringBoard 目录和隐藏的快捷开关是否存在重复项。\n\n## 构建\n\n- 版本 **3.7.1 (22)**，arm64e。\n\n",
       "items": [
         {
           "icon": "checkmark.shield",
-          "title": "SpringBoard cleanup",
-          "detail": "Removed nine duplicated quick switches and made the visibility catalog identifiers unique."
+          "title": "SpringBoard 清理",
+          "detail": "移除了九个重复的快捷开关，并使可见性目录标识符保持唯一。"
         },
         {
           "icon": "gearshape.2.fill",
-          "title": "Regression coverage",
-          "detail": "Added checks for duplicate SpringBoard keys and overlap with the central catalog."
+          "title": "回归覆盖",
+          "detail": "新增对重复 SpringBoard 键以及与中央目录重叠项的检查。"
         }
       ]
     },
     {
       "version": "3.7",
       "date": "2026-12-30",
-      "notes": "# Samae 3.7\n\nProcess Viewer, Daemon Manager and App Decrypt, ported as native SwiftUI tools.\n\n## Process Viewer\n\n- A userspace process list with CPU, memory, thread count, PID and kind filters. It reads Apple's MetricMeasurement trace and the private MXM live-metrics API; it never reads kernel memory.\n- Search, sorting, auto-refresh, pull-to-refresh and a compact CPU baseline. CPU is the delta between two snapshots; a second capture follows the first so the list is not all dashes.\n- Each process has memory, scheduling, CPU time, cumulative I/O, thread states and on-demand live metrics. Real sampling and captures stay off the main actor.\n- Available on every supported iOS version. Force Quit is not included.\n\n## Daemon Manager\n\n- A modern launchd manager with search, advanced groups, group and per-service toggles, and a staged save bar.\n- Only catalog-approved labels can change. Force-enabled and missing jobs are shown with their limits. The Software Updates group disappears when iOS force-enables the jobs it needs.\n- Saving needs a live Terminus kernel session. It re-reads launchd's list, backs up the original, and replaces it as XML with a cloned new inode while restoring owner, mode and protection class. A crash-interrupted folder-mode restore is journaled and retried.\n- A first-use warning and restart reminder are included. Samae never stops a running daemon or reboots. The tool is hidden until Terminus is active.\n\n## App Decrypt\n\n- Pick an installed App Store app, watch a non-dismissible progress sheet, and share or delete the finished IPA from the library.\n- App Decrypt reads the target's FairPlay-backed pages from its running process. Only the main app and loaded frameworks are decrypted; extensions, Watch apps and unloaded frameworks are left out or fail. The IPA is never signed.\n- Requires iOS 27.0–27.2.1 Terminus with a local Duo or A13 legacy SpringBoard session. Helper-proxied sessions, file-tools-only betas and a used-up Duo session are refused with a reason.\n- The session and its main-run-loop pump stay held for the whole run, then close on every exit path. A silent-audio keep-alive and disabled auto-lock protect the session. There is no safe cancel.\n- Output is `<Name>_<version>_decrypted.ipa` in Documents/Decrypted. Custom bundle IDs are not exposed in v1. Re-sign before installing.\n\n## Build\n\n- Version **3.7 (21)**, arm64e.\n\n",
+      "notes": "# Samae 3.7\n\n以原生 SwiftUI 工具形式移植的进程查看器、守护进程管理器和 App Decrypt。\n\n## 进程查看器\n\n- 用户空间进程列表，支持按 CPU、内存、线程数、PID 和类型筛选。它读取 Apple 的 MetricMeasurement 追踪数据和私有 MXM 实时指标 API；绝不会读取内核内存。\n- 支持搜索、排序、自动刷新、下拉刷新和紧凑的 CPU 基线。CPU 是两次快照之间的差值；第二次采集会紧跟第一次进行，因此列表不会全部显示短横线。\n- 每个进程都提供内存、调度、CPU 时间、累计 I/O、线程状态和按需实时指标。实际采样和采集均不会在主 actor 上执行。\n- 所有受支持的 iOS 版本均可使用。不包含强制退出。\n\n## 守护进程管理器\n\n- 现代化的 launchd 管理器，支持搜索、高级分组、分组及单项服务开关，以及待保存更改栏。\n- 只有目录批准的标签可以更改。强制启用和缺失的任务会显示其限制。当 iOS 强制启用所需任务后，“软件更新”分组会消失。\n- 保存需要一个活动的 Terminus 内核会话。它会重新读取 launchd 列表、备份原始文件，并通过克隆的新 inode 以 XML 形式替换它，同时恢复所有者、模式和保护类。因崩溃中断的目录模式恢复会写入日志并重试。\n- 包含首次使用警告和重启提醒。Samae 绝不会停止正在运行的守护进程或重启设备。该工具在 Terminus 激活前处于隐藏状态。\n\n## App Decrypt\n\n- 选择已安装的 App Store App，查看不可关闭的进度表单，然后从资料库分享或删除已完成的 IPA。\n- App Decrypt 从目标 App 的运行进程读取 FairPlay 保护的页面。只会解密主 App 和已加载的框架；扩展、Watch App 以及未加载的框架会被排除或失败。IPA 绝不会签名。\n- 需要 iOS 27.0–27.2.1 Terminus，并使用本地 Duo 或 A13 传统 SpringBoard 会话。通过辅助进程代理的会话、仅支持文件工具的测试版本以及已用尽的 Duo 会话都会被拒绝，并说明原因。\n- 会话及其主运行循环泵会在整个运行期间保持打开，然后在每条退出路径上关闭。静音音频保活和停用自动锁定功能会保护会话。没有安全的取消方式。\n- 输出文件位于 Documents/Decrypted，文件名为 `<Name>_<version>_decrypted.ipa`。v1 不提供自定义 bundle ID。安装前请重新签名。\n\n## 构建\n\n- 版本 **3.7 (21)**，arm64e。\n\n",
       "items": [
         {
           "icon": "waveform.path.ecg.rectangle",
-          "title": "Process Viewer",
-          "detail": "A userspace process list, per-process detail, live metrics and process-kind filters."
+          "title": "进程查看器",
+          "detail": "用户空间进程列表、逐进程详情、实时指标和进程类型筛选。"
         },
         {
           "icon": "gearshape.2.fill",
-          "title": "Daemon Manager",
-          "detail": "A kernel-gated launchd manager with a vetted catalog and an atomic XML writer."
+          "title": "守护进程管理器",
+          "detail": "受内核门控的 launchd 管理器，配备经过审核的目录和原子 XML 写入器。"
         },
         {
           "icon": "lock.open.display",
           "title": "App Decrypt",
-          "detail": "An unsigned decrypted IPA picker, progress sheet and IPA library for supported Terminus routes."
+          "detail": "适用于受支持 Terminus 路径的未签名解密 IPA 选择器、进度表单和 IPA 资料库。"
         },
         {
           "icon": "checkmark.shield",
-          "title": "Engine & quality",
-          "detail": "Read-only VM mappings, off-main sampling, capture coalescing and new static coverage."
+          "title": "引擎与质量",
+          "detail": "只读 VM 映射、脱离主线程的采样、采集合并以及新增的静态覆盖。"
         }
       ]
     },
     {
       "version": "3.6",
       "date": "2026-12-30",
-      "notes": "# Samae 3.6\n\nDevice-level tweaks, live sessions, third-party tweak sources and Cylinder.\n\n## Device Tweaks\n\n- **CarPlay without Siri** lifts CarPlay's Siri lock-out for the current connection; Siri stays off.\n- **Powercuff** sets thermalmonitord's simulated thermal level: off, nominal, light, moderate or heavy.\n- **Carrier Alias** shows custom names for carriers in the status bar, Lock Screen and Control Center, keyed by carrier name rather than SIM slot.\n- **FastLockX Lite** arms the SpringBoard Face ID retry pulse and unlock request timers, with a retry interval, diagnostics, test pulse and support probe.\n- CarPlay and Powercuff require the Duo engine. Carrier Alias and FastLockX Lite also work on the A13 legacy SpringBoard path.\n\n## Live Tweaks\n\n- An opt-in mode keeps one local Duo SpringBoard session open while StatBar, NSBar and NiceBar Lite update every second.\n- The main-run-loop pump keeps SpringBoard responsive between calls. A silent-audio background keep-alive, interruption handling and lifecycle cleanup are included.\n- Live mode can also run installed downloaded JavaScript tweaks.\n- Terminus allows one SpringBoard session per launch. The UI warns that Samae must stay running, battery use is higher, and force-quitting can freeze SpringBoard until iOS restarts it.\n\n## Tweak Sources and Install Queue\n\n- Add HTTPS repository sources, refresh them, browse packages, and remove sources.\n- Queue installs, updates and removals; a safe-area bottom bar shows the pending count and opens the review sheet.\n- Applying downloads the current JavaScript file. Applying one row changes only that package; applying all keeps failed rows for retry.\n- Downloaded scripts run only from Live Tweaks after an explicit third-party-code warning. Install/uninstall is blocked while a live session is using scripts.\n\n## Cylinder\n\n- 71 Home Screen page effects: 9 built-in and 62 scripted, with search and ordered combination.\n- Effects are baked in Samae and installed once through RemoteCall; no hooks are injected. Applying or removing uses the launch's one SpringBoard session.\n- Cylinder, Lua 5.5.1, script and engine notices are included.\n\n## Engine\n\n- Named Duo target sessions for CarPlay and thermalmonitord, A13 named-target support for the guarded CarPlay path, newer-process lookup, and fail-closed RemoteCall target checks.\n\n## Build\n\n- Version **3.6 (20)**, arm64e.\n",
+      "notes": "# Samae 3.6\n\n设备级调整、实时会话、第三方调整源和 Cylinder。\n\n## 设备调整\n\n- **CarPlay without Siri** 解除当前连接的 CarPlay Siri 锁定；Siri 仍保持关闭。\n- **Powercuff** 设置 thermalmonitord 的模拟温度级别：关闭、标准、轻度、中度或重度。\n- **Carrier Alias** 在状态栏、锁定屏幕和控制中心显示自定义运营商名称，依据运营商名称而不是 SIM 卡槽进行匹配。\n- **FastLockX Lite** 启用 SpringBoard 的 Face ID 重试脉冲和解锁请求计时器，并提供重试间隔、诊断、测试脉冲和支持探测。\n- CarPlay 和 Powercuff 需要 Duo 引擎。Carrier Alias 和 FastLockX Lite 也支持 A13 旧版 SpringBoard 路径。\n\n## 实时调整\n\n- 启用后，会保持一个本地 Duo SpringBoard 会话处于打开状态，让 StatBar、NSBar 和 NiceBar Lite 每秒更新。\n- 主运行循环泵会在调用之间保持 SpringBoard 响应。该模式包含静音音频后台保活、中断处理和生命周期清理。\n- 实时模式还可以运行已下载并安装的 JavaScript 调整。\n- Terminus 每次启动只允许一个 SpringBoard 会话。界面会警告你必须保持 Samae 运行，耗电量会增加，而强制退出可能导致 SpringBoard 卡死，直到 iOS 重启它。\n\n## 调整源与安装队列\n\n- 添加 HTTPS 仓库源、刷新源、浏览软件包以及移除源。\n- 将安装、更新和移除操作加入队列；安全区域底部栏显示待处理数量，并打开审核面板。\n- 应用时会下载当前 JavaScript 文件。应用单行只会更改该软件包；全部应用会保留失败的行以便重试。\n- 下载的脚本只有在显示第三方代码警告并明确确认后，才能从实时调整中运行。当实时会话正在使用脚本时，会阻止安装和卸载。\n\n## Cylinder\n\n- 提供 71 种主屏幕页面效果：9 种内置效果和 62 种脚本效果，支持搜索和按顺序组合。\n- 效果已嵌入 Samae，并通过 RemoteCall 一次性安装；不会注入钩子。应用或移除时使用本次启动的 SpringBoard 会话。\n- 包含 Cylinder、Lua 5.5.1、脚本和引擎声明。\n\n## 引擎\n\n- 为 CarPlay 和 thermalmonitord 提供具名 Duo 目标会话，为受保护的 CarPlay 路径提供 A13 具名目标支持，支持查找较新的进程，并对 RemoteCall 目标执行失败即拒绝的检查。\n\n## 构建\n\n- 版本 **3.6 (20)**，arm64e。\n",
       "items": [
         {
           "icon": "antenna.radiowaves.left.and.right",
-          "title": "Device Tweaks",
-          "detail": "CarPlay without Siri, Powercuff, Carrier Alias and FastLockX Lite, with editors and lifecycle handling."
+          "title": "设备调整",
+          "detail": "CarPlay without Siri、Powercuff、Carrier Alias 和 FastLockX Lite，并配有编辑器和生命周期处理。"
         },
         {
           "icon": "bolt.horizontal.circle.fill",
-          "title": "Live Tweaks",
-          "detail": "A persistent Duo session with a main-run-loop pump, background audio keep-alive, and runnable downloaded tweaks."
+          "title": "实时调整",
+          "detail": "持久 Duo 会话，配有主运行循环泵、后台音频保活和可运行的下载版调整。"
         },
         {
           "icon": "tray.and.arrow.down.fill",
-          "title": "Tweak Sources",
-          "detail": "Add HTTPS sources, browse and download packages, and apply an install/update/removal queue."
+          "title": "调整源",
+          "detail": "添加 HTTPS 源、浏览并下载软件包，以及应用安装/更新/移除队列。"
         },
         {
           "icon": "cube.transparent",
           "title": "Cylinder",
-          "detail": "71 Home Screen page effects, with search, ordered combination and one-shot Apply/Remove."
+          "detail": "71 种主屏幕页面效果，支持搜索、按顺序组合以及一次性应用/移除。"
         }
       ]
     },
     {
       "version": "3.5",
       "date": "2026-12-30",
-      "notes": "# Samae 3.5\n\nThe applicable fixes and tweaks from upstream Terminus Beta 7, plus fixes to Samae's file-based tools.\n\n## Terminus Beta 7 engine\n\n- Corrected the iOS 27 `p_ucred` offset so the sandbox-label walk no longer fails.\n- Updated the iPhone 15 Pro and iPhone 15 Pro Max `24A446` process anchors and the `24B119` `allproc` anchor, and added the iPhone 18 anchors from upstream. This addresses the restart reported on iPhone 15 Pro models running iOS 27.0.1.\n- RemoteCall now keeps the canonical NO_PTRAUTH path on hosts without working local PAC signing, such as an arm64-hosted LiveContainer install. The standalone arm64e path is unchanged.\n- Terminus process lookups now decode process-list pointers through the pointer-aware reader.\n\n## File access\n\n- The 3-App Bypass, Configuration Profiles (including Supervision) and MobileGestalt cache request a Terminus sandbox extension for their exact path when the broad root tokens are not enough.\n- Immutable and append file flags are cleared and restored around 3-App Bypass and configuration-profile writes.\n- 3-App Bypass restores each bundle's original owner, mode and flags.\n\n## Tweaks\n\n- Double-Tap to Lock now attaches to the whole Home Screen, with page-level catchers as a fallback, and removes old catchers. It should keep working after installing apps.\n- SBCustomizer now finds the iPhone Duo Dock through the root, folder and floating-Dock views, patches portrait and landscape layout providers, and refreshes every Scene's floating Dock.\n\n## Build\n\n- Version **3.5 (19)**, arm64e.\n",
+      "notes": "# Samae 3.5\n\n来自上游 Terminus Beta 7 的适用修复和调整，以及 Samae 文件类工具的修复。\n\n## Terminus Beta 7 引擎\n\n- 修正 iOS 27 的 `p_ucred` 偏移量，使沙盒标签遍历不再失败。\n- 更新 iPhone 15 Pro 和 iPhone 15 Pro Max 的 `24A446` 进程锚点以及 `24B119` 的 `allproc` 锚点，并加入上游提供的 iPhone 18 锚点。此举解决了运行 iOS 27.0.1 的 iPhone 15 Pro 机型报告的重启问题。\n- 在本地 PAC 签名不可用的主机上（例如 arm64 主机上的 LiveContainer 安装），RemoteCall 现在保留规范的 NO_PTRAUTH 路径。独立的 arm64e 路径不变。\n- Terminus 进程查找现在通过支持指针的读取器解码进程列表指针。\n\n## 文件访问\n\n- 当广泛的根令牌不够用时，3-App Bypass、Configuration Profiles（包括 Supervision）和 MobileGestalt 缓存会为各自的精确路径请求 Terminus 沙盒扩展。\n- 在 3-App Bypass 和配置描述文件写入前后，会清除并恢复不可变和追加文件标志。\n- 3-App Bypass 会恢复每个 bundle 原来的所有者、模式和标志。\n\n## 调整\n\n- Double-Tap to Lock 现在附加到整个主屏幕，并以页面级捕获器作为后备，同时移除旧捕获器。安装 App 后应能继续工作。\n- SBCustomizer 现在会通过根视图、文件夹视图和浮动 Dock 视图找到 iPhone Duo Dock，修补纵向和横向布局提供程序，并刷新每个 Scene 的浮动 Dock。\n\n## 构建\n\n- 版本 **3.5 (19)**，arm64e。\n",
       "items": [
         {
           "icon": "cpu",
-          "title": "Terminus Beta 7 fixes",
-          "detail": "Corrected iOS 27 p_ucred, iPhone 15 Pro/Pro Max 24A446 anchors, iPhone 18 anchors, pointer-aware process lookups and the no-PAC fallback."
+          "title": "Terminus Beta 7 修复",
+          "detail": "修正 iOS 27 p_ucred、iPhone 15 Pro/Pro Max 24A446 锚点、iPhone 18 锚点、支持指针的进程查找以及无 PAC 后备路径。"
         },
         {
           "icon": "lock.shield",
-          "title": "Protected-path file access",
-          "detail": "Exact-path grants and lock-flag restoration for 3-App Bypass, Configuration Profiles and the MobileGestalt cache."
+          "title": "受保护路径文件访问",
+          "detail": "为 3-App Bypass、Configuration Profiles 和 MobileGestalt 缓存提供精确路径授权及锁定标志恢复。"
         },
         {
           "icon": "hand.tap",
           "title": "Double-Tap to Lock",
-          "detail": "A whole-Home-Screen recognizer with page catchers as fallback, so it keeps working after installing apps."
+          "detail": "使用覆盖整个主屏幕的识别器，并以页面捕获器作为后备，因此安装 App 后仍能继续工作。"
         },
         {
           "icon": "dock.rectangle",
           "title": "iPhone Duo Dock",
-          "detail": "Resolves the floating Dock, patches portrait and landscape layouts and refreshes every Scene."
+          "detail": "解析浮动 Dock，修补纵向和横向布局，并刷新每个 Scene。"
         }
       ]
     },
     {
       "version": "3.4",
       "date": "2026-12-29",
-      "notes": "# Samae 3.4\n\nA new set of icon, keyboard, font, clock and Home Screen tools, all with SamaeTerminus naming.\n\n## Real App Icon\n\n- Replace an app's actual Home Screen icon by rebuilding its `Assets.car` with CoreUI. Light and dark icons can be set separately, and a dark icon is synthesized when the app does not ship one.\n- iOS 26 layered icons are detected and flagged as possibly unsupported. Apps whose icon is a loose PNG are reported instead of being written blindly.\n- Originals are backed up automatically and can be restored. Changes batch: apply several icons, then refresh the Home Screen once. Flat internal-link AppIcon renditions are handled too.\n\n## Keyboard Skin\n\n- New Keyboard Skin tool for the WeType input method: recolor the keyboard, replace key and toolbar icons, import `.zip` skin packs, and keep separate light and dark appearances.\n- Original files are backed up before the first change and can be restored. The tool only overwrites files that already exist in the keyboard extension.\n\n## System Font\n\n- The Font Overwrite tool now uses a font patcher that adapts ordinary fonts for iOS system-font use while keeping the system font's names and weight axes.\n- Adds a Chinese target alongside Regular, Mono, Italic and Emoji. Importing a Chinese font selects the Chinese target automatically.\n- Local font import uses a copy-mode document picker so fonts supplied by other apps can be selected. Fonts can also be applied to a custom system path.\n- Includes a local font catalog, preview text, font repositories, and restore-default-fonts support.\n\n## Lock Screen Clock Font\n\n- Import a font to restyle the Lock Screen clock digits while keeping every clock style working. Size and spacing are adjustable with a live preview.\n- The original clock collection is backed up automatically and can be restored.\n\n## Home Screen and clock\n\n- **Sort by icon color** is a new option in Layout & Sorting. It analyzes each app icon's dominant color and places apps in a color order; folders stay intact, and icon artwork is cached.\n- **Live-ticking seconds** is an opt-in switch for the Terminus status-bar time format. It is off by default because a per-second status-bar refresh costs battery and can make SpringBoard feel laggy. Applying a non-live format cancels the ticker started earlier in that SpringBoard lifetime.\n\n## Hidden SpringBoard Settings\n\n- New quick switches for Show Touches, Show Build Version, Metal HUD in All Apps, Low Battery alerts, breadcrumbs, lock after respring, paste sound and notifications, App Store and Notes debug gestures, and Reduce Motion.\n- Values are read from cfprefsd where possible. Plist writes are verified and use an atomic replacement when the filesystem allows.\n\n## Naming\n\n- New files and symbols use `SamaeTerminus...` names. Upstream source and license notices remain.\n\n## Build\n\n- Version **3.4 (18)**, arm64e.\n",
+      "notes": "# Samae 3.4\n\n一组全新的图标、键盘、字体、时钟和主屏幕工具，全部采用 SamaeTerminus 命名。\n\n## 真实 App 图标\n\n- 通过 CoreUI 重建应用的 `Assets.car`，替换其实际主屏幕图标。浅色和深色图标可以分别设置；如果应用未提供深色图标，系统会生成一个。\n- 检测 iOS 26 的分层图标，并标记为可能不受支持。如果应用的图标是独立 PNG 文件，会报告出来，而不会贸然写入。\n- 自动备份原始图标，并支持恢复。更改会批量处理：先应用多个图标，再刷新一次主屏幕。扁平的内部链接 AppIcon 图像资源也会处理。\n\n## 键盘皮肤\n\n- 新增适用于 WeType 输入法的键盘皮肤工具：重新着色键盘、替换按键和工具栏图标、导入 `.zip` 皮肤包，并分别保留浅色和深色外观。\n- 首次更改前会备份原始文件，并支持恢复。该工具只会覆盖键盘扩展中已经存在的文件。\n\n## 系统字体\n\n- 字体覆盖工具现在使用字体修补器，让普通字体适配 iOS 系统字体，同时保留系统字体的名称和字重轴。\n- 除常规、等宽、斜体和表情符号外，新增中文目标。导入中文字体时会自动选择中文目标。\n- 本地字体导入使用复制模式的文稿选择器，因此可以选择其他应用提供的字体。字体也可以应用到自定义系统路径。\n- 包含本地字体目录、预览文本、字体仓库以及恢复默认字体支持。\n\n## 锁定屏幕时钟字体\n\n- 导入字体，为锁定屏幕上的时钟数字重新设置样式，同时保持所有时钟样式正常工作。大小和间距可通过实时预览调整。\n- 自动备份原始时钟集合，并支持恢复。\n\n## 主屏幕和时钟\n\n- **按图标颜色排序**是“布局与排序”中的新选项。它会分析每个应用图标的主色，并按颜色顺序排列应用；文件夹保持不变，图标图像会缓存。\n- **实时跳动的秒数**是 Terminus 状态栏时间格式的可选开关。默认关闭，因为每秒刷新状态栏会消耗电量，并可能让 SpringBoard 感觉卡顿。在同一次 SpringBoard 生命周期内，应用非实时格式会取消之前启动的计时器。\n\n## 隐藏的 SpringBoard 设置\n\n- 新增“显示触控”“显示构建版本”“在所有 App 中显示 Metal HUD”、低电量提醒、面包屑、重新启动 SpringBoard 后锁定、粘贴声音和通知、App Store 与 Notes 调试手势，以及“减弱动态效果”等快捷开关。\n- 尽可能从 cfprefsd 读取值。会验证 plist 写入，并在文件系统允许时使用原子替换。\n\n## 命名\n\n- 新文件和符号使用 `SamaeTerminus...` 名称。上游源代码和许可证声明保持不变。\n\n## 构建\n\n- 版本 **3.4 (18)**，arm64e。\n",
       "items": [
         {
           "icon": "app.badge",
-          "title": "Real App Icon",
-          "detail": "Replace an app's actual Home Screen icon with light and dark versions, verified backups and batched refreshing."
+          "title": "真实 App 图标",
+          "detail": "用浅色和深色版本、已验证的备份以及批量刷新来替换应用实际的主屏幕图标。"
         },
         {
           "icon": "keyboard",
-          "title": "Keyboard Skin",
-          "detail": "Recolor the WeType keyboard, replace key and toolbar icons, and import ZIP skin packs."
+          "title": "键盘皮肤",
+          "detail": "重新着色 WeType 键盘，替换按键和工具栏图标，并导入 ZIP 皮肤包。"
         },
         {
           "icon": "textformat",
-          "title": "System Font",
-          "detail": "Chinese and custom-path targets, a font patcher, local font import and automatic target selection."
+          "title": "系统字体",
+          "detail": "支持中文和自定义路径目标、字体修补器、本地字体导入以及自动目标选择。"
         },
         {
           "icon": "clock.fill",
-          "title": "Lock Screen Clock Font",
-          "detail": "Use any imported font for the Lock Screen clock, with size and spacing controls and a live preview."
+          "title": "锁定屏幕时钟字体",
+          "detail": "使用任意导入的字体显示锁定屏幕时钟，并提供大小和间距控制及实时预览。"
         },
         {
           "icon": "paintpalette.fill",
-          "title": "Sort by icon color",
-          "detail": "Adds a color-order option to Home Screen layout sorting while keeping folders intact."
+          "title": "按图标颜色排序",
+          "detail": "为主屏幕布局排序新增按颜色顺序排列的选项，同时保持文件夹不变。"
         },
         {
           "icon": "clock.arrow.circlepath",
-          "title": "Live-ticking seconds",
-          "detail": "Optional live seconds for the Terminus status bar clock, off by default to avoid SpringBoard lag."
+          "title": "实时跳动的秒数",
+          "detail": "为 Terminus 状态栏时钟提供可选的实时秒数；默认关闭，以避免 SpringBoard 卡顿。"
         },
         {
           "icon": "slider.horizontal.3",
-          "title": "Hidden SpringBoard Settings",
-          "detail": "Quick switches for hidden SpringBoard and system preferences with verified plist writes."
+          "title": "隐藏的 SpringBoard 设置",
+          "detail": "为隐藏的 SpringBoard 和系统偏好设置提供快捷开关，并验证 plist 写入。"
         }
       ]
     },
     {
       "version": "3.3",
       "date": "2026-12-29",
-      "notes": "# Samae 3.3\n\nA major Terminus update with more confirmed devices, Experimental device support, and a new set of one-shot SpringBoard tweaks.\n\n## Terminus Beta 6 engine\n\n- Synced the bundled Terminus integration to upstream Beta 6 (main at `620b70d`), including **560 exact device/build profiles** and a kernel manifest. The default allowlist admits 151 pairs; 21 more can be tried through Experimental; beta builds get kernel access and file tools only.\n- **iPhone 16, 16 Plus and 16 Pro Max** on iOS 27.2.1 get the new write method and lower memory use while getting kernel access.\n- **iPhone 15 Pro and 15 Pro Max** on 27.2 and 27.2.1 can reach the Home Screen again; the engine finds the required value on the phone itself.\n- **iPhone 11 on 27.2** (build `24B120`) uses the `24B119` kernelcache and offsets. **iPhone 16 Pro Max** on 27.2 beta 2 (`24B5089g`) now has a runtime-validated RemoteCall target and supports tweaks.\n- **iPhone 13** models resolve their live process list again, iPhone 17 on 27.2.1 has its own `allproc` row, and the **A17 Pro shared-cache slide** fix covers 27.0.1.\n- The sealed model set is now **11 HWX templates**; the iPad Air 5/M1 profile is admitted on iPadOS 27.0 and 27.0.1.\n- Terminus kernel access remains limited to iOS 27.0–27.2.1. iOS 27.3 and later keep the hotd0g/Splork route.\n\n## Experimental devices\n\n- **Settings → Access** now has an **Experimental Terminus** switch when the device has a provisional manifest profile that is not on the default allowlist yet. Enabling it can make a run fail or restart the iPhone; the existing **Run Terminus** confirmation still applies.\n- Devices that the upstream project has not confirmed can now be tried without waiting for a new Samae build.\n\n## One-Shot Tweaks\n\n- New **One-Shot Tweaks** tool: Disable App Library, Disable Icon Fly-In, Hide New App Dots, Hide Dock Background, Hide Page Dots, Zero Wake Animation, Zero Backlight Fade, Double-Tap to Lock, and Drag Coefficient.\n- **Home Layout Extras** adds Home Screen and Dock padding and per-icon scaling, including smaller icons.\n- **iPad Dock** now works on iOS 27. The installed Dock and SBCustomizer include the upstream Beta 6 fixes.\n- One Apply handles all selected one-shot tweaks in a single SpringBoard session. Terminus still allows one session per launch, so reopen Samae before another Apply or Restore.\n\n## Names and cleanup\n\n- App-visible names, errors, logs, localization and release history now use **Samae** and **Terminus** instead of third-party names. Upstream source and license notices remain.\n- The Terminus tree is reorganized for clarity: TitleCase folders (`Tweaks`, `Kernel`, `Utils`, `Research`, `Engine/Sources`, `Engine/Resources`, `Engine/ThirdParty`) and `SamaeTerminus...` names for Samae-owned files and symbols. Legacy third-party internal identifiers are gone; the bundled AGPL license file is `LICENSE-AGPL-3.0.txt`.\n\n## Build\n\n- Version **3.3 (17)**, arm64e.\n",
+      "notes": "# Samae 3.3\n\n一次重大的 Terminus 更新：加入更多已确认设备、实验性设备支持，以及一组全新的单次应用 SpringBoard 调整。\n\n## Terminus Beta 6 引擎\n\n- 将内置 Terminus 集成同步至上游 Beta 6（主分支为 `620b70d`），包含 **560 个精确的设备/构建配置**和内核清单。默认允许列表纳入 151 对组合；另有 21 对可通过“实验性”尝试；测试版构建仅获得内核访问权限和文件工具支持。\n- **iPhone 16、16 Plus 和 16 Pro Max** 在 iOS 27.2.1 上获得新的写入方法，并在获得内核访问的同时降低内存使用。\n- **iPhone 15 Pro 和 15 Pro Max** 在 27.2 和 27.2.1 上可以再次进入主屏幕；引擎会在手机本身找到所需值。\n- **iPhone 11 在 27.2 上**（构建版本 `24B120`）使用 `24B119` 内核缓存和偏移量。**iPhone 16 Pro Max** 在 27.2 beta 2（`24B5089g`）上现在拥有经过运行时验证的 RemoteCall 目标，并支持调整。\n- **iPhone 13** 各型号再次解析实时进程列表，iPhone 17 在 27.2.1 上拥有自己的 `allproc` 条目，**A17 Pro 共享缓存滑移量**修复覆盖 27.0.1。\n- 固定的型号集合现在包含 **11 个 HWX 模板**；iPad Air 5/M1 配置在 iPadOS 27.0 和 27.0.1 上获准使用。\n- Terminus 内核访问仍仅限于 iOS 27.0–27.2.1。iOS 27.3 及更高版本继续使用 hotd0g/Splork 路径。\n\n## 实验性设备\n\n- 当设备拥有尚未列入默认允许列表的暂定 manifest 配置时，**设置 → 访问权限**现在会显示**实验性 Terminus**开关。启用它可能导致运行失败或 iPhone 重启；现有的**运行 Terminus**确认流程仍然适用。\n- 现在可以尝试上游项目尚未确认的设备，无需等待新的 Samae 构建版本。\n\n## 单次调整\n\n- 新增**单次调整**工具：停用 App 资源库、停用图标飞入、隐藏新 App 小圆点、隐藏 Dock 背景、隐藏页面小圆点、取消唤醒动画、取消背光淡出、轻点两下锁定，以及拖拽系数。\n- **主屏幕布局扩展**新增主屏幕和 Dock 内边距以及逐图标缩放，包括缩小图标。\n- **iPad Dock**现在支持 iOS 27。已安装的 Dock 和 SBCustomizer 包含上游 Beta 6 修复。\n- 一次“应用”即可在单个 SpringBoard 会话中处理所有选中的单次调整。Terminus 每次启动仍只允许一个会话，因此再次“应用”或“恢复”前请重新打开 Samae。\n\n## 名称和清理\n\n- 应用可见名称、错误、日志、本地化内容和发布历史现在使用 **Samae** 和 **Terminus**，不再使用第三方名称。上游源代码和许可证声明保持不变。\n- Terminus 目录树经过重新整理以提高清晰度：使用 TitleCase 文件夹（`Tweaks`、`Kernel`、`Utils`、`Research`、`Engine/Sources`、`Engine/Resources`、`Engine/ThirdParty`），并为 Samae 所有的文件和符号使用 `SamaeTerminus...` 名称。旧版第三方内部标识符已移除；内置 AGPL 许可证文件为 `LICENSE-AGPL-3.0.txt`。\n\n## 构建\n\n- 版本 **3.3 (17)**，arm64e。\n",
       "items": [
         {
           "icon": "cpu",
-          "title": "Terminus Beta 6 engine",
-          "detail": "560 device profiles, 11 sealed templates, iPhone 16 and 15 Pro Max fixes, iPhone 11 24B120 and iPhone 16 Pro Max beta 2."
+          "title": "Terminus Beta 6 引擎",
+          "detail": "560 个设备配置、11 个封存模板、iPhone 16 和 15 Pro Max 修复，以及 iPhone 11 24B120 和 iPhone 16 Pro Max beta 2 支持。"
         },
         {
           "icon": "flask.fill",
-          "title": "Experimental Terminus",
-          "detail": "Try provisional device profiles from Settings > Access. A run can fail or restart the iPhone."
+          "title": "实验性 Terminus",
+          "detail": "从“设置 > 访问权限”尝试临时设备配置。运行可能失败或导致 iPhone 重启。"
         },
         {
           "icon": "wand.and.stars",
-          "title": "One-Shot Tweaks",
-          "detail": "Disable App Library, icon fly-in, new-app dots, dock and page dots, wake and backlight, Double-Tap to Lock and Drag Coefficient."
+          "title": "单次调整",
+          "detail": "停用 App 资源库、图标飞入、新 App 小圆点、Dock 和页面小圆点、唤醒和背光，支持轻点两下锁定及拖拽系数。"
         },
         {
           "icon": "square.dashed.inset.filled",
-          "title": "Home Layout Extras",
-          "detail": "Add Home Screen and Dock padding and scale icons for a smaller or larger layout."
+          "title": "主屏幕布局扩展",
+          "detail": "增加主屏幕和 Dock 内边距，并缩放图标，以实现更小或更大的布局。"
         },
         {
           "icon": "dock.rectangle",
-          "title": "iPad Dock on iOS 27",
-          "detail": "The Dock now creates correctly on iOS 27, with the SBCustomizer Beta 6 fixes."
+          "title": "iOS 27 上的 iPad Dock",
+          "detail": "Dock 现在可以在 iOS 27 上正确创建，并包含 SBCustomizer Beta 6 修复。"
         },
         {
           "icon": "network",
-          "title": "Process and cache fixes",
-          "detail": "Live process lookup for iPhone 13 and iPhone 17 on 27.2.1, plus A17 Pro shared-cache discovery."
+          "title": "进程和缓存修复",
+          "detail": "修复 iPhone 13 和 iPhone 17 在 27.2.1 上的实时进程查找，并加入 A17 Pro 共享缓存发现支持。"
         },
         {
           "icon": "tag",
-          "title": "SamaeTerminus naming throughout",
-          "detail": "Clear SamaeTerminus file, folder and symbol names across Terminus, with no legacy vendor names in the app."
+          "title": "全程采用 SamaeTerminus 命名",
+          "detail": "Terminus 中的文件、文件夹和符号均使用清晰的 SamaeTerminus 名称，应用内不再保留旧版供应商名称。"
         }
       ]
     },
     {
       "version": "3.2.1",
       "date": "2026-12-29",
-      "notes": "# Samae 3.2.1\n\nFixes a regression in 3.2 where changing the resolution rebooted the device instead of applying the new size.\n\n## Change Resolution\n\n- **Resolution changes no longer reboot the device.** Samae now releases the Terminus kernel/ANE session and restores its socket carrier before starting the NeoSpring respring. iOS can no longer tear the app down with the modified socket still open, so the resolution persists and is applied after SpringBoard restarts.\n- **Custom dimensions work again.** Enter any width from 320–4096 and height from 480–4096; values above the current device's native resolution (for example, larger than an iPhone Pro Max preset) produce smaller UI elements. The existing device presets are unchanged.\n\n## Respring safety\n\n- Every respring request now stops the active Duo/A13 SpringBoard session and runs the terminal kernel cleanup before the respring begins. A “Refreshing SpringBoard…” overlay is shown while cleanup finishes, which can take a few seconds.\n- This completes the `sbflush` lifecycle fix from 3.2. Background and termination cleanup were already covered, but a respring could end Samae before the ten-second background timer fired.\n\n## Build\n\n- Version **3.2.1 (15)**, arm64e.\n",
+      "notes": "# Samae 3.2.1\n\n修复了 3.2 中更改分辨率时设备重启而不是应用新尺寸的问题。\n\n## 更改分辨率\n\n- **更改分辨率不再重启设备。** Samae 现在会释放 Terminus kernel/ANE 会话，并在启动 NeoSpring respring 前恢复其 socket carrier。iOS 不再因为修改后的 socket 仍处于打开状态而终止应用，因此分辨率会保留，并在 SpringBoard 重启后应用。\n- **自定义尺寸恢复正常。** 宽度可输入 320–4096 之间的任意值，高度可输入 480–4096 之间的任意值；高于当前设备原生分辨率的数值（例如大于 iPhone Pro Max 预设值）会生成更小的 UI 元素。现有设备预设保持不变。\n\n## Respring 安全性\n\n- 每次 respring 请求现在都会停止活动的 Duo/A13 SpringBoard 会话，并在 respring 开始前执行终端 kernel 清理。清理完成期间会显示“正在刷新 SpringBoard……”叠加层，这可能需要几秒钟。\n- 这完善了 3.2 中的 `sbflush` 生命周期修复。后台和终止清理此前已经覆盖，但 respring 可能会在十秒后台计时器触发前结束 Samae。\n\n## 构建\n\n- 版本 **3.2.1 (15)**，arm64e。\n",
       "items": [
         {
           "icon": "rectangle.ratio.3.to.4",
-          "title": "Change Resolution fixed",
-          "detail": "Resolution changes no longer reboot the device; the new size is saved and applied after SpringBoard restarts."
+          "title": "更改分辨率已修复",
+          "detail": "更改分辨率不再重启设备；新尺寸会保存，并在 SpringBoard 重启后应用。"
         },
         {
           "icon": "square.and.arrow.up",
-          "title": "Custom dimensions restored",
-          "detail": "Enter sizes above Pro Max for smaller icons. Width 320–4096 and height 480–4096 are accepted."
+          "title": "自定义尺寸恢复",
+          "detail": "输入高于 Pro Max 的尺寸即可获得更小的图标。宽度 320–4096、高度 480–4096 均可接受。"
         },
         {
           "icon": "arrow.clockwise",
-          "title": "Safer respring",
-          "detail": "Terminus releases its kernel socket carrier before NeoSpring starts, closing the respring gap in the sbflush cleanup."
+          "title": "更安全的 respring",
+          "detail": "Terminus 会在 NeoSpring 启动前释放其 kernel socket carrier，从而弥合 sbflush 清理中的 respring 间隙。"
         }
       ]
     },
     {
       "version": "3.2",
       "date": "2026-12-29",
-      "notes": "# Samae 3.2\n\nA Terminus reliability release: the Test 2 Terminus engine, SpringBoard tweaks that hand SpringBoard back as soon as they finish, and kernel-access cleanup before the app leaves the foreground.\n\n## Terminus engine\n\n- Synced with the upstream **test/beta-6-test2** (commit `599427b`, including **test/beta-6-test1** at `8fc7264`): full exploit entry point, persistence, device prober, live PID-hash process lookup, RemoteCall and A13 session code, all 108 exact target rows and 13 sealed HWX templates.\n- **iPhone 16 / 16 Plus / 16e** KASLR memory holds are capped at 2560 MB, memory is released faster under pressure, and iPhone 16 on iOS 27.2.1 uses the corrected two-map zero carrier.\n- **iPhone 15 Pro on iOS 27.2.1** offsets and **iPad Air 5 / M1** Terminus and RemoteCall support, including the iPadOS 27.0 `24A437` profile.\n- iOS 27.0–27.2 **beta iPhones** get kernel access and file tools only; SpringBoard tweaks remain unavailable and say why.\n- **Run Terminus** on A18, A18 Pro and M4 always starts a fresh backend, even when cached sandbox tokens already exist. Automatic starts still never open a fresh chain on those chips.\n- **Arrange Pages** removes trailing empty Home Screen pages.\n\n## SpringBoard freeze fix\n\n- **5 App Dock**, Hide Labels and the other one-shot SpringBoard actions now release the Duo SpringBoard session as soon as the action finishes. The open session had left SpringBoard's main thread held, freezing the device a second or two after the tweak applied.\n- Terminus's Duo worker allows one session per process, so **reopen Samae before running another SpringBoard tweak**. Applied tweaks persist after the session closes.\n\n## Socket-carrier cleanup\n\n- Samae stops the active Duo or A13 SpringBoard session and releases the Terminus ANE/KRW socket carrier **synchronously on termination**, and about **10 seconds after entering the background**. This mirrors the upstream `2a79990` fix for the `sbflush` (`uipc_socket2.c`) kernel panic when the app exits with the socket carrier open.\n- Cached file-access tokens keep working after the kernel session is released, and **Run Terminus** starts a fresh backend when needed.\n\n## Device safety and diagnostics\n\n- **iPhone Duo (`iPhone19,4`)**: MobileGestalt's **Enable iPadOS UI** is disabled because enabling it can boot-loop this model. The switch cannot be re-enabled, and Apply removes an existing iPadOS UI override.\n- Session logs name the real model, for example **iPhone 16 (iPhone17,3)**, instead of just “iPhone”.\n\n## Build\n\n- Version **3.2 (14)**, arm64e.\n",
+      "notes": "# Samae 3.2\n\n一次 Terminus 可靠性更新：包含 Test 2 Terminus 引擎、完成后立即将 SpringBoard 控制权交还的 SpringBoard 调整，以及应用离开前台前的 kernel 访问清理。\n\n## Terminus 引擎\n\n- 已与上游 **test/beta-6-test2**（提交 `599427b`，包含位于 `8fc7264` 的 **test/beta-6-test1**）同步：完整的 exploit 入口、持久化、设备探测器、实时 PID-hash 进程查找、RemoteCall 和 A13 会话代码、全部 108 个精确目标条目，以及 13 个封装的 HWX 模板。\n- **iPhone 16 / 16 Plus / 16e** 的 KASLR 内存占用上限设为 2560 MB，内存会在压力下更快释放；iPhone 16 在 iOS 27.2.1 上使用修正后的 two-map zero carrier。\n- 支持 **iPhone 15 Pro（iOS 27.2.1）** 的偏移量，以及 **iPad Air 5 / M1** 的 Terminus 和 RemoteCall，包括 iPadOS 27.0 的 `24A437` 配置档。\n- iOS 27.0–27.2 的 **测试版 iPhone** 仅提供内核访问权限和文件工具；SpringBoard 调整仍不可用，并会说明原因。\n- 在 A18、A18 Pro 和 M4 上运行 **Run Terminus** 时始终启动全新的后端，即使已有缓存的 sandbox token 也不例外。这些芯片上的自动启动仍绝不会打开新的链路。\n- **Arrange Pages** 会移除末尾空的 Home Screen 页面。\n\n## SpringBoard 卡死修复\n\n- **5 App Dock**、Hide Labels 以及其他一次性 SpringBoard 操作现在会在操作完成后立即释放 Duo SpringBoard 会话。此前打开的会话一直占用 SpringBoard 主线程，导致调整应用后设备在一两秒内卡死。\n- Terminus 的 Duo worker 每个进程只允许一个会话，因此**运行另一个 SpringBoard 调整前请重新打开 Samae**。应用的调整会在会话关闭后继续保留。\n\n## Socket carrier 清理\n\n- Samae 会停止活动的 Duo 或 A13 SpringBoard 会话，并在**终止时同步释放** Terminus ANE/KRW socket carrier；进入后台后约 **10 秒**也会释放。这对应上游针对应用在 socket carrier 仍打开时退出所引发的 `sbflush`（`uipc_socket2.c`）kernel panic 的 `2a79990` 修复。\n- kernel 会话释放后，缓存的文件访问 token 仍可继续使用；需要时，**Run Terminus** 会启动全新的后端。\n\n## 设备安全与诊断\n\n- **iPhone Duo（`iPhone19,4`）**：由于启用 **Enable iPadOS UI** 可能使此机型陷入 boot-loop，因此该功能已禁用。此开关无法重新启用，点击 Apply 时会移除现有的 iPadOS UI 覆盖设置。\n- 会话日志会显示真实机型，例如 **iPhone 16 (iPhone17,3)**，而不再只显示“iPhone”。\n\n## 构建\n\n- 版本 **3.2 (14)**，arm64e。\n",
       "items": [
         {
           "icon": "wrench.and.screwdriver",
-          "title": "Terminus Test 2 engine",
-          "detail": "iPhone 16, 16 Plus and 16e fixes, iPad Air 5/M1 support, live PID-hash process lookup, and iOS 27 beta file tools."
+          "title": "Terminus Test 2 引擎",
+          "detail": "包含 iPhone 16、16 Plus 和 16e 修复、iPad Air 5/M1 支持、实时 PID-hash 进程查找，以及 iOS 27 beta 文件工具。"
         },
         {
           "icon": "square.grid.3x3",
-          "title": "5 App Dock freeze fixed",
-          "detail": "SpringBoard's Duo session is released as soon as a tweak finishes, so the device no longer freezes a second later."
+          "title": "5 App Dock 卡死已修复",
+          "detail": "调整完成后会立即释放 SpringBoard 的 Duo 会话，因此设备不再在一两秒后卡死。"
         },
         {
           "icon": "arrow.clockwise",
-          "title": "One SpringBoard tweak per launch",
-          "detail": "Terminus allows one Duo session per process. Reopen Samae before the next SpringBoard tweak; applied changes stay."
+          "title": "每次启动只能进行一次 SpringBoard 调整",
+          "detail": "Terminus 每个进程只允许一个 Duo 会话。进行下一次 SpringBoard 调整前请重新打开 Samae；已应用的更改会保留。"
         },
         {
           "icon": "shield.lefthalf.filled",
-          "title": "Socket carrier released before exit",
-          "detail": "Kernel access closes about 10 seconds after Samae leaves the foreground and immediately on termination, addressing the sbflush panic."
+          "title": "退出前释放 Socket carrier",
+          "detail": "Samae 离开前台约 10 秒后会关闭 kernel 访问，终止时则立即关闭，从而解决 sbflush panic。"
         },
         {
           "icon": "iphone",
-          "title": "iPhone Duo boot-loop guard",
-          "detail": "Enable iPadOS UI is locked off on iPhone Duo and an existing override is removed when you apply."
+          "title": "iPhone Duo boot-loop 防护",
+          "detail": "iPhone Duo 上的 Enable iPadOS UI 被锁定为关闭状态，点击 Apply 时会移除现有覆盖设置。"
         },
         {
           "icon": "text.bubble",
-          "title": "Model name in session logs",
-          "detail": "Every new session header names the hardware, such as iPhone 16 (iPhone17,3)."
+          "title": "会话日志中的机型名称",
+          "detail": "每个新会话的标题都会显示硬件型号，例如 iPhone 16 (iPhone17,3)。"
         },
         {
           "icon": "square.stack.3d.up",
-          "title": "Arrange Pages cleanup",
-          "detail": "Arrange Pages now removes trailing empty Home Screen pages."
+          "title": "Arrange Pages 清理",
+          "detail": "Arrange Pages 现在会移除末尾空的 Home Screen 页面。"
         }
       ]
     },
     {
       "version": "3.1",
       "date": "2026-12-29",
-      "notes": "# Samae 3.1\n\nBlock OS updates with an Apple TV profile, a new Control Center tool, Home Screen layout sorting with real icons, a System Caches cleaner, and WebClips fixes — plus a reliability pass so every change applies live, full localization across all 14 languages, and a reworked Terminus engine.\n\n## Software Updates\n- **Block updates with an Apple TV profile** — the OTA tool can point MobileAsset at a tvOS seed catalog (with the matching seed and audience keys) so iOS finds no applicable update.\n- Every key in the profile — MobileAsset audience, the four asset server URLs, seed group, seed program and the Feedback Assistant flag — is now individually editable in the Software Updates section.\n\n## Control Center\n- New **Control Center** tool: arrange controls, try presets, and adjust module options, with a live layout preview and the legacy module list.\n\n## Home Screen\n- New **Layout & Sorting**: sort and preview your Home Screen pages. The preview now shows **real app icons**, and **WebClips appear by name with their icon** instead of a hex folder ID.\n\n## Maintenance\n- New **System Caches** cleaner frees space from system cache folders, with re-downloadable or re-indexable folders flagged before you clean.\n\n## WebClips\n- WebClips are resolved by their title and icon. **Icon Themes** renews the WebClips grant and retries a denied create, and storage-class paths are requested from the Terminus helper service.\n\n## Reliability\n- **Everything applies live.** Every Apply and Restore now flushes cfprefsd and posts the domain's reload notifications, so changes take effect without a reboot.\n- **UIKit** apply now refreshes cfprefsd too and offers a **Refresh SpringBoard** button.\n\n## Languages\n- **Full localization** — every screen and message across the app is now translated in all **14 languages**.\n\n## Under the hood\n- The **Terminus** access engine was reorganized and expanded with new device support.\n- Removed the in-app update checker.\n- Launch Images, the Cloud gallery, and the Morph/Video editors and Vault received fixes and polish.",
+      "notes": "# Samae 3.8.0\n\n适用于 Terminus Beta 8 的更新，以及 3.7.3 的状态栏修复。\n\n## 稳定性\n\n- Live Tweaks 协作式 PAC 签名器现在会在请求之间休眠，而不是让一个 CPU 核心持续空转；如果 SpringBoard 的运行循环提前返回，会在保持时限内重试。这是 Beta 8 针对内核访问保持开启时后台发热和重启问题的修复。\n- FastLockX Lite 现在使用修正后的唤醒/锁定闸门，以及 Face ID 认证后的SpringBoard 原生自动关闭引擎。解锁选项的过度释放问题已移除。此路径仍处于实验阶段。\n- 我们在 vendored 基线之后审查了当前的 Terminus 主线版本。其较新的提交是一次源代码精简/偏移量重写，会移除 Samae 所依赖的 API，而其中的 KASLR 内存压力改进已经存在。本次未更改 Terminus 核心。\n\n## 修复\n\n- Call Recording Tones 现在会生成静音，其容器、采样率、声道数和时长分别与设备音调匹配，验证写入的文件仍能解码为静音，并在恢复时保留 iOS 更新带来的较新系统音调不变。\n- Carrier Alias 现在可以跨越末尾换行符进行匹配，并添加 SpringBoard 所需的精确原始运营商名称规则。\n- MobileGestalt 区域编辑只会修改现有的 RegionInfo 键，绝不会添加缺失的键。\n- Hide Dock Background 现在同时适用于两部 iPhone Duo 的浮动 Dock。\n- iPhone 12 mini 和 12 Pro Max 在 27.0.1 (24A446) 上获准使用，并附有 iPhone 13 Pro Max 24A446 和 iPhone 15 Pro 24B156 配置的上游验证记录。\n\n## 构建\n\n- 版本 **3.8.0 (25)**，arm64e。\n",
       "items": [
         {
           "icon": "tv",
-          "title": "Block updates with an Apple TV profile",
-          "detail": "The OTA tool points MobileAsset at a tvOS seed so iOS finds no update — and all the keys live in Software Updates."
+          "title": "Live Tweaks 稳定性",
+          "detail": "协作式签名器会休眠，而不是占用一个 CPU 核心；中断后的会话释放会在保持时限内重试。"
         },
         {
           "icon": "slider.horizontal.3",
-          "title": "Control Center tool",
-          "detail": "Arrange controls, use presets, and adjust module options with a live layout preview."
+          "title": "FastLockX 自动解锁",
+          "detail": "已为实验性的 Face ID 解锁路径移植修正后的屏幕状态闸门和SpringBoard 原生自动关闭引擎。"
         },
         {
           "icon": "square.grid.3x3",
-          "title": "Home Screen layout & sorting",
-          "detail": "Sort and preview your Home Screen — now with real app icons and WebClips shown by name."
+          "title": "匹配的通话音调静音",
+          "detail": "提示音现在会匹配设备自身的音频，并在写入后进行验证。恢复时会保留较新的系统音调不变。"
         },
         {
           "icon": "trash",
-          "title": "System Caches cleaner",
-          "detail": "Free space from system cache folders, with sensitive folders flagged before you clean."
+          "title": "更多设备和调整修复",
+          "detail": "涵盖带换行符的运营商名称、RegionInfo 键安全性、两部 iPhone Duo 的 Dock 背景，以及 24A446 上对 iPhone 12 mini/Pro Max 的支持。"
         },
         {
           "icon": "arrow.clockwise",
@@ -688,22 +688,22 @@
     {
       "version": "3.0.4",
       "date": "2026-12-28",
-      "notes": "# Samae 3.0.4\n\nItalian localization, every language brought fully in sync, new UIKit, SpringBoard and iOS 27.3 Liquid Glass / Control Center keys, and extra status-bar and dialer controls.\n\n## Languages\n- **Italian** is now a fully supported language across the app and the widget — Samae ships in 14 languages.\n- Every language is back in sync: the status-bar hide toggles and the dialer-import strings are now translated in all of them.\n\n## Status Bar\n- New hide toggles for the **Wi-Fi**, **Cellular**, **Battery**, **Clock** and **Personal Hotspot** icons, alongside the existing Bluetooth toggle.\n\n## Dialer & Passcode Themes\n- Dialer themes now take separate **Light and Dark** key artwork, detected automatically on import.\n- Importing accepts a **.passthm, a ZIP, or a folder** of key images, and the same import fix was applied to Passcode themes.\n\n## Tweaks\n- Added **Software Update** settings keys (Coming Soon tip, update UI state, advanced & testing) and a **Screen longevity dim interval** control under Power.\n\n## UIKit\n- UIKit options are now split into **All apps (global)** for `com.apple.UIKit` keys and a per-**app** section with its own picker, so global switches and app-specific ones no longer mix.\n- Added 12 new UIKit keys across both scopes.\n\n## SpringBoard\n- New **Home Screen** keys: large icons, disable Live Icons, wallpaper dimming, pinned sidebar, and App Library in the dock.\n- New **Power** keys: disable idle sleep, allow screen-longevity auto-dim, and a low-battery level slider.\n- **Status bar** can show the ringer state, and **Display** gets a main-display darkening slider.\n\n## Liquid Glass & Control Center (iOS 27.3)\n- **18 new Liquid Glass tuning keys** — display-angle reflections, outer refraction, tint mask, enhanced speculars, diffusion, hierarchical style, clearer and larger refraction, luma tracking, perceptual backdrop, low-memory path, sidebar accent opacity, and camera & keyboard glass styles.\n- **Control Center:** icon baseline and text-line alignment, vertical offset, and font weight, plus a subdued widget-rendering toggle.\n- **Lock Screen:** show Control Center and widget complication data even while the device is passcode-locked.\n- These are experimental iOS 27.3 DesignLibrary keys; some may have no visible effect depending on your build.",
+      "notes": "# Samae 3.7.3\n\niOS 26 至 27.3 的状态栏隐藏/恢复修复。\n\n## 修复\n\n- 应用状态栏更改时，现在会在重启 SpringBoard 前替换实时 status-bar-overrides 域，因此关闭隐藏后，之前隐藏的图标不会在启动合并时重新生效。\n- 恢复和重置现在也会清除实时域。删除归档后，旧的覆盖设置不再于 respring 后恢复。\n- 现在从 iOS 26 开始使用归档路径，Hide Icons 在 iOS 26 和 iOS 27 上均可用。\n- 如果实时更新成功，应用、恢复和重置都会提供 **Restart SpringBoard**。如果无法刷新实时域，Samae 会要求重启，而不是执行会恢复旧状态的 respring。\n- 每次状态栏更改后，都会刷新 SpringBoard、UIKit、GlobalPreferences 和 SystemStatus 的 cfprefsd 缓存。\n\n## 签名\n\n- 直接发布器使用 `Samae.entitlements` 中声明的 status-bar-overrides SystemStatus 权限。如果你的签名器丢弃了这些权限，Terminus 构建会在 iOS 27.0–27.2.1 上回退到 SpringBoard 具备权限的发布器；其他路径会要求重启。\n\n## 构建\n\n- 版本 **3.7.3 (24)**，arm64e。\n",
       "items": [
         {
           "icon": "globe",
-          "title": "Italian added",
-          "detail": "Samae is now fully localized in Italian across the app and the widget — 14 languages in total."
+          "title": "隐藏和取消隐藏更可靠",
+          "detail": "应用时会替换实时 status-bar-overrides 域，因此关闭隐藏后，SpringBoard 重启不会再让旧图标恢复。"
         },
         {
           "icon": "text.bubble",
-          "title": "All languages in sync",
-          "detail": "The status-bar hide toggles and dialer-import strings are now translated in every language."
+          "title": "Restart SpringBoard 提示",
+          "detail": "成功应用后会提供 Restart SpringBoard。如果无法刷新实时域，Samae 会要求重启，而不是执行无法生效的 respring。"
         },
         {
           "icon": "eye.slash",
-          "title": "More status-bar toggles",
-          "detail": "Hide the Wi-Fi, Cellular, Battery, Clock and Personal Hotspot icons."
+          "title": "iOS 26 和 cfprefs 刷新",
+          "detail": "归档路径和 Hide Icons 现在覆盖 iOS 26，每次状态栏更改后都会刷新相关的 cfprefsd 缓存。"
         },
         {
           "icon": "circle.lefthalf.filled",
@@ -730,115 +730,115 @@
     {
       "version": "3.0.2",
       "date": "2026-12-27",
-      "notes": "# Samae 3.0.2\n\nAutomatic fallback when Terminus cannot open on iOS 27.0–27.2.1.\n\n## Access\n- If Terminus fails, Samae switches to hotd0g/blobswap file access and Splork's legacy MobileGestalt cache token in the same process. A fresh launch tries Terminus again.\n- File grants, direct I/O, UIKit/CSStore, MobileGestalt, TwitterGlass, Settings, and Test Access all use the effective fallback route. No relaunch or reinstall is required.\n- A failed Terminus run is latched for the process and recorded in Session Log. Test Access retries Terminus, then probes the hotd0g carrier, XPC connection, Splork token, and representative system paths.\n- If automatic carrier discovery also fails, Settings → Access falls back to the folder picker for **On My iPhone**.\n\n## Builds\n- New `scripts/build-ipa.sh` packages a Release IPA, ad-hoc signs the widget and app with their entitlements, and verifies the signatures.\n- Rebuilds reuse DerivedData with incremental Swift compilation; the index store and dSYM generation are off by default. The first cold build still compiles everything.\n- GitHub Actions restores and saves DerivedData plus Xcode shared module caches and uses the shared build script.",
+      "notes": "# Samae 3.0.2\n\niOS 27.0–27.2.1 上 Terminus 无法打开时自动回退。\n\n## 访问\n- 如果 Terminus 失败，Samae 会在同一进程中切换到 hotd0g/blobswap 文件访问和 Splork 的旧版 MobileGestalt 缓存令牌。重新启动后会再次尝试 Terminus。\n- 文件授权、直接 I/O、UIKit/CSStore、MobileGestalt、TwitterGlass、设置和测试访问都会使用实际生效的回退路径。无需重新启动或重新安装。\n- 失败的 Terminus 运行会在该进程中被锁定，并记录到会话日志中。“测试访问”会重试 Terminus，然后探测 hotd0g 载体、XPC 连接、Splork 令牌以及有代表性的系统路径。\n- 如果自动载体发现也失败，“设置 → 访问”会回退到 **在我的 iPhone 上** 文件夹选择器。\n\n## 构建\n- 新增 `scripts/build-ipa.sh`，用于打包 Release IPA、使用各自的授权为小组件和 App 进行 ad-hoc 签名，并验证签名。\n- 重新构建会复用 DerivedData 并进行增量 Swift 编译；索引存储和 dSYM 生成默认关闭。首次冷构建仍会编译全部内容。\n- GitHub Actions 会恢复并保存 DerivedData 以及 Xcode 共享模块缓存，并使用共享构建脚本。",
       "items": [
         {
           "icon": "key.horizontal.fill",
-          "title": "Automatic Terminus fallback",
-          "detail": "If Terminus fails on iOS 27.0–27.2.1, Samae switches to hotd0g/Splork automatically in the same process."
+          "title": "Terminus 自动回退",
+          "detail": "如果 Terminus 在 iOS 27.0–27.2.1 上失败，Samae 会在同一进程中自动切换到 hotd0g/Splork。"
         },
         {
           "icon": "stethoscope",
-          "title": "Clearer access checks",
-          "detail": "Test Access retries Terminus, then checks the hotd0g carrier, Splork token, and representative system paths."
+          "title": "更清晰的访问检查",
+          "detail": "“测试访问”会重试 Terminus，然后检查 hotd0g 载体、Splork 令牌和有代表性的系统路径。"
         },
         {
           "icon": "hammer.fill",
-          "title": "Faster rebuilds",
-          "detail": "Reusable DerivedData, incremental Swift compilation, cached CI builds, and ad-hoc signed IPAs."
+          "title": "更快的重新构建",
+          "detail": "复用 DerivedData、增量 Swift 编译、带缓存的 CI 构建，以及经过 ad-hoc 签名的 IPA。"
         }
       ]
     },
     {
       "version": "3.0.1",
       "date": "2026-12-27",
-      "notes": "# Samae 3.0.1\n\nFollow-up fixes and polish on the 3.0 release.\n\n## Wallpapers\n- Installed Wallpapers resolves the newest versioned PosterBoard snapshot (no more hard-coded `versions/0`) and can save or share the `Original.heic` / background HEIC files.\n- Cloud gallery's **Camlo Official** channel loads directly from the public Camlo wallpaper repo again — alongside CAPlayground, Nugget and the 6 built-in landscapes.\n\n## Apps & Access\n- App Caches now shows real app names and icons (from the LaunchServices records) instead of UUIDs; extension and App Group rows are labelled.\n- hotd0g no longer requires the Siri entitlement; iOS 27.3 App Group limits documented.\n\n## Languages\n- The new Wallpapers, Studio, Cloud and Settings screens are now fully translated across all 13 languages.\n\n## Builds\n- CI builds with Xcode 27.1; manual Build IPA runs take a version and can create/update the GitHub release.",
+      "notes": "# Samae 3.0.1\n\n针对 3.0 版本的后续修复与细节优化。\n\n## 墙纸\n- “已安装墙纸”现在会解析最新的版本化 PosterBoard 快照（不再硬编码 `versions/0`），并可以保存或分享 `Original.heic` / 背景 HEIC 文件。\n- 云端图库的 **Camlo Official** 频道现在会再次直接从公开的 Camlo 墙纸仓库加载，此外还包含 CAPlayground、Nugget 和 6 张内置风景图。\n\n## App 与访问\n- “App 缓存”现在会从 LaunchServices 记录中显示真实的 App 名称和图标，而不是 UUID；扩展和 App Group 行也会显示标签。\n- hotd0g 不再需要 Siri 授权；现已记录 iOS 27.3 的 App Group 限制。\n\n## 语言\n- 新的“墙纸”、“Studio”、“Cloud”和“设置”界面现在已完整翻译为全部 13 种语言。\n\n## 构建\n- CI 使用 Xcode 27.1 构建；手动运行“构建 IPA”时会要求输入版本，并可创建或更新 GitHub release。",
       "items": [
         {
           "icon": "icloud.and.arrow.down",
-          "title": "Camlo Official gallery fixed",
-          "detail": "Official packs load from the public Camlo repo again, with CAPlayground and Nugget alongside."
+          "title": "Camlo Official 图库已修复",
+          "detail": "官方资源包现在会再次从公开的 Camlo 仓库加载，并与 CAPlayground 和 Nugget 一同提供。"
         },
         {
           "icon": "app.badge",
-          "title": "Real app names & icons in Caches",
-          "detail": "App Caches resolves names and icons from LaunchServices instead of showing UUIDs."
+          "title": "缓存中显示真实 App 名称和图标",
+          "detail": "“App 缓存”会从 LaunchServices 解析名称和图标，而不是显示 UUID。"
         },
         {
           "icon": "photo.on.rectangle.angled",
-          "title": "Versioned snapshots & HEIC",
-          "detail": "Installed Wallpapers reads the newest snapshot and can save/share the HEIC originals."
+          "title": "版本化快照与 HEIC",
+          "detail": "“已安装墙纸”会读取最新快照，并可保存或分享 HEIC 原图。"
         },
         {
           "icon": "globe",
-          "title": "Localization",
-          "detail": "The new Wallpapers, Studio, Cloud and Settings screens are fully translated across all 13 languages."
+          "title": "本地化",
+          "detail": "新的“墙纸”、“Studio”、“Cloud”和“设置”界面已完整翻译为全部 13 种语言。"
         }
       ]
     },
     {
       "version": "3.0",
       "date": "2026-12-26",
-      "notes": "# Samae 3.0\n\nThe biggest release yet — a new wallpaper engine, a kernel file-access path, and a full redesign.\n\n## Access\n- **Terminus**: automatic full file access on iOS 27.0–27.2.1 via ANE kernel read/write, issuing sandbox tokens for `/` and `/private/var` and covering the MobileGestalt cache with no carrier folder. iOS 27.3–27.4 beta 1 keeps the hotd0g automatic-carrier route.\n\n## Wallpapers & Studio\n- **Samae Studio**: build depth & morph wallpapers from photos and turn videos into motion Lock Screens, with a CAML compiler, a live 120Hz `.ca` preview, 3D gyro parallax, day/night and particle effects.\n- **Cloud gallery**: browse and apply `.tendies` packs from CAPlayground, Nugget and Camlo channels, plus 6 built-in landscape presets.\n- **Tendies Vault** and an **Installed Wallpapers** manager (gallery grid, Lock/Home snapshots, PosterBoard app-data backup).\n\n## Tools\n- New **System Apps** tool (open hidden system apps or add them to the Home Screen) and **Shortcut Options** (WebClip shortcut banners & App Clip flags).\n- Native iOS **search** across Tools, MobileGestalt, UIKit, System Tweaks, resolution presets and catalogues.\n- **Wallet Card Face** artwork editor and a **UIKit** per-app tool.\n\n## Design\n- Redesigned tabs (Tools / Apps / Wallpapers / Themes) and Settings; cards and banners follow the selected theme; What's New lives in Settings.",
+      "notes": "# Samae 3.0\n\n迄今规模最大的版本——全新的壁纸引擎、内核文件访问路径，以及全面重新设计的界面。\n\n## 访问\n- **Terminus**：在 iOS 27.0–27.2.1 上通过 ANE 内核读写实现自动的完整文件访问，为 `/` 和 `/private/var` 申请沙盒令牌，并且无需载体文件夹即可覆盖 MobileGestalt 缓存。iOS 27.3–27.4 beta 1 继续使用 hotd0g 自动载体路径。\n\n## 壁纸与 Studio\n- **Samae Studio**：从照片制作景深和变形壁纸，并将视频转换为动态锁定屏幕；支持 CAML 编译器、实时 120Hz `.ca` 预览、3D 陀螺仪视差、日/夜效果和粒子效果。\n- **云端图库**：浏览并应用来自 CAPlayground、Nugget 和 Camlo 频道的 `.tendies` 包，以及 6 个内置横向壁纸预设。\n- 提供 **Tendies Vault** 和 **已安装壁纸**管理器（图库网格、锁定屏幕/主屏幕快照、PosterBoard 应用数据备份）。\n\n## 工具\n- 新增 **系统 App** 工具（打开隐藏的系统 App，或将其添加到主屏幕）和 **快捷指令选项**（WebClip 快捷指令横幅和 App Clip 标志）。\n- 支持在工具、MobileGestalt、UIKit、系统调整、分辨率预设和目录中进行原生 iOS **搜索**。\n- 提供 **Wallet 卡面**图片编辑器和 **UIKit** 单 App 工具。\n\n## 设计\n- 重新设计了标签页（工具 / App / 壁纸 / 主题）和设置；卡片与横幅会遵循所选主题；“新功能”位于设置中。",
       "items": [
         {
           "icon": "key.horizontal.fill",
-          "title": "Terminus full file access",
-          "detail": "Automatic kernel read/write access on iOS 27.0–27.2.1, no carrier folder needed."
+          "title": "Terminus 完整文件访问",
+          "detail": "在 iOS 27.0–27.2.1 上自动获得内核读写访问权限，无需载体文件夹。"
         },
         {
           "icon": "photo.stack.fill",
           "title": "Samae Studio",
-          "detail": "Depth, morph and video wallpapers with a live 120Hz preview, 3D gyro, day/night and particles."
+          "detail": "制作景深、变形和视频壁纸，支持实时 120Hz 预览、3D 陀螺仪、日/夜效果和粒子效果。"
         },
         {
           "icon": "icloud",
-          "title": "Cloud wallpaper gallery",
-          "detail": "Browse and apply .tendies packs from CAPlayground, Nugget and Camlo, plus built-in landscapes."
+          "title": "云端壁纸图库",
+          "detail": "浏览并应用来自 CAPlayground、Nugget 和 Camlo 的 .tendies 包，以及内置横向壁纸。"
         },
         {
           "icon": "square.grid.2x2",
-          "title": "System Apps & Shortcut Options",
-          "detail": "Open hidden system apps, and manage WebClip shortcut banners and App Clip flags."
+          "title": "系统 App 与快捷指令选项",
+          "detail": "打开隐藏的系统 App，并管理 WebClip 快捷指令横幅和 App Clip 标志。"
         },
         {
           "icon": "magnifyingglass",
-          "title": "Native search",
-          "detail": "Search across Tools, MobileGestalt, UIKit, System Tweaks and catalogues."
+          "title": "原生搜索",
+          "detail": "搜索工具、MobileGestalt、UIKit、系统调整和各类目录。"
         },
         {
           "icon": "paintbrush.fill",
-          "title": "Full redesign",
-          "detail": "New Tools/Apps/Wallpapers/Themes tabs and Settings, with theme-following cards and banners."
+          "title": "全面重新设计",
+          "detail": "全新的工具/App/壁纸/主题标签页和设置，以及会跟随主题变化的卡片与横幅。"
         }
       ]
     },
     {
       "version": "2.9",
       "date": "2026-12-24",
-      "notes": "# Samae 2.9\n\n- MobileGestalt tool expanded with more capability keys and handling fixes.\n- PosterBoard container groundwork (PosterStore) for the new wallpaper pipeline.\n- Interface and theme refinements, plus language updates.\n\n_(Shipped as part of the 3.0 development line; the public build went 2.8 → 3.0.)_",
+      "notes": "# Samae 2.9\n\n- MobileGestalt 工具增加了更多能力键，并修复了处理问题。\n- 为新的壁纸流程打下 PosterBoard 容器基础（PosterStore）。\n- 优化界面和主题，并更新语言内容。\n\n_（作为 3.0 开发线的一部分发布；公开版本从 2.8 直接变为 3.0。）_",
       "items": [
         {
           "icon": "cpu",
-          "title": "MobileGestalt expansion",
-          "detail": "More capability keys and handling fixes, plus PosterBoard groundwork."
+          "title": "MobileGestalt 扩展",
+          "detail": "增加更多能力键并修复处理问题，同时为 PosterBoard 打下基础。"
         }
       ]
     },
     {
       "version": "2.8",
       "date": "2026-12-24",
-      "notes": "# Samae 2.8\n\n- **Wallet Card Face** editor — crop a photo, add text, and export a Wallet pass image.\n- New **CarPlay wallpaper** tool.\n- Shared **Passcode & Dialer keypad** theme editor.\n- MobileGestalt moved onto a dedicated **cache-token access** path (CacheTokenAccess).\n- Status bar override backup and restore.\n- Credit for PR #39 — SpringBoard Liquid Glass domain mirroring.",
+      "notes": "# Samae 3.8.3\n\n当 Terminus 路由处于活动状态时，PosterBoard 继续使用 Terminus。\n\n## 修复\n\n- PosterBoard 的原生 .tendies 导入器、移除/重置操作、Studio PosterBoard Bridge、已安装海报管理器以及 C/CSStore 读取器现在都使用 Samae 的共享访问路径。\n- SamaeAccess 会在进行任何 hotd0g 载体发现之前检查 Terminus 会话是否处于活动状态，因此 Terminus 处于活动状态时，PosterBoard 会通过 Terminus 令牌进行读写。\n- C/CSStore bridge 不再在其方法标签中硬编码 hotd0g。PosterBoard 导入现在会记录活动路由，例如（访问方式：Terminus sandbox）。\n- 未添加独立的 PosterBoard 访问栈。Terminus 无法运行时，仍会使用共享的 hotd0g/Splork 回退路径。\n\n## 构建\n\n- 版本 **3.8.3 (28)**，arm64e。\n\n",
       "items": [
         {
           "icon": "creditcard.fill",
-          "title": "Wallet Card Face editor",
-          "detail": "Crop a photo, add text and export a Wallet pass image."
+          "title": "PosterBoard 跟随 Terminus",
+          "detail": "原生导入器、Studio PosterBoard bridge、已安装海报管理器和 CSStore 读取器现在都使用共享的 Terminus 优先访问路径。"
         },
         {
           "icon": "car.fill",
-          "title": "CarPlay wallpaper",
-          "detail": "New tool to set a CarPlay wallpaper."
+          "title": "正确的路由报告",
+          "detail": "C/CSStore bridge 现在报告 Terminus sandbox，而不是硬编码的 hotd0g 标签；PosterBoard 导入也会记录活动路由。"
         },
         {
           "icon": "circle.grid.3x3.fill",
@@ -850,138 +850,139 @@
     {
       "version": "2.7.1",
       "date": "2026-12-22",
-      "notes": "# Samae 2.7.1\n\n- Maintenance update over 2.7: stability and localization fixes.",
+      "notes": "# Samae 3.8.2\n\n以 Terminus 为优先的访问方式，以及 WebClips 不可用时通过 Terminus 访问应用图标的路径。\n\n## 访问\n\n- 当 Terminus 令牌覆盖相关文件时，Wallet、Call Recording Tones、状态栏和偏好设置工具现在会报告 Terminus sandbox。此前 I/O 已经使用这些令牌，但不再错误地标记为 hotd0g。\n- Terminus 处于活动状态时，Icon Themes 不再依赖 hotd0g/VoiceShortcuts XPC 授权。当签名应用无法直接打开 Apple 的 WebClips 存储类别时，Samae 会改用其 Terminus 原生真实应用图标引擎。\n- Icon Themes 中新增开关，可让你返回 WebClips。应用还声明了 WebClips 权限，因此保留这些权限的签名者可以直接使用 WebClips。\n- Terminus 真实图标使用独立的记录类型，因此“恢复”和“移除自定义图标”会恢复正确的原始图标。将应用切换为真实图标前，必须先恢复现有的 WebClips。\n\n## 限制\n\n- Terminus 真实图标模式会替换应用的实际图标，因此不适用于“隐藏标签”和“隐藏原图标”。没有 Assets.car 的应用无法在此模式下应用主题。\n- 其他基于 WebClips 的工具仍需要签名应用的 WebClips 权限或正常工作的辅助授权。\n\n## 构建\n\n- 版本 **3.8.2 (27)**，arm64e。\n\n",
       "items": [
         {
           "icon": "wrench.and.screwdriver",
-          "title": "Maintenance",
-          "detail": "Stability and localization fixes over 2.7."
+          "title": "以 Terminus 为优先的文件访问",
+          "detail": "Wallet 和其他工具现在会在 Terminus 令牌处于活动状态时报告 Terminus sandbox，而不是将直接 I/O 错误标记为 hotd0g。"
         }
       ]
     },
     {
       "version": "2.7",
       "date": "2026-12-21",
-      "notes": "# ✨ Samae 2.7\n\n## 📞 New tool — Phone\n- Hidden call options: Raise to Answer, Disable Call Proximity (keep the screen on during a call), hide conference calls in Recents, and a CarPlay hardware-interface flag.\n\n## ⚙️ New tool — Settings\n- Hidden Settings-app options with clear names: force search on or off, search indexing, the desktop-style navigation bar, section paths in results and more.\n\n## 🫧 Liquid Glass\n- Added the AquaDuck visual-providers switch to force the glass or non-glass look.\n\n## 🏝️ Dynamic Island & Experimental\n- New Dynamic Island state-logging toggle.\n- Experimental system-aperture edge-insets and frames fields to try.\n\n## ✨ Cleaner interface\n- No more drop-downs in Camera, Phone and Settings — every option shows directly.\n- No more reboot prompts: everything now applies with a SpringBoard restart.\n\n## 🏷️ Plain-language names\n- Every experimental and diagnostic option was renamed to a readable name — no raw key or domain strings anywhere."
+      "notes": "# ✨ Samae 2.7\n\n## 📞 新工具 — 电话\n- 隐藏的通话选项：抬起接听、禁用通话距离感应（通话期间保持屏幕亮起）、在最近通话中隐藏会议通话，以及 CarPlay 硬件接口开关。\n\n## ⚙️ 新工具 — 设置\n- 隐藏的设置 App 选项，名称清晰易懂：强制开启或关闭搜索、搜索索引、桌面风格导航栏、在结果中显示分区路径等。\n\n## 🫧 Liquid Glass\n- 新增 AquaDuck 视觉提供程序开关，可强制使用玻璃或非玻璃外观。\n\n## 🏝️ Dynamic Island 与实验性功能\n- 新增 Dynamic Island 状态记录开关。\n- 新增实验性的系统光圈边缘内边距和框架字段，供尝试使用。\n\n## ✨ 更简洁的界面\n- Camera、Phone 和 Settings 中不再使用下拉菜单——每个选项都会直接显示。\n- 不再提示重启：现在所有更改都会在重启 SpringBoard 后生效。\n\n## 🏷️ 通俗易懂的名称\n- 所有实验性和诊断选项都已重命名为易读名称——界面中不再出现原始键名或域名字符串。",
+      "items": []
     },
     {
       "version": "2.6.2",
       "date": "2026-12-20",
-      "notes": "# ✨ Samae 2.6.2\n\n## 🧩 New tool — UIKit\n- Private UIKit preference keys, writable per-app or globally, with an app picker that shows real app icons.\n- Liquid Glass / Solarium tuning: background fills, specular-highlight and unfocused-border opacity, override sliders and min/max transform thresholds.\n- Human-readable names for every key (no raw key strings), fully localized.\n\n## 🔄 New tool — Software Updates\n- softwareupdateservicesd keys grouped into Auto Update, Install & Delay, Version & MDM, Battery & Power, Space & Reserve, Splat & Rollback, SSO & Personalization and Advanced & Testing — with clear named options, fully localized.\n\n## 🧠 MobileGestalt — major expansion\n- New groups: Display, Device, Intelligence, Dynamic Island, Always-On Display (flipbook + vibrancy), Action Button, Camera Control, HDR Photo Display, Pulse Width Modulation, DisplayPort Output, Audio Mix, Apple Pencil, Advanced.\n- Apple Intelligence, Siri AI Mode, On-Device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, Generative Model Systems.\n- Apple Internal Features, Internal Build, Security Research Device, Internal Settings Bundle, Store Demo Mode.\n- Large raw MobileGestalt key reference added; routed through MCMExploit's class-7 token; automatic backup & restore of your original CacheExtra.\n\n## 🌐 Region & model spoofing\n- Region picker: Keep Current / US / Hong Kong / Japan / China / Taiwan / UK / Canada.\n- ProductType and A-number pickers for iPhone 18 Pro / Pro Max / Air.\n\n## 📶 New tool — OTA Update blocker\n- Sets SUQueryCustomerBuilds in softwareupdateservicesd and MobileSoftwareUpdate, and marks the device internal so iOS finds no signed OTAs — with a one-tap restore.\n\n## 🫧 Liquid Glass\n- New live preview with an iOS 27 compatibility warning.\n- Keys: Disable Liquid Glass, Solarium Fallback, Outer Refraction, Solarium HDR, build-check — plus 4 new ones: disable all specular highlights, remove clear-glass / dock / search-field shadows.\n- Honest in-app notes: not every key works on iOS 27. All SpringBoard keys now target the global preferences domain for better iOS 27 compatibility.\n\n## ⚙️ System Tweaks — expansion\n- Many new hidden SpringBoard toggles, reorganized into Spotlight, Alerts, Hardware Buttons, Notifications, Home Screen, Developer, Hidden Apps and Camera groups.\n- 18 new iPhone flags (flat icons, parallax/specular/shadow off, Home-button disables, system gestures, Lock Screen notifications/legal text, Camera Control via Action button + pose, video rotation, battery widget, Duet, internal apps, play sound on wake).\n- Demo Mode group; hide individual system apps via SBIconVisibility.\n\n## 🔢 Lock Screen & Camera\n- Passcode Theme live preview now matches the real Lock Screen: glass keypad, Dynamic Island, Emergency / Cancel.\n- Lock Screen zoom controls and hidden camera switches.\n\n## 📋 Configuration Profiles\n- Restriction & supervision switches with cleaner human-readable names, icons, and glass-styled buttons.\n\n## 🖼️ New tool — App Launch Images & 🔊 New tool — App Sound Files\n- Replace a per-app launch snapshot with any photo, or a per-app bundled sound with your own file — the original is always kept.\n- Glass-styled buttons and a cleaner, more transparent snapshot import button.\n- Fixed the search bar rendering unstyled on first open; App Sound Files search is now always visible.\n\n## 🎨 Theme & Tools\n- Custom card color / background now applies behind every row in the Tools list.\n- Added a search bar to the Tools home; the Welcome page was redesigned to the glass theme.\n\n## 🌍 Languages\n- Added Korean and Filipino — now 12 languages with full parity (English, Arabic, German, Spanish, French, Hindi, Japanese, Korean, Russian, Simplified & Traditional Chinese, Filipino).",
+      "notes": "# ✨ Samae 2.6.2\n\n## 🧩 新工具 — UIKit\n- 私有 UIKit 偏好设置键，可按 App 或全局写入，并配有显示真实 App 图标的 App 选择器。\n- Liquid Glass / Solarium 调整：背景填充、高光和未聚焦边框的不透明度、覆盖滑块，以及变换的最小/最大阈值。\n- 为每个键提供易于理解的名称（不显示原始键名），并全面本地化。\n\n## 🔄 新工具 — 软件更新\n- 将 softwareupdateservicesd 键按自动更新、安装与延迟、版本与 MDM、电池与电源、空间与预留、Splat 与回滚、SSO 与个性化以及高级与测试 8 组归类，并提供清晰的命名选项，全面本地化。\n\n## 🧠 MobileGestalt — 重大扩展\n- 新增分组：显示、设备、智能、Dynamic Island、常亮显示（翻页簿 + 活力效果）、Action Button、Camera Control、HDR 照片显示、脉冲宽度调制、DisplayPort 输出、音频混合、Apple Pencil、高级。\n- Apple Intelligence、Siri AI 模式、设备端 Siri、Audio Intelligence、Personal Translator、Photos Clean Up、Handwriting Synthesis、Generative Model Systems。\n- Apple Internal Features、Internal Build、Security Research Device、Internal Settings Bundle、Store Demo Mode。\n- 新增大型原始 MobileGestalt 键参考；通过 MCMExploit 的 class-7 令牌进行路由；自动备份和恢复原始 CacheExtra。\n\n## 🌐 区域与机型伪装\n- 区域选择器：保持当前 / 美国 / 中国香港 / 日本 / 中国大陆 / 中国台湾 / 英国 / 加拿大。\n- 为 iPhone 18 Pro / Pro Max / Air 提供 ProductType 和 A-number 选择器。\n\n## 📶 新工具 — OTA 更新拦截器\n- 在 softwareupdateservicesd 和 MobileSoftwareUpdate 中设置 SUQueryCustomerBuilds，并将设备标记为内部设备，使 iOS 找不到任何已签名的 OTA——支持一键恢复。\n\n## 🫧 Liquid Glass\n- 新增实时预览，并显示 iOS 27 兼容性警告。\n- 键包括：Disable Liquid Glass、Solarium Fallback、Outer Refraction、Solarium HDR、build-check；另新增 4 个：禁用所有高光、移除透明玻璃阴影、移除 Dock 阴影、移除搜索字段阴影。\n- App 内说明如实提示：并非每个键都能在 iOS 27 上生效。所有 SpringBoard 键现在都面向全局偏好设置域，以提升 iOS 27 兼容性。\n\n## ⚙️ 系统调整 — 扩展\n- 新增许多隐藏的 SpringBoard 开关，并重新归入 Spotlight、提醒、硬件按钮、通知、主屏幕、开发者、隐藏 App 和 Camera 分组。\n- 新增 18 个 iPhone 开关（扁平图标、关闭视差/高光/阴影、禁用主屏幕按钮、系统手势、锁定屏幕通知/法律文本、通过 Action Button + 姿势使用 Camera Control、视频旋转、电池小组件、Duet、内部 App、唤醒时播放声音）。\n- 新增演示模式分组；通过 SBIconVisibility 隐藏单个系统 App。\n\n## 🔢 锁定屏幕与 Camera\n- 密码主题实时预览现在与真实锁定屏幕一致：玻璃数字键盘、Dynamic Island、紧急情况 / 取消。\n- 锁定屏幕缩放控制和隐藏的相机开关。\n\n## 📋 配置描述文件\n- 限制与监管开关采用更简洁易懂的名称、图标和玻璃风格按钮。\n\n## 🖼️ 新工具 — App 启动图像与 🔊 新工具 — App 声音文件\n- 用任意照片替换单个 App 的启动快照，或用自己的文件替换单个 App 随附的声音——始终保留原始文件。\n- 采用玻璃风格按钮，并让快照导入按钮更简洁、更通透。\n- 修复首次打开时搜索栏未应用样式的问题；App 声音文件的搜索栏现在始终可见。\n\n## 🎨 主题与工具\n- 自定义卡片颜色 / 背景现在会应用于工具列表中的每一行后方。\n- 在工具主页新增搜索栏；欢迎页面重新设计为玻璃主题。\n\n## 🌍 语言\n- 新增韩语和菲律宾语——现在共有 12 种语言，并且内容完全一致（英语、阿拉伯语、德语、西班牙语、法语、印地语、日语、韩语、俄语、简体中文、繁体中文、菲律宾语）。",
       "items": [
         {
           "icon": "cpu",
-          "title": "MobileGestalt — major expansion",
-          "detail": "New Display, Device, Intelligence, Dynamic Island and Camera Control groups, region & model spoofing, plus backup/restore."
+          "title": "MobileGestalt — 重大扩展",
+          "detail": "新增显示、设备、智能、Dynamic Island 和 Camera Control 分组，支持区域与机型伪装，以及备份/恢复。"
         },
         {
           "icon": "square.on.square.dashed",
-          "title": "New: UIKit tool",
-          "detail": "Private UIKit keys per-app or global, with an app picker and Liquid Glass / Solarium tuning."
+          "title": "新增：UIKit 工具",
+          "detail": "提供按 App 或全局设置的私有 UIKit 键、App 选择器，以及 Liquid Glass / Solarium 调整功能。"
         },
         {
           "icon": "arrow.triangle.2.circlepath.circle",
-          "title": "New: Software Updates",
-          "detail": "softwareupdateservicesd keys across 8 groups with clear named options, fully localized."
+          "title": "新增：软件更新",
+          "detail": "涵盖 8 个分组的 softwareupdateservicesd 键，提供清晰的命名选项，并全面本地化。"
         },
         {
           "icon": "arrow.down.circle.dotted",
-          "title": "New: OTA Update blocker",
-          "detail": "Block signed OTAs via softwareupdateservicesd and an internal-device mark, with one-tap restore."
+          "title": "新增：OTA 更新拦截器",
+          "detail": "通过 softwareupdateservicesd 和内部设备标记拦截已签名的 OTA，并支持一键恢复。"
         },
         {
           "icon": "circle.hexagongrid.fill",
           "title": "Liquid Glass",
-          "detail": "Live preview, 4 new specular/shadow keys, and global-domain writes for better iOS 27 support."
+          "detail": "提供实时预览、4 个新的高光/阴影键，以及面向全局域的写入，以提升 iOS 27 支持。"
         },
         {
           "icon": "photo.on.rectangle",
-          "title": "New: Launch Images & Sound Files",
-          "detail": "Replace per-app launch snapshots and bundled sounds with your own; the original is kept."
+          "title": "新增：启动图像与声音文件",
+          "detail": "用自己的文件替换单个 App 的启动快照和随附声音，并保留原始文件。"
         },
         {
           "icon": "circle.grid.3x3.fill",
-          "title": "Lock Screen & Camera",
-          "detail": "Realistic passcode preview, Lock Screen zoom, and hidden camera switches."
+          "title": "锁定屏幕与 Camera",
+          "detail": "提供逼真的密码预览、锁定屏幕缩放和隐藏的相机开关。"
         },
         {
           "icon": "magnifyingglass",
-          "title": "Search & theme polish",
-          "detail": "Search on the Tools home, fixed search bars, redesigned glass Welcome page, Korean & Filipino added."
+          "title": "搜索与主题优化",
+          "detail": "工具主页支持搜索，修复搜索栏问题，重新设计玻璃风格欢迎页面，并新增韩语和菲律宾语。"
         }
       ]
     },
     {
       "version": "2.4",
       "date": "2026-12-17",
-      "notes": "# Samae 2.4 — everything since 2.0\n\n## App names & icons\n- App names now read from the LaunchServices store (CSStore) instead of LSApplicationWorkspace, so App Badges and the Cleaner show the correct names on iOS 27.\n- App Badges and App Caches now show each app's real icon (letter avatar for sideloaded apps).\n\n## Liquid Glass\n- Rebuilt around X (Twitter): the heavy WeChat/QQ/Weibo/Taobao/RED engine was removed and X's glass redesign is now a lean Swift implementation.\n- Native iOS Liquid Glass system switches and the X redesign now live together on the Liquid Glass page.\n- New Floating tab bar toggle (true/false).\n- Icon visibility override moved to System Tweaks.\n\n## App themes (new)\n- Theme picker in Settings with accent presets drawn from the app icon.\n- Light / Dark / Automatic override for Samae only.\n- Custom card color with an adjustable transparency slider.\n- Photo background from your library (with a readability scrim); removable.\n\n## Icon Themes\n- Renamed from \\\"Custom App Icons\\\" to \\\"Icon Themes\\\".\n- Theme developer credit with tappable Twitter/GitHub links from the source JSON.\n- Modernized theme-source editor (paste, clear, default).\n\n## File access\n- Automatic access setup: Samae locates a carrier folder on its own and the Access row shows when it is connected.\n- The Access section moved into Settings.\n\n## System Tweaks\n- New Control Center group: icon font size, font weight, vertical offset, image scale, and a Left / Center / Right alignment picker.\n\n## Fixes\n- Status bar: renaming the carrier no longer forces the 5G indicator (network type now defaults to None).\n- Session Log no longer blacks out with many lines.\n\n## Languages\n- Full parity across all 10 languages (English, Arabic, German, Spanish, French, Hindi, Japanese, Russian, Simplified & Traditional Chinese).\n\n## Under the hood\n- Faster, lighter CSStore app-name engine; old resolution path removed; general cleanup.\n",
+      "notes": "# Samae 2.4——2.0 以来的全部内容\n\n## 应用名称与图标\n- 应用名称现在从 LaunchServices 存储（CSStore）读取，而不是从 LSApplicationWorkspace 读取，因此 App Badges 和 Cleaner 在 iOS 27 上会显示正确的名称。\n- App Badges 和 App Caches 现在会显示每个应用的真实图标（旁加载应用显示字母头像）。\n\n## Liquid Glass\n- 围绕 X（Twitter）重建：已移除臃肿的 WeChat/QQ/Weibo/Taobao/RED 引擎，X 的玻璃风格重新设计现在采用精简的 Swift 实现。\n- 原生 iOS Liquid Glass 系统开关与 X 的重新设计现在共同位于 Liquid Glass 页面中。\n- 新增浮动标签栏开关（true/false）。\n- 图标可见性覆盖设置已移至 System Tweaks。\n\n## 应用主题（新增）\n- Settings 中新增主题选择器，提供从应用图标提取的强调色预设。\n- 仅针对 Samae 的浅色 / 深色 / 自动外观覆盖。\n- 自定义卡片颜色，并配有可调节的透明度滑块。\n- 支持从照片图库设置背景（带可读性遮罩）；可移除。\n\n## Icon Themes\n- 已从“Custom App Icons”更名为“Icon Themes”。\n- 主题开发者署名支持通过源 JSON 中的可点击 Twitter/GitHub 链接打开。\n- 主题源编辑器已现代化（粘贴、清除、默认）。\n\n## 文件访问\n- 自动设置访问权限：Samae 会自行定位载体文件夹，Access 行会显示连接状态。\n- Access 部分已移至 Settings。\n\n## System Tweaks\n- 新增 Control Center 分组：图标字体大小、字体粗细、垂直偏移、图像缩放，以及左 / 中 / 右对齐选择器。\n\n## 修复\n- 状态栏：重命名运营商不再强制显示 5G 指示器（网络类型现在默认为 None）。\n- Session Log 在日志行数较多时不再变黑。\n\n## 语言\n- 10 种语言均已完整对齐（英语、阿拉伯语、德语、西班牙语、法语、印地语、日语、俄语、简体中文和繁体中文）。\n\n## 底层改进\n- CSStore 应用名称引擎更快、更轻量；旧的解析路径已移除；并完成常规清理。\n",
       "items": [
         {
           "icon": "textformat",
-          "title": "Real app names everywhere",
-          "detail": "App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27."
+          "title": "随处显示真实应用名称",
+          "detail": "应用名称现在来自 LaunchServices 存储，因此 Badges 和 Cleaner 在 iOS 27 上会显示正确的名称。"
         },
         {
           "icon": "app.badge",
-          "title": "App icons in Badges & Cleaner",
-          "detail": "Each app now shows its real icon next to its name."
+          "title": "Badges 和 Cleaner 中的应用图标",
+          "detail": "现在每个应用都会在名称旁显示其真实图标。"
         },
         {
           "icon": "paintpalette",
-          "title": "App themes",
-          "detail": "Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background."
+          "title": "应用主题",
+          "detail": "提供与图标匹配的强调色预设、浅色/深色外观、自定义卡片颜色与透明度，以及照片背景。"
         },
         {
           "icon": "drop",
-          "title": "Floating tab bar",
-          "detail": "Toggle the Liquid Glass floating tab bar from the Liquid Glass page."
+          "title": "浮动标签栏",
+          "detail": "可在 Liquid Glass 页面中切换浮动标签栏。"
         },
         {
           "icon": "slider.horizontal.3",
-          "title": "Control Center layout",
-          "detail": "New Control Center group: tweak icon size, weight, offset, scale and alignment."
+          "title": "Control Center 布局",
+          "detail": "新增 Control Center 分组：可调整图标大小、粗细、偏移、缩放和对齐方式。"
         },
         {
           "icon": "cellularbars",
-          "title": "Status bar carrier fix",
-          "detail": "Renaming the carrier no longer forces the 5G indicator."
+          "title": "状态栏运营商修复",
+          "detail": "重命名运营商不再强制显示 5G 指示器。"
         },
         {
           "icon": "globe",
-          "title": "More translations",
-          "detail": "Every new option is translated across all supported languages."
+          "title": "更多翻译",
+          "detail": "每个新增选项都已翻译为所有受支持的语言。"
         }
       ]
     },
     {
       "version": "2.0",
       "date": "2026-12-16",
-      "notes": "# Samae 2.0\n\n## New: Video wallpapers\n- Import a short video (up to 12s) and turn it into a PosterBoard wallpaper, with an optional back-and-forth loop. (Ported from Pocket Poster.)\n\n## PosterBoard wallpapers — fixes & management\n- Fixed: imported wallpapers silently not appearing — descriptor folders now use valid UUID names so PosterBoard registers them.\n- Applying the same pack two or three times no longer creates duplicates (descriptors keyed by content).\n- New Installed wallpapers list: swipe to delete a single wallpaper, or Remove all at once.\n- Fixed: \"Remove all\" previously didn't delete anything — removal now uses real file-system deletion.\n\n## Status bar\n- New Reset status bar — fully deletes the override file so iOS falls back to the real status bar.\n- New keys: Show recording status bar override, Hide screen-sharing status bar override, Show build number.\n\n## Change Resolution\n- New Reset resolution — deletes the resolution plist entirely (separate from Restore, which puts your backup back).\n- Added a warning to connect & trust your Mac first, so you can recover via QuickTime if the screen goes black.\n\n## System Tweaks — new keys\n- Wi-Fi: Show Wi-Fi Aware UI, Show Wi-Fi UI.\n- Display: Force landscape override.\n- Developer: Visualize hit-test regions, Visualize mouse pointer, Show build number.\n\n## Cleaner\n- App Caches scanning now shows a determinate progress bar with a live count.\n\n## What's New screen\n- After updating, a What's New screen shows the release highlights on first launch — now driven by a bundled changelog.json.\n\n## Appearance & Settings\n- Glass tool icons are now on by default.\n- About merged into Settings — app info, Supported OS, Diagnostics and Credits & Licenses now live directly in Settings.\n\n## Languages\n- Added full translations for Russian, French, German, Spanish, and Hindi.\n- Completed the Japanese translation (now 100%).\n\n## Under the hood\n- Cleaned up Swift 6 concurrency and deprecation warnings (AVFoundation async loading, actor isolation, UIScreen).\n",
+      "notes": "# Samae 2.0\n\n## 新功能：视频墙纸\n- 导入一段短视频（最长 12 秒），将其设为 PosterBoard 墙纸，并可选择往返循环。（移植自 Pocket Poster。）\n\n## PosterBoard 墙纸——修复与管理\n- 已修复：导入的墙纸无声无息地不显示——现在描述文件夹使用有效的 UUID 名称，因此 PosterBoard 能够注册它们。\n- 同一个墙纸包重复应用两三次不再创建重复项（描述信息按内容建立键值）。\n- 新增已安装墙纸列表：向左轻扫可删除单个墙纸，也可以一次性移除全部墙纸。\n- 已修复：“Remove all”此前不会删除任何内容——现在会真正删除文件系统中的文件。\n\n## 状态栏\n- 新增 Reset status bar——彻底删除覆盖文件，让 iOS 回退到真实状态栏。\n- 新增键：显示录制状态栏覆盖、隐藏屏幕共享状态栏覆盖、显示构建编号。\n\n## 更改分辨率\n- 新增 Reset resolution——彻底删除分辨率 plist（不同于 Restore，后者会还原备份）。\n- 新增提示：请先连接并信任你的 Mac，这样屏幕变黑时可以通过 QuickTime 恢复。\n\n## System Tweaks——新增键\n- Wi-Fi：显示 Wi-Fi Aware UI、显示 Wi-Fi UI。\n- 显示：强制横屏覆盖。\n- 开发者：可视化命中测试区域、可视化鼠标指针、显示构建编号。\n\n## Cleaner\n- App Caches 扫描现在会显示带实时计数、能反映明确进度的进度条。\n\n## What's New 界面\n- 更新后，首次启动时会显示 What's New 界面，展示版本亮点——现在由随应用捆绑的 changelog.json 驱动。\n\n## 外观与设置\n- Glass 工具图标现在默认开启。\n- About 已合并到 Settings——应用信息、Supported OS、Diagnostics 以及 Credits & Licenses 现在都直接位于 Settings 中。\n\n## 语言\n- 新增俄语、法语、德语、西班牙语和印地语的完整翻译。\n- 日语翻译已完成（现已达到 100%）。\n\n## 底层改进\n- 清理了 Swift 6 并发和弃用警告（AVFoundation 异步加载、actor 隔离、UIScreen）。\n",
       "items": [
         {
           "icon": "film",
-          "title": "Video wallpapers",
-          "detail": "Import a short video and turn it into a PosterBoard wallpaper."
+          "title": "视频墙纸",
+          "detail": "导入一段短视频并将其设为 PosterBoard 墙纸。"
         },
         {
           "icon": "square.on.square",
-          "title": "Manage installed wallpapers",
-          "detail": "Delete wallpapers one at a time or clear them all, with duplicates prevented."
+          "title": "管理已安装的墙纸",
+          "detail": "可逐个删除墙纸或全部清除，并防止产生重复项。"
         },
         {
           "icon": "rectangle.topthird.inset.filled",
-          "title": "Reset status bar",
-          "detail": "Fully delete the status bar override in one tap."
+          "title": "重置状态栏",
+          "detail": "轻点一次即可彻底删除状态栏覆盖设置。"
         },
         {
           "icon": "wifi",
-          "title": "New Wi-Fi & SpringBoard keys",
-          "detail": "Added Wi-Fi UI options and more status bar, display and developer toggles."
+          "title": "新增 Wi-Fi 和 SpringBoard 键",
+          "detail": "新增 Wi-Fi UI 选项，以及更多状态栏、显示和开发者开关。"
         },
         {
           "icon": "sparkles",
-          "title": "Glass icons by default",
-          "detail": "Tool icons now use Liquid Glass out of the box."
+          "title": "默认使用玻璃图标",
+          "detail": "工具图标现在开箱即用地使用 Liquid Glass。"
         }
       ]
     }

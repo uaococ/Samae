@@ -93,7 +93,7 @@ struct SamaeTerminusAppIconTool: View {
                 }
                 .themedCard()
             }
-            .samaeSearch(text: $search, prompt: "Search apps")
+            .samaeSearch(text: $search, prompt: L("Search apps"))
             .task { await loadApps() }
         .samaeScreen()
         .navigationTitle(L("Modify App Icon"))

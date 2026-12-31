@@ -288,7 +288,7 @@ final class SamaeDaemonStore: ObservableObject {
     private nonisolated static func readSnapshot() -> ReadOutcome {
         guard SamaeTerminusAccess.ensureAccess() else {
             return ReadOutcome(plist: [:], present: nil, forceEnabled: [], error:
-                SamaeTerminusAccess.statusText.isEmpty ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                SamaeTerminusAccess.statusText.isEmpty ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
         }
         let read = readPlistData()
         if let error = read.error {
@@ -305,12 +305,12 @@ final class SamaeDaemonStore: ObservableObject {
         var st = stat()
         let exists = lstat(path, &st) == 0
         if exists, (st.st_mode & S_IFMT) != S_IFREG {
-            return ([:], Data(), "disabled.plist isn't a regular file.")
+            return ([:], Data(), L("disabled.plist isn't a regular file."))
         }
         var data = Data()
         if exists {
             guard let raw = SamaeTerminusFileBackend.shared.readFile(at: path) else {
-                return ([:], Data(), "disabled.plist exists but couldn't be read. Root file access is required.")
+                return ([:], Data(), L("disabled.plist exists but couldn't be read. Root file access is required."))
             }
             data = raw
         }
@@ -319,7 +319,7 @@ final class SamaeDaemonStore: ObservableObject {
               let parsed = try? PropertyListSerialization.propertyList(
                 from: data, options: [], format: nil) as? [String: Any]
         else {
-            return ([:], data, "disabled.plist is too large or isn't a property-list dictionary.")
+            return ([:], data, L("disabled.plist is too large or isn't a property-list dictionary."))
         }
         return (parsed, data, nil)
     }
@@ -398,7 +398,7 @@ final class SamaeDaemonStore: ObservableObject {
         let ok = SamaeTerminusWriteDaemonPlist(root, expected, &warning, &failure)
         if !ok {
             return WriteOutcome(plist: [:], warning: nil,
-                                error: (failure as String?) ?? "The daemon list couldn't be written.")
+                                error: (failure as String?) ?? L("The daemon list couldn't be written."))
         }
         return WriteOutcome(plist: root, warning: warning as String?, error: nil)
     }

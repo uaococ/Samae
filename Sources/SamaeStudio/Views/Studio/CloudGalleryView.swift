@@ -157,14 +157,15 @@ struct CloudGalleryView: View {
                         Button {
                             sortOrder = order
                             SamaeHaptics.selection()
-                        } label: {
-                            HStack {
-                                Text(order.localizedTitle)
-                                if sortOrder == order {
-                                    Image(systemName: "checkmark")
-                                }
+                    } label: {
+                        HStack {
+                            Text(order.localizedTitle)
+                            if sortOrder == order {
+                                Image(systemName: "checkmark")
                             }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     }
                 } label: {
                     Image(systemName: "arrow.up.arrow.down")

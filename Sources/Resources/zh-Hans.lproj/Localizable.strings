@@ -2,8 +2,8 @@
 "%d files" = "%d 个文件";
 "A toolbox for your iPhone" = "iPhone 多功能工具";
 "About" = "关于";
-"Access" = "通道";
-"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "通道走 hotd0g 沙盒逃逸：伪造一个 FileProvider 书签让 siriactionsd 解析，由它签发沙盒扩展，拿到钱包、偏好和提示音文件的读写权限。不需要 App Group、配对文件或越狱。";
+"Access" = "文件访问权限";
+"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "文件访问权限通过 hotd0g 沙盒逃逸实现：伪造 FileProvider 书签供 siriactionsd 解析，由其签发沙盒扩展，以访问钱包、偏好设置和提示音文件。无需 App Group、配对文件或越狱。";
 "After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically." = "写入后上滑强退「钱包」再打开，否则缓存里的卡面不会刷新。原始卡面已自动备份。";
 "Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show." = "Apple Card 和 Apple Cash 用 Metal 实时渲染，没有静态卡面，换了也不会显示。";
 "Apply" = "应用";
@@ -843,12 +843,12 @@
 "Reveals additional hidden Wi-Fi interface options in Settings." = "在“设置”中显示额外的隐藏 Wi-Fi 界面选项。";
 
 /* PosterBoard — video wallpaper import */
-"The video is too long. Use a clip up to %d seconds." = "视频太长。请使用不超过 %d 秒的片段。";
+"The video is too long. Use a clip up to %d seconds." = "视频过长。请使用不超过 %d 秒的片段。";
 "Could not read a video track from that file." = "无法从该文件读取视频轨道。";
-"The video wallpaper template is missing from the app bundle." = "应用包中缺少视频墙纸模板。";
+"The video wallpaper template is missing from the app bundle." = "应用包中缺少视频壁纸模板。";
 "Loop back and forth" = "来回循环";
 "Import a video" = "导入视频";
-"Video wallpaper" = "视频墙纸";
+"Video wallpaper" = "视频壁纸";
 "Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "将一段短视频（最长 12 秒）转换为 PosterBoard 墙纸。模板面向 iPad（810 × 1080）；在 iPhone 上也可安装，但可能被裁剪。";
 "Could not load that video." = "无法加载该视频。";
 "Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "已添加视频墙纸。请打开 PosterBoard，然后从应用切换器关闭它以完成。";
@@ -951,7 +951,7 @@
 /* Backlog completion */
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "为 WeChat、QQ、X、Weibo、淘宝、RED 重新设计玻璃外观";
 "Checking installed apps…" = "正在检查已安装的应用…";
-"File access isn't set up yet." = "尚未设置文件访问。";
+"File access isn't set up yet." = "尚未设置文件访问权限。";
 "Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "打开 工具 → 设置访问，在“我的 iPhone”下选择任意文件夹，或导入 Sandbox Token。Samae 会先尝试自动查找。";
 "The helper service is unavailable right now." = "辅助服务当前不可用。";
 "Try again" = "重试";
@@ -982,7 +982,7 @@
 "Paste" = "粘贴";
 "Default" = "默认";
 "Theme source" = "主题源";
-"System glass" = "系统玻璃";
+"System glass" = "系统玻璃效果";
 "Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "原生 iOS Liquid Glass 开关。点按“应用”，然后强制重启设备。";
 "Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "打开 设置 → 设置访问，在“我的 iPhone”下选择任意文件夹，或导入 Sandbox Token。Samae 会先尝试自动查找。";
 
@@ -1016,7 +1016,7 @@
 "Crash Detection" = "车祸检测";
 "Tap to Wake" = "轻点唤醒";
 "Model identifier" = "型号标识符";
-"Enable the Dynamic Island UI." = "启用 Dynamic Island 界面。";
+"Enable the Dynamic Island UI." = "启用灵动岛界面。";
 "Enable Always-On Display." = "启用常亮显示。";
 "Enable Always-On Display vibrancy." = "启用常亮显示鲜明效果。";
 "Expose the 80% charge limit option." = "显示 80% 充电限制选项。";
@@ -1024,7 +1024,7 @@
 "Mark the device as an internal install." = "将设备标记为内部安装。";
 "Mark the build as internal." = "将版本标记为内部。";
 "Expose Security Research Device UI." = "显示安全研究设备界面。";
-"Enable Apple Intelligence (also sets the internal flags)." = "启用 Apple Intelligence（同时设置内部标志）。";
+"Enable Apple Intelligence (also sets the internal flags)." = "启用 Apple 智能（同时设置内部标志）。";
 "Enable Crash Detection (Collision SOS)." = "启用车祸检测（Collision SOS）。";
 "Enable pulse-width maximization." = "启用脉宽最大化。";
 "Enable Apple Pencil support." = "启用 Apple Pencil 支持。";
@@ -1068,7 +1068,7 @@
 "AOD Flipbook Count" = "AOD 翻页动画数量";
 "HDR Photo Display" = "HDR 照片显示";
 "DisplayPort Output" = "DisplayPort 输出";
-"Liquid Glass Low-Power Rendering" = "Liquid Glass 低功耗渲染";
+"Liquid Glass Low-Power Rendering" = "液态玻璃低功耗渲染";
 "Boot & Shutdown Chime" = "开机与关机提示音";
 "Crash Detection (Collision SOS)" = "车祸检测（碰撞 SOS）";
 "Audio Mix" = "音频混合";
@@ -1089,14 +1089,14 @@
 "Enable Always-On Display. May increase power use." = "启用常亮显示。可能增加功耗。";
 "Adjust Always-On rendering capabilities." = "调整常亮渲染能力。";
 "Allow Always-On Display to reach a higher brightness level." = "允许常亮显示达到更高亮度。";
-"Enable AOD flipbook widgets on the Lock Screen." = "在锁屏上启用 AOD flipbook 小组件。";
-"Set how many AOD flipbook entries are allowed. Experimental." = "设置允许的 AOD flipbook 条目数。实验性。";
+"Enable AOD flipbook widgets on the Lock Screen." = "在锁屏上启用 AOD 翻页小组件。";
+"Set how many AOD flipbook entries are allowed. Experimental." = "设置允许的 AOD 翻页项目数量。实验性功能。";
 "Disable Wallpaper Parallax" = "关闭壁纸视差";
 "Stop the wallpaper from moving with device motion." = "阻止壁纸随设备动作移动。";
 "Enable true HDR rendering for photos." = "为照片启用真实 HDR 渲染。";
 "Advertise PWM display support. Behavior depends on the panel." = "声明 PWM 显示支持。行为依面板而定。";
 "Advertise DisplayPort output. Compatible hardware still required." = "声明 DisplayPort 输出。仍需兼容硬件。";
-"Use the low-performance rendering capability on iOS 26 and later." = "在 iOS 26 及更高版本上使用低性能渲染。";
+"Use the low-performance rendering capability on iOS 26 and later." = "在 iOS 26 及更高版本上使用低性能渲染能力。";
 "Expose the startup and shutdown sound capability." = "显示开/关机提示音能力。";
 "Expose tap-to-wake on devices where it is hidden." = "在隐藏该功能的设备上显示轻点唤醒。";
 "Show Camera Control settings. Does not add a physical button." = "显示相机控制设置。不会添加实体按键。";
@@ -1104,12 +1104,12 @@
 "Show collision detection in Emergency SOS. Hardware support still required." = "在紧急求救中显示车祸检测。仍需硬件支持。";
 "Enable the audio mix capability for supported media." = "为受支持媒体启用音频混合。";
 "Enable spatial audio playback for FaceTime." = "为 FaceTime 启用空间音频播放。";
-"Enable Apple Intelligence. Needs supported hardware and region." = "启用 Apple Intelligence。需支持的硬件和地区。";
-"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "将 SiriMode 设为 2。实验性；不保证下载。";
-"Changing this may affect the Apple Intelligence Siri interface." = "更改此项可能影响 Apple Intelligence 的 Siri 界面。";
+"Enable Apple Intelligence. Needs supported hardware and region." = "启用 Apple 智能。需要受支持的硬件和地区。";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "将 SiriMode 设为 2。实验性功能；不保证下载或可用性。";
+"Changing this may affect the Apple Intelligence Siri interface." = "更改此项可能影响 Apple 智能的 Siri 界面。";
 "Advertise the iOS 27 audio intelligence capability." = "声明 iOS 27 的音频智能能力。";
 "Advertise the personal translator capability." = "声明个人翻译能力。";
-"Advertise the photos inpainting (Clean Up) capability." = "声明照片修复（Clean Up）能力。";
+"Advertise the photos inpainting (Clean Up) capability." = "声明支持照片修复（清理）功能。";
 "Advertise the handwriting synthesis model capability." = "声明手写合成模型能力。";
 "Advertise always-listening Hey Siri support." = "声明始终聆听 Hey Siri 支持。";
 "Expose Apple Pencil settings. Hardware support still required." = "显示 Apple Pencil 设置。仍需硬件支持。";
@@ -1155,21 +1155,20 @@
 /* Liquid Glass extra */
 "App Notification" = "应用通知";
 "This is a notification!" = "这是一条通知！";
-"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "iOS 27 上部分 Liquid Glass 键不起作用。Disable Liquid Glass 和 Solarium Fallback 是两个最可靠的开关；Solarium HDR、外部折射、构建检查和镜面反射开关可能因版本而被忽略。应用后请强制重启设备。";
-"Disable Liquid Glass" = "停用 Liquid Glass";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "iOS 27 上部分液态玻璃相关键不起作用。“停用液态玻璃”和“Solarium 回退”是两个最可靠的开关；Solarium HDR、外部折射、构建检查和镜面反射开关可能因系统版本而被忽略。应用后请强制重启设备。";
+"Disable Liquid Glass" = "停用液态玻璃";
 "Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "将界面还原为 iOS 18 的非玻璃样式。在 iOS 27+ 上可能出现视觉异常，尤其是在控制中心。";
-"Enable Solarium Fallback" = "启用 Solarium Fallback";
-"Gives every Liquid Glass element a gray background instead of the glass material." = "为每个 Liquid Glass 元素赋予灰色背景，代替玻璃材质。";
+"Enable Solarium Fallback" = "启用 Solarium 回退";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "为每个液态玻璃元素设置灰色背景，取代玻璃材质。";
 "Disable Outer Refraction" = "关闭外部折射";
-"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "移除 Liquid Glass 表面的外部折射与边缘弯曲。";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "移除液态玻璃表面的外部折射与边缘弯曲。";
 "Disable Solarium HDR" = "关闭 Solarium HDR";
-"Disables Liquid Glass HDR rendering." = "关闭 Liquid Glass 的 HDR 渲染。";
-"Ignore Liquid Glass app build check" = "忽略 Liquid Glass 应用构建检查";
+"Disables Liquid Glass HDR rendering." = "关闭液态玻璃的 HDR 渲染。";
+"Ignore Liquid Glass app build check" = "忽略液态玻璃应用构建检查";
 "Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "对未使用 iOS 26+ SDK 构建的应用也应用 Liquid Glass。";
 
 /* Screen Time rename to .bak */
-"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "将 ScreenTimeAgent.plist 移至 ScreenTimeAgent.plist.bak，使 Screen Time 无法加载。需要完全关机重启才能生效。恢复可将原始文件放回。";
-
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "将 ScreenTimeAgent.plist 移至 ScreenTimeAgent.plist.bak，使屏幕使用时间无法加载。需要完全关机重启才能生效。恢复操作会放回原始文件。";
 /* Demo Mode */
 "Demo Mode" = "演示模式";
 "Store demo app lock" = "门店演示应用锁定";
@@ -1179,17 +1178,16 @@
 "Menu bar demo mode" = "菜单栏演示模式";
 "Enables a menu-bar demo mode (iPad). Numeric value." = "启用菜单栏演示模式 (iPad)。数值。";
 "Store demo mode" = "门店演示模式";
-"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "开启 Apple Store 演示模式。重启后可能锁定主屏幕并删除 Web Clip。";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "开启 Apple Store 门店演示模式。重启后可能锁定主屏幕并删除网页剪辑。";
 "Lock Home Screen icons" = "锁定主屏幕图标";
 "While demo mode is on, prevents rearranging or editing Home Screen icons." = "演示模式开启时，阻止重新排列或编辑主屏幕图标。";
 "Demo program number" = "演示程序编号";
 "Demo program ID (numeric)." = "演示程序 ID（数值）。";
 "Nano press demo mode" = "Nano Press 演示模式";
 "Apple Watch press/demo mode. iOS 27 only." = "Apple Watch 媒体/演示模式。仅 iOS 27。";
-"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "危险 — Apple Store 演示模式标志。可能锁定主屏幕、阻止控制中心并在重启时删除 Web Clip。仅当你知道自己在做什么时才启用。撤销方法：关闭所有演示键，应用，然后强制重启。";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "危险——Apple Store 门店演示模式标志。它们可能锁定主屏幕、阻止控制中心，并在重启时删除网页剪辑。只有在清楚后果时才启用。要撤销，请关闭所有演示键，点按“应用”，然后强制重启。";
 "Store Demo Mode" = "门店演示模式";
-"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "将设备报告为 Apple Store 演示单元。可能锁定主屏幕并删除 Web Clip。配合 demo-settings 键使用以获得完整效果。";
-
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "将设备报告为 Apple Store 门店演示设备。可能锁定主屏幕并删除网页剪辑。与演示设置键配合使用可获得完整效果。";
 /* Theme source redesign */
 "Reset to default source" = "重置为默认来源";
 
@@ -1338,7 +1336,7 @@
 "If set to true, always promote the alternate update" = "若启用，始终提升备用更新";
 "If set to true, battery will be considered as plugged-in and fully charged" = "若启用，电池将被视为已接通电源且已充满";
 "If set to true, battery will be considered as plugged-in. If false, battery will be considered as not plugged in. This overrides SUIgnoreBatteryInfo" = "若启用，电池将被视为已接通电源；若为 false，则视为未接通。此项会覆盖 SUIgnoreBatteryInfo。";
-"If set to true, battery will be considered as wirelessly charging. If false, battery will be considered as wirelessly charging. This overrides SUIgnoreBatteryInfo" = "若启用，电池将被视为正在无线充电；若为 false，同样视为如此。此项会覆盖 SUIgnoreBatteryInfo。";
+"If set to true, battery will be considered as wirelessly charging. If false, battery will be considered as wirelessly charging. This overrides SUIgnoreBatteryInfo" = "若启用，电池将被视为正在无线充电；若停用，电池将被视为未在无线充电。此项会覆盖 SUIgnoreBatteryInfo。";
 "If set to true, customer power policies will be used on internal build" = "若启用，将在内部构建上使用客户电源策略";
 "If set to true, descriptors will be considered granularly ramped" = "若启用，描述符将被视为已细粒度分批发布";
 "If set to true, descriptors will be considered ramped" = "若启用，描述符将被视为已分批发布";
@@ -1497,7 +1495,7 @@
 "Stops SpringBoard from auto-recording memory allocation stacks (a debugging aid)." = "阻止 SpringBoard 自动记录内存分配栈（调试辅助）。";
 "Dynamic Jetsam memory limits" = "动态 Jetsam 内存限制";
 "Lets SpringBoard vary per-app memory (Jetsam) limits dynamically." = "允许 SpringBoard 动态调整每个应用的内存（Jetsam）限制。";
-"Spotlight" = "聚焦";
+"Spotlight" = "Spotlight";
 "Suppress alerts during Keynote" = "在 Keynote 演示时隐藏提醒";
 "Hides system alerts while a Keynote presentation is running." = "在 Keynote 演示运行时隐藏系统提醒。";
 "Suppress “No SIM” alert" = "隐藏“无 SIM 卡”提醒";
@@ -1566,7 +1564,7 @@
 "Space override cleanup time" = "覆盖空间清理时间";
 "Space override have enough space" = "覆盖空间充足判断";
 "Space override max PSUS optional size" = "覆盖 PSUS 最大可选大小";
-"Space override need app offload" = "覆盖需要卸载 应用";
+"Space override need app offload" = "空间覆盖：需要卸载应用";
 "Space override need cache delete" = "覆盖需要删除缓存";
 "Space override need mobile asset suspend" = "覆盖需要暂停 mobile asset";
 "System growth margin size" = "系统增长余量大小";
@@ -1795,7 +1793,7 @@
 "Allow App Installation" = "允许安装应用";
 "Allow App Lock Logout" = "允许退出应用锁定模式";
 "Allow App Removal" = "允许移除应用";
-"Allow Apple Intelligence Report" = "允许Apple 智能报告";
+"Allow Apple Intelligence Report" = "允许 Apple 智能报告";
 "Allow Apple Personalized Advertising" = "允许Apple 个性化广告";
 "Allow Apps To Be Hidden" = "允许隐藏应用";
 "Allow Apps To Be Locked" = "允许锁定应用";
@@ -1968,7 +1966,7 @@
 "Allow Satellite Connection" = "允许卫星连接";
 "Allow Screen Recording" = "允许屏幕录制";
 "Allow Screen Shot" = "允许屏幕拍摄";
-"Allow Screen Time Modification" = "允许屏幕时间修改";
+"Allow Screen Time Modification" = "允许修改屏幕使用时间";
 "Allow Selected Text Sharing" = "允许所选文本共享";
 "Allow Shared Device Temporary Session" = "允许共享设备临时会话";
 "Allow Shared Stream" = "允许共享流媒体";
@@ -2169,18 +2167,18 @@
 "Turns on general cellular/telephony logging." = "开启一般蜂窝/电话日志记录。";
 "Dynamic Island state logging" = "灵动岛状态日志记录";
 "Diagnostics flag that adds the system aperture to state captures (sysdiagnose). On by default — turn off to stop collecting it." = "将系统开口加入状态捕获（sysdiagnose）的诊断标志。默认开启——关闭即可停止收集。";
-"Liquid Glass visual providers (AquaDuck)" = "Liquid Glass 视觉提供程序（AquaDuck）";
-"UIKit's internal gate for the iOS 26 Liquid Glass (“AquaDuck”) visual providers. Turn off to force the non-glass fallback. Refresh SpringBoard after applying." = "iOS 26 Liquid Glass（“AquaDuck”）视觉提供程序的 UIKit 内部开关。关闭以强制使用非玻璃回退。应用后请刷新 SpringBoard。";
+"Liquid Glass visual providers (AquaDuck)" = "液态玻璃视觉提供程序（AquaDuck）";
+"UIKit's internal gate for the iOS 26 Liquid Glass (“AquaDuck”) visual providers. Turn off to force the non-glass fallback. Refresh SpringBoard after applying." = "iOS 26 液态玻璃（“AquaDuck”）视觉提供程序的 UIKit 内部开关。关闭后将强制使用非玻璃回退。应用后请刷新 SpringBoard。";
 "System aperture edge insets" = "系统开口边缘内边距";
 "System aperture frames" = "系统开口框架";
 "Experimental — the Dynamic Island's edge insets. iOS normally computes this at runtime, so a typed value may be ignored. Format: {top, left, bottom, right}. Leave empty to remove. Refresh SpringBoard after applying." = "实验性——灵动岛的边缘内边距。iOS 通常在运行时计算该值，因此输入的值可能被忽略。格式：{top, left, bottom, right}。留空以移除。应用后请刷新 SpringBoard。";
 "Experimental — the Dynamic Island's frame. iOS normally derives this from the hardware cutout, so a typed value may be ignored. Format: {{x, y}, {w, h}}. Leave empty to remove. Refresh SpringBoard after applying." = "实验性——灵动岛的框架。iOS 通常根据硬件开孔推导该值，因此输入的值可能被忽略。格式：{{x, y}, {w, h}}。留空以移除。应用后请刷新 SpringBoard。";
 "Frosted gray fallback material" = "磨砂灰色回退材质";
-"Replaces refractive Liquid Glass surfaces with a solid translucent gray fallback. iOS 27+ (UIKit) counterpart of Solarium Fallback." = "将折射的 Liquid Glass 表面替换为纯色半透明灰色回退。相当于 iOS 27+（UIKit）版的 Solarium Fallback。";
-"Ignore Liquid Glass hardware check" = "忽略 Liquid Glass 硬件检查";
-"Bypasses device-capability gating for SwiftUI Liquid Glass rendering." = "绕过 SwiftUI Liquid Glass 渲染的设备能力限制。";
+"Replaces refractive Liquid Glass surfaces with a solid translucent gray fallback. iOS 27+ (UIKit) counterpart of Solarium Fallback." = "将折射的液态玻璃表面替换为纯色半透明灰色回退。这是 iOS 27+（UIKit）对应的 Solarium 回退功能。";
+"Ignore Liquid Glass hardware check" = "忽略液态玻璃硬件检查";
+"Bypasses device-capability gating for SwiftUI Liquid Glass rendering." = "绕过 SwiftUI 液态玻璃渲染的设备能力限制。";
 "Override developer Liquid Glass opt-out" = "覆盖开发者的 Liquid Glass 退出设置";
-"Forces Liquid Glass even in apps whose developers explicitly opted out in Info.plist." = "即使开发者在 Info.plist 中明确退出，也强制启用 Liquid Glass。";
+"Forces Liquid Glass even in apps whose developers explicitly opted out in Info.plist." = "即使开发者在 Info.plist 中明确退出，也强制启用液态玻璃。";
 "Remove clear glass drop shadows" = "移除透明玻璃投影";
 "Removes the dark drop shadows cast behind clear Liquid Glass elements." = "移除透明 Liquid Glass 元素后方的深色投影。";
 "Forces the whole system UI into left-to-right writing direction, regardless of language. Refresh SpringBoard after applying." = "无论语言如何，强制整个系统界面为从左到右的书写方向。应用后请刷新 SpringBoard。";
@@ -2364,17 +2362,16 @@
 "Enter a name for this passcode theme." = "为此密码主题输入名称。";
 
 // --- PR #39: SpringBoard glass domain mirroring + Contributors ---
-"On iOS 27, SpringBoard glass keys only work when written to the com.apple.springboard domain, so Apply mirrors them there and verifies the write. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "iOS 27 上 SpringBoard 玻璃键只有写进 com.apple.springboard 域才有效，Apply 会镜像写入并验证。Disable Liquid Glass 仅适用于 iOS 26；Solarium Fallback 在 iOS 27 上仍可用。应用后请强制重启设备。";
-"Could not write com.apple.springboard.plist, so SpringBoard glass changes may not apply. Other settings were written; tap Apply to retry." = "无法写入 com.apple.springboard.plist，SpringBoard 玻璃改动可能不生效。其他设置已写入；点 Apply 可重试。";
+"On iOS 27, SpringBoard glass keys only work when written to the com.apple.springboard domain, so Apply mirrors them there and verifies the write. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "在 iOS 27 上，SpringBoard 玻璃键只有写入 com.apple.springboard 域才有效，因此“应用”会将它们镜像写入该域并验证写入结果。“停用液态玻璃”仅适用于 iOS 26；“Solarium 回退”在 iOS 27 上仍可用。应用后请强制重启设备。";
+"Could not write com.apple.springboard.plist, so SpringBoard glass changes may not apply. Other settings were written; tap Apply to retry." = "无法写入 com.apple.springboard.plist，因此 SpringBoard 的玻璃效果更改可能不会生效。其他设置已写入；点按“应用”重试。";
 "Contributors" = "贡献者";
 
 // --- CarPlay crop & position ---
 "Position & Crop" = "定位与裁剪";
 "Use Photo" = "使用照片";
 "Pinch to zoom, drag to move" = "捏合缩放，拖动移动";
-"Pick a photo for a wallpaper slot, crop and position it, then Apply. Reconnect CarPlay to see it." = "为壁纸槽选择一张照片，裁剪并定位，然后点 Apply。重新连接 CarPlay 即可看到。";
-"Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "点按 Dark 和/或 Light 槽旁的 Pick，选择一张照片，然后裁剪并定位以适应该槽。";
-
+"Pick a photo for a wallpaper slot, crop and position it, then Apply. Reconnect CarPlay to see it." = "为壁纸槽选择照片，裁剪并定位，然后点按“应用”。重新连接 CarPlay 即可查看。";
+"Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "点按深色和/或浅色槽旁的“选择”，选取照片，然后裁剪并定位以适应该槽。";
 // --- v2.8: iOS 27.4 range + Telephony clear ---
 "MobileGestalt layer: only supported on iOS 26.0 – 27.4 beta 1." = "MobileGestalt 层：仅支持 iOS 26.0 – 27.4 beta 1。";
 "Device capability flags (iOS 26 – 27.4 beta 1)" = "设备能力标志 (iOS 26 – 27.4 beta 1)";
@@ -2419,7 +2416,7 @@
 "Add any app by Bundle ID" = "通过 Bundle ID 添加任意应用";
 "Bundle ID (e.g. com.apple.PosterBoard)" = "Bundle ID（例如 com.apple.PosterBoard）";
 "App name (optional)" = "应用名称（可选）";
-"Works for any installed or built-in app. Open launches it; Add to Home Screen drops a launcher icon." = "适用于任何已安装或内置的应用。“打开”启动它；“添加到主屏幕”放置一个启动图标。";
+"Works for any installed or built-in app. Open launches it; Add to Home Screen drops a launcher icon." = "适用于任何已安装或内置的应用。「打开」会启动应用；「添加到主屏幕」会创建启动图标。";
 "Adding…" = "正在添加…";
 "Added to the Home Screen. Refresh SpringBoard to see the icon." = "已添加到主屏幕。刷新 SpringBoard 即可看到图标。";
 "Couldn't add to the Home Screen: " = "无法添加到主屏幕： ";
@@ -3287,7 +3284,7 @@
 "Shows Control Center and widget complication data even while the device is passcode-locked." = "即使设备已用密码锁定，也显示控制中心和控件的复杂功能数据。";
 
 /* iOS 27.3 glass / Control Center diagnostics (debug) */
-"Glass Debug" = "玻璃调试";
+"Glass Debug" = "玻璃效果调试";
 "Control Center Debug" = "控制中心调试";
 "Live glass tuning" = "玻璃实时调校";
 "Enables DesignLibrary live glass tuning. Internal-install only — usually has no effect on public builds." = "启用 DesignLibrary 的玻璃实时调校。仅限内部安装——在公开版本中通常无效。";
@@ -3494,7 +3491,7 @@
 "PublicBeta" = "PublicBeta";
 "AppleSeed" = "AppleSeed";
 "https://" = "https://";
-"e.g. 26.1" = "e.g. 26.1";
+"e.g. 26.1" = "例如 26.1";
 "0 or 1" = "0 或 1";
 "3 App Bypass" = "绕过 3 应用限制";
 "5 App Dock" = "5 应用 Dock";
@@ -3537,8 +3534,8 @@
 "Control" = "控件";
 "Control Center Layout" = "控制中心布局";
 "Control Center Options" = "控制中心选项";
-"Control Center changed since you opened it. Reload before applying your changes." = "自你打开后控制中心已更改。请在应用更改前重新加载。";
-"Control Center couldn’t verify the saved changes. The prior file was restored." = "控制中心无法验证已保存的更改。已恢复先前的文件。";
+"Control Center changed since you opened it. Reload before applying your changes." = "控制中心在打开后发生了变化。请重新加载，再应用更改。";
+"Control Center couldn’t verify the saved changes. The prior file was restored." = "控制中心无法验证已保存的更改，已恢复之前的文件。";
 "Control Center saved. Refresh SpringBoard to apply." = "已保存控制中心。刷新 SpringBoard 以应用。";
 "Controls" = "控件";
 "Couldn’t Load Control Center" = "无法加载控制中心";
@@ -3699,7 +3696,7 @@
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "在 Samae 首次覆盖之前会备份原始文件，可随时恢复。";
 "The replacement could not be verified. The original backup is available." = "无法验证替换项。原始备份可用。";
 "The status bar time format was applied." = "已应用状态栏时间格式。";
-"The write failed and the prior file couldn’t be restored. Use Restore Backup to recover." = "写入失败且无法恢复先前的文件。请使用“恢复备份”来恢复。";
+"The write failed and the prior file couldn’t be restored. Use Restore Backup to recover." = "写入失败，且无法恢复之前的文件。请使用“还原备份”进行恢复。";
 "These options use the legacy module list. Modern pages are managed in Control Center Layout." = "这些选项使用旧版模块列表。现代页面在“控制中心布局”中管理。";
 "This changes SpringBoard at runtime. Apply it again after SpringBoard restarts or you respring." = "此更改仅在 SpringBoard 运行期间生效。SpringBoard 重启或刷新后，请再次应用。";
 "This changes SpringBoard at runtime. Labels return after SpringBoard restarts or you respring; run it again then." = "此更改仅在 SpringBoard 运行期间生效。SpringBoard 重启或刷新后标签会恢复；届时请重新运行。";
@@ -3707,7 +3704,7 @@
 "This font has an invalid download URL." = "此字体的下载 URL 无效。";
 "This snapshot could not be rendered, but the original .atx file can still be downloaded." = "无法渲染此快照，但仍可下载原始 .atx 文件。";
 "This tool is available only while Terminus access is active." = "此工具仅在 Terminus 访问处于活动状态时可用。";
-"Unsupported format in %@." = "%@ 中的格式不受支持。";
+"Unsupported format in %@." = "%@ 的格式不受支持。";
 "Update UI State" = "更新界面状态";
 "Use Current Wallpaper" = "使用当前墙纸";
 "Use a SnowBoard 2.0 .theme folder or ZIP with IconBundles PNGs. Icons are applied through Samae's icon engine." = "使用包含 IconBundles PNG 的 SnowBoard 2.0 .theme 文件夹或 ZIP。图标通过 Samae 的图标引擎应用。";
@@ -3879,9 +3876,9 @@
 "Reading daemon list…" = "正在读取守护进程列表…";
 "Disable this group?" = "要停用此组吗？";
 "Disable" = "停用";
-"Save daemon changes?" = "要保存守护进程改动吗？";
-"Save Changes" = "保存改动";
-"%d change(s) staged" = "已暂存 %d 项改动";
+"Save daemon changes?" = "要保存守护进程更改吗？";
+"Save Changes" = "保存更改";
+"%d change(s) staged" = "已暂存 %d 项更改";
 "Restart required after saving" = "保存后需要重启";
 "Terminus kernel session required to save" = "保存需要 Terminus 内核会话";
 "Discard" = "放弃";
@@ -3892,8 +3889,8 @@
 "Disable Group" = "停用组";
 "Enable Group" = "启用组";
 "No changeable services" = "没有可更改的服务";
-"All enabled" = "全部启用";
-"All disabled" = "全部停用";
+"All enabled" = "全部已启用";
+"All disabled" = "全部已停用";
 "%d of %d disabled" = "已停用 %d/%d";
 "Saving needs a live Terminus kernel session." = "保存需要正在运行的 Terminus 内核会话。";
 "Disable every service in this group" = "停用此组中的所有服务";
@@ -3903,14 +3900,14 @@
 "Disable this service?" = "要停用此服务吗？";
 "Force-enabled by iOS" = "由 iOS 强制启用";
 "Not present on this iOS version" = "此 iOS 版本中不存在";
-"This tool edits system startup" = "此工具会编辑系统启动配置";
+"This tool edits system startup" = "此工具会修改系统启动项";
 "Daemon Manager writes to launchd's disabled.plist. Disabling the wrong service can break updates, networking, backups, Siri, Wallet, location services, logging or thermal protection. If the device becomes unstable you may need to restore the list from Samae's Documents folder." = "守护进程管理器会写入 launchd 的 disabled.plist。停用错误的服务可能破坏更新、网络、备份、Siri、Wallet、定位服务、日志或温度保护。如果设备变得不稳定，可能需要从 Samae 的 Documents 文件夹恢复列表。";
-"Changes apply after a restart" = "改动会在重启后生效";
+"Changes apply after a restart" = "更改会在重启后生效";
 "Samae never kills or restarts launchd" = "Samae 从不终止或重启 launchd";
-"Only vetted catalog labels can be changed" = "只有审核目录中的标签可更改";
+"Only vetted catalog labels can be changed" = "只能更改经过审核的目录标签";
 "Before You Continue" = "继续之前";
-"I Understand" = "我明白了";
-"Not Now" = "暂不";
+"I Understand" = "我知道了";
+"Not Now" = "暂时不要";
 "A source has source.json and tweaks/<Name>/package.json plus tweak.js. The source_template folder in the repository is a ready-to-edit starter." = "一个源包含 source.json、tweaks/<Name>/package.json 和 tweak.js。仓库中的 source_template 文件夹是可直接编辑的起始模板。";
 "Source addresses must use HTTPS." = "源地址必须使用 HTTPS。";
 "Installed JavaScript tweaks run through Samae Native Runtime. Start it from Tweaks & Sources, then tap Inject on its Log tab." = "已安装的 JavaScript 调整通过 Samae Native 运行时运行。请从“调整与来源”启动该运行时，然后在“日志”标签中点按“注入”。";
@@ -4070,7 +4067,7 @@
 "CarPlay refuses to start while Siri is off. This lifts the CarPlay Siri check for the current connection; Siri itself stays off." = "Siri 关闭时 CarPlay 拒绝启动。此项会为当前连接解除 CarPlay 的 Siri 检查；Siri 本身仍保持关闭。";
 "Requires the Terminus Duo engine; named target sessions are not available on the A13 legacy path." = "需要 Terminus Duo 引擎；A13 旧版路径不支持命名目标会话。";
 "CarPlay without Siri" = "不使用 Siri 的 CarPlay";
-"Start CarPlay first, then apply while the car shows “CarPlay Not Available.” Apply again for each new connection." = "请先启动 CarPlay，然后在车载屏幕显示“CarPlay Not Available”时应用。每次建立新连接都要再次应用。";
+"Start CarPlay first, then apply while the car shows “CarPlay Not Available.” Apply again for each new connection." = "请先启动 CarPlay，然后在车载屏幕显示“CarPlay Not Available（CarPlay 不可用）”时点按“应用”。每次建立新连接都要再次应用。";
 "Thermal level" = "温度级别";
 "Requires the Terminus Duo engine; the A13 legacy path cannot reach thermalmonitord." = "需要 Terminus Duo 引擎；A13 旧版路径无法访问 thermalmonitord。";
 "Sets a simulated thermal level in thermalmonitord. The level lasts until that daemon restarts; “off” returns it to normal." = "在 thermalmonitord 中设置模拟温度级别。该级别会持续到守护进程重启；“off”会恢复正常。";
@@ -4259,7 +4256,7 @@
 "Cylinder effects are by Reed Weichler, Ryan Nair and the contributors named in CylinderScripts.json. Built-in effects are included with the MIT-licensed Cylinder scripts and Lua runtime. This integration is AGPL-3.0-only; see Credits & Licenses." = "Cylinder 效果由 Reed Weichler、Ryan Nair 及 CylinderScripts.json 中列出的贡献者制作。内置效果包含在采用 MIT 许可证的 Cylinder 脚本和 Lua 运行时中。本集成仅采用 AGPL-3.0 许可证；详见“鸣谢与许可”。";
 "Cylinder is on. Swipe between Home Screen pages. Close and reopen Samae before another Terminus tweak." = "Cylinder 已开启。可在主屏幕页面之间滑动。再次使用其他 Terminus 调整前，请关闭并重新打开 Samae。";
 "Cylinder was removed. Home Screen pages scroll normally again." = "Cylinder 已移除。主屏幕页面已恢复正常滚动。";
-"dark icon synthesized" = "已合成深色图标";
+"dark icon synthesized" = "已生成深色图标";
 "Decrypting binaries" = "正在解密二进制文件";
 "Default fonts restored" = "默认字体已还原";
 "Demo" = "演示";
@@ -4404,7 +4401,7 @@
 "Remove Cylinder Effect" = "移除 Cylinder 效果";
 "removed" = "已移除";
 "Replaced %@" = "已替换 %@";
-"Replaced renditions" = "已替换的图像资源";
+"Replaced renditions" = "已替换图像变体";
 "Replacement is larger than the original file and cannot be written in place." = "替换文件大于原文件，无法原位写入。";
 "Replacement is too large" = "替换字体过大";
 "Replacing app icon through Terminus…" = "正在通过 Terminus 替换应用图标…";
@@ -4530,6 +4527,78 @@
 "WeType keyboard plug-in was not found. Open the WeChat keyboard once, then check again." = "未找到 WeType 键盘插件。请先打开一次微信键盘，然后再检查。";
 "Write failed" = "写入失败";
 "Writing %@…" = "正在写入 %@…";
-"Written but not verified on disk" = "已写入，但未在磁盘上验证";
+"Written but not verified on disk" = "已写入，但未验证磁盘内容";
 "Xcode Previews" = "Xcode 预览";
 "You changed one or more icons. They are already saved — refresh once to reload them all at the same time." = "你更改的图标已保存；刷新一次即可同时重新加载全部图标。";
+
+/* Additional localized catalog entries */
+"A3472 — iPhone 18 Pro · United States" = "A3472 — iPhone 18 Pro · 美国";
+"A3713 — iPhone 18 Pro · Canada / Japan" = "A3713 — iPhone 18 Pro · 加拿大 / 日本";
+"A3714 — iPhone 18 Pro · Other regions" = "A3714 — iPhone 18 Pro · 其他地区";
+"A3715 — iPhone 18 Pro · China mainland" = "A3715 — iPhone 18 Pro · 中国大陆";
+"A3473 — iPhone 18 Pro Max · United States" = "A3473 — iPhone 18 Pro Max · 美国";
+"A3716 — iPhone 18 Pro Max · Canada / Japan" = "A3716 — iPhone 18 Pro Max · 加拿大 / 日本";
+"A3717 — iPhone 18 Pro Max · Other regions" = "A3717 — iPhone 18 Pro Max · 其他地区";
+"A3718 — iPhone 18 Pro Max · China mainland" = "A3718 — iPhone 18 Pro Max · 中国大陆";
+"A3260 — iPhone Air · United States / Canada" = "A3260 — iPhone Air · 美国 / 加拿大";
+"A3516 — iPhone Air · Japan" = "A3516 — iPhone Air · 日本";
+"A3517 — iPhone Air · Other regions" = "A3517 — iPhone Air · 其他地区";
+"A3518 — iPhone Air · China mainland" = "A3518 — iPhone Air · 中国大陆";
+"Usage Tracking" = "使用情况跟踪";
+"Stops collecting app usage statistics." = "停止收集 App 使用情况统计。";
+"Screen Time limits, Ask to Buy and Family Sharing requests stop working." = "屏幕使用时间限制、“购买前询问”和家人共享请求将停止工作。";
+"Game Center" = "Game Center";
+"Game Center sign-in, achievements and leaderboards stop working." = "Game Center 登录、成就和排行榜将停止工作。";
+"No more Tips notifications." = "不再接收“提示”通知。";
+"Setup Suggestions" = "设置建议";
+"Removes Settings suggestions such as “Finish setting up your iPhone”." = "移除“完成 iPhone 设置”等设置建议。";
+"Chinese WLAN (WAPI)" = "中国 WLAN（WAPI）";
+"WAPI networks, used mainly in China, can no longer be joined." = "主要在中国使用的 WAPI 网络将无法再加入。";
+"IPsec VPN" = "IPsec VPN";
+"The built-in IPsec (IKEv1) VPN stops working. VPN apps are not affected." = "系统内置的 IPsec（IKEv1）VPN 将停止工作，VPN 应用不受影响。";
+"AssistiveTouch" = "辅助触控";
+"The AssistiveTouch button stops working." = "辅助触控按钮将停止工作。";
+"Personal Hotspot" = "个人热点";
+"Sharing your cellular connection stops working." = "共享蜂窝网络连接将停止工作。";
+"Watch Face Sync" = "表盘同步";
+"Apple Watch faces no longer sync from this iPhone." = "Apple Watch 表盘将不再从这台 iPhone 同步。";
+"Music Cloud Library" = "音乐云端资料库";
+"Apple Music / iTunes cloud library sync stops." = "Apple Music / iTunes 云端资料库同步将停止。";
+"Logs & Crash Reports" = "日志与崩溃报告";
+"System logging and crash reports stop." = "系统日志记录和崩溃报告将停止。";
+"Panic and crash logs are no longer saved, so a reboot from a failed run can't be diagnosed. Turn this back on before reporting a bug." = "系统崩溃和崩溃日志将不再保存，因此无法诊断因故障运行而重启的问题。报告错误前请重新开启此项。";
+"Searching from the Home Screen and in apps stops working." = "从主屏幕和应用中搜索将停止工作。";
+"Spotlight search, app search and Siri Suggestions stop working." = "Spotlight 搜索、应用搜索和 Siri 建议将停止工作。";
+"Siri & Dictation" = "Siri 与听写";
+"Siri, Voice Control and dictation stop working." = "Siri、语音控制和听写将停止工作。";
+"Siri, “Hey Siri”, Voice Control and keyboard dictation stop working." = "Siri、“嘿 Siri”、语音控制和键盘听写将停止工作。";
+"HealthKit" = "HealthKit";
+"The Health app and apps that use health data stop getting updates." = "“健康”应用和使用健康数据的应用将停止获取更新。";
+"Health data stops being recorded and synced, including from Apple Watch." = "健康数据将停止记录和同步，包括来自 Apple Watch 的数据。";
+"Wallet passes and Apple Pay stop working." = "钱包卡片和 Apple Pay 将停止工作。";
+"Apple Pay, transit cards, car keys and all Wallet passes stop working." = "Apple Pay、交通卡、车钥匙和所有钱包卡片将停止工作。";
+"Location Services" = "定位服务";
+"GPS and everything that needs your location stops working." = "GPS 以及所有需要定位的功能将停止工作。";
+"Maps, Find My, Weather, location-based reminders and Samae's Location Services toggle stop working." = "地图、“查找”、天气、基于位置的提醒以及 Samae 的“定位服务”开关将停止工作。";
+"Thermal Monitor" = "温度监控";
+"iOS stops lowering performance when the device gets warm." = "设备变热时，iOS 将不再降低性能。";
+"Without thermalmonitord iOS no longer throttles when hot. The device can get very warm under load; the hardware still shuts down at critical temperatures." = "停用 thermalmonitord 后，iOS 过热时将不再降速。设备在高负载下可能变得很热；达到临界温度时，硬件仍会关机。";
+"Legacy Disabled Services" = "旧版停用服务";
+"Older Samae versions could disable these labels. Their job presence is not checked on this OS; switch them on to remove the persisted entry." = "旧版 Samae 可能停用了这些标签。此系统不会检查相应任务是否存在；请将它们开启以移除已保存的条目。";
+"Not every key here is guaranteed to work \\u{2014} many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "这里的每个开关都不保证有效——其中许多只是为了以防它们在你的设备或 iOS 版本上生效。尤其是玻璃效果开关目前大多还没有作用。";
+"Search effects" = "搜索效果";
+"iCloud+" = "iCloud+";
+"Memoji" = "Memoji";
+"disabled.plist isn't a regular file." = "disabled.plist 不是普通文件。";
+"disabled.plist exists but couldn't be read. Root file access is required." = "disabled.plist 存在但无法读取。需要 root 文件访问权限。";
+"disabled.plist is too large or isn't a property-list dictionary." = "disabled.plist 过大，或不是属性列表字典。";
+"The daemon list couldn't be written." = "无法写入守护进程列表。";
+"No backed-up native key files are currently present." = "当前没有可用的原生按键文件备份。";
+"A symbolic link was rejected in the keypad path:" = "按键路径中发现符号链接，已拒绝：";
+"Expected a cache directory. Filesystem details:" = "应为缓存目录。文件系统详情：";
+"Expected a regular key image within the size limit. Filesystem details:" = "应为大小在限制范围内的普通按键图像。文件系统详情：";
+"A complete, unambiguous 0–9 key set is required." = "需要一整套完整且无歧义的 0–9 按键图像。";
+"No native keypad PNGs were found. Open the iPhone passcode keypad once, then check again." = "未找到原生键盘 PNG。请先打开一次 iPhone 密码键盘，然后重新检查。";
+"The path is outside the permitted keypad caches." = "路径位于允许的按键缓存目录之外。";
+"An intermediate keypad path is not a directory:" = "按键路径中的中间路径不是目录：";
+"The path alias identifies a different filesystem object." = "路径别名指向了不同的文件系统对象。";
