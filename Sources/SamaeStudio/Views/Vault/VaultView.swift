@@ -12,7 +12,6 @@ import UIKit
 struct VaultView: View {
     @Environment(\.samaeInterfaceSize) private var interfaceSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject private var localization = SamaeLocalization.shared
     @ObservedObject private var vault = TendiesVaultStore.shared
     @ObservedObject private var bridge = PosterBoardBridge.shared
@@ -37,8 +36,6 @@ struct VaultView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                SamaeTabHero(icon: "sparkles.rectangle.stack.fill", tint: .purple,
-                             title: L("Vault"), detail: L("Preview, share, and apply your saved wallpaper packs."))
                 if vault.items.isEmpty {
                     emptyVaultState
                 } else {
@@ -54,7 +51,7 @@ struct VaultView: View {
         .safeAreaInset(edge: .bottom) {
             if !vault.items.isEmpty { batchApplyBar }
         }
-        .themedScreenBackground(themeID)
+        .themedScreenBackground(AppThemeStore.fixedThemeID)
         .navigationTitle(L("Tendies Vault"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {

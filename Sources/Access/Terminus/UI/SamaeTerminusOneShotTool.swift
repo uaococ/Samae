@@ -132,12 +132,6 @@ struct SamaeTerminusOneShotTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "wand.and.stars", tint: .orange,
-                             title: L("One-Shot Tweaks"),
-                             detail: L("App Library, dots, wake, layout and animation speed"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

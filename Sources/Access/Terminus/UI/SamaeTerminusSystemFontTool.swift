@@ -567,11 +567,6 @@ struct SamaeTerminusSystemFontTool: View {
 
     var body: some View {
             List {
-                Section {
-                    SamaeTabHero(icon: "textformat", tint: .indigo, title: L("Font Overwrite"),
-                                 detail: L("Choose a target and review available fonts."))
-                }
-                .samaeBannerRow()
 
                 SamaeTerminusAccessNotice(isActive: model.isTerminusUser)
                 Section {

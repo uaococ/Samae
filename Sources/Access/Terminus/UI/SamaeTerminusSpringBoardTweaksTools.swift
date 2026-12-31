@@ -116,11 +116,6 @@ struct SamaeTerminusSpringBoardTweakTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: kind.icon, tint: .indigo,
-                             title: kind.title, detail: kind.detail)
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

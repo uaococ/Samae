@@ -7,7 +7,7 @@
 <p align="center"><b>Your iPhone. Your look. No jailbreak required.</b></p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-3.9.1-blue" alt="Source version 3.9.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-3.9.1.1-blue" alt="Source version 3.9.1.1"></a>
   <a href="#install"><img src="https://img.shields.io/badge/iOS-26.0%20%E2%80%93%2027.4%20beta%201-black?logo=apple" alt="Supports iOS 26.0 through 27.4 beta 1"></a>
   <a href="#install"><img src="https://img.shields.io/badge/jailbreak-not%20required-success" alt="No jailbreak required"></a>
   <a href="https://github.com/Mikasa-san/Samae"><img src="https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift" alt="SwiftUI"></a>
@@ -24,13 +24,19 @@
 
 **Samae is a no-jailbreak customization toolbox for your iPhone.** It brings wallpaper creation, app icons and themes, hidden system preference editors, per-app artwork and sounds, cache cleanup, status bar controls, and backups together in one SwiftUI app.
 
-Version **3.9.1** fixes the duplicated **Real App Icon** row seen in Tools on 3.8.8. In App Tweaks, "Real App Icon" and "3 App Bypass" both use `app.badge.checkmark`, but SwiftUI was using the symbol alone as the row identity, so one row could be drawn twice and the other hidden. Rows now use icon, title and detail, and Credits project rows use name and URL.
+Version **3.9.1.1** is based on official upstream **3.9.1 (36)**. It applies the approved fixed Ocean-blue theme, compact interface, Simplified Chinese, glass tool icons, white opaque cards, and uniform `#F2F2F2` Settings background. Unified actions use untinted glass without borders. The Settings appearance, language, support and update sections, their in-app features, page-top banners, and the About-page Credits & Licenses entry and attribution/disclaimer rows are removed. Diagnostics, access and app-data tools remain. Target version: **3.9.1.1 (37)**.
 
 It keeps 3.9.0's **JinSB 2.0** native runtime: an **Apps** tab injects source tweaks into Facebook, YouTube, X and TikTok, the built-in source adds Facebook Plus Lite, YouTube Lite, X Lite and TikTok Lite, and injection and logs are safer. It also keeps 3.8.9's Terminus and tweak fixes and 3.8.8's JinSB 1.0.14 fixes. Samae's native runtime still runs on its single newer Terminus engine, with Samae naming, Tweak Sources and JinSB credited. Every Terminus tool group, Tweak Sources and Samae Native Runtime are shown only on **iOS 27.0–27.2.1**; the rest of Samae supports **iOS 26.0 through 27.4 beta 1**, with automatic Terminus file access on 27.0–27.2.1 (A18/M4 chips require a manual Run Terminus) and automatic carrier setup on 27.3+. The native runtime needs arm64e and iOS 27.0–27.2.1.
 
-See [the changelog](CHANGELOG.md) for every source change. In the app, open **Settings → What’s New** for highlights, the full release notes, and earlier releases.
 
-[Install](#install) · [What’s new](#whats-new-in-391) · [Screenshots](#screenshots) · [Features](#feature-tour) · [Access](#access-modes) · [Releases](#releases) · [Troubleshooting](#troubleshooting)
+[Install](#install) · [What’s new](#whats-new-in-3911) · [Screenshots](#screenshots) · [Features](#feature-tour) · [Access](#access-modes) · [Releases](#releases) · [Troubleshooting](#troubleshooting)
+
+## What’s new in 3.9.1.1
+
+- **Fixed Ocean appearance.** Ocean blue, small interface, Simplified Chinese, glass tool icons, white opaque cards and a uniform `#F2F2F2` Settings background are fixed on for every install, replacing older saved appearance preferences.
+- **Untinted glass actions.** Shared function buttons use glass with 0% tint and no border.
+- **Less chrome.** Large page-top banners and the in-app Appearance, Language, Support, Updates and Credits & Licenses entries are removed. Diagnostics, access, app-data tools and the visible version number remain.
+- **Version:** 3.9.1.1 (37), based on upstream 3.9.1 (36).
 
 ## What’s new in 3.9.1
 
@@ -305,7 +311,7 @@ See [the changelog](CHANGELOG.md) for every source change. In the app, open **Se
 | **Dialer Theme** | Replace the Phone dialpad key artwork using the shared glass keypad editor and matching artwork controls. |
 | **Wallet Card Face** | Replace artwork for supported Wallet passes and card faces, with backup history so the original can be restored. |
 | **Wallet artwork editor** | Crop a photo, add multiline text, adjust its size, color, and position, then export the artwork as a PNG. |
-| **Appearance & Themes** | Choose from built-in color themes and automatic, light, or dark appearance. Override card and banner colors and opacity, set a background photo, style buttons, and switch tool icons between glass and solid styles. |
+| **Interface style** | Uses fixed Ocean blue accents, a small interface, a flat gray Settings background, white opaque cards, glass buttons, and glass tool icons. |
 
 ### Search, settings & maintenance
 
@@ -313,11 +319,9 @@ See [the changelog](CHANGELOG.md) for every source change. In the app, open **Se
 | --- | --- |
 | **Search** | Use the native search field in the navigation bar in Tools, MobileGestalt, System Tweaks, UIKit, resolution presets, profile switches, and the custom wallpaper catalogue. Existing app pickers and per-app tools use the same field. |
 | **Backups** | Snapshot and restore settings, with a confirmation before deleting saved originals. **Transfer settings** imports or exports settings and presets. |
-| **Language** | Switch between 13 languages in **Settings → Language**. Quit and reopen Samae to apply the new language. |
-| **What’s New** | Read the current release highlights, the full release notes, and earlier releases from **Settings → What’s New**. |
-| **App Source & Updates** | Open the app source details for signing tools, and run manual update checks from **Settings → App Source & Updates**. |
-| **Access & diagnostics** | **Settings → Access** shows the connected method, **Test Access**, and **Sandbox Token**. **Diagnostics** and **Credits & Licenses** live in the same area. |
-| **Samae Native Runtime** | Experimental, opt-in native SpringBoard hooks (MilkyWay, Atria, DuoMirror, Dock5, 2nd and NetHUD) on Samae's single Terminus engine, plus an **Apps** tab that injects source tweaks into Facebook, YouTube, X and TikTok. Starting it releases Samae's Terminus session and keeps Samae's Terminus routes off for the rest of the process. Requires arm64e and iOS 27.0–27.2.1. A bad hook can freeze or restart SpringBoard or an app. |
+| **Access & diagnostics** | **Settings → Access** shows the connected method, **Test Access**, and **Sandbox Token**. **Diagnostics** and session logs are available in the same area. |
+| **About** | Shows the supported OS range, installed iOS version, and app version/build. |
+| **Samae Native Runtime** | Experimental, opt-in native SpringBoard hooks (MilkyWay, Atria, DuoMirror, Dock5, 2nd and NetHUD) on Samae's single Terminus engine, plus app tweaks. Starting it releases Samae's Terminus session and keeps Samae's Terminus routes off for the rest of the process. Requires arm64e and iOS 27.0–27.2.1. A bad hook can freeze or restart SpringBoard or an app. |
 | **Session Log** | View diagnostic logs, and run the system-log scan and cleanup controls. |
 | **Reset App Data** | Schedule a local reset when Samae next opens. Choose to keep backups or remove everything; changes already applied to iOS remain in effect. |
 | **Accessibility** | Adds Reduce Transparency and Dynamic Type support across the interface, including adaptive layouts and pickers. |
@@ -334,7 +338,7 @@ See [the changelog](CHANGELOG.md) for every source change. In the app, open **Se
 
 1. Download the IPA from [Releases](https://github.com/Mikasa-san/Samae/releases), or build it with the [Build IPA workflow](#releases), and sideload it with SideStore, AltStore, LiveContainer, or your own signing service. No pairing file is needed.
 2. Launch Samae. It chooses the access route for your iOS version automatically. On iOS 27.0–27.2.1, Terminus starts without a folder and automatically switches to hotd0g/Splork if it fails; on A18/M4 chips, tap **Run Terminus** for a fresh chain. On iOS 27.3–27.4 beta 1, hotd0g creates the carrier automatically. If a folder is requested, pick any folder under **On My iPhone**; its contents are never read.
-3. Open **Settings → Access → Test Access** to confirm which route is active and which system locations Samae can read. Read **Settings → What’s New** for the current release highlights.
+3. Open **Settings → Access → Test Access** to confirm which route is active and which system locations Samae can read. Release highlights are listed in the [changelog](CHANGELOG.md).
 
 > When self-signing, make sure the app’s bundle ID matches your provisioning profile, or use a wildcard profile. A signed `application-identifier` for a different app can make the helper refuse the connection with error 4097.
 
@@ -416,7 +420,6 @@ DERIVED_DATA_PATH=/tmp/SamaeDD IPA_PATH=/tmp/Samae.ipa ./scripts/build-ipa.sh
 | A Terminus run restarts the iPhone on A18/M4 | This is the known risk of a fresh chain on those chips. Samae never starts one automatically. Open **Settings → Access → Run Terminus** to try again; the confirmation warns first. A finished run's sandbox tokens are reused for the rest of the boot. |
 | A custom icon shows up next to the original | Keep **Auto-hide original** on, then **Refresh SpringBoard** or reboot. Only installed apps are themed. |
 | I want my original icons back | Open **Themes → Icon Themes → Restore All & Original Layout**, or use **Restore icon layout from backup**. |
-| The app is stuck in the wrong language | Go to **Settings → Language**, choose a language, quit Samae, and reopen it. |
 | A change didn’t stick after Apply | Reboot the device. Some keys are only read on a fresh boot. |
 | A Configuration Profiles switch didn’t change anything | **UserSettings** changes only apply after a full reboot. Use **Restore original** in that editor to undo a change. |
 | A wallpaper preview won’t animate, or the page feels heavy | Turn off **Animate previews** from the **⋯** menu. |

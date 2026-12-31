@@ -179,13 +179,6 @@ struct AppCachesView: View {
 
     var body: some View {
         List {
-            if term.isEmpty {
-                Section {
-                    SamaeTabHero(icon: "tray.full.fill", tint: .teal, title: L("App Caches"),
-                                 detail: L("Review cached and temporary files by app, group, or extension."))
-                }
-                .samaeBannerRow()
-            }
 
             if model.busy { progressSection }
 
@@ -378,10 +371,6 @@ private struct AppCacheDetails: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    SamaeTabHero(icon: "folder", tint: .teal, title: item.displayName, detail: item.bundleID)
-                }
-                .samaeBannerRow()
 
                 Section {
                     LabeledContent(L("Category"), value: item.kind.title)

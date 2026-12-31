@@ -295,8 +295,8 @@ check("JinSB native runtime, source format and tweaks" in notices
       and "Atria is **GPL-3.0**" in notices,
       "third-party notices credit the native runtime and source format")
 check("34306 — jinsb" in readme and "source_template" in readme
-      and "JinSB native runtime, source format & tweaks" in about,
-      "README and in-app credits include the native runtime and sources")
+      and "CreditsView" not in about and "Credits & Licenses" not in settings,
+      "README keeps source credits while the in-app credits entry is removed")
 check("No second Terminus" in doc and "SamaeNativeKernel" in doc
       and "source_template" in doc and "not device-validated" in doc.lower()
       and "JinSB 1.0.14" in doc,
@@ -305,14 +305,19 @@ check("No second Terminus" in doc and "SamaeNativeKernel" in doc
 # Release metadata.
 changelog = json.loads(text(SRC / "Resources/changelog.json"))
 latest = changelog["versions"][0]
-check(latest["version"] == "3.9.1"
-      and "Real App Icon" in json.dumps(latest, ensure_ascii=False)
-      and "3 App Bypass" in json.dumps(latest, ensure_ascii=False)
-      and "app.badge.checkmark" in json.dumps(latest, ensure_ascii=False)
+check(latest["version"] == "3.9.1.1"
+      and "Ocean" in json.dumps(latest, ensure_ascii=False)
+      and "#F2F2F2" in json.dumps(latest, ensure_ascii=False)
+      and "3.9.1.1 (37)" in latest["notes"]
       and latest["items"],
-      "in-app release notes list 3.9.1's row-identity fix")
-check("# Samae 3.9.1" in latest["notes"] and "3.9.1 (36)" in latest["notes"],
-      "3.9.1 notes carry the build number")
+      "in-app release notes list the 3.9.1.1 visual migration")
+prior = next(v for v in changelog["versions"] if v["version"] == "3.9.1")
+check("Real App Icon" in json.dumps(prior, ensure_ascii=False)
+      and "3 App Bypass" in json.dumps(prior, ensure_ascii=False)
+      and "app.badge.checkmark" in json.dumps(prior, ensure_ascii=False),
+      "upstream 3.9.1 still lists its row-identity fix")
+check("# Samae 3.9.1" in prior["notes"] and "3.9.1 (36)" in prior["notes"],
+      "upstream 3.9.1 notes retain their build number")
 prior = next(v for v in changelog["versions"] if v["version"] == "3.9.0")
 check("JinSB 2.0" in json.dumps(prior, ensure_ascii=False)
       and "Apps" in json.dumps(prior, ensure_ascii=False)
@@ -322,16 +327,15 @@ check("JinSB 2.0" in json.dumps(prior, ensure_ascii=False)
 prior = next(v for v in changelog["versions"] if v["version"] == "3.8.9")
 check("Cylinder-Reborn" in json.dumps(prior, ensure_ascii=False)
       and "MTLumaDodgePillSettings" in json.dumps(prior, ensure_ascii=False),
-      "3.8.9 still lists its Cyanide-terminus fixes")
+      "3.8.9 still lists its Terminus fixes")
 prior = next(v for v in changelog["versions"] if v["version"] == "3.8.8")
 check("JinSB 1.0.14" in json.dumps(prior, ensure_ascii=False)
       and "Samae Native Runtime" in json.dumps(prior, ensure_ascii=False),
       "3.8.8 still lists its JinSB 1.0.14 runtime fix")
-check("## 3.9.1" in text(ROOT / "CHANGELOG.md")
-      and "source-3.9.1-blue" in readme
-      and "What’s new in 3.9.1" in readme
-      and 'MARKETING_VERSION: "3.9.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "36"' in project,
-      "source version is 3.9.1 (36)")
-
+check("## 3.9.1.1" in text(ROOT / "CHANGELOG.md")
+      and "source-3.9.1.1-blue" in readme
+      and "What’s new in 3.9.1.1" in readme
+      and 'MARKETING_VERSION: "3.9.1.1"' in project
+      and 'CURRENT_PROJECT_VERSION: "37"' in project,
+      "source version is 3.9.1.1 (37)")
 raise SystemExit(0 if ok else 1)

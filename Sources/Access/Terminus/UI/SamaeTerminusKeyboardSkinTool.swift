@@ -32,11 +32,6 @@ struct SamaeTerminusKeyboardSkinTool: View {
 
     var body: some View {
             List {
-                Section {
-                    SamaeTabHero(icon: "keyboard", tint: .indigo, title: L("Keyboard Skin"),
-                                 detail: L("Preview a skin in light or dark appearance."))
-                }
-                .samaeBannerRow()
 
                 SamaeTerminusAccessNotice(isActive: model.isTerminusUser)
                 statusSection

@@ -13,10 +13,8 @@ import UIKit
 struct CloudGalleryView: View {
     @Environment(\.samaeInterfaceSize) private var interfaceSize
     @Environment(\.dynamicTypeSize) private var textSize
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject private var localization = SamaeLocalization.shared
     @ObservedObject private var manager = CloudGalleryManager.shared
-    @ObservedObject private var appSource = AppSourceManager.shared
     @ObservedObject private var vault = TendiesVaultStore.shared
     @ObservedObject private var bridge = PosterBoardBridge.shared
 
@@ -114,7 +112,7 @@ struct CloudGalleryView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 channelSelectorBar
-                headerBanner
+                syncTimestamp
                 routeAndFilterBar
 
                 if let err = activeErrorMessage {
@@ -148,7 +146,7 @@ struct CloudGalleryView: View {
             .padding(.top, 12)
             .padding(.bottom, 96)
         }
-        .themedScreenBackground(themeID)
+        .themedScreenBackground(AppThemeStore.fixedThemeID)
         .navigationTitle(L("Cloud .tendies Gallery"))
         .navigationBarTitleDisplayMode(.inline)
 
@@ -275,31 +273,12 @@ struct CloudGalleryView: View {
 
     // MARK: - Header & Route Filter
 
-    private var headerBanner: some View {
-        let ch = manager.selectedChannel
-        return VStack(alignment: .leading, spacing: 8) {
-            SamaeTabHero(icon: ch.iconName, tint: .teal,
-                         title: ch == .samaeOfficial ? L("Camlo Official") : ch.localizedTitle,
-                         detail: headerSubtitle(for: ch))
-            if let synced = activeLastSyncedAt {
-                LabeledContent(L("Last synced"), value: synced.formatted(date: .omitted, time: .shortened))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
-            }
-        }
-    }
-
-    private func headerSubtitle(for channel: CloudCatalogChannel) -> String {
-        switch channel {
-        case .samaeOfficial:
-            return L("\(manager.packs.count) official cloud packs (10 Original 3D Anime, 10 iPhone Duo Dual-Screen & 50 Fine Art masterpieces) hosted in repo wallpapers/ with zero IPA footprint.")
-        case .caPlayground:
-            return L("Live index from CAPlayground/wallpapers with animated GIF previews.")
-        case .nuggetCustom:
-            return L("Syncs SerStars/nugget-wallpapers custom & contest .tendies packages.")
-        case .nuggetApple:
-            return L("Stock iPhone Collections & Astronomy packages; auto-normalized for your current iPhone model.")
+    @ViewBuilder private var syncTimestamp: some View {
+        if let synced = activeLastSyncedAt {
+            Text("\(L("Last synced")) · \(synced.formatted(date: .omitted, time: .shortened))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
         }
     }
 

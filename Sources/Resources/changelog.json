@@ -1,6 +1,28 @@
 {
   "versions": [
     {
+      "version": "3.9.1.1",
+      "date": "2026-12-31",
+      "notes": "# Samae 3.9.1.1\n\nA fixed Ocean-blue interface based on the official 3.9.1 release.\n\n## Interface\n\n- Ocean blue accents, the small interface size, Simplified Chinese and glass tool icons are fixed on, including for existing installs with saved appearance choices.\n- Settings uses a uniform #F2F2F2 background and white opaque cards. Shared function buttons use untinted glass without borders.\n- Large page-top banners and the Appearance, Language, Support, Updates and Credits & Licenses entries are removed. Diagnostics, access, app-data tools and the version number remain.\n\n## Build\n\n- Version **3.9.1.1 (37)**, arm64e.\n\n",
+      "items": [
+        {
+          "icon": "paintpalette.fill",
+          "title": "Fixed Ocean appearance",
+          "detail": "Ocean blue, small interface, Simplified Chinese, glass tool icons, white opaque cards and #F2F2F2 Settings are fixed on."
+        },
+        {
+          "icon": "button.programmable",
+          "title": "Untinted glass actions",
+          "detail": "Shared function buttons use 0% tint and no border."
+        },
+        {
+          "icon": "rectangle.topthird.inset.filled",
+          "title": "Simplified navigation",
+          "detail": "Large page banners and the in-app Appearance, Language, Support, Updates and Credits & Licenses entries are removed; diagnostics and app-data tools remain."
+        }
+      ]
+    },
+    {
       "version": "3.9.1",
       "date": "2026-12-31",
       "notes": "# Samae 3.9.1\n\nFix the duplicate Tools row reported on 3.8.8.\n\n## Fix\n\n- Tools rows used only their SF Symbol as the SwiftUI identity. In App Tweaks, \"Real App Icon\" and \"3 App Bypass\" both use app.badge.checkmark, so SwiftUI could draw Real App Icon twice and leave 3 App Bypass out. Row identity now includes icon, title and detail; all 39 tools across 10 sections appear once.\n- Credits project rows now identify by name and URL. Contributors whose projects share one repository link (34306 and kolbicz) no longer share a row identity.\n- No runtime behavior changed in this patch; the 3.9.0 JinSB 2.0 runtime and iOS 27.0–27.2.1 gate remain as released.\n\n## Build\n\n- Version **3.9.1 (36)**, arm64e.\n\n",

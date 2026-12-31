@@ -19,16 +19,9 @@ struct SamaeApp: App {
     @StateObject private var localization = LocalizationManager.shared
 
     init() {
-        // First-launch defaults: the signature Aurora theme with readable glass cards.
-        // Users who've already set their own values keep them (register is
-        // only used for keys with no stored value).
-        UserDefaults.standard.register(defaults: [
-            AppThemeStore.key: "default",
-            ThemeStyle.cardOpacityKey: ThemeStyle.defaultCardOpacity,
-            ThemeStyle.bannerOpacityKey: ThemeStyle.defaultBannerOpacity,
-        ])
         StorageMigration.run()
         AppDataReset.applyPending()
+        ThemeStyle.applyFixedPreferences()
         Hotd0g.consumeSavedTokens()
         UIDocumentPickerViewController.samaeInstallFolderPickerFix()
     }

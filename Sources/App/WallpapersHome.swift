@@ -13,10 +13,6 @@ struct WallpapersHome: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "photo.stack.fill", tint: .cyan, title: L("Wallpapers"), detail: L("Create, download & manage depth wallpapers"))
-            }
-            .samaeBannerRow()
 
             Section {
                 NavigationLink { StudioHomeView() } label: {

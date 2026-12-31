@@ -5,11 +5,6 @@ import SwiftUI
 struct ControlCenterTool: View {
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "switch.2", tint: .teal, title: L("Control Center"),
-                             detail: L("Arrange controls and customize how they appear."))
-            }
-            .samaeBannerRow()
 
             Section {
                 NavigationLink {

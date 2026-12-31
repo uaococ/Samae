@@ -158,12 +158,6 @@ struct SamaeTerminusDeviceTweaksTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "antenna.radiowaves.left.and.right", tint: .green,
-                             title: L("Device Tweaks"),
-                             detail: L("CarPlay, Powercuff, Carrier Alias and FastLockX Lite"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

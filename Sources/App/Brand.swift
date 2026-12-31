@@ -7,17 +7,11 @@
 import Foundation
 import Combine
 
-/// Looks each string up in the language the user picked. Keys are the English
-/// source strings; translations live in <lang>.lproj/Localizable.strings and a
-/// missing key falls back to the English source.
+/// Looks each string up in the fixed Simplified Chinese localization bundle.
+/// Keys are English source strings, and a missing key falls back to English.
 func L(_ key: String) -> String { LocalizationManager.shared.string(key) }
 
-/// In-app language override that also works under LiveContainer, where writing
-/// `AppleLanguages` has no effect (the guest process doesn't drive CFBundle's
-/// main-bundle localization at launch). Instead of relying on the launch
-/// language, `L()` reads each string straight from the selected `<code>.lproj`
-/// bundle, so the choice persists, applies on the next launch, and — via the
-/// published `code` — live. An empty code follows the system language.
+/// The app's language is fixed to Simplified Chinese, including under LiveContainer.
 final class LocalizationManager: ObservableObject {
     static let shared = LocalizationManager()
     static let key = "Samae.language"
@@ -26,7 +20,7 @@ final class LocalizationManager: ObservableObject {
     private var bundle: Bundle?
 
     private init() {
-        code = UserDefaults.standard.string(forKey: Self.key) ?? ""
+        code = "zh-Hans"
         bundle = Self.resolveBundle(for: code)
     }
 
@@ -43,13 +37,6 @@ final class LocalizationManager: ObservableObject {
         return nil
     }
 
-    func setLanguage(_ code: String) {
-        if code.isEmpty { UserDefaults.standard.removeObject(forKey: Self.key) }
-        else { UserDefaults.standard.set(code, forKey: Self.key) }
-        bundle = Self.resolveBundle(for: code)
-        self.code = code
-    }
-
     func string(_ key: String) -> String {
         (bundle ?? Bundle.main).localizedString(forKey: key, value: key, table: nil)
     }
@@ -57,12 +44,6 @@ final class LocalizationManager: ObservableObject {
 
 enum Brand {
     static let name = "Samae"
-    static let developer = "Mikasa-san"
-    static let github = URL(string: "https://github.com/Mikasa-san/Samae")!
-    static let issues = URL(string: "https://github.com/Mikasa-san/Samae/issues")!
-    static let discord = URL(string: "https://discord.gg/RXvDMtuXsD")!
-    static let paypal = URL(string: "https://www.paypal.me/hitoris")!
-    static let releases = URL(string: "https://github.com/Mikasa-san/Samae/releases")!
 
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"

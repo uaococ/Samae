@@ -19,11 +19,6 @@ struct WalletCardTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "creditcard.fill", tint: .indigo,
-                             title: L("Wallet Card Face"), detail: L("Design card artwork with your photos and text."))
-            }
-            .samaeBannerRow()
 
             Section {
                 PhotosPicker(selection: $artworkPhoto, matching: .images) {

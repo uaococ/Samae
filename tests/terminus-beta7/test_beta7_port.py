@@ -21,7 +21,7 @@ def text(path):
 
 offset_source = text(SRC / "Access/Terminus/Kernel/offsets.m")
 backend = text(SRC / "Access/Terminus/Kernel/terminus_backend.m")
-rc_offsets = text(SRC / "Access/Terminus/Engine/Sources/KRW/offsets_24a94425.h")
+rc_offsets = text(SRC / "Access/Terminus/Engine/sources/krw/offsets_24a94425.h")
 anchors = json.loads(
     text(ROOT / "tools/terminus/device_profiles/allproc-anchors.json"))["anchors"]
 
@@ -38,7 +38,7 @@ check(anchors["iphone18,3-24B156"]["allproc"] == "0xfffffe000b868940"
       and anchors["iphone18,4-24A437"]["allproc"] == "0xfffffe000b7f8840",
       "iPhone 18 allproc anchors are present")
 
-duo = text(SRC / "Access/Terminus/Engine/Sources/KRW/duo_milestone.m")
+duo = text(SRC / "Access/Terminus/Engine/sources/krw/duo_milestone.m")
 check("fallback=no-ptrauth" in duo and "BOOL localPACSigning" in duo,
       "RemoteCall keeps the canonical NO_PTRAUTH path without a local PAC signer")
 check("if (localPACSigning) {" in duo,
@@ -95,9 +95,9 @@ check(len(re.findall(r'resolve_dock_list_view\(mgr, iconCtrl\)', sb_customizer))
       "Dock actions resolve the Dock through the version-tolerant helper")
 
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "36"' in project,
-      "project version is 3.9.1 (36)")
+check('MARKETING_VERSION: "3.9.1.1"' in project
+      and 'CURRENT_PROJECT_VERSION: "37"' in project,
+      "project version is 3.9.1.1 (37)")
 check("## 3.5 (2026-12-30)" in text(ROOT / "CHANGELOG.md"),
       "CHANGELOG has the 3.5 entry")
 

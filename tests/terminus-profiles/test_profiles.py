@@ -6,12 +6,12 @@ comes from the exact kernelcache plus the live ANE subtype, and the sealed HWX
 files in target.m are the only model identities left to check. Samae keeps a
 small machine/build identifier manifest for its own offset allowlist.
 """
-import hashlib, json, pathlib, re, subprocess, sys
+import hashlib, json, pathlib, re, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = ROOT / "tools" / "terminus"
 SRC = ROOT / "Sources" / "Access" / "Terminus"
-TARGET = (SRC / "Engine/Sources/KRW/target.m").read_text()
-IDENTITIES = (SRC / "Engine/Sources/KRW/target_profile.m").read_text()
+TARGET = (SRC / "Engine/sources/krw/target.m").read_text()
+IDENTITIES = (SRC / "Engine/sources/krw/target_profile.m").read_text()
 bad = 0
 
 templates = {}
@@ -28,7 +28,7 @@ required = {
     "zero_s6_template",
 }
 for name, (size, sha) in sorted(templates.items()):
-    file = SRC / "Engine/Resources" / (name + ".hwx")
+    file = SRC / "Engine/resources" / (name + ".hwx")
     if not file.is_file():
         print("FAIL", name, "missing"); bad += 1; continue
     data = file.read_bytes()
@@ -69,13 +69,16 @@ print("ok  " if ok else "FAIL", "kernel_manifest.h and target_profile.m are up t
 if not ok:
     print(check.stdout)
 bad += not ok
-check = subprocess.run([sys.executable, str(HERE / "gen_support_matrix.py"), "--check"],
-                       capture_output=True, text=True)
-ok = check.returncode == 0
-print("ok  " if ok else "FAIL", "SUPPORT-MATRIX.md is up to date")
-if not ok:
-    print(check.stdout + check.stderr)
-bad += not ok
+if sys.platform != "darwin" or shutil.which("clang") is None:
+    print("SKIP SUPPORT-MATRIX generator's Foundation harness (requires macOS and clang)")
+else:
+    check = subprocess.run([sys.executable, str(HERE / "gen_support_matrix.py"), "--check"],
+                           capture_output=True, text=True)
+    ok = check.returncode == 0
+    print("ok  " if ok else "FAIL", "SUPPORT-MATRIX.md is up to date")
+    if not ok:
+        print(check.stdout + check.stderr)
+    bad += not ok
 
 # The matrix must contain every non-beta profile, not just the imported subset.
 matrix = (HERE.parents[1] / "SUPPORT-MATRIX.md").read_text()

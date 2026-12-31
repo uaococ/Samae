@@ -196,12 +196,6 @@ struct SnowBoardThemeTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "square.stack.3d.up.fill", tint: .indigo,
-                             title: L("SnowBoard Lite"),
-                             detail: L("Import SnowBoard .theme icons and options"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

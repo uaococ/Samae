@@ -33,12 +33,6 @@ struct SamaeTerminusLiveTweaksTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "bolt.horizontal.circle.fill", tint: .green,
-                             title: L("Live Tweaks"),
-                             detail: L("Keep status-bar overlays updating while you use other apps"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

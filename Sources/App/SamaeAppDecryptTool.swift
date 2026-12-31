@@ -36,12 +36,6 @@ struct SamaeAppDecryptTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "lock.open.display", tint: .blue,
-                             title: L("App Decrypt"),
-                             detail: L("Build an unsigned decrypted IPA of an installed app"))
-            }
-            .samaeBannerRow()
 
             if !app.isTerminusUser {
                 SamaeTerminusAccessNotice(isActive: false)

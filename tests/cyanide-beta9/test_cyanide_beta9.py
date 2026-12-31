@@ -33,11 +33,11 @@ check('strcmp(process, "CarPlay") == 0 ||' in rc
       and "%s session start failed" in rc,
       "the A13 legacy path opens named Legacy sessions for CarPlay and thermalmonitord")
 
-alias = text(SRC / "Access/Terminus/Engine/Sources/KRW/build_alias.h")
+alias = text(SRC / "Access/Terminus/Engine/sources/krw/build_alias.h")
 check('"iPhone13,1", "iPhone13,2", "iPhone13,3", "iPhone13,4"' in alias
       and "24A435 and 24A437" in alias,
       "iPhone 12 models alias 24A435/24A437 to the 24A446 RemoteCall target")
-h13 = text(SRC / "Access/Terminus/Engine/Sources/KRW/offsets_24a94425.h")
+h13 = text(SRC / "Access/Terminus/Engine/sources/krw/offsets_24a94425.h")
 check('KRWDuoOffsetsBuildEquals("24A446")' in h13
       and 'KRWDuoSystemValueEquals("kern.osversion", "24A446")' not in h13,
       "iPhone 12 Duo target selects through the build alias")
@@ -65,8 +65,8 @@ check("zero_system_file_page" not in hb_m_text
       and "kHideHomeBarMaterialKitAssets" not in hb_m_text,
       "the old MaterialKit asset zeroing path is gone")
 
-file_m = text(SRC / "Access/Terminus/Utils/file.m")
-file_h = text(SRC / "Access/Terminus/Utils/file.h")
+file_m = text(SRC / "Access/Terminus/utils/file.m")
+file_h = text(SRC / "Access/Terminus/utils/file.h")
 check("zero_system_file_page" not in file_m
       and "buffer_is_all_zero" not in file_m
       and "zero_system_file_page" not in file_h,

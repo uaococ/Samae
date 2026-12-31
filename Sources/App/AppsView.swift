@@ -10,9 +10,6 @@ struct AppsView: View {
     var body: some View {
         SamaeCategoryList(
             titleKey: "Apps",
-            heroIcon: "app.badge.fill",
-            heroTint: .red,
-            heroSubtitleKey: "Badges, launch artwork, app sounds, and caches",
             entries: [
                 SamaeToolEntry(icon: "app.badge", tint: .red,
                     title: L("App Badges"), detail: L("Customize or clear Home Screen red badges"),

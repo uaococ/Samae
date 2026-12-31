@@ -12,9 +12,6 @@ struct ThemesView: View {
     var body: some View {
         SamaeCategoryList(
             titleKey: "Themes",
-            heroIcon: "paintpalette.fill",
-            heroTint: .pink,
-            heroSubtitleKey: "Icon, passcode & dialer artwork",
             entries: [
                 SamaeToolEntry(icon: "app.badge.checkmark", tint: .pink,
                     title: L("Icon Themes"), detail: L("Theme your app icons & auto-hide originals"),

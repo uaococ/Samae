@@ -14,12 +14,6 @@ struct SamaeProcessViewerTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "waveform.path.ecg.rectangle", tint: .teal,
-                             title: L("Process Viewer"),
-                             detail: L("Userspace process list and live telemetry"))
-            }
-            .samaeBannerRow()
 
             Section {
                 HStack(spacing: 18) {

@@ -1,5 +1,15 @@
 # Samae changelog
 
+## 3.9.1.1 (2026-12-31)
+
+Approved fixed visual design migrated onto upstream Samae 3.9.1.
+
+- **Fixed appearance.** Ocean blue accents, a small interface, Simplified Chinese, glass tool icons, white opaque cards, and a flat `#F2F2F2` Settings background.
+- **Glass actions.** Unified action buttons use untinted glass with no border.
+- **Simplified Settings.** Removed Appearance, Language, Support, Updates and their in-app features, plus the Credits & Licenses entry and About-page attribution/disclaimer rows. Diagnostics, access and app-data tools remain.
+- **Navigation.** Removed the large page-top banners while keeping ordinary page titles and feature content.
+- **Build target:** Version **3.9.1.1 (37)**, arm64e.
+
 ## 3.9.1 (2026-12-31)
 
 Fix the duplicate Tools row reported on 3.8.8.

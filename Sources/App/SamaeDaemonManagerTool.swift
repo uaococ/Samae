@@ -55,12 +55,6 @@ struct SamaeDaemonManagerTool: View {
 
     private var listContent: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "gearshape.2.fill", tint: .indigo,
-                             title: L("Daemon Manager"),
-                             detail: L("Choose which launchd services start after a restart"))
-            }
-            .samaeBannerRow()
 
             if !accessReady {
                 Section {

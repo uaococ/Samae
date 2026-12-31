@@ -24,11 +24,6 @@ struct SystemStatusView: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "cpu", tint: .gray, title: L("PosterBoard Status"),
-                             detail: L("Reload the wallpaper gallery and manage its cache."))
-            }
-            .samaeBannerRow()
 
             Section {
                 Button {

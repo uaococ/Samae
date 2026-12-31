@@ -12,10 +12,7 @@ struct StudioHomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                SamaeTabHero(icon: "wand.and.stars", tint: .purple,
-                             title: L("Samae Studio"), detail: L("Create depth, morph & video wallpapers"))
-
+            VStack(alignment: .leading, spacing: 16) {
                 VStack(spacing: 10) {
                     NavigationLink {
                         MorphEditorView()

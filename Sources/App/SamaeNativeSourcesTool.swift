@@ -35,12 +35,6 @@ struct SamaeNativeSourcesTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "tray.and.arrow.down.fill", tint: .indigo,
-                             title: L("Tweak Sources"),
-                             detail: L("Native JavaScript sources in the Samae source format"))
-            }
-            .samaeBannerRow()
 
             Section {
                 Label(L("A source has source.json and tweaks/<Name>/package.json plus tweak.js. The source_template folder in the repository is a ready-to-edit starter."),

@@ -260,12 +260,6 @@ struct ThreeAppBypassTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "app.badge.checkmark", tint: .green,
-                             title: L("3 App Bypass"),
-                             detail: L("Remove installd's free-profile limit marker"))
-            }
-            .samaeBannerRow()
 
             if !app.isTerminusUser {
                 Section {

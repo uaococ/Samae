@@ -10,7 +10,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "Sources"
-KRW = SRC / "Access/Terminus/Engine/Sources/KRW"
+KRW = SRC / "Access/Terminus/Engine/sources/krw"
 ok = True
 
 

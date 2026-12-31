@@ -492,13 +492,6 @@ struct UIKitTool: View {
         let appHits = glassOnly ? [] : filtered(UIKitCatalog.perApp(for: model.bundleID))
         let title = L(glassOnly ? "UIKit Glass" : "UIKit")
         List {
-            if term.isEmpty && !glassOnly {
-                Section {
-                    SamaeTabHero(icon: "square.on.square.dashed", tint: .blue,
-                                 title: L("UIKit"), detail: L("Customize interface options for all apps or one app."))
-                }
-                .samaeBannerRow()
-            }
 
             if !globalHits.isEmpty {
                 Section {

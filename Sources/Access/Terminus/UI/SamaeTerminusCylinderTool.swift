@@ -88,12 +88,6 @@ struct SamaeTerminusCylinderTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "cube.transparent", tint: .purple,
-                             title: L("Cylinder"),
-                             detail: L("3D page effects for the Home Screen"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

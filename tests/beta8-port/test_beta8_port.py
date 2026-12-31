@@ -20,7 +20,7 @@ def text(path):
     return pathlib.Path(path).read_text(errors="ignore")
 
 
-duo = text(SRC / "Access/Terminus/Engine/Sources/KRW/duo_milestone.m")
+duo = text(SRC / "Access/Terminus/Engine/sources/krw/duo_milestone.m")
 fastlock = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusFastLockX.m")
 one_shot = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusOneShotTweaks.m")
 carrier = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusCarrierAlias.m")
@@ -129,9 +129,9 @@ check("| Supported | 161 |" in matrix and "| Experimental | 11 |" in matrix,
 
 # Release metadata.
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "36"' in project,
-      "project version is 3.9.1 (36)")
+check('MARKETING_VERSION: "3.9.1.1"' in project
+      and 'CURRENT_PROJECT_VERSION: "37"' in project,
+      "project version is 3.9.1.1 (37)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.8.0 (" in changelog,
       "CHANGELOG has the 3.8.0 entry")

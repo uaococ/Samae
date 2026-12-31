@@ -69,9 +69,7 @@ struct WallpaperSnapshotView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 20) {
-                SamaeTabHero(icon: poster.symbolName, tint: .indigo, title: poster.title,
-                             detail: poster.sectionTitle)
+            LazyVStack(alignment: .leading, spacing: 16) {
                 if let catalog {
                     if catalog.snapshots.isEmpty {
                         Label(L("No snapshots found for this wallpaper."), systemImage: "photo")

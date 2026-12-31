@@ -209,12 +209,6 @@ struct SamaeTerminusExtrasTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "square.stack.3d.up.fill", tint: .indigo,
-                             title: L("Terminus Extras"),
-                             detail: L("SBCustomizer, springboard extras and status bar overlays"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

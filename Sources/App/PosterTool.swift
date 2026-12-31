@@ -39,11 +39,6 @@ struct PosterTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "square.and.arrow.down.fill", tint: .blue,
-                             title: L("Import"), detail: L("Bring in wallpaper packs from Files or a custom catalogue."))
-            }
-            .samaeBannerRow()
 
             Section {
                 Menu {

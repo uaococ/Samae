@@ -18,12 +18,8 @@ struct SamaeToolEntry: Identifiable {
 
 struct SamaeCategoryList: View {
     let titleKey: String
-    var heroIcon: String? = nil
-    var heroTint: Color = .accentColor
-    var heroSubtitleKey: String = ""
     let entries: [SamaeToolEntry]
 
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var query = ""
 
     var body: some View {
@@ -32,13 +28,6 @@ struct SamaeCategoryList: View {
             search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.detail.localizedCaseInsensitiveContains(search)
         }
         List {
-            if search.isEmpty, let heroIcon {
-                Section {
-                    SamaeTabHero(icon: heroIcon, tint: heroTint, title: L(titleKey), detail: L(heroSubtitleKey))
-                }
-                .samaeBannerRow()
-            }
-
             if results.isEmpty {
                 ContentUnavailableView.search(text: search)
                     .listRowBackground(Color.clear)
@@ -55,6 +44,6 @@ struct SamaeCategoryList: View {
         }
         .samaeSearch(text: $query, prompt: "Search options")
         .navigationTitle(L(titleKey))
-        .themedScreenBackground(themeID)
+        .themedScreenBackground(AppThemeStore.fixedThemeID)
     }
 }

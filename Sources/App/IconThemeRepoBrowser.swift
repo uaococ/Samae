@@ -243,12 +243,6 @@ struct ThemeRepoBrowser: View {
         NavigationStack {
             List {
                 if term.isEmpty {
-                    Section {
-                        SamaeTabHero(icon: "paintpalette.fill", tint: .purple,
-                                     title: L(kind.title),
-                                     detail: L("Browse online themes and open saved copies."))
-                    }
-                    .samaeBannerRow()
 
                     Section(L("Theme Source")) {
                         DisclosureGroup(isExpanded: $editSource) {

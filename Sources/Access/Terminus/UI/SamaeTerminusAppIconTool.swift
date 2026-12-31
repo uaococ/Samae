@@ -39,11 +39,6 @@ struct SamaeTerminusAppIconTool: View {
 
     var body: some View {
             List {
-                Section {
-                    SamaeTabHero(icon: "app.badge.checkmark", tint: .indigo, title: L("Modify App Icon"),
-                                 detail: L("Choose an app to preview its icon settings."))
-                }
-                .samaeBannerRow()
 
                 if pendingRespring {
                     Section {

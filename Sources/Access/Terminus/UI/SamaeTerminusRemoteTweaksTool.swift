@@ -152,12 +152,6 @@ struct SamaeTerminusRemoteTweaksTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "wrench.and.screwdriver.fill", tint: .indigo,
-                             title: L("Terminus Remote Tweaks"),
-                             detail: L("Additional SpringBoard runtime changes from Terminus"))
-            }
-            .samaeBannerRow()
 
             SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
 

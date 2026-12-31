@@ -9,8 +9,8 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "Sources"
-layout = (SRC / "Access/Terminus/Engine/Sources/KASLR/kernel_layout.c").read_text(errors="ignore")
-krw = (SRC / "Access/Terminus/Engine/Sources/KRW/krw.m").read_text(errors="ignore")
+layout = (SRC / "Access/Terminus/Engine/sources/kaslr/kernel_layout.c").read_text(errors="ignore")
+krw = (SRC / "Access/Terminus/Engine/sources/krw/krw.m").read_text(errors="ignore")
 provenance = (SRC / "Access/Terminus/Engine/PROVENANCE.txt").read_text(errors="ignore")
 doc = (ROOT / "docs/jinsb-review.md").read_text(errors="ignore")
 notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(errors="ignore")

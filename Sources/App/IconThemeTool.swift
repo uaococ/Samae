@@ -29,11 +29,6 @@ struct IconThemeTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "paintpalette.fill", tint: .purple, title: L("Icon Themes"),
-                             detail: L("Browse themes, customize app icons, and save Home Screen presets."))
-            }
-            .samaeBannerRow()
 
             if model.terminusRealIconOptionAvailable {
                 Section {

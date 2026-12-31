@@ -3,6 +3,7 @@
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -36,9 +37,9 @@ for symbol in ("SamaeTerminusApplyCarPlayWithoutSiri", "SamaeTerminusApplyPowerc
     check(symbol in facade, f"facade exposes {symbol}")
 
 # Named-process engine support.
-duo_h = text(SRC / "Access/Terminus/Engine/Sources/KRW/duo_milestone.h")
-duo_m = text(SRC / "Access/Terminus/Engine/Sources/KRW/duo_milestone.m")
-rc_layout = text(SRC / "Access/Terminus/Engine/Sources/KRW/rc_layout.m")
+duo_h = text(SRC / "Access/Terminus/Engine/sources/krw/duo_milestone.h")
+duo_m = text(SRC / "Access/Terminus/Engine/sources/krw/duo_milestone.m")
+rc_layout = text(SRC / "Access/Terminus/Engine/sources/krw/rc_layout.m")
 rc = text(SRC / "Access/Terminus/TaskRop/RemoteCall.m")
 a13 = text(SRC / "Access/Terminus/Kernel/terminus_a13_legacy.m")
 selftest = text(SRC / "Access/Terminus/Kernel/terminus_duo_selftest.m")
@@ -151,14 +152,20 @@ for name in ("SamaeTerminusDeviceTweaksTool", "SamaeTerminusLiveTweaksTool",
 # Carrier Alias matching rules, compiled and run on the host.
 with tempfile.TemporaryDirectory() as td:
     binary = pathlib.Path(td) / "rules"
-    built = subprocess.run(
-        ["clang", "-Wall", "-Wextra", "-Werror", str(ROOT / "tests/carrier-alias/test_rules.c"),
-         "-o", str(binary)], capture_output=True, text=True)
-    check(built.returncode == 0, "Carrier Alias rule test compiles")
-    if built.returncode == 0:
-        ran = subprocess.run([str(binary)], capture_output=True, text=True)
-        check(ran.returncode == 0 and "all tests passed" in ran.stdout,
-              "Carrier Alias matching/merge rules pass")
+    compiler = shutil.which("clang") or shutil.which("cc")
+    if compiler is None:
+        check(False, "Carrier Alias rule test compiles (no C compiler available)")
+        built = None
+    else:
+        built = subprocess.run(
+            [compiler, "-Wall", "-Wextra", "-Werror", str(ROOT / "tests/carrier-alias/test_rules.c"),
+             "-o", str(binary)], capture_output=True, text=True)
+    if built is not None:
+        check(built.returncode == 0, "Carrier Alias rule test compiles")
+        if built.returncode == 0:
+            ran = subprocess.run([str(binary)], capture_output=True, text=True)
+            check(ran.returncode == 0 and "all tests passed" in ran.stdout,
+                  "Carrier Alias matching/merge rules pass")
 
 # No legacy project branding in the new feature UI and in-app release notes.
 brand = re.compile(r"\b(Cyanide|DarkSword|Facet)\b", re.I)
@@ -170,8 +177,8 @@ hits = [p.name for p in ui_files if brand.search(text(p))]
 check(not hits, "new UI files carry no legacy vendor branding" + (f" ({', '.join(hits)})" if hits else ""))
 
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.1"' in project and 'CURRENT_PROJECT_VERSION: "36"' in project,
-      "project version is 3.9.1 (36)")
+check('MARKETING_VERSION: "3.9.1.1"' in project and 'CURRENT_PROJECT_VERSION: "37"' in project,
+      "project version is 3.9.1.1 (37)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.6 (" in changelog, "CHANGELOG has the 3.6 entry")
 versions = json.loads(text(SRC / "Resources/changelog.json"))["versions"]

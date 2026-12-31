@@ -7,7 +7,9 @@ macOS, where SystemStatus is unavailable, and exercises that exact error path.
 """
 import json
 import pathlib
+import shutil
 import subprocess
+import sys
 import tempfile
 import textwrap
 
@@ -60,6 +62,10 @@ source = textwrap.dedent("""
         return 0;
     } }
 """)
+
+if sys.platform != "darwin" or shutil.which("clang") is None:
+    print("SKIP: Objective-C Foundation runtime test requires macOS and clang")
+    raise SystemExit(0 if ok else 1)
 
 with tempfile.TemporaryDirectory(prefix="samae-status-live-") as directory:
     directory = pathlib.Path(directory)

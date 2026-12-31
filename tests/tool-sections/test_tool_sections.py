@@ -21,6 +21,7 @@ def text(path):
 
 tools_swift = text(SRC / "App/ToolsView.swift")
 about_swift = text(SRC / "App/AboutView.swift")
+settings_swift = text(SRC / "App/SettingsView.swift")
 
 # The row identity must not be the icon alone: Real App Icon and 3 App Bypass
 # both use app.badge.checkmark. SwiftUI reuses one row when two ids match.
@@ -84,28 +85,15 @@ check(sum(1 for _, icon, _ in app_tweaks if icon == "app.badge.checkmark") == 2,
 check(len({f"{icon}|{title}|{detail}" for title, icon, detail in app_tweaks}) == 7,
       "all seven App Tweaks rows have distinct IDs despite the shared symbol")
 
-# CreditsView had the same identity mistake for project rows whose links are
-# intentionally the same repository.
-check('var id: String { "\\(name)|\\(url)" }' in about_swift
-      and "var id: String { url }" not in about_swift,
-      "credit project rows use name and URL as their identity")
-logins = re.findall(r'\.init\(login: "([^"]+)"', about_swift)
-check(len(logins) == len(set(logins)), "credit contributor names are unique")
-block = re.compile(
-    r'\.init\(login: "([^"]+)", name: "([^"]+)", projects: \[(.*?)\n        \]\),',
-    re.S)
-project = re.compile(
-    r'\.init\(name: "([^"]+)", license: "[^"]*", url: "([^"]+)"\)')
-shared_links = 0
-for match in block.finditer(about_swift):
-    projects = project.findall(match.group(3))
-    ids = [f"{name}|{url}" for name, url in projects]
-    raw_urls = [url for _, url in projects]
-    if len(raw_urls) != len(set(raw_urls)) and len(ids) == len(set(ids)):
-        shared_links += 1
-    check(len(ids) == len(set(ids)),
-          f"credit projects for {match.group(1)} have unique identities")
-check(shared_links >= 2,
-      "contributors with several projects sharing one repository still get separate rows")
+# The app's in-app Credits & Licenses view is intentionally removed; project
+# license and attribution files remain in the repository.
+check("struct CreditsView" not in about_swift
+      and "CreditsView" not in settings_swift
+      and "Credits & Licenses" not in settings_swift,
+      "the in-app Credits & Licenses view and Settings entry are removed")
+check("struct DiagnosticsView" in about_swift and "DiagnosticsView()" in settings_swift,
+      "Diagnostics remains available from Settings")
+check('LabeledContent(L("Version"), value: "\\(Brand.version) (\\(Brand.build))")' in settings_swift,
+      "Settings retains the app version and build number")
 
 raise SystemExit(0 if ok else 1)

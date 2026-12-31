@@ -31,11 +31,6 @@ struct SamaeTerminusLockScreenClockTool: View {
 
     var body: some View {
             List {
-                Section {
-                    SamaeTabHero(icon: "clock", tint: .indigo, title: L("Lock Screen Clock Font"),
-                                 detail: L("Preview an imported font and adjust the clock digits."))
-                }
-                .samaeBannerRow()
 
                 Section {
                     Text(L("Replaces the Lock Screen clock digits with a font you import, keeping every clock style working. It does not change the system UI font. The original is backed up; use Restore to revert."))

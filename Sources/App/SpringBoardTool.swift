@@ -49,19 +49,7 @@ struct SpringBoardTool: View {
 
     var body: some View {
         List {
-            if term.isEmpty, softwareUpdatesLayout {
-                Section {
-                    SamaeTabHero(icon: "arrow.triangle.2.circlepath.circle", tint: .green,
-                                 title: L("Software Updates"), detail: L("Review options for iOS updates and installation."))
-                }
-                .samaeBannerRow()
-            } else if term.isEmpty, onlyGroups == ControlCenterPreferences.groups {
-                Section {
-                    SamaeTabHero(icon: "slider.horizontal.3", tint: .teal,
-                                 title: L(titleKey), detail: L("Adjust icons and module visibility."))
-                }
-                .samaeBannerRow()
-            } else if term.isEmpty {
+            if term.isEmpty, !softwareUpdatesLayout, onlyGroups != ControlCenterPreferences.groups {
                 Section {
                     Text(L("Not every key here is guaranteed to work \u{2014} many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet."))
                         .font(.caption).foregroundStyle(.secondary)

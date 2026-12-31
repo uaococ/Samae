@@ -58,12 +58,6 @@ struct SamaeNativeTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "bolt.fill", tint: .pink,
-                             title: L("Samae Native Runtime"),
-                             detail: L("Opt-in native SpringBoard hooks and app tweaks on Samae's Terminus engine"))
-            }
-            .samaeBannerRow()
 
             if model.isSamaeNativeMode {
                 Section {

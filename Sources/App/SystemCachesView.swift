@@ -166,13 +166,6 @@ struct SystemCachesView: View {
 
     var body: some View {
         List {
-            if term.isEmpty {
-                Section {
-                    SamaeTabHero(icon: "externaldrive", tint: .teal, title: L("System Caches"),
-                                 detail: L("Review folder sizes and choose what to clear."))
-                }
-                .samaeBannerRow()
-            }
 
             if let phase = model.activity {
                 Section(L(phase == .cleaning ? "Cleaning" : "Scan progress")) {

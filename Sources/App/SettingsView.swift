@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  SettingsView.swift
-//  Settings tab: appearance, language and About.
+//  Settings tab: access, diagnostics and app data.
 //
 
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
-import PhotosUI
 
 private enum SamaeTerminusRunIntent {
     case run
@@ -129,19 +128,6 @@ private struct AccessCheckView: View {
 
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
-    @AppStorage(IconStyleSetting.key) private var useGlassIcons = true
-    @AppStorage("Samae.language") private var language = ""   // "" = follow system
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
-    @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system.rawValue
-    @AppStorage(AppInterfaceSize.key) private var interfaceSize = AppInterfaceSize.medium
-    @AppStorage(ThemeStyle.cardColorKey) private var cardHex = ""
-    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = ThemeStyle.defaultCardOpacity
-    @AppStorage(ThemeStyle.bannerOpacityKey) private var bannerOpacity = ThemeStyle.defaultBannerOpacity
-    @AppStorage(ThemeStyle.bgVersionKey) private var bgVersion = 0
-    @AppStorage(ThemeStyle.buttonStyleKey) private var buttonStyle = "glass"
-    @AppStorage(ThemeStyle.buttonOpacityKey) private var buttonOpacity = 0.18
-    @AppStorage(ThemeStyle.buttonBorderKey) private var buttonBorder = true
-    @State private var bgPick: PhotosPickerItem?
     @State private var showResetOptions = false
     @AppStorage(AppDataReset.requestKey) private var pendingReset = ""
     @AppStorage(AppDataReset.failureKey) private var resetFailed = false
@@ -152,58 +138,8 @@ struct SettingsView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var lifecycleRefresh = 0
 
-    /// Code → native display name. "" means follow the system language.
-    private let languages: [(code: String, name: String)] = [
-        ("", L("System Default")),
-        ("en", "English"),
-        ("ar", "العربية"),
-        ("zh-Hans", "简体中文"),
-        ("zh-Hant", "繁體中文"),
-        ("ja", "日本語"),
-        ("ru", "Русский"),
-        ("fr", "Français"),
-        ("de", "Deutsch"),
-        ("es", "Español"),
-        ("it", "Italiano"),
-        ("hi", "हिन्दी"),
-        ("ko", "한국어"),
-        ("fil", "Filipino"),
-        ("hy", "Հայերեն"),
-    ]
-
-    private var cardColorBinding: Binding<Color> {
-        Binding(
-            get: { ThemeStyle.cardColor(themeID: themeID, override: cardHex) },
-            set: { cardHex = $0.samaeHexRGB }
-        )
-    }
-
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(icon: "gearshape.2.fill", tint: AppThemeStore.theme(for: themeID).accent, title: Brand.name, detail: L("A toolbox for your iPhone"), showsBrandMark: true)
-            }
-            .samaeBannerRow()
-
-            Section {
-                NavigationLink { appearancePage } label: {
-                    ToolRow(icon: "paintpalette.fill", tint: AppThemeStore.theme(for: themeID).accent,
-                            title: L("Appearance & Themes"), detail: "\(L(AppThemeStore.theme(for: themeID).name)) · \(interfaceSize.title)")
-                }
-                Picker(selection: $language) {
-                    ForEach(languages, id: \.code) { lang in
-                        Text(lang.name).tag(lang.code)
-                    }
-                } label: {
-                    Text(L("Language"))
-                }
-                .onChange(of: language) { _, newValue in
-                    LocalizationManager.shared.setLanguage(newValue)
-                    applyLanguage(newValue)
-                }
-            } header: { Text(L("Personalization")) }
-            .themedCard()
-
             if !model.isTerminusMode && Hotd0g.bundleMismatch() {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
@@ -336,45 +272,6 @@ struct SettingsView: View {
             }
             .themedCard()
 
-            Section {
-                Link(destination: Brand.paypal) {
-                    ToolRow(icon: "heart.fill", tint: .pink, title: L("Donate via PayPal"), detail: "")
-                }
-                Link(destination: Brand.github) {
-                    ToolRow(icon: "chevron.left.forwardslash.chevron.right", tint: .indigo,
-                            title: L("GitHub Repository"), detail: "", asset: "GitHubMark")
-                }
-                Link(destination: Brand.issues) {
-                    ToolRow(icon: "exclamationmark.bubble", tint: .orange,
-                            title: L("Report an issue on GitHub"), detail: "")
-                }
-                Link(destination: Brand.discord) {
-                    ToolRow(icon: "bubble.left.and.bubble.right", tint: .indigo,
-                            title: L("Join the Discord"), detail: "")
-                }
-            } header: {
-                Label(L("Support"), systemImage: "hands.sparkles")
-            } footer: {
-                Text(L("Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates."))
-                    .font(.footnote)
-            }
-            .themedCard()
-            .buttonStyle(.plain)
-
-            Section {
-                if let release = WhatsNew.currentRelease ?? WhatsNew.releases.first {
-                    NavigationLink { WhatsNewView(release: release) } label: {
-                        ToolRow(icon: "sparkles", tint: .purple, title: L("What’s New"), detail: release.title)
-                    }
-                }
-                NavigationLink { AppSourceView() } label: {
-                    ToolRow(icon: "shippingbox.fill", tint: .blue, title: L("App Source & Updates"),
-                            detail: L("Subscribe in a signing tool for 1-tap updates"))
-                }
-            } header: {
-                Text(L("Updates"))
-            }
-            .themedCard()
 
             Section(L("Diagnostics")) {
                 NavigationLink {
@@ -392,11 +289,7 @@ struct SettingsView: View {
             Section(L("About")) {
                 LabeledContent(L("Supported OS"), value: Brand.osRange)
                 LabeledContent("iOS", value: UIDevice.current.systemVersion)
-                NavigationLink {
-                    CreditsView()
-                } label: {
-                    HStack(spacing: 14) { SamaeIconBadge(icon: "text.book.closed", tint: .purple); Text(L("Credits & Licenses")).foregroundStyle(.primary) }
-                }
+                LabeledContent(L("Version"), value: "\(Brand.version) (\(Brand.build))")
             }
             .themedCard()
 
@@ -430,16 +323,9 @@ struct SettingsView: View {
             }
             .themedCard()
 
-            Section {
-                Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
-                    .font(.footnote).foregroundStyle(.secondary)
-            } footer: {
-                aboutFooter
-            }
-            .themedCard()
         }
         .navigationTitle(L("Settings"))
-        .themedScreenBackground(themeID)
+        .themedScreenBackground(AppThemeStore.fixedThemeID, flatBackground: true)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 lifecycleRefresh &+= 1
@@ -525,203 +411,7 @@ struct SettingsView: View {
         resetFailed = false
     }
 
-    private var appearancePage: some View {
-        List {
-            Section {
-                Picker(selection: $interfaceSize) {
-                    ForEach(AppInterfaceSize.allCases) { size in
-                        Text(size.title).tag(size)
-                    }
-                } label: {
-                    Label(L("App Size"), systemImage: "textformat.size")
-                }
-                .pickerStyle(.menu)
-            } footer: {
-                Text(L("Adjust text, icons, and spacing in Samae."))
-            }
-            .themedCard()
 
-            Section {
-                VStack {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 85), spacing: 10)], spacing: 12) {
-                        ForEach(AppThemeStore.all) { theme in
-                            Button {
-                                themeID = theme.id
-                            } label: {
-                                VStack(spacing: 6) {
-                                    Circle()
-                                        .fill(LinearGradient(colors: theme.swatch,
-                                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                                        .frame(width: 52, height: 52)
-                                        .shadow(color: theme.accent.opacity(themeID == theme.id ? 0.5 : 0.2),
-                                                radius: themeID == theme.id ? 7 : 3, y: 2)
-                                        .overlay(Circle().strokeBorder(themeID == theme.id ? theme.accent : .white.opacity(0.25),
-                                                                       lineWidth: themeID == theme.id ? 3 : 1))
-                                        .overlay(Image(systemName: "checkmark")
-                                            .font(.system(size: 18, weight: .bold))
-                                            .foregroundStyle(.white)
-                                            .shadow(radius: 1)
-                                            .opacity(themeID == theme.id ? 1 : 0))
-                                        .padding(.top, 2)
-                                    Text(L(theme.name))
-                                        .font(.caption2.weight(themeID == theme.id ? .semibold : .regular))
-                                        .foregroundStyle(themeID == theme.id ? .primary : .secondary)
-                                }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(themeID == theme.id ? .isSelected : [])
-                        }
-                    }
-                    .padding(.vertical, 6)
-                }
-                Picker(selection: $appearance) {
-                    ForEach(AppAppearance.allCases) { a in
-                        Text(L(a.name)).tag(a.rawValue)
-                    }
-                } label: {
-                    Text(L("Appearance"))
-                }
-                .samaeAdaptivePicker()
-            } header: {
-                Label(L("Theme"), systemImage: "paintpalette")
-            }
-            .themedCard()
-
-            Section {
-                ColorPicker(L("Card color"), selection: cardColorBinding, supportsOpacity: false)
-                if !cardHex.isEmpty {
-                    Button(L("Use theme color")) { cardHex = "" }
-                }
-                opacityControl(L("Card opacity"), value: $cardOpacity)
-                if cardOpacity != ThemeStyle.defaultCardOpacity {
-                    Button(L("Reset card opacity")) { cardOpacity = ThemeStyle.defaultCardOpacity }
-                }
-            } header: {
-                Text(L("Cards"))
-            } footer: {
-                Text(L("Cards follow your theme until you choose a custom color."))
-            }
-            .themedCard()
-
-            Section {
-                SamaeTabHero(icon: "rectangle.topthird.inset.filled", tint: AppThemeStore.theme(for: themeID).accent,
-                             title: L("Banner preview"), detail: L(AppThemeStore.theme(for: themeID).name))
-                    .samaeBannerRow()
-            }
-            Section {
-                opacityControl(L("Banner opacity"), value: $bannerOpacity)
-                if bannerOpacity != ThemeStyle.defaultBannerOpacity {
-                    Button(L("Reset banner opacity")) { bannerOpacity = ThemeStyle.defaultBannerOpacity }
-                }
-            } header: {
-                Text(L("Banners"))
-            }
-            .themedCard()
-
-            Section {
-                PhotosPicker(selection: $bgPick, matching: .images) {
-                    Label(ThemeStyle.hasBgPhoto ? L("Change background photo") : L("Choose background photo"),
-                          systemImage: "photo")
-                }
-                .onChange(of: bgPick) { _, item in
-                    guard let item else { return }
-                    Task {
-                        if let data = try? await item.loadTransferable(type: Data.self) {
-                            ThemeStyle.saveBackground(data)
-                            bgVersion += 1
-                        }
-                        bgPick = nil
-                    }
-                }
-                if ThemeStyle.hasBgPhoto {
-                    Button(role: .destructive) {
-                        ThemeStyle.removeBackground(); bgVersion += 1
-                    } label: {
-                        Label(L("Remove background photo"), systemImage: "trash")
-                    }
-                }
-            } header: {
-                Label(L("Background"), systemImage: "photo")
-            }
-            .themedCard()
-
-            Section {
-                Picker(L("Button style"), selection: $buttonStyle) {
-                    Text(L("Glass")).tag("glass")
-                    Text(L("Outline")).tag("outline")
-                    Text(L("Solid")).tag("solid")
-                }
-                .samaeAdaptivePicker()
-                Toggle(L("Button borders"), isOn: $buttonBorder)
-                HStack {
-                    Text(L("Button tint"))
-                    Spacer()
-                    Text("\(Int(buttonOpacity * 100))%").monospacedDigit().foregroundStyle(.secondary)
-                }
-                Slider(value: $buttonOpacity, in: 0...0.5, step: 0.05)
-                HStack {
-                    Button(L("Preview")) {}.buttonStyle(SamaeActionStyle(prominent: true))
-                    Spacer()
-                    Button(L("Reset")) { buttonStyle = "glass"; buttonOpacity = 0.18; buttonBorder = true }
-                        .buttonStyle(SamaeActionStyle())
-                }
-            } header: { Label(L("Buttons"), systemImage: "rectangle.roundedtop") }
-            .themedCard()
-
-            Section {
-                Toggle(isOn: $useGlassIcons) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Glass tool icons"))
-                        Text(L("Use translucent, bordered glass icon badges instead of solid colored icons."))
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-            } header: {
-                Label(L("Appearance"), systemImage: "paintbrush")
-            } footer: {
-                Text(L("Glass icons follow your selected theme throughout Samae."))
-                    .font(.footnote)
-            }
-            .themedCard()
-
-        }
-        .navigationTitle(L("Appearance & Themes"))
-        .themedScreenBackground(themeID)
-    }
-
-    private func opacityControl(_ title: String, value: Binding<Double>) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            LabeledContent(title, value: "\(Int(value.wrappedValue * 100))%")
-                .monospacedDigit()
-            Slider(value: value, in: 0.2...1, step: 0.05) { Text(title) }
-        }
-    }
-
-    private var aboutFooter: some View {
-        let year = Calendar.current.component(.year, from: .now)
-        return VStack(spacing: 8) {
-            Text("Version: \(Brand.version) (\(Brand.build))")
-                .foregroundStyle(.secondary)
-            Text("Samae is developed and modified by Mikasa-san")
-                .foregroundStyle(.secondary.opacity(0.7))
-            Text("\u{00A9} \(String(year)) \(Brand.developer). All rights reserved.")
-                .foregroundStyle(.secondary.opacity(0.5))
-        }
-        .font(.caption)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-    }
-
-    /// Also writes AppleLanguages so normal (non-LiveContainer) installs localize
-    /// system-provided UI; the in-app strings are driven by LocalizationManager.
-    private func applyLanguage(_ code: String) {
-        if code.isEmpty {
-            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
-        } else {
-            UserDefaults.standard.set([code], forKey: "AppleLanguages")
-        }
-    }
 }
 
 private struct CarrierFolderPicker: UIViewControllerRepresentable {

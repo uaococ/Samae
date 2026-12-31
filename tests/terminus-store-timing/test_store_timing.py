@@ -8,7 +8,8 @@ inconclusive path must keep the original waits.
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KRW = ROOT / "Sources/Access/Terminus/Engine/Sources/KRW"
+KRW = ROOT / "Sources/Access/Terminus/Engine/sources/krw"
+STORE_TIMING = ROOT / "Sources/Access/Terminus/Engine/Sources/KRW"
 ok = True
 
 
@@ -22,8 +23,8 @@ def text(path):
     return pathlib.Path(path).read_text(errors="ignore")
 
 
-header = text(KRW / "SamaeTerminusStoreTiming.h")
-impl = text(KRW / "SamaeTerminusStoreTiming.m")
+header = text(STORE_TIMING / "SamaeTerminusStoreTiming.h")
+impl = text(STORE_TIMING / "SamaeTerminusStoreTiming.m")
 bulk = text(KRW / "krw_bulk.m")
 ane = text(KRW / "krw_ane_write.m")
 socket = text(KRW / "krw_socket.m")
@@ -31,7 +32,6 @@ transport = text(KRW / "transport.m")
 provenance = text(ROOT / "Sources/Access/Terminus/Engine/PROVENANCE.txt")
 notices = text(ROOT / "THIRD_PARTY_NOTICES.md")
 readme = text(ROOT / "README.md")
-about = text(ROOT / "Sources/App/AboutView.swift")
 
 # The module and its contract.
 check("SamaeTerminusStoreTimingCalibrate" in header
@@ -101,7 +101,5 @@ check("JinSB Terminus extensions" in notices
       "third-party notices credit the JinSB timing extension")
 check("34306 — jinsb" in readme,
       "README credits JinSB")
-check('login: "34306"' in about and "JinSB Terminus extensions" in about,
-      "in-app credits include the JinSB timing extension")
 
 raise SystemExit(0 if ok else 1)

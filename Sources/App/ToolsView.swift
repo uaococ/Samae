@@ -10,8 +10,6 @@ import UIKit
 
 struct ToolsView: View {
     @EnvironmentObject private var model: AppModel
-    @ObservedObject private var appSource = AppSourceManager.shared
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     @State private var query = ""
 
@@ -234,45 +232,6 @@ struct ToolsView: View {
         }
     }
 
-    private var hero: some View {
-        Section {
-            SamaeTabHero(icon: "slider.horizontal.3", tint: .indigo, title: L("Tools"), detail: L("System tweaks, updates & maintenance"))
-        }
-        .samaeBannerRow()
-    }
-
-    @ViewBuilder private var updateBanner: some View {
-        if let version = appSource.bannerVersion {
-            Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "arrow.down.circle.fill")
-                            .font(.title2).foregroundStyle(.tint)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(String(format: L("Update available: %@"), version)).font(.headline)
-                            Text(String(format: L("You have %@. Tap to view the release."), Brand.version))
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 0)
-                    }
-                    HStack {
-                        NavigationLink {
-                            AppSourceView()
-                        } label: {
-                            Label(L("App Source & Updates"), systemImage: "arrow.forward")
-                        }
-                        .buttonStyle(SamaeActionStyle(prominent: true))
-                        Spacer()
-                        Button(L("Dismiss")) { appSource.dismissUpdateBanner() }
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .padding(.vertical, 4)
-            }
-            .themedCard()
-        }
-    }
-
     // MARK: Body
 
     var body: some View {
@@ -282,10 +241,6 @@ struct ToolsView: View {
         let showRefresh = matches(L("Utilities"), L("Refresh SpringBoard"), L("Reload the home screen to apply system changes"))
 
         return List {
-            if term.isEmpty {
-                hero
-                updateBanner
-            }
             ForEach(results) { group in
                 let showRefreshInGroup = showRefresh && group.title == "Utilities"
                 if !group.tools.isEmpty || showRefreshInGroup {
@@ -309,7 +264,7 @@ struct ToolsView: View {
         }
         .samaeSearch(text: $query, prompt: "Search tools")
         .navigationTitle(L("Tools"))
-        .themedScreenBackground(themeID)
+        .themedScreenBackground(AppThemeStore.fixedThemeID)
     }
 }
 
@@ -345,7 +300,6 @@ struct SamaeIconBadge: View {
     let tint: Color
     var size: CGFloat = 42
     var asset: String? = nil
-    @AppStorage(IconStyleSetting.key) private var glass = true
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.samaeInterfaceSize) private var interfaceSize
 
@@ -355,7 +309,7 @@ struct SamaeIconBadge: View {
         let cornerRadius = badgeSize * 0.27
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         Group {
-            if glass && !reduceTransparency {
+            if IconStyleSetting.isEnabled && !reduceTransparency {
                 symbol
                     .foregroundStyle(tint)
                     .samaeGlassSurface(cornerRadius: cornerRadius, tint: tint.opacity(0.35))
@@ -381,65 +335,4 @@ struct SamaeIconBadge: View {
         }
         .frame(width: badgeSize, height: badgeSize)
     }
-}
-
-struct SamaeTabHero: View {
-    let icon: String
-    let tint: Color
-    let title: String
-    let detail: String
-    var showsBrandMark = false
-
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
-    @AppStorage(ThemeStyle.bannerOpacityKey) private var opacity = ThemeStyle.defaultBannerOpacity
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.samaeInterfaceSize) private var interfaceSize
-
-    var body: some View {
-        let theme = AppThemeStore.theme(for: themeID)
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: interfaceSize.points(14)))
-            : AnyLayout(HStackLayout(spacing: interfaceSize.points(14)))
-        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
-        layout {
-            if showsBrandMark {
-                BrandMark(size: interfaceSize.points(54))
-            } else {
-                SamaeIconBadge(icon: icon, tint: tint, size: 54)
-            }
-            VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(interfaceSize.points(16))
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            ZStack {
-                shape.fill(theme.cardColor)
-                if !reduceTransparency {
-                    shape.fill(LinearGradient(
-                        colors: [theme.accent.opacity(0.09), theme.accent.opacity(0.24), tint.opacity(0.12)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing))
-                }
-                shape.strokeBorder(theme.accent.opacity(0.28), lineWidth: 1)
-            }
-            .compositingGroup()
-            .opacity(ThemeStyle.surfaceOpacity(opacity, reduceTransparency: reduceTransparency))
-        }
-    }
-}
-
-private struct SamaeBannerRow: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
-    }
-}
-
-extension View {
-    func samaeBannerRow() -> some View { modifier(SamaeBannerRow()) }
 }
