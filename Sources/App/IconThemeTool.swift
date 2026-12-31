@@ -96,7 +96,7 @@ struct IconThemeTool: View {
                 Toggle(L("Skip Clock"), isOn: $skipClock)
                 Toggle(L("Skip Calendar"), isOn: $skipCalendar)
             } header: {
-                Label(L("Leave These Apps Alone"), systemImage: "hand.raised")
+                Text(L("Leave These Apps Alone"))
             } footer: {
                 Text(L("Clock and Calendar animate their icons (seconds hand, today\u{2019}s date). Theming them freezes that, so they are skipped by default."))
             }

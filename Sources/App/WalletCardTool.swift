@@ -38,7 +38,7 @@ struct WalletCardTool: View {
                     Text(error).font(.callout).foregroundStyle(.secondary)
                     Button(L("Retry")) { Task { await model.rescan() } }
                 } header: {
-                    Label(L("Not connected"), systemImage: "exclamationmark.triangle")
+                    Text(L("Not connected"))
                         .foregroundStyle(.orange)
                 }
                 .themedCard()

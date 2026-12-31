@@ -58,7 +58,7 @@ struct ResolutionTool: View {
                     LabeledContent(L("Current override"), value: L("None"))
                 }
             } header: {
-                Label(L("Resolution"), systemImage: "rectangle.ratio.3.to.4")
+                Text(L("Resolution"))
             }
             .themedCard()
 

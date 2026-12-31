@@ -99,8 +99,7 @@ struct SamaeProcessViewerTool: View {
                 }
             }
         }
-        .searchable(text: $model.query, placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: Text(L("Filter by name, PID or path")))
+        .samaeSearch(text: $model.query, prompt: "Filter by name, PID or path")
         .navigationTitle(L("Process Viewer"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)

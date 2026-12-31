@@ -150,7 +150,8 @@ struct SamaeScrollablePageHeader: View {
             .font(.largeTitle.weight(.bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 40)
+            // The List's inset-grouped card rail is already applied to this row.
+            .padding(.horizontal, 0)
             .padding(.top, 8)
             .padding(.bottom, 8)
             .listRowInsets(EdgeInsets())
@@ -160,6 +161,25 @@ struct SamaeScrollablePageHeader: View {
 }
 
 struct SamaeSearchField: View {
+    @Binding var text: String
+    let prompt: String
+
+    var body: some View {
+        SamaeSearchInput(text: $text, prompt: prompt)
+            .samaeGlassCapsule(interactive: false)
+            .padding(.horizontal, 0)
+            .padding(.bottom, 8)
+            .listRowInsets(EdgeInsets())
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+    }
+}
+
+private enum SamaeCardLayout {
+    static let horizontalInset: CGFloat = 20
+}
+
+private struct SamaeSearchInput: View {
     @Binding var text: String
     let prompt: String
 
@@ -181,13 +201,23 @@ struct SamaeSearchField: View {
         }
         .font(.body)
         .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity)
         .frame(height: 44)
-        .background(Color.white, in: Capsule())
-        .padding(.horizontal, 40)
-        .padding(.bottom, 8)
-        .listRowInsets(EdgeInsets())
-        .listRowSeparator(.hidden)
-        .listRowBackground(Color.clear)
+    }
+}
+
+private struct SamaeSafeAreaSearchField: View {
+    @Binding var text: String
+    let prompt: String
+
+    var body: some View {
+        SamaeSearchInput(text: $text, prompt: prompt)
+            .samaeGlassCapsule(interactive: false)
+            .padding(.horizontal, SamaeCardLayout.horizontalInset)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(ThemeStyle.flatBackground)
+            .zIndex(1)
     }
 }
 
@@ -301,8 +331,7 @@ struct SamaeActionStyle: ButtonStyle {
 extension View {
     func samaeSearch(text: Binding<String>, prompt: String) -> some View {
         safeAreaInset(edge: .top, spacing: 0) {
-            SamaeSearchField(text: text, prompt: prompt)
-                .padding(.top, 8)
+            SamaeSafeAreaSearchField(text: text, prompt: prompt)
         }
             .scrollDismissesKeyboard(.interactively)
     }

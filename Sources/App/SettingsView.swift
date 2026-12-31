@@ -156,7 +156,7 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 4)
                 } header: {
-                    Label(L("Signing"), systemImage: "signature")
+                    Text(L("Signing"))
                 }
                 .themedCard()
             }

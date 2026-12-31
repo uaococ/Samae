@@ -94,7 +94,7 @@ struct LiquidGlassTool: View {
             LiquidGlassPreview(lgDisabled: disableGlassBinding, lgFallback: fallbackBinding)
                 .listRowInsets(EdgeInsets())
         } header: {
-            Label(L("Preview"), systemImage: "eye")
+            Text(L("Preview"))
         }
         .themedCard()
     }
@@ -163,7 +163,7 @@ struct LiquidGlassTool: View {
                 }
             }
         } header: {
-            Label(L("System glass"), systemImage: "drop")
+            Text(L("System glass"))
         } footer: {
             Text(L("Native iOS Liquid Glass switches. Tap Apply, then Refresh SpringBoard."))
                 .font(.footnote)

@@ -76,8 +76,7 @@ struct SamaeAppDecryptTool: View {
                 ipaSection
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: Text(L("Search apps or IPAs")))
+        .samaeSearch(text: $query, prompt: "Search apps or IPAs")
         .navigationTitle(L("App Decrypt"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
