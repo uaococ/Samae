@@ -150,7 +150,7 @@ struct SamaeScrollablePageHeader: View {
             .font(.largeTitle.weight(.bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 18)
+            .padding(.horizontal, 40)
             .padding(.top, 8)
             .padding(.bottom, 8)
             .listRowInsets(EdgeInsets())
@@ -170,12 +170,20 @@ struct SamaeSearchField: View {
             TextField(L(prompt), text: $text)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+            if !text.isEmpty {
+                Button { text = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.tertiary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L("Clear"))
+            }
         }
         .font(.body)
         .padding(.horizontal, 14)
         .frame(height: 44)
         .background(Color.white, in: Capsule())
-        .padding(.horizontal, 18)
+        .padding(.horizontal, 40)
         .padding(.bottom, 8)
         .listRowInsets(EdgeInsets())
         .listRowSeparator(.hidden)
@@ -292,9 +300,10 @@ struct SamaeActionStyle: ButtonStyle {
 
 extension View {
     func samaeSearch(text: Binding<String>, prompt: String) -> some View {
-        searchable(text: text, placement: .navigationBarDrawer(displayMode: .always),
-                   prompt: Text(verbatim: L(prompt)))
-            .searchToolbarBehavior(.automatic)
+        safeAreaInset(edge: .top, spacing: 0) {
+            SamaeSearchField(text: text, prompt: prompt)
+                .padding(.top, 8)
+        }
             .scrollDismissesKeyboard(.interactively)
     }
 }

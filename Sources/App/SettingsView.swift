@@ -247,7 +247,7 @@ struct SettingsView: View {
                             detail: L("Run under any Bundle ID with a blobswap token"))
                 }
             } header: {
-                Label(L("Access"), systemImage: "lock.open")
+                Text(L("Access"))
             } footer: {
                 if model.isSamaeNativeMode {
                     Text(L("Samae Native mode owns this run. Samae's Terminus engine is off; terminate Samae to return to the normal Terminus route."))
