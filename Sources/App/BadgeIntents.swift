@@ -112,7 +112,7 @@ struct ClearBadgesAndRespringIntent: AppIntent {
     static var description = IntentDescription("Clears all badges or a single app's badge, then refreshes SpringBoard.")
     static var openAppWhenRun: Bool = true
 
-    @Parameter(title: LocalizedStringResource("App"), description: IntentDescription(LocalizedStringResource("Leave empty to clear all apps.")))
+    @Parameter(title: LocalizedStringResource("App"), description: LocalizedStringResource("Leave empty to clear all apps."))
     var app: BadgeAppEntity?
 
     init() {}
