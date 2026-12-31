@@ -236,7 +236,7 @@ enum CanvasDisplayProfile: String, CaseIterable, Identifiable, Hashable {
         case .standardPhone:
             return L("Standard iPhone")
         case .duoDualScreen:
-            return L("iPhone Duo Dual")
+            return L("iPhone 双屏")
         }
     }
 

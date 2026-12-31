@@ -220,7 +220,7 @@ struct SystemCachesView: View {
         .navigationTitle(L("System Caches"))
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
-        .samaeSearch(text: $query, prompt: "Search folders")
+        .samaeSearch(text: $query, prompt: L("Search folders"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Refresh"), systemImage: "arrow.clockwise") { Task { await refresh() } }

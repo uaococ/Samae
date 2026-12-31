@@ -39,23 +39,23 @@ BOOL CCWriteCPBitmap(CGImageRef image, NSURL *path, NSError **error)
 {
     if (error) *error = nil;
     if (!image || !path.isFileURL || path.path.length == 0) {
-        CCBitmapError(error, 1, @"No image or local destination to write.");
+        CCBitmapError(error, 1, NSLocalizedString(@"No image or local destination to write.", nil));
         return NO;
     }
     SEL selector = NSSelectorFromString(@"writeToCPBitmapFile:flags:");
     Method method = class_getInstanceMethod(UIImage.class, selector);
     if (!CCMethodHasSignature(method, NO)) {
-        CCBitmapError(error, 3, @"The system CPBitmap writer is absent or has an unsupported signature.");
+        CCBitmapError(error, 3, NSLocalizedString(@"The system CPBitmap writer is absent or has an unsupported signature.", nil));
         return NO;
     }
     @try {
         UIImage *uiImage = [UIImage imageWithCGImage:image];
         CCWriteCPBitmapFn write = (CCWriteCPBitmapFn)method_getImplementation(method);
         BOOL ok = uiImage && write(uiImage, selector, path.path, 1);
-        if (!ok) CCBitmapError(error, 5, @"The system refused to write the CPBitmap.");
+        if (!ok) CCBitmapError(error, 5, NSLocalizedString(@"The system refused to write the CPBitmap.", nil));
         return ok;
     } @catch (NSException *exception) {
-        CCBitmapError(error, 6, exception.reason ?: @"CPBitmap write failed.");
+        CCBitmapError(error, 6, exception.reason ?: NSLocalizedString(@"CPBitmap write failed.", nil));
         return NO;
     }
 }
@@ -64,25 +64,25 @@ CGImageRef CCCopyCPBitmapImage(NSURL *path, NSError **error)
 {
     if (error) *error = nil;
     if (!path.isFileURL || path.path.length == 0) {
-        CCBitmapError(error, 7, @"No local CPBitmap to read.");
+        CCBitmapError(error, 7, NSLocalizedString(@"No local CPBitmap to read.", nil));
         return NULL;
     }
     SEL selector = NSSelectorFromString(@"imageWithContentsOfCPBitmapFile:flags:");
     Method method = class_getClassMethod(UIImage.class, selector);
     if (!CCMethodHasSignature(method, YES)) {
-        CCBitmapError(error, 8, @"The system CPBitmap reader is absent or has an unsupported signature.");
+        CCBitmapError(error, 8, NSLocalizedString(@"The system CPBitmap reader is absent or has an unsupported signature.", nil));
         return NULL;
     }
     @try {
         CCReadCPBitmapFn read = (CCReadCPBitmapFn)method_getImplementation(method);
         id decoded = read(UIImage.class, selector, path.path, 0);
         if (![decoded isKindOfClass:UIImage.class] || ![(UIImage *)decoded CGImage]) {
-            CCBitmapError(error, 9, @"The system could not decode the CPBitmap.");
+            CCBitmapError(error, 9, NSLocalizedString(@"The system could not decode the CPBitmap.", nil));
             return NULL;
         }
         return CGImageRetain([(UIImage *)decoded CGImage]);
     } @catch (NSException *exception) {
-        CCBitmapError(error, 10, exception.reason ?: @"CPBitmap read failed.");
+        CCBitmapError(error, 10, exception.reason ?: NSLocalizedString(@"CPBitmap read failed.", nil));
         return NULL;
     }
 }

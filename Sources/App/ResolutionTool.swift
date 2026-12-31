@@ -270,7 +270,7 @@ private struct DisplayPresetPicker: View {
                     .themedCard()
                 }
             }
-            .samaeSearch(text: $search, prompt: "Search devices or dimensions")
+            .samaeSearch(text: $search, prompt: L("Search devices or dimensions"))
             .navigationTitle(L("Presets"))
             .navigationBarTitleDisplayMode(.inline)
             .themedScreenBackground(themeID)

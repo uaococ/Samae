@@ -528,12 +528,12 @@ static NSData *RebuildWithKey(NSData *source, uint32_t key, NSData *newRecord,
     BOOL ok = YES;
     uint32_t header = BMRead32(source, 12, &ok);
     if (!ok || header < 16 || header > source.length) {
-        if (error) *error = @"bad bookmark header";
+        if (error) *error = NSLocalizedString(@"bad bookmark header", nil);
         return nil;
     }
     uint32_t targetOffset = BMKeyOffset(source, header, key);
     if (targetOffset == UINT32_MAX && drop) {
-        if (error) *error = [NSString stringWithFormat:@"key 0x%04x is absent", key];
+        if (error) *error = [NSString stringWithFormat:NSLocalizedString(@"key 0x%04x is absent", nil), key];
         return nil;
     }
 
@@ -547,7 +547,7 @@ static NSData *RebuildWithKey(NSData *source, uint32_t key, NSData *newRecord,
         uint32_t next = BMRead32(source, table + 12, &ok);
         uint32_t count = BMRead32(source, table + 16, &ok);
         if (!ok || count > 256) {
-            if (error) *error = @"bad TOC";
+            if (error) *error = NSLocalizedString(@"bad TOC", nil);
             return nil;
         }
         NSMutableArray *entries = [NSMutableArray array];
@@ -556,7 +556,7 @@ static NSData *RebuildWithKey(NSData *source, uint32_t key, NSData *newRecord,
             uint32_t entryKey = BMRead32(source, entry, &ok);
             uint32_t entryOffset = BMRead32(source, entry + 4, &ok);
             if (!ok) {
-                if (error) *error = @"bad TOC entry";
+                if (error) *error = NSLocalizedString(@"bad TOC entry", nil);
                 return nil;
             }
             if (drop && entryKey == key) continue;
@@ -567,13 +567,13 @@ static NSData *RebuildWithKey(NSData *source, uint32_t key, NSData *newRecord,
         tocOffset = next;
     }
     if (!tocIDs.count) {
-        if (error) *error = @"no TOC";
+        if (error) *error = NSLocalizedString(@"no TOC", nil);
         return nil;
     }
     if (targetOffset == UINT32_MAX && newRecord) {
         NSMutableArray *primary = tocEntries[0];
         if (primary.count >= 256) {
-            if (error) *error = @"primary TOC is full";
+            if (error) *error = NSLocalizedString(@"primary TOC is full", nil);
             return nil;
         }
         [primary addObject:@[@(key), @(UINT32_MAX)]];
@@ -594,7 +594,7 @@ static NSData *RebuildWithKey(NSData *source, uint32_t key, NSData *newRecord,
                                         newRecord ? targetOffset : UINT32_MAX,
                                         newRecord, newType, &bad);
             if (bad) {
-                if (error) *error = @"record walk failed";
+                if (error) *error = NSLocalizedString(@"record walk failed", nil);
                 return nil;
             }
             [rewritten addObject:@[@(entryKey), @(newOffset)]];
@@ -667,7 +667,7 @@ static BOOL ResolveOnceTimeoutOnProxy(id proxy, NSData *bookmark,
                                       NSString **outURL, NSData **outScope,
                                       NSString **outError, NSTimeInterval timeout) {
     if (!proxy) {
-        if (outError) *outError = @"no XPC proxy";
+        if (outError) *outError = NSLocalizedString(@"no XPC proxy", nil);
         return NO;
     }
     __block NSString *url = nil;
@@ -698,7 +698,7 @@ static BOOL ResolveOnceTimeoutOnProxy(id proxy, NSData *bookmark,
         dispatch_time(DISPATCH_TIME_NOW, (int64_t)(timeout * NSEC_PER_SEC))) != 0;
     EndPending();
     if (timedOut) {
-        if (outError) *outError = [NSString stringWithFormat:@"no reply within %.1f seconds", timeout];
+        if (outError) *outError = [NSString stringWithFormat:NSLocalizedString(@"no reply within %.1f seconds", nil), timeout];
         return NO;
     }
     NSString *proxyError = LastXPCError();
@@ -775,14 +775,14 @@ static NSString *BSCarrierBlob(NSData *bookmark, NSString **outError) {
     uint32_t header = BMRead32(bookmark, 12, &ok);
     uint32_t offset = BMKeyOffset(bookmark, header, 0x2070);
     if (!ok || offset == UINT32_MAX) {
-        if (outError) *outError = @"the carrier has no FileProvider identifier";
+        if (outError) *outError = NSLocalizedString(@"the carrier has no FileProvider identifier", nil);
         return nil;
     }
 
     NSUInteger base = header + offset;
     uint32_t length = BMRead32(bookmark, base, &ok);
     if (!ok || base + 8 + length > bookmark.length) {
-        if (outError) *outError = @"the carrier's identifier record is invalid";
+        if (outError) *outError = NSLocalizedString(@"the carrier's identifier record is invalid", nil);
         return nil;
     }
 
@@ -792,7 +792,7 @@ static NSString *BSCarrierBlob(NSData *bookmark, NSString **outError) {
              encoding:NSUTF8StringEncoding];
     NSArray<NSString *> *parts = [identifier componentsSeparatedByString:@"/"];
     if (parts.count < 4 || !parts[1].length) {
-        if (outError) *outError = @"unexpected carrier identifier";
+        if (outError) *outError = NSLocalizedString(@"unexpected carrier identifier", nil);
         return nil;
     }
     return parts[1];
@@ -825,20 +825,20 @@ NSDictionary *hd_carrier_status(void) {
 static NSDictionary *hd_blobswap_grant(NSString *target) {
     if (!gCarrier.length) {
         return @{ @"ok": @NO, @"stage": @"carrier",
-                  @"detail": @"no carrier bookmark has been selected" };
+                  @"detail": NSLocalizedString(@"no carrier bookmark has been selected", nil) };
     }
 
     NSString *relative = BSRelativePath(target);
     if (!relative.length) {
         return @{ @"ok": @NO, @"stage": @"path",
-                  @"detail": @"the target is outside Media, Containers, and Library" };
+                  @"detail": NSLocalizedString(@"the target is outside Media, Containers, and Library", nil) };
     }
 
     NSString *carrierError = nil;
     NSString *blob = BSCarrierBlob(gCarrier, &carrierError);
     if (!blob.length) {
         return @{ @"ok": @NO, @"stage": @"carrier",
-                  @"detail": carrierError ?: @"the carrier is unusable" };
+                  @"detail": carrierError ?: NSLocalizedString(@"the carrier is unusable", nil) };
     }
 
     NSString *fpid = [NSString stringWithFormat:
@@ -849,7 +849,7 @@ static NSDictionary *hd_blobswap_grant(NSString *target) {
     if (!bm_replace_fpid((const uint8_t *)gCarrier.bytes, gCarrier.length,
                          fpid.UTF8String, &forgedBytes, &forgedLength)) {
         return @{ @"ok": @NO, @"stage": @"forge",
-                  @"detail": @"could not forge the carrier bookmark" };
+                  @"detail": NSLocalizedString(@"could not forge the carrier bookmark", nil) };
     }
     NSData *forged = [NSData dataWithBytes:forgedBytes length:forgedLength];
     free(forgedBytes);
@@ -860,16 +860,16 @@ static NSDictionary *hd_blobswap_grant(NSString *target) {
     if (!ResolveOnceTimeout(forged, &url, &scope, &error, 8)) {
         if (ConnectionLost()) {
             return @{ @"ok": @NO, @"stage": @"interrupted",
-                      @"detail": @"the XPC connection was interrupted" };
+                      @"detail": NSLocalizedString(@"the XPC connection was interrupted", nil) };
         }
         return @{ @"ok": @NO, @"stage": @"resolve",
-                  @"detail": error.length ? error : @"no scope token in the reply" };
+                  @"detail": error.length ? error : NSLocalizedString(@"no scope token in the reply", nil) };
     }
 
     int64_t handle = ConsumeScope(scope);
     if (handle < 0) {
         return @{ @"ok": @NO, @"stage": @"consume",
-                  @"detail": @"the sandbox extension could not be consumed" };
+                  @"detail": NSLocalizedString(@"the sandbox extension could not be consumed", nil) };
     }
 
     NSString *resolved = NormalizedPrivatePath(url);
@@ -884,7 +884,7 @@ static NSDictionary *hd_blobswap_grant(NSString *target) {
 NSDictionary<NSString *, id> *hd_photos_grant(NSString *path) {
     NSDictionary<NSString *, id> *result = hd_blobswap_grant(path);
     if ([result[@"ok"] boolValue]) return result;
-    return @{ @"ok": @NO, @"error": result[@"detail"] ?: @"grant failed" };
+    return @{ @"ok": @NO, @"error": result[@"detail"] ?: NSLocalizedString(@"grant failed", nil) };
 }
 
 static NSData *BookmarkFor(NSString *path, NSString **outError) {
@@ -929,7 +929,7 @@ static NSData *LegacyFPCarrier(NSString **outError) {
             L(@"carrier: no iCloud bookmark (%@)", error ?: @"unknown");
         }
     });
-    if (!carrier && outError) *outError = @"no iCloud carrier is available";
+    if (!carrier && outError) *outError = NSLocalizedString(@"no iCloud carrier is available", nil);
     return carrier;
 }
 
@@ -940,7 +940,7 @@ static BOOL FPCarrier(NSData **outBookmark, NSString **outBlob, NSString **outDo
     NSString *legacyError = nil;
     NSData *bookmark = gCarrier.length ? gCarrier : LegacyFPCarrier(&legacyError);
     if (!bookmark.length) {
-        if (outError) *outError = legacyError ?: @"no carrier bookmark is available";
+        if (outError) *outError = legacyError ?: NSLocalizedString(@"no carrier bookmark is available", nil);
         return NO;
     }
 
@@ -950,8 +950,8 @@ static BOOL FPCarrier(NSData **outBookmark, NSString **outBlob, NSString **outDo
     if (parts.count < 4) {
         if (outError) {
             *outError = gCarrier.length
-                ? @"the selected folder has no FileProvider identifier; pick a folder under On My iPhone"
-                : @"the iCloud carrier has no FileProvider identifier";
+                ? NSLocalizedString(@"the selected folder has no FileProvider identifier; pick a folder under On My iPhone", nil)
+                : NSLocalizedString(@"the iCloud carrier has no FileProvider identifier", nil);
         }
         return NO;
     }
@@ -970,7 +970,7 @@ static NSDictionary *ProbeProviderDomain(NSString *provider, NSString *domainOve
     NSString *carrierError = nil;
     if (!FPCarrier(&carrier, &blob, &domain, &carrierError)) {
         return @{ @"ok": @NO, @"stage": @"carrier",
-                  @"detail": carrierError ?: @"could not build the carrier bookmark" };
+                  @"detail": carrierError ?: NSLocalizedString(@"could not build the carrier bookmark", nil) };
     }
     if (domainOverride != nil) domain = domainOverride;
 
@@ -981,7 +981,7 @@ static NSDictionary *ProbeProviderDomain(NSString *provider, NSString *domainOve
                                     0x0101, NO, &forgeError);
     if (!forged) {
         return @{ @"ok": @NO, @"stage": @"forge",
-                  @"detail": forgeError ?: @"could not forge the bookmark" };
+                  @"detail": forgeError ?: NSLocalizedString(@"could not forge the bookmark", nil) };
     }
 
     NSString *url = nil;
@@ -990,16 +990,16 @@ static NSDictionary *ProbeProviderDomain(NSString *provider, NSString *domainOve
     if (!ResolveOnceTimeout(forged, &url, &scope, &error, timeout)) {
         if (ConnectionLost()) {
             return @{ @"ok": @NO, @"stage": @"interrupted",
-                      @"detail": @"the XPC connection was interrupted" };
+                      @"detail": NSLocalizedString(@"the XPC connection was interrupted", nil) };
         }
-        NSString *detail = error.length ? error : @"no scope token in the reply";
+        NSString *detail = error.length ? error : NSLocalizedString(@"no scope token in the reply", nil);
         return @{ @"ok": @NO, @"stage": @"resolve", @"detail": detail };
     }
 
     int64_t handle = ConsumeScope(scope);
     if (handle < 0) {
         return @{ @"ok": @NO, @"stage": @"consume",
-                  @"detail": @"the sandbox extension could not be consumed" };
+                  @"detail": NSLocalizedString(@"the sandbox extension could not be consumed", nil) };
     }
     NSString *resolved = NormalizedPrivatePath(url);
     L(@"grant(%@ %@): %@ (handle %lld, token %@)",
@@ -1133,7 +1133,7 @@ static NSDictionary *hd_fid_grant(NSString *path) {
     if (!inode) inode = ResolveInodeByWalk(path);
     if (!inode) {
         return @{ @"ok": @NO, @"stage": @"inode",
-                  @"detail": @"could not resolve the directory inode" };
+                  @"detail": NSLocalizedString(@"could not resolve the directory inode", nil) };
     }
     return GrantFid(inode);
 }
@@ -1149,7 +1149,7 @@ static NSDictionary *hd_bookmark_grant(NSString *path) {
     NSData *bookmark = BookmarkFor(path, &bookmarkError);
     if (!bookmark.length) {
         return @{ @"ok": @NO, @"stage": @"bookmark",
-                  @"detail": bookmarkError ?: @"could not create a bookmark" };
+                  @"detail": bookmarkError ?: NSLocalizedString(@"could not create a bookmark", nil) };
     }
     NSString *url = nil;
     NSString *error = nil;
@@ -1157,15 +1157,15 @@ static NSDictionary *hd_bookmark_grant(NSString *path) {
     if (!ResolveOnceTimeout(bookmark, &url, &scope, &error, 8)) {
         if (ConnectionLost()) {
             return @{ @"ok": @NO, @"stage": @"interrupted",
-                      @"detail": @"the XPC connection was interrupted" };
+                      @"detail": NSLocalizedString(@"the XPC connection was interrupted", nil) };
         }
         return @{ @"ok": @NO, @"stage": @"resolve",
-                  @"detail": error ?: @"no scope token in the reply" };
+                  @"detail": error ?: NSLocalizedString(@"no scope token in the reply", nil) };
     }
     int64_t handle = ConsumeScope(scope);
     if (handle < 0) {
         return @{ @"ok": @NO, @"stage": @"consume",
-                  @"detail": @"the sandbox extension could not be consumed" };
+                  @"detail": NSLocalizedString(@"the sandbox extension could not be consumed", nil) };
     }
     NSString *resolved = NormalizedPrivatePath(url);
     L(@"grant(bookmark): %@ -> %@ (handle %lld)", path,
@@ -1177,14 +1177,14 @@ static NSDictionary *hd_bookmark_grant(NSString *path) {
 
 NSDictionary *hd_grant_path(NSString *path) {
     if (!path.length) {
-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": NSLocalizedString(@"empty path", nil) };
     }
     // Reuses a live connection and reconnects after an interruption.
     NSDictionary *connection = hd_connect();
     if (![connection[@"ok"] boolValue]) return connection;
     if (ConnectionLost()) {
         return @{ @"ok": @NO, @"stage": @"interrupted",
-                  @"detail": @"the XPC connection was interrupted" };
+                  @"detail": NSLocalizedString(@"the XPC connection was interrupted", nil) };
     }
 
     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
@@ -1268,7 +1268,7 @@ static NSDictionary *EnsureGranted(NSString *directory) {
 static NSDictionary *GrantFailure(NSDictionary *grant) {
     return @{ @"ok": @NO, @"stage": @"grant",
               @"grantStage": grant[@"stage"] ?: @"",
-              @"detail": grant[@"detail"] ?: @"access was not granted" };
+              @"detail": grant[@"detail"] ?: NSLocalizedString(@"access was not granted", nil) };
 }
 
 #pragma mark - file access
@@ -1276,7 +1276,7 @@ static NSDictionary *GrantFailure(NSDictionary *grant) {
 NSDictionary *hd_read_file(NSString *path) {
     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
     if (!canonical.length) {
-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": NSLocalizedString(@"empty path", nil) };
     }
     NSString *directory = [canonical stringByDeletingLastPathComponent];
     NSDictionary *grant = EnsureGranted(directory);
@@ -1318,7 +1318,7 @@ NSDictionary *hd_read_file(NSString *path) {
 NSDictionary *hd_write_file(NSString *path, NSData *data) {
     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
     if (!canonical.length || !data) {
-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"invalid argument" };
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": NSLocalizedString(@"invalid argument", nil) };
     }
     NSString *directory = [canonical stringByDeletingLastPathComponent];
     NSDictionary *grant = EnsureGranted(directory);
@@ -1363,7 +1363,7 @@ NSDictionary *hd_write_file(NSString *path, NSData *data) {
 NSDictionary *hd_file_flags(NSString *path) {
     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
     if (!canonical.length) {
-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": NSLocalizedString(@"empty path", nil) };
     }
     NSString *directory = [canonical stringByDeletingLastPathComponent];
     NSDictionary *grant = EnsureGranted(directory);
@@ -1393,7 +1393,7 @@ NSDictionary *hd_file_flags(NSString *path) {
 NSDictionary *hd_set_file_locked(NSString *path, BOOL locked) {
     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
     if (!canonical.length) {
-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+        return @{ @"ok": @NO, @"stage": @"path", @"detail": NSLocalizedString(@"empty path", nil) };
     }
     NSString *directory = [canonical stringByDeletingLastPathComponent];
     NSDictionary *grant = EnsureGranted(directory);
@@ -1420,7 +1420,7 @@ NSDictionary *hd_set_file_locked(NSString *path, BOOL locked) {
                                : (info.st_flags & ~(__uint32_t)UF_IMMUTABLE);
     if (wanted == info.st_flags) {
         return @{ @"ok": @YES, @"stage": @"done", @"locked": @(locked),
-                  @"detail": locked ? @"already locked" : @"already unlocked" };
+                  @"detail": locked ? NSLocalizedString(@"already locked", nil) : NSLocalizedString(@"already unlocked", nil) };
     }
 
     rc = filePath ? chflags(filePath, wanted) : -1;
@@ -1450,8 +1450,8 @@ NSDictionary *hd_set_file_locked(NSString *path, BOOL locked) {
       (unsigned long)info.st_flags, (unsigned long)check.st_flags);
     if (nowLocked != locked) {
         return @{ @"ok": @NO, @"stage": @"verify", @"locked": @(nowLocked),
-                  @"detail": locked ? @"the immutable flag was not kept"
-                                    : @"the immutable flag could not be cleared" };
+                  @"detail": locked ? NSLocalizedString(@"the immutable flag was not kept", nil)
+                                    : NSLocalizedString(@"the immutable flag could not be cleared", nil) };
     }
     return @{ @"ok": @YES, @"stage": @"done", @"locked": @(nowLocked) };
 }

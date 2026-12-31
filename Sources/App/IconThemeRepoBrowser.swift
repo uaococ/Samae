@@ -63,7 +63,7 @@ enum ThemeKind {
     var customURLKey: String { self == .icon ? "iconThemeRepoURL" : "passcodeThemeRepoURL" }
     var savedSubdir: String { self == .icon ? "icon" : "passcode" }
     var fileExtension: String { self == .icon ? "zip" : "passthm" }
-    var title: String { self == .icon ? "Icon Themes" : "Passcode Themes" }
+    var title: String { self == .icon ? L("Icon Themes") : L("Passcode Themes") }
 }
 
 // MARK: - Saved themes on disk
@@ -311,7 +311,7 @@ struct ThemeRepoBrowser: View {
             }
             .navigationTitle(L(kind.title))
             .themedScreenBackground(themeID)
-            .samaeSearch(text: $query, prompt: "Search themes")
+            .samaeSearch(text: $query, prompt: L("Search themes"))
             .refreshable { await load() }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { dismiss() } }

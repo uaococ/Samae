@@ -68,24 +68,52 @@ static Class CommonStoreClass(void) { return NSClassFromString(@"CUICommonAssetS
 
 BOOL SamaeTerminusCarIconCoreUIAvailable(void) { return StructuredStoreClass() && CommonStoreClass(); }
 
+// MARK: - Installed app bundle roots
+
+// User apps and removable system apps live in the UUID containers. A
+// non-removable system app such as Settings (Preferences.app) lives directly
+// in /Applications; a few system apps live in /System/Applications. Keep the
+// container roots first so an installed or updated copy wins when the same
+// bundle also exists in the system folders.
+static NSArray<NSString *> *CarIconContainerRoots(void) {
+    return @[@"/private/var/containers/Bundle/Application",
+             @"/var/containers/Bundle/Application"];
+}
+
+static NSArray<NSString *> *CarIconApplicationRoots(void) {
+    return [CarIconContainerRoots() arrayByAddingObjectsFromArray:
+            @[@"/Applications", @"/System/Applications"]];
+}
+
+// Enumerate both a direct .app entry (the /Applications layout) and an app
+// inside a UUID container. Missing or unreadable roots are ignored.
+static NSArray<NSString *> *CarIconApplicationBundles(NSArray<NSString *> *roots) {
+    NSMutableArray<NSString *> *bundles = [NSMutableArray array];
+    NSFileManager *fm = NSFileManager.defaultManager;
+    for (NSString *root in roots) {
+        for (NSString *entry in [fm contentsOfDirectoryAtPath:root error:nil]) {
+            NSString *base = [root stringByAppendingPathComponent:entry];
+            if ([entry hasSuffix:@".app"]) {
+                [bundles addObject:base];
+                continue;
+            }
+            for (NSString *inner in [fm contentsOfDirectoryAtPath:base error:nil]) {
+                if ([inner hasSuffix:@".app"])
+                    [bundles addObject:[base stringByAppendingPathComponent:inner]];
+            }
+        }
+    }
+    return bundles;
+}
+
 // MARK: - 取 app 当前图标（私有 UIImage API）
 
 // 找 bundleID 对应的 .app 目录（需 KRW 活跃）。
 static NSString *SamaeTerminusAppBundleDir(NSString *bundleID) {
-    NSArray *roots = @[@"/private/var/containers/Bundle/Application",
-                       @"/var/containers/Bundle/Application"];
-    NSFileManager *fm = NSFileManager.defaultManager;
-    for (NSString *root in roots) {
-        for (NSString *uuid in [fm contentsOfDirectoryAtPath:root error:nil]) {
-            NSString *appsDir = [root stringByAppendingPathComponent:uuid];
-            for (NSString *entry in [fm contentsOfDirectoryAtPath:appsDir error:nil]) {
-                if (![entry hasSuffix:@".app"]) continue;
-                NSString *app = [appsDir stringByAppendingPathComponent:entry];
-                NSDictionary *info = [NSDictionary dictionaryWithContentsOfFile:
-                                      [app stringByAppendingPathComponent:@"Info.plist"]];
-                if ([info[@"CFBundleIdentifier"] isEqual:bundleID]) return app;
-            }
-        }
+    for (NSString *app in CarIconApplicationBundles(CarIconApplicationRoots())) {
+        NSDictionary *info = [NSDictionary dictionaryWithContentsOfFile:
+                              [app stringByAppendingPathComponent:@"Info.plist"]];
+        if ([info[@"CFBundleIdentifier"] isEqual:bundleID]) return app;
     }
     return nil;
 }
@@ -162,23 +190,13 @@ NSArray<NSDictionary *> *SamaeTerminusCarIconListApps(void) {
 // MARK: - 定位 app 的 .app 目录（散装图标方案用，不要求 CAR）
 
 NSString *SamaeTerminusAppBundlePath(NSString *bundleID) {
-    NSArray *roots = @[@"/private/var/containers/Bundle/Application",
-                       @"/var/containers/Bundle/Application"];
-    NSFileManager *fm = NSFileManager.defaultManager;
-    for (NSString *root in roots) {
-        for (NSString *uuid in [fm contentsOfDirectoryAtPath:root error:nil]) {
-            NSString *appsDir = [root stringByAppendingPathComponent:uuid];
-            for (NSString *entry in [fm contentsOfDirectoryAtPath:appsDir error:nil]) {
-                if (![entry hasSuffix:@".app"]) continue;
-                NSString *app = [appsDir stringByAppendingPathComponent:entry];
-                NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:
-                                       [app stringByAppendingPathComponent:@"Info.plist"]];
-                NSString *bid = plist[@"CFBundleIdentifier"];
-                if ([bid isKindOfClass:NSString.class] && [bid isEqualToString:bundleID]) {
-                    CarLog(@"bundle path for %@: %@", bundleID, app);
-                    return app;
-                }
-            }
+    for (NSString *app in CarIconApplicationBundles(CarIconApplicationRoots())) {
+        NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:
+                               [app stringByAppendingPathComponent:@"Info.plist"]];
+        NSString *bid = plist[@"CFBundleIdentifier"];
+        if ([bid isKindOfClass:NSString.class] && [bid isEqualToString:bundleID]) {
+            CarLog(@"bundle path for %@: %@", bundleID, app);
+            return app;
         }
     }
     CarLog(@"bundle path for %@: not found", bundleID);
@@ -188,33 +206,24 @@ NSString *SamaeTerminusAppBundlePath(NSString *bundleID) {
 // MARK: - 定位 app 的 Assets.car + 图标名
 
 NSString *SamaeTerminusCarIconLocate(NSString *bundleID, NSString **iconNameOut, NSString **failure) {
-    NSArray *roots = @[@"/private/var/containers/Bundle/Application",
-                       @"/var/containers/Bundle/Application"];
     NSFileManager *fm = NSFileManager.defaultManager;
-    for (NSString *root in roots) {
-        for (NSString *uuid in [fm contentsOfDirectoryAtPath:root error:nil]) {
-            NSString *appsDir = [root stringByAppendingPathComponent:uuid];
-            for (NSString *entry in [fm contentsOfDirectoryAtPath:appsDir error:nil]) {
-                if (![entry hasSuffix:@".app"]) continue;
-                NSString *app = [appsDir stringByAppendingPathComponent:entry];
-                NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:
-                                       [app stringByAppendingPathComponent:@"Info.plist"]];
-                if (![plist[@"CFBundleIdentifier"] isEqual:bundleID]) continue;
-                NSString *car = [app stringByAppendingPathComponent:@"Assets.car"];
-                if (![fm fileExistsAtPath:car]) {
-                    return Fail(failure, @"该 app 没有 Assets.car（图标可能是散装 PNG）");
-                }
-                if (iconNameOut) {
-                    NSString *name = plist[@"CFBundleIcons"][@"CFBundlePrimaryIcon"][@"CFBundleIconName"];
-                    if (!name.length) name = plist[@"CFBundleIconName"];
-                    *iconNameOut = name.length ? name : @"AppIcon";
-                }
-                CarLog(@"located %@ -> %@", bundleID, car);
-                return car;
-            }
+    for (NSString *app in CarIconApplicationBundles(CarIconApplicationRoots())) {
+        NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:
+                               [app stringByAppendingPathComponent:@"Info.plist"]];
+        if (![plist[@"CFBundleIdentifier"] isEqual:bundleID]) continue;
+        NSString *car = [app stringByAppendingPathComponent:@"Assets.car"];
+        if (![fm fileExistsAtPath:car]) {
+            return Fail(failure, @"The app has no Assets.car (its icon may be a loose PNG).");
         }
+        if (iconNameOut) {
+            NSString *name = plist[@"CFBundleIcons"][@"CFBundlePrimaryIcon"][@"CFBundleIconName"];
+            if (!name.length) name = plist[@"CFBundleIconName"];
+            *iconNameOut = name.length ? name : @"AppIcon";
+        }
+        CarLog(@"located %@ -> %@", bundleID, car);
+        return car;
     }
-    return Fail(failure, [NSString stringWithFormat:@"未找到已安装的 %@", bundleID]);
+    return Fail(failure, [NSString stringWithFormat:@"No installed app with bundle ID %@ was found.", bundleID]);
 }
 
 // MARK: - 读 rendition 概况（每个 scale 一项）
@@ -225,11 +234,11 @@ static CGSize RendSize(SamaeTerminusCUIThemeRendition *r) {
 }
 
 NSArray<NSDictionary *> *SamaeTerminusCarIconInspect(NSString *carPath, NSString *iconName, NSString **failure) {
-    if (!SamaeTerminusCarIconCoreUIAvailable()) return Fail(failure, @"CoreUI 不可用");
+    if (!SamaeTerminusCarIconCoreUIAvailable()) return Fail(failure, @"CoreUI is unavailable.");
     // 读取用非可变 CUIStructuredThemeStore（见接口注释）。
     SamaeTerminusCUIStructuredThemeStore *store = [[StructuredStoreClass() alloc] initWithPath:carPath];
     SamaeTerminusCUICommonAssetStorage *common = [[CommonStoreClass() alloc] initWithPath:carPath];
-    if (!store || !common) return Fail(failure, @"打开 Assets.car 失败");
+    if (!store || !common) return Fail(failure, @"Could not open Assets.car.");
 
     NSArray *imageNames = [store allImageNames] ?: @[];
     NSArray *rendNames = [common allRenditionNames] ?: @[];
@@ -239,8 +248,8 @@ NSArray<NSDictionary *> *SamaeTerminusCarIconInspect(NSString *carPath, NSString
     // 位图 rendition，并汇总清单，便于真机上看清结构。
     NSMutableArray *out = [NSMutableArray array];
     [out addObject:@{ @"summary": [NSString stringWithFormat:
-        @"图标名 %@：%@｜allImageNames=%lu｜allRenditionNames=%lu",
-        iconName, hasName ? @"存在✓" : @"不在清单✗",
+        @"Icon %@: %@ | allImageNames=%lu | allRenditionNames=%lu",
+        iconName, hasName ? @"present✓" : @"not in list✗",
         (unsigned long)imageNames.count, (unsigned long)rendNames.count] }];
 
     int direct = 0;
@@ -262,7 +271,7 @@ NSArray<NSDictionary *> *SamaeTerminusCarIconInspect(NSString *carPath, NSString
             }
         }
         [out addObject:@{ @"line": [NSString stringWithFormat:
-            @"  直接位图 0（%@ 是 MultiSized Image Set）。相关 rendition 名：", iconName] }];
+            @"  direct bitmaps 0 (%@ is a MultiSized Image Set). Related rendition names: ", iconName] }];
         for (NSString *n in hints) [out addObject:@{ @"line": [@"    " stringByAppendingString:n] }];
     }
     CarLog(@"inspect %@: images=%lu rends=%lu direct=%d",
@@ -289,32 +298,32 @@ static CGImageRef ScaledCGImage(CGImageRef src, size_t w, size_t h) CF_RETURNS_R
 
 NSString *SamaeTerminusCarIconBuildPatched(NSString *carPath, NSString *iconName, CGImageRef newIcon,
                                    BOOL dark, NSString **failure) {
-    if (!SamaeTerminusCarIconCoreUIAvailable()) return Fail(failure, @"CoreUI 不可用");
-    if (!newIcon) return Fail(failure, @"新图标为空");
+    if (!SamaeTerminusCarIconCoreUIAvailable()) return Fail(failure, @"CoreUI is unavailable.");
+    if (!newIcon) return Fail(failure, @"The new icon is empty.");
     if (dark) {
         // [TODO] 暗色需 key 层写入：appearanceIdentifierForName:@"UIAppearanceDark" 取外观 id，
         //        构带 themeAppearance 的 rendition key，CSIGenerator 编码后 setAsset:forKey:。
         //        待浅色 insertCGImage 在真机跑通后实现。
-        return Fail(failure, @"暗色图标写入待实现（需 key 层 UIAppearanceDark 外观写入）");
+        return Fail(failure, @"Writing a dark icon is not implemented yet (it needs a key-level UIAppearanceDark appearance write).");
     }
     Class MStore = NSClassFromString(@"CUIMutableStructuredThemeStore");
-    if (!MStore) return Fail(failure, @"CUIMutableStructuredThemeStore 缺失");
+    if (!MStore) return Fail(failure, @"CUIMutableStructuredThemeStore is missing.");
     NSFileManager *fm = NSFileManager.defaultManager;
 
     NSString *tmp = [NSTemporaryDirectory() stringByAppendingPathComponent:
                      [NSString stringWithFormat:@"samae-terminus-icon-%@.car", NSUUID.UUID.UUIDString]];
     NSError *cpErr = nil;
     if (![fm copyItemAtPath:carPath toPath:tmp error:&cpErr]) {
-        return Fail(failure, [NSString stringWithFormat:@"复制 car 失败: %@", cpErr.localizedDescription]);
+        return Fail(failure, [NSString stringWithFormat:@"Could not copy the car: %@", cpErr.localizedDescription]);
     }
 
     SamaeTerminusCUIMutableStructuredThemeStore *store = [[MStore alloc] initWithPath:tmp];
     CarLog(@"mutable store=%p allImageNames=%lu", store, (unsigned long)[store allImageNames].count);
-    if (!store) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"打开可写 car 失败"); }
+    if (!store) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"Could not open the car for writing."); }
 
     // AppIcon 是 1024² 单图（iOS 18+ 单尺寸图标）：把新图重绘成 1024² 再 insert。
     CGImageRef scaled = ScaledCGImage(newIcon, 1024, 1024);
-    if (!scaled) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"重绘失败"); }
+    if (!scaled) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"Could not redraw the icon."); }
     // insertCGImage:withName:andDescription:nil 会给新 rendition 造一个 scale=0 的 key，
     // CoreUI 在 -[CUIMutableThemeRendition initWithCGImage:withDescription:forKey:] 里断言
     // scale!=0（cold.2）直接 abort。而且 AppIcon 是 MultiSized Image Set，这种扁平命名
@@ -328,12 +337,12 @@ NSString *SamaeTerminusCarIconBuildPatched(NSString *carPath, NSString *iconName
         [fm removeItemAtPath:tmp error:nil];
         CarLog(@"insertCGImage threw %@: %@", ex.name, ex.reason);
         return Fail(failure, [NSString stringWithFormat:
-            @"CoreUI 拒绝写入（%@）。AppIcon 是 MultiSized Image Set，需走 key 级 CSI 重编码，"
-            @"insert-by-name 不适用。", ex.reason ?: ex.name]);
+            @"CoreUI refused the write (%@). AppIcon is a MultiSized Image Set, so the key-level CSI re-encode is required; "
+            @"insert-by-name does not apply.", ex.reason ?: ex.name]);
     }
     CGImageRelease(scaled);
     CarLog(@"insertCGImage %@ -> %@", iconName, inserted ? @"YES" : @"NO");
-    if (!inserted) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"insertCGImage 返回 NO"); }
+    if (!inserted) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"insertCGImage returned NO."); }
 
     id common = [store store];
     CarLog(@"store.store=%p respondsWrite=%d", common,
@@ -341,7 +350,7 @@ NSString *SamaeTerminusCarIconBuildPatched(NSString *carPath, NSString *iconName
     BOOL wrote = [common respondsToSelector:@selector(writeToDiskAndCompact:)] &&
                  [(SamaeTerminusCUIMutableCommonAssetStorage *)common writeToDiskAndCompact:YES];
     CarLog(@"writeToDiskAndCompact -> %@", wrote ? @"YES" : @"NO");
-    if (!wrote) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"writeToDiskAndCompact 失败（真机日志见 Samae Terminus 日志）"); }
+    if (!wrote) { [fm removeItemAtPath:tmp error:nil]; return Fail(failure, @"writeToDiskAndCompact failed (see the Samae Terminus log)."); }
 
     // 粗校验：产物能否重新被读开且仍含该图标名。
     SamaeTerminusCUIStructuredThemeStore *check = [[StructuredStoreClass() alloc] initWithPath:tmp];
@@ -367,6 +376,6 @@ NSInteger SamaeTerminusCarIconBustIconCache(NSString **failure) {
         }
     }
     CarLog(@"icon cache busted: %ld entr(ies)", (long)removed);
-    if (removed == 0 && failure) *failure = @"未能清理 iconservices 缓存（可能需 KRW 删除）";
+    if (removed == 0 && failure) *failure = @"Could not clear the iconservices cache (a KRW delete may be needed).";
     return removed;
 }

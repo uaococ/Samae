@@ -31,6 +31,20 @@ static uint64_t gProc, gTask;
 static int gSocket;
 static double gStarted;
 
+// The models a session loads with an ANE statistics mask leave patched copies
+// in aned's storage after unload. Ask the ANE client to remove them once the
+// session is closed; the engine remembers the client and models for this.
+extern NSUInteger KRWExtPurgeLoadedModels(void);
+static void purge_models(void) {
+    static dispatch_queue_t q; static dispatch_once_t once;
+    dispatch_once(&once, ^{ q = dispatch_queue_create("samae.native.purge", dispatch_queue_attr_make_with_qos_class(NULL, QOS_CLASS_UTILITY, 0)); });
+    dispatch_async(q, ^{
+        double t0 = CFAbsoluteTimeGetCurrent();
+        NSUInteger n = KRWExtPurgeLoadedModels();
+        L(@"[K] %lu model copies of the session removed in %.1f s", (unsigned long)n, CFAbsoluteTimeGetCurrent() - t0);
+    });
+}
+
 // Some of Inject.m's pointers come from fields that still carry a signature.
 // Use Samae's pointer decoder rather than a bare XPAC instruction: the newer
 // engine also handles MTE-tagged, wide-VA pointers.
@@ -193,6 +207,7 @@ int kernel_run(void (*hook)(void)) {
         SamaeTerminusReleaseKernelSession();
         L(@"[K] %.1f s: kernel session closed", CFAbsoluteTimeGetCurrent() - gStarted);
     }
+    purge_models();
     if (backgroundTask != UIBackgroundTaskInvalid) {
         [application endBackgroundTask:backgroundTask];
         backgroundTask = UIBackgroundTaskInvalid;

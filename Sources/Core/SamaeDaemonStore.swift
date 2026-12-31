@@ -173,7 +173,7 @@ final class SamaeDaemonStore: ObservableObject {
         var parts: [String] = []
         if off > 0 { parts.append(String(format: L("%d daemon(s) will be disabled"), off)) }
         if on > 0 { parts.append(String(format: L("%d daemon(s) will be enabled"), on)) }
-        var message = parts.joined(separator: ", ") + L(" after the next restart.")
+        var message = parts.joined(separator: L(", ")) + L(" after the next restart.")
         var cautions: [String] = []
         for group in groups {
             if group.caution.isEmpty { continue }

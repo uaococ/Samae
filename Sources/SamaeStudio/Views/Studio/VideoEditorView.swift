@@ -314,7 +314,7 @@ struct VideoEditorView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "sparkles.rectangle.stack")
                         .foregroundStyle(Color.accentColor)
-                    Text(L("No clip handy? Generate 'Aurora Flow' motion demo"))
+                    Text(L("没有片段？生成“极光流”动态演示"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.primary)
                     Spacer()
@@ -753,7 +753,7 @@ struct VideoEditorView: View {
                 self.sourceVideoURL = nil
                 self.sourcePosterImage = nil
                 self.cropFraming = .identity
-                self.titleText = L("Aurora Flow")
+                self.titleText = L("极光流")
                 self.loopStyle = .pingPong
                 self.particlePreset = .starlight
                 self.extractedSequence = seq
@@ -794,7 +794,7 @@ struct VideoEditorView: View {
                     SamaeHaptics.notify(.success)
                     showOpenPosterBoardAction = true
                     alertTitle = L("Motion Wallpaper Applied")
-                    alertMessage = L("\"\(item.title)\" is injected into PosterBoard (not under Photos). Tap 'Respring Now' (or swipe away PosterBoard in App Switcher), then long-press Lock Screen -> '+' and check the device wallpaper row (card #2 next to default) or the bottom 'Collections' section!")
+                    alertMessage = L("“\(item.title)”已注入 PosterBoard（不在“照片”中）。点击“立即刷新”（或在多任务切换器中上滑关闭 PosterBoard），然后长按锁屏 -> “+”，在设备壁纸行（默认项旁的第 2 张卡片）或底部“精选”部分中查找！")
                     showResultAlert = true
                 } else {
                     SamaeHaptics.notify(.warning)
@@ -835,7 +835,7 @@ struct VideoEditorView: View {
                 SamaeHaptics.notify(.success)
                 showOpenPosterBoardAction = false
                 alertTitle = L("Saved to Vault")
-                alertMessage = L("\"\(item.title)\" saved to Vault.")
+                alertMessage = L("“\(item.title)”已保存到保险库。")
                 showResultAlert = true
             } catch {
                 presentError(error.localizedDescription)

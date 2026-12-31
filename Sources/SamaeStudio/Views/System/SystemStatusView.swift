@@ -96,7 +96,7 @@ struct SystemStatusView: View {
                 } else {
                     SamaeHaptics.notify(.success)
                     alertTitle = L("Cleanup Complete")
-                    alertMessage = L("Removed \(res.0) Samae descriptor(s) and refreshed gallery cache.")
+                    alertMessage = L("已移除 \(res.0) 个 Samae 描述符并刷新图库缓存。")
                 }
                 showAlert = true
             }
@@ -108,7 +108,7 @@ struct SystemStatusView: View {
             titleVisibility: .visible
         ) {
             if let target = confirmResetTarget {
-                Button(L("Reset \(target.displayName)"), role: .destructive) {
+                Button(L("重置 \(target.displayName)"), role: .destructive) {
                     let res = bridge.resetExtensionDescriptors(for: target)
                     confirmResetTarget = nil
                     SamaeHaptics.notify(res.0 ? .success : .error)

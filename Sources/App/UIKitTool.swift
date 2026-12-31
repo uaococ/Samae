@@ -538,7 +538,7 @@ struct UIKitTool: View {
                 .themedCard()
             }
         }
-        .samaeSearch(text: $query, prompt: "Search UIKit options")
+        .samaeSearch(text: $query, prompt: L("Search UIKit options"))
         .navigationTitle(title)
         .themedScreenBackground(themeID)
         .toolbar {
@@ -747,7 +747,7 @@ struct UIKitAppPicker: View {
                         .listRowSeparator(.hidden)
                 }
             }
-            .samaeSearch(text: $query, prompt: "Search apps")
+            .samaeSearch(text: $query, prompt: L("Search apps"))
             .samaeScreen()
             .navigationTitle(L("Choose app"))
                 .toolbar {

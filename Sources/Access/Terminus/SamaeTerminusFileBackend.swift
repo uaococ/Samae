@@ -70,7 +70,7 @@ final class SamaeTerminusFileBackend {
 
     /// Paths on the sealed root volume (read-only mount, SSV).
     static func isSealedSystemPath(_ path: String) -> Bool {
-        ["/System/", "/usr/", "/Library/", "/Developer/"].contains { path.hasPrefix($0) }
+        ["/Applications/", "/System/", "/usr/", "/Library/", "/Developer/"].contains { path.hasPrefix($0) }
     }
 
     static func owner(of path: String) -> (uid: uid_t, gid: gid_t, mode: mode_t)? {

@@ -94,7 +94,7 @@ struct VaultView: View {
         }
         .alert(L("Many Wallpapers Selected"), isPresented: $showHighCountConfirm) {
             Button(L("Cancel"), role: .cancel) {}
-            Button(L("Apply Anyway (\(selectedDescriptorCount))")) {
+            Button(L("仍然应用（\(selectedDescriptorCount)）")) {
                 executeBatchApply()
             }
         } message: {
@@ -264,7 +264,7 @@ struct VaultView: View {
             : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             VStack(alignment: .leading, spacing: 2) {
-                Text(L("\(selectedItems.count) selected (\(selectedDescriptorCount) descriptors)"))
+                Text(L("已选择 \(selectedItems.count) 项（\(selectedDescriptorCount) 个描述符）"))
                     .font(.subheadline.bold())
                 Text(tooMany
                      ? L("Exceeds 15-descriptor safety limit")
@@ -316,8 +316,8 @@ struct VaultView: View {
         if res.0 {
             SamaeHaptics.notify(.success)
             showOpenPB = true
-            alertTitle = L("Applied \(count) Wallpaper(s)")
-            alertMessage = L("Injected into PosterBoard (\(destinationHint)). Tap 'Respring Now' (or swipe away PosterBoard), then long-press Lock Screen -> '+' to pick it.")
+            alertTitle = L("已应用 \(count) 张壁纸")
+            alertMessage = L("已注入 PosterBoard（\(destinationHint)）。点击“立即刷新”（或上滑关闭 PosterBoard），然后长按锁屏 -> “+” 选择它。")
             showAlert = true
         } else {
             SamaeHaptics.notify(.error)

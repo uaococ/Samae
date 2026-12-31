@@ -696,7 +696,7 @@ struct MobileGestaltTool: View {
                     .listRowBackground(Color.clear)
             }
         }
-        .samaeSearch(text: $search, prompt: "Search MobileGestalt")
+        .samaeSearch(text: $search, prompt: L("Search MobileGestalt"))
         .navigationTitle(L("MobileGestalt"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)

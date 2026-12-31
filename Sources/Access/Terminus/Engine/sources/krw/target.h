@@ -24,6 +24,9 @@ typedef struct {
     BOOL socketCompatible;
     // Some confirmed carriers return a live program after their mapped store.
     BOOL acceptsCompletedLoad;
+    // A13 redirect carriers use the generic read graph and the H12 one-map
+    // zero graph; their max-write carrier completes with a live program.
+    BOOL writeMaxCompletes;
     // 42-bit kernels normally carry an MTE allocation tag in bits 59:56 of a
     // live heap pointer. The iPad Air 5 M1 is 42-bit without MTE; its top bits
     // are PAC/sign bits and must be stripped before any kernel access.

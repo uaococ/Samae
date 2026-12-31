@@ -98,7 +98,7 @@ struct SpringBoardTool: View {
             }
             .themedCard()
         }
-        .samaeSearch(text: $query, prompt: "Search options")
+        .samaeSearch(text: $query, prompt: L("Search options"))
         .navigationTitle(L(titleKey))
         .navigationBarTitleDisplayMode(softwareUpdatesLayout ? .automatic : .inline)
         .themedScreenBackground(themeID)

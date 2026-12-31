@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "new exact 24A446 kernelcache; A13 H12 target profile; RemoteCall uses A13 24B156 allproc plus A14-reference-derived PID hash/thread fields; not run on hardware",
+  "status": "exact 24A446 kernelcache; A13 H12 redirect target validated on a physical iPhone 11: generic read graph, H12 one-map zero, H12 compiler-clone transport, max-write completion and exact caller plane 163 reach KRW and the Terminus sandbox tokens; RemoteCall uses A13 24B156 allproc plus A14-reference-derived PID hash/thread fields",
   "machine": "iPhone12,1",
   "build": "24A446",
   "device": "iPhone 11",
@@ -22,12 +22,13 @@
     "scratch_base": "0xfffffff00ad5d000"
   },
   "templates": [
-    "read_h12_template",
+    "read_template",
     "write_max_template",
+    "write_exact6_template",
     "zero_h12_template"
   ],
   "remotecall": "KRWDuoRemoteCallTarget24A446A13 (allproc 0xfffffff00ad18140, PID hash 0xfffffff00ad56f88, A13 thread layout)",
-  "runtime_validated": false,
+  "runtime_validated": true,
   "kernel_sha256": "813be26ab6bd1d8de211904eca413a1a2ebf79989f90c33a48ff0f2fcff99036",
   "firmware": {
     "ipsw_sha256": "7db7aad7de690ce90bcbbea327047f425700bc4b023afe5f69d6e2c23c73e63e",

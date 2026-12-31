@@ -141,9 +141,9 @@ check(entitlements.get("com.apple.UIKit.status-bar-override-allow") is True,
 
 # Release metadata and the in-app What's New entry.
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.1.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "37"' in project,
-      "project version is 3.9.1.1 (37)")
+check('MARKETING_VERSION: "3.9.3.1"' in project
+      and 'CURRENT_PROJECT_VERSION: "41"' in project,
+      "project version is 3.9.3 (38)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.7.3 (" in changelog,
       "CHANGELOG has the 3.7.3 entry")

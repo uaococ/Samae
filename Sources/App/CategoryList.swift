@@ -29,7 +29,7 @@ struct SamaeCategoryList: View {
         }
         List {
             SamaeScrollablePageHeader(title: L(titleKey))
-            SamaeSearchField(text: $query, prompt: "Search options")
+            SamaeSearchField(text: $query, prompt: L("Search options"))
             if results.isEmpty {
                 ContentUnavailableView.search(text: search)
                     .listRowBackground(Color.clear)

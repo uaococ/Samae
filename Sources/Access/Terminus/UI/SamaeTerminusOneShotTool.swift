@@ -34,7 +34,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
     private func ensureTerminus() -> String? {
         guard SamaeTerminusAccess.ensureAccess() else {
             return SamaeTerminusAccess.statusText.isEmpty
-                ? "Terminus is not active." : SamaeTerminusAccess.statusText
+                ? L("Terminus is not active.") : SamaeTerminusAccess.statusText
         }
         return nil
     }
@@ -55,7 +55,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
                 dragEnabled, dragCoefficient, &error)
             return ok
                 ? (true, L("One-shot tweaks applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the tweaks.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the tweaks."))
         }
     }
 
@@ -66,7 +66,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
             let ok = SamaeTerminusUndoOneShotTweaks(&error)
             return ok
                 ? (true, L("One-shot tweaks restored."))
-                : (false, (error as String?) ?? "SpringBoard did not restore the tweaks.")
+                : (false, (error as String?) ?? L("SpringBoard did not restore the tweaks."))
         }
     }
 
@@ -89,7 +89,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
                 Double(dockScalePercent) / 100.0, &error)
             return ok
                 ? (true, L("Home layout extras applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the layout.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the layout."))
         }
     }
 
@@ -100,7 +100,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
             let ok = SamaeTerminusRestoreLayoutExtras(&error)
             return ok
                 ? (true, L("Home layout restored."))
-                : (false, (error as String?) ?? "SpringBoard did not restore the layout.")
+                : (false, (error as String?) ?? L("SpringBoard did not restore the layout."))
         }
     }
 }

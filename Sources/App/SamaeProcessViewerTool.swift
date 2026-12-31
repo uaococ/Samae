@@ -99,7 +99,7 @@ struct SamaeProcessViewerTool: View {
                 }
             }
         }
-        .samaeSearch(text: $model.query, prompt: "Filter by name, PID or path")
+        .samaeSearch(text: $model.query, prompt: L("Filter by name, PID or path"))
         .navigationTitle(L("Process Viewer"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
@@ -129,7 +129,7 @@ struct SamaeProcessViewerTool: View {
                         Button {
                             model.setAutoRefresh(seconds)
                         } label: {
-                            Label("\(seconds)s", systemImage: model.autoRefreshSeconds == seconds ? "checkmark" : "")
+                            Label(String(format: L("%d s"), seconds), systemImage: model.autoRefreshSeconds == seconds ? "checkmark" : "")
                         }
                     }
                 } label: {
@@ -284,7 +284,7 @@ private struct SamaeProcessDetailView: View {
                 if priorityRows > 0 {
                     Section {
                         ForEach(0..<priorityRows, id: \.self) { index in
-                            LabeledContent("Priority \(index)",
+                            LabeledContent("\(L("Priority")) \(index)",
                                 value: SamaeProcessFormat.countAndBytes(
                                     count: io.priorityCounts[index].uint64Value,
                                     bytes: io.priorityBytes[index].uint64Value))
@@ -299,13 +299,13 @@ private struct SamaeProcessDetailView: View {
             if !process.threads.isEmpty {
                 Section {
                     ForEach(Array(process.threads.prefix(128)), id: \.threadID) { thread in
-                        let name = thread.name?.isEmpty == false ? thread.name! : "Thread \(thread.threadID)"
+                        let name = thread.name?.isEmpty == false ? thread.name! : "\(L("Thread")) \(thread.threadID)"
                         VStack(alignment: .leading, spacing: 3) {
                             Text(name).font(.callout)
-                            Text("\(SamaeProcessFormat.threadState(thread.state)) · QoS \(SamaeProcessFormat.qos(UInt32(thread.effectiveQoS))) · priority \(thread.basePriority)/\(thread.scheduledPriority)")
+                            Text("\(SamaeProcessFormat.threadState(thread.state)) · QoS \(SamaeProcessFormat.qos(UInt32(thread.effectiveQoS))) · \(L("Priority")) \(thread.basePriority)/\(thread.scheduledPriority)")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
-                            Text("user \(String(format: "%.3f", SamaeProcessFormat.seconds(ticks: thread.userTimeTicks))) s · system \(String(format: "%.3f", SamaeProcessFormat.seconds(ticks: thread.systemTimeTicks))) s")
+                            Text("\(L("User time")) \(SamaeProcessFormat.secondsText(ticks: thread.userTimeTicks)) · \(L("System time")) \(SamaeProcessFormat.secondsText(ticks: thread.systemTimeTicks))")
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.secondary)
                         }

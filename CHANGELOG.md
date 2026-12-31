@@ -1,14 +1,38 @@
 # Samae changelog
 
-## 3.9.1.1 (2026-12-31)
+## 3.9.3 (2026-12-31)
 
-Approved fixed visual design migrated onto upstream Samae 3.9.1.
+Port JinSB 2.0.1 through 2.1.2 onto Samae Native Runtime; keep 3.9.2's Icon Themes fixes.
 
-- **Fixed appearance.** Ocean blue accents, a small interface, Simplified Chinese, glass tool icons, white opaque cards, and a flat `#F2F2F2` Settings background.
-- **Glass actions.** Unified action buttons use untinted glass with no border.
-- **Simplified Settings.** Removed Appearance, Language, Support, Updates and their in-app features, plus the Credits & Licenses entry and About-page attribution/disclaimer rows. Diagnostics, access and app-data tools remain.
-- **Navigation.** Removed the large page-top banners while keeping ordinary page titles and feature content.
-- **Build target:** Version **3.9.1.1 (37)**, arm64e.
+- **New compiled tweaks.** Add **RealActionButton** (one and two Action-button presses, with separate app/shortcut targets), **ClipLog** (copied-text/image history opened from the keyboard or the Action button) and **Themes** (SnowBoard/Anemone icon themes from `Documents/Themes`). Add their schemas to the Tweaks tab and regenerate the app engines. ClipLog reads the pasteboard off SpringBoard's main thread, preserves picked images without a file address, and the new tweaks use the shared timer and preference runtime.
+- **Atria, 2nd and NetHUD.** Atria gets Home Screen/folder/App Library label switches plus welcome-text and weather-icon switches. Its App Library falls back to the stock layout provider when the tweak arrives late. 2nd leaves two-line clock text alone; NetHUD applies the last colour of a quick burst instead of the first.
+- **Injection on a different shared-cache address.** App targets that map the system libraries elsewhere (WeChat on A15 and later) now get relocated shared-cache pointers in both directions, and app injection finds their system libraries. The 27.0.1 lock swap checks the known stack depth first, cutting the time the task lock is held. Early 27.0 beta ANE errors reported as `Program load failure (0x10004)` are accepted as the pinned post-store reject.
+- **Lower battery use.** The call pump waits on the result word for the target's wake-up instead of polling every 0.5 ms, with fallback if wake-ups fail. Tweak and JavaScript timers rest while the display is off. The keep-alive assertion asks RunningBoard for stronger termination resistance and a jetsam priority.
+- **Model-copy cleanup.** Remember models loaded or compiled with an ANE statistics mask and purge their copies through the ANE client after the kernel session. The native Log tab gains a trash button that asks iOS to run its dangling-model cleanup, warns that it can take minutes, and logs free space at one, three, five and ten minutes. iOS keeps copies younger than a day.
+- **Runtime Settings.** The native Log tab gains a gear button with **Inject when runtime opens** and **Return to Home Screen**; failed or partially installed runs still wait for an explicit Inject. The idle-timer override now lasts only while injection runs or while a keep-alive is absent.
+- **Not ported.** JinSB's standalone app-wide auto-injection and background Shortcuts `Inject` action. Samae's native runtime is an explicit per-run choice and must release its Terminus session first; there is no always-native app shell. The runtime settings cover the safe per-runtime part.
+- **Terminus on iPhone 11 (`iPhone12,1`) / iOS 27.0.1 (`24A446`).** The exact kernel derives redirected A13 planes (reads 237/238, writes 93/94), but the native H12 read model is baked for the legacy planes. The redirect target now uses the generic read graph, the H12 one-map zero graph, the H12 compiler-clone transport and max-write completion acceptance, with the exact-write caller procedure at plane 163. This was the missing path: without the clone transport the max-write model failed with ANE error 53 ("no memory"), so the acknowledgement cache never redirected. It now reaches a live KRW session and the Terminus sandbox tokens on a physical iPhone 11. A failed start reports the engine's actual error instead of only the generic kernelcache/network suggestion.
+- **Chinese Font Overwrite restored.** `PingFangUI-names.json` (232 face name sets) is now a bundled app resource. It was missing from the 3.8.8 and 3.9.1 IPAs, so Chinese conversion always stopped before writing. Preparation now reports a specific missing, unreadable or invalid resource error, and the build verifies the resource inside the archived IPA before upload.
+- **Kept from 3.9.2.** The Icon Themes lookup now includes `/Applications` and `/System/Applications`, `/Applications` uses the sealed-volume in-place writer, failed icons do not abort a batch, the final alert lists every failure, and CoreUI icon-engine errors are English.
+- **Validation:** added JinSB 2.1.2, compiled-tweak, model-cleanup, A13 redirect and release-metadata checks. Terminus kernel access on iPhone 11 / `24A446` was validated on a physical device (KRW ready, kernel header read and Terminus sandbox tokens consumed). The rest of the release has compile and static checks only.
+
+## Build
+
+- Version **3.9.3 (38)**, arm64e.
+
+## 3.9.2 (2026-12-31)
+
+Icon Themes: reach non-removable system apps and finish a batch after one icon is skipped.
+
+- **Settings and other `/Applications` apps.** The real-icon engine only searched `/private/var/containers/Bundle/Application`. Settings (`com.apple.Preferences`, `Preferences.app`) is a non-removable system app in `/Applications`, so the batch failed at 23/37 and never reached the remaining icons. App lookup now searches the container roots first and then `/Applications` and `/System/Applications` for `Assets.car`, bundle paths and icon loading. A container copy still wins when both exist.
+- **The batch continues.** A failed icon no longer aborts the rest of the batch. Each failure is logged and reported, progress uses the real position, successful icons stay recorded, and a partial batch still offers Refresh SpringBoard. The final alert shows the applied count plus every failed app.
+- **Clearer errors.** The CoreUI icon engine's failure details are now English instead of a mix of English titles and Chinese detail.
+- **System writes.** `/Applications` is treated as sealed system-volume storage, so the real-icon writer uses the kernel in-place mapping. If a rebuilt `Assets.car` is larger than the original file, that app is reported as failed and the batch continues.
+- **Validation:** new icon-batch coverage; compile and static checks only, with no physical device available.
+
+## Build
+
+- Version **3.9.2 (37)**, arm64e.
 
 ## 3.9.1 (2026-12-31)
 

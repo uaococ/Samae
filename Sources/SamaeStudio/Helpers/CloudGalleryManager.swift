@@ -22,7 +22,7 @@ enum CloudWallpaperCategory: String, CaseIterable, Identifiable {
         case .morph:
             return L("Depth Morph")
         case .duo:
-            return L("iPhone Duo")
+            return L("iPhone 双屏")
         case .motion:
             return L("Motion Loops")
         }
@@ -69,7 +69,7 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
         if sizeBytes > 0 {
             return ByteCountFormatter.string(fromByteCount: Int64(sizeBytes), countStyle: .file)
         }
-        return L("Cloud .tendies")
+        return L("云端 .tendies")
     }
 
     var accentColor: Color {
@@ -1360,9 +1360,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Qianli Scroll · Dual Unfold",
             subtitleZh: "北宋绢本水墨云岫封面 → 展开化作王希孟式青绿金碧万里江山",
             subtitleEn: "Northern Song monochrome ink cover unfolds into azurite & malachite panoramic peaks",
-            badgeZh: "iPhone Duo 宋画",
+            badgeZh: "iPhone 双屏 宋画",
             badgeEn: "Duo · Song Silk",
-            tagsZh: ["iPhone Duo", "青绿山水", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "青绿山水", "内外双屏"],
             tagsEn: ["iPhone Duo", "Song Scroll", "Dual-Screen"],
             transitionPreset: "curtainRise",
             particlePreset: "sunbeamRays",
@@ -1385,9 +1385,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Dolomites · Alpenglow Panorama",
             subtitleZh: "寒夜蓝调高山冰碛倒影 → 展开百里玫瑰金日照金山与镜面平湖",
             subtitleEn: "Blue-hour Dolomites tarn unfolds into a sweeping rose-gold alpine ridge panorama",
-            badgeZh: "iPhone Duo 极境",
+            badgeZh: "iPhone 双屏 极境",
             badgeEn: "Duo · Alpine",
-            tagsZh: ["iPhone Duo", "日照金山", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "日照金山", "内外双屏"],
             tagsEn: ["iPhone Duo", "Dolomites", "Dual-Screen"],
             transitionPreset: "aodGaze",
             particlePreset: "sunbeamRays",
@@ -1410,9 +1410,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Orangerie Lilies · Dual Mural",
             subtitleZh: "致敬莫奈《睡莲》巨幅联画：暮紫幽池展开铺陈珍珠粉金晨曦涟漪",
             subtitleEn: "Homage to Monet's Orangerie waterlily triptych from violet dusk to pearlescent dawn",
-            badgeZh: "iPhone Duo 油画",
+            badgeZh: "iPhone 双屏 油画",
             badgeEn: "Duo · Impressionism",
-            tagsZh: ["iPhone Duo", "印象派", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "印象派", "内外双屏"],
             tagsEn: ["iPhone Duo", "Monet", "Dual-Screen"],
             transitionPreset: "crossfade",
             particlePreset: "fireflies",
@@ -1435,9 +1435,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Baroque Chamber · Chiaroscuro",
             subtitleZh: "致敬伦勃朗与维米尔：外屏大提琴静默低吟 → 展开漫入琥珀日光琴厅",
             subtitleEn: "Dutch Golden Age homage: shadowed cello study unfolds into a sunlit Vermeer hall",
-            badgeZh: "iPhone Duo 巴洛克",
+            badgeZh: "iPhone 双屏 巴洛克",
             badgeEn: "Duo · Baroque",
-            tagsZh: ["iPhone Duo", "伦勃朗", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "伦勃朗", "内外双屏"],
             tagsEn: ["iPhone Duo", "Rembrandt", "Dual-Screen"],
             transitionPreset: "flashAwaken",
             particlePreset: "sunbeamRays",
@@ -1460,9 +1460,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Kinpaku Byōbu · Pine & Red Fuji",
             subtitleZh: "江户六曲金箔屏风画境：银箔墨松封面 → 展开璀璨金云与赤富士湾",
             subtitleEn: "Edo silver-and-gold leaf folding screen unfolding from ink mist pines to glowing Akafuji",
-            badgeZh: "iPhone Duo 屏风",
+            badgeZh: "iPhone 双屏 屏风",
             badgeEn: "Duo · Byōbu",
-            tagsZh: ["iPhone Duo", "金箔屏风", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "金箔屏风", "内外双屏"],
             tagsEn: ["iPhone Duo", "Akafuji", "Dual-Screen"],
             transitionPreset: "curtainRise",
             particlePreset: "sakura",
@@ -1485,9 +1485,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Carina Cliffs · Cosmic Wide",
             subtitleZh: "深空望远镜红外视界：静谧靛黑尘柱 → 展开点亮熔金与宝石蓝星云悬崖",
             subtitleEn: "Deep-space infrared observatory cliff silhouette awakening in molten gold and sapphire gas",
-            badgeZh: "iPhone Duo 宇宙",
+            badgeZh: "iPhone 双屏 宇宙",
             badgeEn: "Duo · Cosmos",
-            tagsZh: ["iPhone Duo", "深空星云", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "深空星云", "内外双屏"],
             tagsEn: ["iPhone Duo", "Nebula", "Dual-Screen"],
             transitionPreset: "burstZoom",
             particlePreset: "starlight",
@@ -1510,9 +1510,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Mediterranean Terrace · Luminism",
             subtitleZh: "外光印象派海滨花园：暮色大理石柱露台 → 展开艳阳盛夏列柱湾",
             subtitleEn: "Homage to Sorolla's sunlit Mediterranean garden pergola across cover & unfolded screens",
-            badgeZh: "iPhone Duo 外光",
+            badgeZh: "iPhone 双屏 外光",
             badgeEn: "Duo · Luminism",
-            tagsZh: ["iPhone Duo", "索罗亚", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "索罗亚", "内外双屏"],
             tagsEn: ["iPhone Duo", "Sorolla", "Dual-Screen"],
             transitionPreset: "crossfade",
             particlePreset: "sunbeamRays",
@@ -1535,9 +1535,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Namib Dune Sea · Starlit Dawn",
             subtitleZh: "星夜蓝调刀锋沙脊 → 展开枯树谷与万里朱红晨光沙海冷暖明暗切割",
             subtitleEn: "Star-crowned S-curve Namib dune unfolding into Deadvlei's glowing vermilion dawn sea",
-            badgeZh: "iPhone Duo 荒漠",
+            badgeZh: "iPhone 双屏 荒漠",
             badgeEn: "Duo · Desert",
-            tagsZh: ["iPhone Duo", "纳米布沙丘", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "纳米布沙丘", "内外双屏"],
             tagsEn: ["iPhone Duo", "Namib", "Dual-Screen"],
             transitionPreset: "aodGaze",
             particlePreset: "starlight",
@@ -1560,9 +1560,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Guo Xi Valleys · Living Scroll",
             subtitleZh: "北宋水墨实况动态双屏：寒林早春流岚呼吸游移，内外屏无缝流转",
             subtitleEn: "Living Northern Song ink scroll cinemagraph with breathing mists across both displays",
-            badgeZh: "iPhone Duo 实况",
+            badgeZh: "iPhone 双屏 实况",
             badgeEn: "Duo · Live Ink",
-            tagsZh: ["iPhone Duo", "动态宋画", "实况双屏"],
+            tagsZh: ["iPhone 双屏", "动态宋画", "实况双屏"],
             tagsEn: ["iPhone Duo", "Guo Xi", "Dual Motion"],
             transitionPreset: "aodGaze",
             particlePreset: "fireflies",
@@ -1585,9 +1585,9 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             titleEn: "Lofoten Aurora · Dual Fjord Live",
             subtitleZh: "北极圈极光实况动态双屏：木屋倒影渐醒，碧紫极光丝带于内屏天际舞动",
             subtitleEn: "Arctic fjord cinemagraph: cabin reflections shimmer as emerald aurora ribbons dance",
-            badgeZh: "iPhone Duo 极光",
+            badgeZh: "iPhone 双屏 极光",
             badgeEn: "Duo · Live Aurora",
-            tagsZh: ["iPhone Duo", "北欧极光", "实况双屏"],
+            tagsZh: ["iPhone 双屏", "北欧极光", "实况双屏"],
             tagsEn: ["iPhone Duo", "Lofoten", "Dual Motion"],
             transitionPreset: "aodGaze",
             particlePreset: "starlight",
@@ -1608,11 +1608,11 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             kind: "duoMorph",
             titleZh: "珊瑚长堤 · 海湾狂飙双屏",
             titleEn: "Coral Causeway · Outlaw V8 Duo",
-            subtitleZh: "iPhone Duo 内外双屏热带海岸海报风：外屏肌肉车双人暮色特写，展开内屏尽览跨海长堤、快艇碧波与粉金落日大灯齐燃",
+            subtitleZh: "iPhone 双屏 内外双屏热带海岸海报风：外屏肌肉车双人暮色特写，展开内屏尽览跨海长堤、快艇碧波与粉金落日大灯齐燃",
             subtitleEn: "Dual-screen tropical key-art panorama: outer muscle-car duo cover unfolding into a sweeping coral-pink & golden sunset bay causeway",
-            badgeZh: "iPhone Duo 海岸",
+            badgeZh: "iPhone 双屏 海岸",
             badgeEn: "Duo · Coral V8",
-            tagsZh: ["iPhone Duo", "海岸狂飙", "粉金落日", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "海岸狂飙", "粉金落日", "内外双屏"],
             tagsEn: ["iPhone Duo", "Coastal Outlaw", "Coral Sunset", "Dual Screen"],
             transitionPreset: "flashAwaken",
             particlePreset: "embers",
@@ -1633,11 +1633,11 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             kind: "duoMorph",
             titleZh: "霓虹海滨 · 鸥翼夜驰双屏",
             titleEn: "Ocean Neon · Gullwing Strip Duo",
-            subtitleZh: "iPhone Duo 内外双屏霓虹雨夜大道：外屏鸥翼超跑雨夜待机特写，展开内屏尽览绵延 Art Deco 霓虹酒店长街与海浪倒影",
+            subtitleZh: "iPhone 双屏 内外双屏霓虹雨夜大道：外屏鸥翼超跑雨夜待机特写，展开内屏尽览绵延 Art Deco 霓虹酒店长街与海浪倒影",
             subtitleEn: "Dual-screen Art Deco strip panorama: outer gullwing supercar standby unfolding into a blazing neon-lit beachfront boulevard",
-            badgeZh: "iPhone Duo 霓虹",
+            badgeZh: "iPhone 双屏 霓虹",
             badgeEn: "Duo · Ocean V12",
-            tagsZh: ["iPhone Duo", "滨海霓虹", "鸥翼超跑", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "滨海霓虹", "鸥翼超跑", "内外双屏"],
             tagsEn: ["iPhone Duo", "Ocean Neon", "Gullwing V12", "Dual Screen"],
             transitionPreset: "flashAwaken",
             particlePreset: "starlight",
@@ -1658,11 +1658,11 @@ struct CloudWallpaperPack: Identifiable, Codable, Equatable {
             kind: "duoMorph",
             titleZh: "红鹤泽国 · 气垫破晓双屏",
             titleEn: "Flamingo Marsh · Airboat Duo",
-            subtitleZh: "iPhone Duo 内外双屏热带湿地奇景：外屏垂挂苔藓风树与气垫船蓝调破晓，展开内屏尽览红鹤群涉水与金绿交织镜面湿地全景",
+            subtitleZh: "iPhone 双屏 内外双屏热带湿地奇景：外屏垂挂苔藓风树与气垫船蓝调破晓，展开内屏尽览红鹤群涉水与金绿交织镜面湿地全景",
             subtitleEn: "Dual-screen wetland vista: outer mossy-cypress airboat cover unfolding into a sweeping coral-gold sunrise marsh filled with wading flamingos",
-            badgeZh: "iPhone Duo 泽国",
+            badgeZh: "iPhone 双屏 泽国",
             badgeEn: "Duo · Marsh Dawn",
-            tagsZh: ["iPhone Duo", "红鹤湿地", "气垫破晓", "内外双屏"],
+            tagsZh: ["iPhone 双屏", "红鹤湿地", "气垫破晓", "内外双屏"],
             tagsEn: ["iPhone Duo", "Flamingo Marsh", "Airboat Dawn", "Dual Screen"],
             transitionPreset: "flashAwaken",
             particlePreset: "sunbeamRays",
@@ -2527,7 +2527,7 @@ final class CloudGalleryManager: ObservableObject {
         }
 
         if let err = lastError {
-            channelErrorByChannel[channel] = L("Failed to load \(channel.localizedTitle): \(err.localizedDescription)")
+            channelErrorByChannel[channel] = L("加载 \(channel.localizedTitle) 失败：\(err.localizedDescription)")
         }
     }
 
@@ -2745,7 +2745,7 @@ final class CloudGalleryManager: ObservableObject {
         }
 
         if let err = lastError {
-            syncErrorMessage = L("Failed to load cloud catalog: \(err.localizedDescription)")
+            syncErrorMessage = L("加载云端目录失败：\(err.localizedDescription)")
         }
     }
 
@@ -2956,7 +2956,7 @@ final class CloudGalleryManager: ObservableObject {
                             domain: "CloudGallery",
                             code: -99,
                             userInfo: [
-                                NSLocalizedDescriptionKey: L("SHA-256 verification failed for \(trackID)")
+                                NSLocalizedDescriptionKey: L("\(trackID) 的 SHA-256 校验失败")
                             ]
                         )
                     }

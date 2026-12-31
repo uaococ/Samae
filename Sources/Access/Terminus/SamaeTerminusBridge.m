@@ -10,6 +10,9 @@
 #import "Kernel/terminus_sbx.h"
 #import "Kernel/offsets.h"
 #import "Kernel/kexploit_opa334.h"
+// This is the dynamic Terminus KRW API, not the legacy header of the same name
+// under Kernel/. The quoted include would find that one first.
+#import "../Engine/Sources/KRW/krw.h"
 
 static NSArray<NSString *> *gConsumedPaths;
 static NSString *gLastStatus = @"";
@@ -186,7 +189,12 @@ int terminus_sandbox_escape(void) {
 
         NSString *backendError = nil;
         if (!terminus_warm_kernel_backend()) {
-            backendError = @"Terminus could not start. Check the kernelcache, network and device support.";
+            // The backend records the exact carrier/model error. Keep a short
+            // fallback for a gate that returns before KRW runs.
+            NSString *detail = krw_last_error();
+            backendError = detail.length
+                ? [NSString stringWithFormat:@"Terminus could not start: %@", detail]
+                : @"Terminus could not start. Check the kernelcache, network and device support.";
         } else {
             // Kernel bring-up is the risky part. Once the backend is ready, an
             // app termination while issuing tokens is not a failed run.

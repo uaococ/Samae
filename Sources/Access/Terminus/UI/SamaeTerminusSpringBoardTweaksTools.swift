@@ -84,7 +84,7 @@ final class SpringBoardTweakModel: ObservableObject {
         let outcome = await Task.detached(priority: .userInitiated) { () -> (Bool, String) in
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let ok: Bool
@@ -95,7 +95,7 @@ final class SpringBoardTweakModel: ObservableObject {
                 ok = SamaeTerminusHideIconLabels(&error)
             }
             if ok { return (true, kind.successMessage) }
-            let message = (error as String?) ?? "SpringBoard did not accept the change."
+            let message = (error as String?) ?? L("SpringBoard did not accept the change.")
             return (false, message)
         }.value
         busy = false

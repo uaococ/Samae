@@ -25,8 +25,8 @@ def text(path):
 # ---------------------------------------------------------------------------
 # JinSB 2.0 runtime
 # ---------------------------------------------------------------------------
-check('#define SAMAENATIVE_RUNTIME_VERSION @"2.0"' in text(RUNTIME / "SamaeNativeBundle.h"),
-      "the native runtime identifies as JinSB 2.0")
+check('#define SAMAENATIVE_RUNTIME_VERSION @"2.1.2"' in text(RUNTIME / "SamaeNativeBundle.h"),
+      "the native runtime identifies as JinSB 2.1.2")
 hook = text(RUNTIME / "Hook.m")
 inject = text(RUNTIME / "Inject.m")
 pump = text(RUNTIME / "Pump.m")
@@ -173,13 +173,15 @@ check("## 3.9.0" in changelog and "JinSB 2.0" in changelog
       and "27.0–27.2.1" in changelog and "Facebook Plus Lite" in changelog,
       "CHANGELOG has the 3.9.0 JinSB 2.0 and gating entry")
 notice = text(NATIVE / "NOTICE-JinSB.txt")
-check("Tag: 2.0" in notice and "83559cc1d66def7ddd465d0cb57798d9bd9bd337" in notice
+check("Runtime version: 2.1.2" in notice
+      and "d3cc88e297a71fb51b4ffc5b0598dc52fc951335" in notice
+      and "Prior baseline: tag 2.0 (83559cc1d66def7ddd465d0cb57798d9bd9bd337)" in notice
       and "AppEngine" in notice and "Facebook Plus Lite" in notice,
-      "the JinSB notice records the 2.0 app engine and app tweaks")
+      "the JinSB notice records the 2.0 baseline and 2.1.2 app engine and tweaks")
 notices = text(ROOT / "THIRD_PARTY_NOTICES.md")
-check("tag **2.0**" in notices and "Facebook Plus" in notices
+check("version **2.1.2**" in notices and "Facebook Plus" in notices
       and "NeoFreeBird" in notices and "YouTube-X" in notices,
-      "third-party notices credit JinSB 2.0 and the app tweak upstreams")
+      "third-party notices credit JinSB 2.1.2 and the app tweak upstreams")
 doc = text(ROOT / "docs/jinsb-review.md")
 check("JinSB 2.0 app targets and injector safety" in doc
       and "RL_APP_ENGINE" in doc and "TH_OPT_IDLE" in doc,

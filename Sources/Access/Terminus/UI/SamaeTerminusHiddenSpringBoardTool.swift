@@ -109,7 +109,7 @@ private final class SamaeTerminusHiddenSpringBoardModel: ObservableObject {
         guard SamaeTerminusAccess.ensureAccess() else {
             let reason = SamaeTerminusAccess.statusText
             return ToolOperationResult(ok: false,
-                message: reason.isEmpty ? "Terminus is not active." : reason)
+                message: reason.isEmpty ? L("Terminus is not active.") : reason)
         }
         var dict: [String: Any] = [:]
         if let existing,

@@ -32,7 +32,7 @@ struct TendiesDetailSheet: View {
         }
         if uniqueExts.count > 1 {
             let hint = PosterBoardBridge.galleryDestinationHint(for: [item])
-            return L("\(uniqueExts.count) Extensions · \(hint)")
+            return L("\(uniqueExts.count) 个扩展 · \(hint)")
         } else if let onlyExt = uniqueExts.first, !onlyExt.isEmpty {
             if let matched = PBExtensionTarget.allCases.first(where: { $0.extensionIdentifier == onlyExt }) {
                 return matched.displayName
@@ -115,9 +115,9 @@ struct TendiesDetailSheet: View {
                                 let uniqueExtCount = Set(entries.map(\.extensionBundleID)).count
                                 alertTitle = L("Applied to Lock Screen")
                                 if uniqueExtCount > 1 {
-                                    alertMessage = L("\"\(item.title)\" (\(descrCount) poster(s) across \(uniqueExtCount) extensions) injected into PosterBoard (not under Photos).\n\nDestination: \(destinationHint).\n\nTap 'Respring Now' (or swipe away PosterBoard), then long-press Lock Screen -> '+' to pick it.")
+                                    alertMessage = L("“\(item.title)”（\(uniqueExtCount) 个扩展中的 \(descrCount) 个壁纸）已注入 PosterBoard（不在“照片”中）。\n\n目标位置：\(destinationHint)。\n\n点击“立即刷新”（或上滑关闭 PosterBoard），然后长按锁屏 -> “+” 选择它。")
                                 } else {
-                                    alertMessage = L("\"\(item.title)\" is injected into PosterBoard (not under Photos).\n\nDestination: \(destinationHint).\n\nTap 'Respring Now' (or swipe away PosterBoard), then long-press Lock Screen -> '+' to pick it.")
+                                    alertMessage = L("“\(item.title)”已注入 PosterBoard（不在“照片”中）。\n\n目标位置：\(destinationHint)。\n\n点击“立即刷新”（或上滑关闭 PosterBoard），然后长按锁屏 -> “+” 选择它。")
                                 }
                                 showAlert = true
                             } else {
@@ -234,7 +234,7 @@ struct TendiesDetailSheet: View {
 
                             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
                                 featureBadge(
-                                    title: L("iPhone Duo Dual-Screen"),
+                                    title: L("iPhone 双屏"),
                                     active: report.hasDuoDualCanvas
                                 )
                                 featureBadge(

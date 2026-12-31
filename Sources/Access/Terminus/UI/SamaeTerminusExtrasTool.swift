@@ -32,7 +32,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
     private func ensureTerminus() -> String? {
         guard SamaeTerminusAccess.ensureAccess() else {
             return SamaeTerminusAccess.statusText.isEmpty
-                ? "Terminus is not active." : SamaeTerminusAccess.statusText
+                ? L("Terminus is not active.") : SamaeTerminusAccess.statusText
         }
         return nil
     }
@@ -50,7 +50,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
                 dockBundleID.isEmpty ? nil : dockBundleID, &error)
             return ok
                 ? (true, L("Home Screen settings were applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept SBCustomizer.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept SBCustomizer."))
         }
     }
 
@@ -61,7 +61,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusApplyAppSwitcherGrid(enabled, &error)
             return ok
                 ? (true, enabled ? L("App Switcher Grid enabled.") : L("App Switcher Grid disabled."))
-                : (false, (error as String?) ?? "SpringBoard did not accept App Switcher Grid.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept App Switcher Grid."))
         }
     }
 
@@ -72,7 +72,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusApplyFloatingDock(enabled, &error)
             return ok
                 ? (true, enabled ? L("iPad Dock enabled.") : L("iPad Dock disabled."))
-                : (false, (error as String?) ?? "SpringBoard did not accept iPad Dock.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept iPad Dock."))
         }
     }
 
@@ -83,7 +83,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusApplyLockedPreviews(enabled, &error)
             return ok
                 ? (true, enabled ? L("Locked App Previews enabled.") : L("Locked App Previews disabled."))
-                : (false, (error as String?) ?? "SpringBoard did not accept Locked App Previews.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept Locked App Previews."))
         }
     }
 
@@ -94,7 +94,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusApplyHideHomeBar(enabled, &error)
             return ok
                 ? (true, enabled ? L("Home bar hidden until the next respring.") : L("The home bar is back."))
-                : (false, (error as String?) ?? "The Home Bar tweak failed.")
+                : (false, (error as String?) ?? L("The Home Bar tweak failed."))
         }
     }
 
@@ -107,7 +107,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
                                                showLabels, networkOnly, &error)
             return ok
                 ? (true, L("StatBar applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept StatBar.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept StatBar."))
         }
     }
 
@@ -118,7 +118,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusStopStatBar(&error)
             return ok
                 ? (true, L("StatBar stopped."))
-                : (false, (error as String?) ?? "SpringBoard did not stop StatBar.")
+                : (false, (error as String?) ?? L("SpringBoard did not stop StatBar."))
         }
     }
 
@@ -129,7 +129,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusApplyNSBar(position, &error)
             return ok
                 ? (true, L("NSBar applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept NSBar.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept NSBar."))
         }
     }
 
@@ -140,7 +140,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusStopNSBar(&error)
             return ok
                 ? (true, L("NSBar stopped."))
-                : (false, (error as String?) ?? "SpringBoard did not stop NSBar.")
+                : (false, (error as String?) ?? L("SpringBoard did not stop NSBar."))
         }
     }
 
@@ -151,7 +151,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusApplyNiceBarLiteDefault(&error)
             return ok
                 ? (true, L("NiceBar Lite applied with the default layout."))
-                : (false, (error as String?) ?? "SpringBoard did not accept NiceBar Lite.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept NiceBar Lite."))
         }
     }
 
@@ -162,7 +162,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusStopNiceBarLite(&error)
             return ok
                 ? (true, L("NiceBar Lite stopped."))
-                : (false, (error as String?) ?? "SpringBoard did not stop NiceBar Lite.")
+                : (false, (error as String?) ?? L("SpringBoard did not stop NiceBar Lite."))
         }
     }
 
@@ -173,7 +173,7 @@ final class SamaeTerminusExtrasModel: ObservableObject {
             let ok = SamaeTerminusEnableJIT(bundleID, &error)
             return ok
                 ? (true, L("JIT enabled for the app."))
-                : (false, (error as String?) ?? "JIT could not be enabled.")
+                : (false, (error as String?) ?? L("JIT could not be enabled."))
         }
     }
 }

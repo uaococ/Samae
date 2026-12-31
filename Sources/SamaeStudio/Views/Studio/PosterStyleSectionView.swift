@@ -162,8 +162,8 @@ struct PosterStyleSectionView: View {
                     Text(
                         paletteMetrics != nil
                         ? (isBrightSky
-                           ? L("Clock sky \(lumPct)% bright · Smart Ink recommended")
-                           : L("Clock sky \(lumPct)% · Crisp light contrast recommended"))
+                           ? L("时钟区域亮度 \(lumPct)% · 建议使用智能墨水")
+                           : L("时钟区域 \(lumPct)% · 建议使用清晰的浅色对比度"))
                         : L("Select wallpaper to analyze clock sky luminance & palette")
                     )
                     .font(.caption2.weight(.medium))

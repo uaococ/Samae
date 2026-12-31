@@ -1,6 +1,7 @@
 //  ViewController.m - the "Log" tab: a log view and two actions. (The tweaks and their settings: PrefsUI.m.)
 //  Launch arguments for unattended runs: "inject", "ktest" (kernel read/write self test), "respring".
 #include <stdatomic.h>
+#include <sys/mount.h>
 #import "SamaeNativeBundle.h"
 #import "ViewController.h"
 #import "Prefs.h"
@@ -41,7 +42,51 @@ void app_log(const char *line) {
 }
 NSString *app_log_text(void) { if (!gLog) return @""; @synchronized (gLog) { return [gLog copy]; } }
 
+// The copies of models that sessions of earlier versions left in the ANE service's storage (#68): no app may open that
+// folder, but iOS has a daily job that deletes every copy whose original is gone, and SpringBoard may start it at any
+// time. The job looks at everything first and deletes after that: minutes, when there is a lot.
+NSString *clean_old_models(void) {        // nil: started
+    if (!g_rl_ready) return T(@"Tap Inject first: SpringBoard starts the cleanup.");
+    @try { id cls = (id)rl_getClass("_DASScheduler"); SEL shared = NSSelectorFromString(@"sharedScheduler"), run = NSSelectorFromString(@"forceRunActivities:");
+        id das = [cls respondsToSelector:shared] ? ((id (*)(id, SEL))objc_msgSend)(cls, shared) : nil;
+        if (![das respondsToSelector:run]) return T(@"This iOS version has no such cleanup.");
+        ((void (*)(id, SEL, id))objc_msgSend)(das, run, @[@"com.apple.aned.danglingModelsGC"]);
+    } @catch (id e) { return [e description]; }
+    app_log("[CLEAN] iOS was asked to delete the old model copies. It does that by itself in the background and says nothing; copies younger than a day are kept.");
+    // what can be seen from here: the free space
+    struct statfs f; statfs(NSHomeDirectory().fileSystemRepresentation, &f); int64_t before = (int64_t)f.f_bavail * f.f_bsize;
+    for (NSNumber *m in @[@1, @3, @5, @10]) dispatch_after(dispatch_time(DISPATCH_TIME_NOW, m.intValue * 60 * NSEC_PER_SEC), dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        struct statfs n; statfs(NSHomeDirectory().fileSystemRepresentation, &n); int64_t now = (int64_t)n.f_bavail * n.f_bsize;
+        rl_log(@"[CLEAN] after %d min: %.2f GB free, %+.2f GB since the start", m.intValue, now / 1e9, (now - before) / 1e9); });
+    return nil;
+}
+
 @implementation ViewController
+@end
+
+// Two options the user can turn on in the native runtime: inject when its log screen opens, and go to the Home Screen once the tweaks are in.
+static NSString *const kInjectOnLaunch = @"injectOnLaunch";
+static NSString *const kReturnHome = @"returnToHomeScreen";
+// Set while an injection is in flight and for a minute after it; a relaunch that still sees it was a respring or a crash,
+// so inject-on-launch waits for the user instead of walking into the same failure again.
+static NSString *const kUnsettled = @"injectUnsettled";
+static BOOL pref_on(NSString *key) { return [NSUserDefaults.standardUserDefaults boolForKey:key]; }
+static void set_pref(NSString *key, BOOL on) { [NSUserDefaults.standardUserDefaults setBool:on forKey:key]; CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication); }
+
+@interface SamaeRuntimeSettingsViewController : UITableViewController
+@end
+@implementation SamaeRuntimeSettingsViewController
+- (instancetype)init { return [super initWithStyle:UITableViewStyleInsetGrouped]; }
+- (void)viewDidLoad { [super viewDidLoad]; self.title = T(@"Settings"); }
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tv { return 1; }
+- (NSInteger)tableView:(UITableView *)tv numberOfRowsInSection:(NSInteger)s { return 2; }
+- (NSString *)tableView:(UITableView *)tv titleForFooterInSection:(NSInteger)s { return T(@"These options apply after you start Samae Native mode. Inject when runtime opens starts the injection without another tap. If SpringBoard crashes during an injection or within a minute after it, Samae waits for you to tap Inject."); }
+- (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip {
+    UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    NSString *key = ip.row == 0 ? kInjectOnLaunch : kReturnHome; cell.textLabel.text = ip.row == 0 ? T(@"Inject when runtime opens") : T(@"Return to Home Screen");
+    cell.selectionStyle = UITableViewCellSelectionStyleNone; UISwitch *sw = [UISwitch new]; sw.on = pref_on(key); sw.accessibilityLabel = cell.textLabel.text;
+    [sw addAction:[UIAction actionWithHandler:^(UIAction *a) { set_pref(key, ((UISwitch *)a.sender).on); }] forControlEvents:UIControlEventValueChanged]; cell.accessoryView = sw; return cell;
+}
 @end
 
 @implementation MainViewController { UITextView *_tv; BOOL _busy; }
@@ -49,12 +94,14 @@ NSString *app_log_text(void) { if (!gLog) return @""; @synchronized (gLog) { ret
     [super viewDidLoad]; self.title = @"Samae Native"; self.view.backgroundColor = UIColor.systemBackgroundColor;
     _tv = [[UITextView alloc] initWithFrame:self.view.bounds]; _tv.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     _tv.editable = NO; _tv.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightRegular]; [self.view addSubview:_tv];
+    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"gearshape"] style:UIBarButtonItemStylePlain target:self action:@selector(openSettings)];
+    self.navigationItem.leftBarButtonItem.accessibilityLabel = T(@"Settings");
     self.navigationItem.rightBarButtonItems = @[
         [[UIBarButtonItem alloc] initWithTitle:T(@"Inject") style:UIBarButtonItemStyleDone target:self action:@selector(inject)],
         [[UIBarButtonItem alloc] initWithTitle:T(@"Respring") style:UIBarButtonItemStylePlain target:self action:@selector(respring)],
-        [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"square.and.arrow.up"] style:UIBarButtonItemStylePlain target:self action:@selector(shareLog:)] ];
+        [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"square.and.arrow.up"] style:UIBarButtonItemStylePlain target:self action:@selector(shareLog:)],
+        [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"trash"] style:UIBarButtonItemStylePlain target:self action:@selector(clean)] ];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(refresh) name:AppLogDidChange object:nil];
-    UIApplication.sharedApplication.idleTimerDisabled = YES;
     // A suspended app cannot answer hooks and SpringBoard's main thread would hang in the next hooked call: without a
     // keep-alive assertion the hooks leave when the app goes to the background and come back with it.
     [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n) {
@@ -73,10 +120,28 @@ NSString *app_log_text(void) { if (!gLog) return @""; @synchronized (gLog) { ret
     if ([args containsObject:@"inject"]) dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self inject]; });
     if ([args containsObject:@"ktest"]) dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ kernel_selftest(); app_log("=== done ==="); });
     if ([args containsObject:@"respring"]) dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self respring]; });
+    // Inject on launch: only when the user asked for it, the app was opened normally (not by a launch argument), and the
+    // last run did not end during or right after an injection - otherwise a tweak that takes SpringBoard down would do it
+    // again before the user can turn it off.
+    BOOL byArgs = [args containsObject:@"inject"] || [args containsObject:@"local"] || [args containsObject:@"ktest"] || [args containsObject:@"respring"];
+    if (!g_rl_ready && pref_on(kInjectOnLaunch) && !byArgs) {
+        if (pref_on(kUnsettled)) app_log("[INJ] inject on launch skipped: the last run ended during or just after an injection");
+        else dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self inject]; });
+    }
 }
+- (void)openSettings { [self.navigationController pushViewController:[SamaeRuntimeSettingsViewController new] animated:YES]; }
 - (void)refresh { NSString *t = app_log_text(); if (t.length > 60000) t = [t substringFromIndex:t.length - 60000]; _tv.text = t; [_tv scrollRangeToVisible:NSMakeRange(_tv.text.length, 0)]; }
 // (the respring can take the app down before the system has written a setting changed a moment ago)
-- (void)respring { CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication); respring_present(self); }
+- (void)respring { set_pref(kUnsettled, NO); respring_present(self); }
+- (void)alert:(NSString *)title text:(NSString *)text action:(UIAlertAction *)action {
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:title message:text preferredStyle:UIAlertControllerStyleAlert];
+    if (action) [a addAction:action]; [a addAction:[UIAlertAction actionWithTitle:action ? T(@"Cancel") : T(@"OK") style:UIAlertActionStyleCancel handler:nil]]; [self presentViewController:a animated:YES completion:nil];
+}
+- (void)clean {
+    if (!g_rl_ready) { [self alert:T(@"Clean up") text:T(@"Tap Inject first: SpringBoard starts the cleanup.") action:nil]; return; }
+    [self alert:T(@"Clean up") text:T(@"iOS deletes the files that earlier injections left in System Data. This can take several minutes.") action:[UIAlertAction actionWithTitle:T(@"Clean up") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *x) {
+        dispatch_async(rl_tweak_queue(), ^{ NSString *why = clean_old_models(); if (why) dispatch_async(dispatch_get_main_queue(), ^{ [self alert:T(@"Clean up") text:why action:nil]; }); }); }]];
+}
 // The log file holds the earlier runs too: after a freeze or a restart it is the only record of the run that failed.
 - (void)shareLog:(UIBarButtonItem *)item {
     NSURL *file = [NSURL fileURLWithPath:[Docs() stringByAppendingPathComponent:@"samae_native_log.txt"]];
@@ -90,7 +155,7 @@ NSString *app_log_text(void) { if (!gLog) return @""; @synchronized (gLog) { ret
         UIAlertController *a = [UIAlertController alertControllerWithTitle:T(@"Already injected") message:T(@"The tweaks are running. To start other tweaks, close this app, open it again and tap Inject.") preferredStyle:UIAlertControllerStyleAlert];
         [a addAction:[UIAlertAction actionWithTitle:T(@"OK") style:UIAlertActionStyleCancel handler:nil]]; [self presentViewController:a animated:YES completion:nil]; return;
     }
-    if (_busy) return; _busy = YES;
+    if (_busy) return; _busy = YES; set_pref(kUnsettled, YES); UIApplication.sharedApplication.idleTimerDisabled = YES;      // (the display stays on while it injects)
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         kernel_run(inject_hook);
         { extern int g_inj_armed, inject_target_phase2(void); if (g_inj_armed) inject_target_phase2(); }       // target mode (an ordinary app), see Inject.m
@@ -133,7 +198,12 @@ NSString *app_log_text(void) { if (!gLog) return @""; @synchronized (gLog) { ret
                 if (i == 2 || i == 8) { rl_dump_views("STUIStatusBarStringView"); rl_screenshot([Docs() stringByAppendingPathComponent:[NSString stringWithFormat:@"shot%d.png", i]]); }
             }
         } else app_log("=== done ===");
-        dispatch_async(dispatch_get_main_queue(), ^{ self->_busy = NO; });
+        dispatch_async(dispatch_get_main_queue(), ^{ self->_busy = NO; UIApplication.sharedApplication.idleTimerDisabled = g_rl_ready && !g_rl_keepalive;
+            if (!g_rl_ready) { set_pref(kUnsettled, NO); return; }       // nothing is holding SpringBoard, so there is nothing to walk back into
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 60 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ set_pref(kUnsettled, NO); });       // past this, a relaunch is an ordinary one
+            if (g_rl_keepalive && pref_on(kReturnHome) && UIApplication.sharedApplication.applicationState == UIApplicationStateActive)
+                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.6 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ [UIApplication.sharedApplication performSelector:NSSelectorFromString(@"suspend")]; });
+        });
     });
 }
 @end

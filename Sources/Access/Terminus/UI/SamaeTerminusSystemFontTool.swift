@@ -1357,6 +1357,9 @@ struct SamaeTerminusSystemFontTool: View {
 
         var candidate: Data?
         if target == .chinese {
+            if let namesError = SamaeTerminusFontPorter.pingFangNamesError() {
+                return .failure(.message(namesError))
+            }
             candidate = SamaeTerminusFontPorter.pingFangCollection(
                 from: raw,
                 fitTarget: (upm: Int(metrics.upm), ascent: metrics.ascent, descent: metrics.descent)

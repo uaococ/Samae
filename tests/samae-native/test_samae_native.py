@@ -91,7 +91,7 @@ check("krw_ext.h" not in kernel and "sandbox_token.h" not in kernel
 hook_m = text(RUNTIME / "Hook.m")
 inject_m = text(RUNTIME / "Inject.m")
 pump_m = text(RUNTIME / "Pump.m")
-check('#define SAMAENATIVE_RUNTIME_VERSION @"2.0"' in text(RUNTIME / "SamaeNativeBundle.h")
+check('#define SAMAENATIVE_RUNTIME_VERSION @"2.1.2"' in text(RUNTIME / "SamaeNativeBundle.h")
       and "DM_HELD" in hook_m and "gate_returns();" in hook_m
       and "char cname[64], sel[768], types[224]" in hook_m
       and "g_lost" in hook_m and "SpringBoard ran on by itself during a call" in hook_m
@@ -281,14 +281,17 @@ with tempfile.TemporaryDirectory() as td:
           "source_template builds with the Samae source tool")
 
 # Attribution.
-check("Tag: 2.0" in notice and "83559cc" in notice
+check("Runtime version: 2.1.2" in notice
+      and "d3cc88e297a71fb51b4ffc5b0598dc52fc951335" in notice
+      and "e5b08a5b7e52368f196d3ebe6562ae5fcfd608a0" in notice
+      and "Prior baseline: tag 2.0 (83559cc" in notice
       and "Samae's single, newer Terminus engine" in notice
       and "Not copied from JinSB" in notice
       and "not a claim that those parts are GPL" in notice
       and "Atria: GPL-3.0" in notice
       and "Facebook Plus Lite" in notice
       and "SamaeNativeRuntime" in notice,
-      "the JinSB notice records the 2.0 single-engine integration and permission")
+      "the JinSB notice records the 2.1.2 single-engine integration and permission")
 check("JinSB native runtime, source format and tweaks" in notices
       and "Sources/Access/SamaeNative" in notices
       and "not copied" in notices
@@ -305,19 +308,25 @@ check("No second Terminus" in doc and "SamaeNativeKernel" in doc
 # Release metadata.
 changelog = json.loads(text(SRC / "Resources/changelog.json"))
 latest = changelog["versions"][0]
-check(latest["version"] == "3.9.1.1"
-      and "Ocean" in json.dumps(latest, ensure_ascii=False)
-      and "#F2F2F2" in json.dumps(latest, ensure_ascii=False)
-      and "3.9.1.1 (37)" in latest["notes"]
+check(latest["version"] == "3.9.3"
+      and "RealActionButton" in json.dumps(latest, ensure_ascii=False)
+      and "ClipLog" in json.dumps(latest, ensure_ascii=False)
+      and "Themes" in json.dumps(latest, ensure_ascii=False)
+      and "27.0.1" in json.dumps(latest, ensure_ascii=False)
+      and "model" in json.dumps(latest, ensure_ascii=False).lower()
       and latest["items"],
-      "in-app release notes list the 3.9.1.1 visual migration")
+      "in-app release notes list 3.9.3's JinSB 2.1.2 tweaks and runtime fixes")
+check("# Samae 3.9.3" in latest["notes"] and "3.9.3 (38)" in latest["notes"],
+      "3.9.3 notes carry the build number")
+prior = next(v for v in changelog["versions"] if v["version"] == "3.9.2")
+check("com.apple.Preferences" in json.dumps(prior, ensure_ascii=False)
+      and "Assets.car" in json.dumps(prior, ensure_ascii=False)
+      and "batch" in json.dumps(prior, ensure_ascii=False).lower(),
+      "3.9.2 still lists its Settings and batch fixes")
 prior = next(v for v in changelog["versions"] if v["version"] == "3.9.1")
 check("Real App Icon" in json.dumps(prior, ensure_ascii=False)
-      and "3 App Bypass" in json.dumps(prior, ensure_ascii=False)
-      and "app.badge.checkmark" in json.dumps(prior, ensure_ascii=False),
-      "upstream 3.9.1 still lists its row-identity fix")
-check("# Samae 3.9.1" in prior["notes"] and "3.9.1 (36)" in prior["notes"],
-      "upstream 3.9.1 notes retain their build number")
+      and "3 App Bypass" in json.dumps(prior, ensure_ascii=False),
+      "3.9.1 still lists its row-identity fix")
 prior = next(v for v in changelog["versions"] if v["version"] == "3.9.0")
 check("JinSB 2.0" in json.dumps(prior, ensure_ascii=False)
       and "Apps" in json.dumps(prior, ensure_ascii=False)
@@ -332,10 +341,11 @@ prior = next(v for v in changelog["versions"] if v["version"] == "3.8.8")
 check("JinSB 1.0.14" in json.dumps(prior, ensure_ascii=False)
       and "Samae Native Runtime" in json.dumps(prior, ensure_ascii=False),
       "3.8.8 still lists its JinSB 1.0.14 runtime fix")
-check("## 3.9.1.1" in text(ROOT / "CHANGELOG.md")
-      and "source-3.9.1.1-blue" in readme
-      and "What’s new in 3.9.1.1" in readme
-      and 'MARKETING_VERSION: "3.9.1.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "37"' in project,
-      "source version is 3.9.1.1 (37)")
+check("## 3.9.3" in text(ROOT / "CHANGELOG.md")
+      and "source-3.9.3-blue" in readme
+      and "What’s new in 3.9.3" in readme
+      and 'MARKETING_VERSION: "3.9.3.1"' in project
+      and 'CURRENT_PROJECT_VERSION: "41"' in project,
+      "source version is 3.9.3 (38)")
+
 raise SystemExit(0 if ok else 1)

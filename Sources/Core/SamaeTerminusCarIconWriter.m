@@ -181,11 +181,11 @@ BOOL SamaeTerminusCarIconHasLayeredIcon(NSString *carPath) {
 #pragma mark - Inspect
 
 NSArray<NSDictionary *> *SamaeTerminusCarIconInspectIcons(NSString *carPath, NSString **failure) {
-    if (!ClassesPresent()) { Fail(failure, @"CoreUI 不可用"); return @[]; }
+    if (!ClassesPresent()) { Fail(failure, @"CoreUI is unavailable."); return @[]; }
     NSError *e = nil;
     CUICatalog *catalog =
         [[NSClassFromString(@"CUICatalog") alloc] initWithURL:[NSURL fileURLWithPath:carPath] error:&e];
-    if (!catalog) { Fail(failure, [NSString stringWithFormat:@"打开 car 失败: %@", e.localizedDescription]); return @[]; }
+    if (!catalog) { Fail(failure, [NSString stringWithFormat:@"Could not open the car: %@", e.localizedDescription]); return @[]; }
     CUICommonAssetStorage *ro =
         [[NSClassFromString(@"CUICommonAssetStorage") alloc] initWithPath:carPath forWriting:NO];
     unsigned short darkID = ro ? [ro appearanceIdentifierForName:@"UIAppearanceDark"] : 0;
@@ -209,15 +209,15 @@ NSString *SamaeTerminusCarIconBuildPatched2(NSString *carPath, CGImageRef lightI
                                     NSInteger *replacedOut, BOOL *createdDarkOut, NSString **failure) {
     if (replacedOut) *replacedOut = 0;
     if (createdDarkOut) *createdDarkOut = NO;
-    if (!ClassesPresent()) return Fail(failure, @"CoreUI 不可用");
-    if (!lightImage && !darkImage) return Fail(failure, @"未提供图标");
+    if (!ClassesPresent()) return Fail(failure, @"CoreUI is unavailable.");
+    if (!lightImage && !darkImage) return Fail(failure, @"No icon was provided.");
 
     NSFileManager *fm = NSFileManager.defaultManager;
     NSString *tmp = [NSTemporaryDirectory() stringByAppendingPathComponent:
                      [NSString stringWithFormat:@"samae-terminus-caricon-%@.car", NSUUID.UUID.UUIDString]];
     NSError *cpErr = nil;
     if (![fm copyItemAtPath:carPath toPath:tmp error:&cpErr])
-        return Fail(failure, [NSString stringWithFormat:@"复制 car 失败: %@", cpErr.localizedDescription]);
+        return Fail(failure, [NSString stringWithFormat:@"Could not copy the car: %@", cpErr.localizedDescription]);
 
     NSString *result = nil;
     @try {
@@ -225,12 +225,12 @@ NSString *SamaeTerminusCarIconBuildPatched2(NSString *carPath, CGImageRef lightI
         CUICatalog *catalog =
             [[NSClassFromString(@"CUICatalog") alloc] initWithURL:[NSURL fileURLWithPath:tmp] error:&e];
         if (!catalog) { [fm removeItemAtPath:tmp error:nil];
-            return Fail(failure, [NSString stringWithFormat:@"打开 car 失败: %@", e.localizedDescription]); }
+            return Fail(failure, [NSString stringWithFormat:@"Could not open the car: %@", e.localizedDescription]); }
         CUIStructuredThemeStore *themeStore = [catalog _themeStore];
         CUIMutableCommonAssetStorage *keyStore =
             [[NSClassFromString(@"CUIMutableCommonAssetStorage") alloc] initWithPath:tmp forWriting:YES];
         if (!themeStore || !keyStore) { [fm removeItemAtPath:tmp error:nil];
-            return Fail(failure, @"打开可写 car 失败"); }
+            return Fail(failure, @"Could not open the car for writing."); }
 
         unsigned short darkID = [keyStore appearanceIdentifierForName:@"UIAppearanceDark"];
 
@@ -240,7 +240,7 @@ NSString *SamaeTerminusCarIconBuildPatched2(NSString *carPath, CGImageRef lightI
             if (IsIconLookup(lk)) [icons addObject:lk];
         }];
         if (icons.count == 0) { [fm removeItemAtPath:tmp error:nil];
-            return Fail(failure, @"car 内没有 AppIcon rendition（该 app 图标可能是散装 PNG，不在 car 里）"); }
+            return Fail(failure, @"The car has no AppIcon rendition (this app's icon may be a loose PNG, not in the car)."); }
 
         NSInteger replaced = 0;
         BOOL anyDarkExisting = NO;
@@ -336,15 +336,15 @@ NSString *SamaeTerminusCarIconBuildPatched2(NSString *carPath, CGImageRef lightI
         if (replacedOut) *replacedOut = replaced;
         if (replaced == 0 && !(createdDarkOut && *createdDarkOut)) {
             [fm removeItemAtPath:tmp error:nil];
-            return Fail(failure, @"没有可替换的图标 rendition");
+            return Fail(failure, @"No icon rendition could be replaced.");
         }
         if (![keyStore writeToDiskAndCompact:YES]) { [fm removeItemAtPath:tmp error:nil];
-            return Fail(failure, @"writeToDiskAndCompact 失败"); }
+            return Fail(failure, @"writeToDiskAndCompact failed."); }
         WLog(@"car patched: replaced=%ld dark-created=%d", (long)replaced, createdDarkOut ? *createdDarkOut : 0);
         result = tmp;   // 上层 apfs 写回原 car
     } @catch (NSException *ex) {
         [fm removeItemAtPath:tmp error:nil];
-        return Fail(failure, [NSString stringWithFormat:@"CoreUI 异常: %@ %@", ex.name, ex.reason ?: @""]);
+        return Fail(failure, [NSString stringWithFormat:@"CoreUI exception: %@ %@", ex.name, ex.reason ?: @""]);
     }
     return result;
 }

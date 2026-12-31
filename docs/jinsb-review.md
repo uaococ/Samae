@@ -1,7 +1,7 @@
 # JinSB integration and Samae Native Runtime
 
 Initially reviewed [34306/jinsb](https://github.com/34306/jinsb) at tag **1.0.13**
-(`6a774cb`); the native runtime is now updated to tag **2.0** (`83559cc`). The project describes iOS 27.0–27.2.1 and the betas from
+(`6a774cb`); the native runtime is now updated through version **2.1.2** (tag `d3cc88e`) and its two later main commits (`e5b08a5`). The project describes iOS 27.0–27.2.1 and the betas from
 27.0 beta 3 to 27.2.
 
 ## 3.8.7: one Terminus, Samae naming, native sources
@@ -127,6 +127,60 @@ Terminus tree or its native Cylinder.
 Device validation was not possible. The app-target engine and the safety
 changes are covered by compile and static checks only.
 
+## 3.9.3: JinSB 2.0.1 through 2.1.2
+
+JinSB's 2.0.1–2.1.2 work and its later main commits are now on Samae's
+newer Terminus engine. The standalone `jinsb` app shell is still not built;
+Samae's native runtime remains an explicit, process-scoped mode.
+
+- **Shared-cache address.** `Pump` gains `inj_delta`, `inj_there()`, `inj_here()`
+  and `pump_own()`. When the target maps its system libraries at another
+  address (WeChat on A15 and later), selectors, classes, constants, IMPs,
+  invoking trampolines and exception state are translated in both directions.
+  `Bridge`, `Hook`, `Inject`, `Script` and the app engines use the
+  translation. `Inject` discovers the target's shared-region base and logs the
+  difference; app injection now finds the target's system libraries on those
+  targets. The injector also checks that the first loaded image is this app,
+  so a run inside LiveContainer or a similar loader is refused early.
+- **Faster and safer injection.** The signer thread now sleeps on an ulock and
+  is woken with `__ulock_wake`; the lock swap checks the known 27.0.1 stack
+  depth (`0x39e8`) before a full scan, and the selector/IMP constants in the
+  pager and exception paths pass through the shared-cache translation.
+- **Pump and battery.** A pump turn's last slot calls
+  `os_sync_wake_by_address_all()` in the target, and `pump_run()` sleeps on
+  that result word until woken, with a three-failure fallback to polling.
+  Tweak assembly and JavaScript periodic timers are redirected to
+  `samae_timer_handler`, which parks their dispatch blocks while
+  `com.apple.iokit.hid.displayStatus` says the display is off. The argument
+  is `Samae Native`; upstream's symbol was renamed rather than kept. The
+  keep-alive assertion adds RunningBoard termination-resistance and
+  jetsam-priority grants.
+- **ANE model copies.** The KRW transport remembers loaded and compiled
+  models and exports `KRWExtPurgeLoadedModels()`. Samae's kernel adapter calls
+  it after every native kernel session, on a utility queue. The native Log
+  tab gains a trash button that asks `_DASScheduler` to force
+  `com.apple.aned.danglingModelsGC`, reports that copies younger than a day
+  stay, and logs free space for ten minutes. The early 27.0 beta
+  `Program load failure (0x10004)` text is accepted as the pinned post-store
+  reject in the transport and the ANE self-test; those retries stop at once.
+- **Compiled tweaks.** RealActionButton, ClipLog and Themes are added; Atria's
+  label/welcome/weather switches and App Library provider fallback are in the
+  compiled assembly and the Tweaks schema. `2nd` preserves two-line clock
+  text, and NetHUD applies the last colour of a tight one-line update burst.
+  ClipLog's later commits put pasteboard reads off SpringBoard's main thread
+  and keep picked images without their file address. The new tweaks use
+  `rl_pref*` and Samae's shared runtime; no second engine or hook runtime is
+  introduced.
+- **Runtime controls.** The Log tab's gear settings add inject-when-runtime-
+  opens and Return to Home Screen, and the trash action starts model cleanup.
+  The idle timer is disabled only while injecting or when no keep-alive is
+  held. The background `Inject` Shortcuts action and app-wide inject-on-launch
+  are **not ported**: both assume JinSB is always a native-mode process. Samae
+  must first release Terminus and enter native mode, so its per-runtime
+  settings cover the applicable behavior.
+- **Device validation was not possible.** This is covered by compile and
+  static checks only.
+
 ## Permission and the two engines
 
 The native hook engine and Samae's Terminus core both use SpringBoard's
@@ -176,7 +230,8 @@ now been adopted on top of Samae's newer engine.
 |---|---|
 | Native runtime / hooks | Adapted into the app and running on Samae's single Terminus engine. |
 | Apps / tweaks inside apps | Added in 3.9.0: the runtime's Apps tab injects app-target engines into Facebook, YouTube, X and TikTok. |
-| MilkyWay, DuoMirror, Dock5, 2nd, NetHUD, Atria | Included as native tweaks; enabled from the Samae Native Runtime panel. |
+| MilkyWay, Atria, DuoMirror, Dock5, 2nd, NetHUD, RealActionButton, ClipLog, Themes | Included as native tweaks; enabled from the Samae Native Runtime panel. |
+| App-wide inject on launch / background `Inject` Shortcut | Not ported; Samae native mode is explicit per run. Its runtime Settings offers inject-when-runtime-opens and Return to Home Screen. |
 | `always()` / `filter()` | Added in 3.9.0; `filter()` runs in app targets, `always()` works on every thread. |
 | App tweaks | Facebook Plus Lite, YouTube Lite, X Lite and TikTok Lite are installed from the Samae default source. |
 | Cylinder | Samae's existing implementation remains on RemoteCall for now; JinSB's duplicate native Cylinder and Lua copy were removed. |

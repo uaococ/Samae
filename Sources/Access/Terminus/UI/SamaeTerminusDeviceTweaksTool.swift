@@ -31,7 +31,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
     private func ensureTerminus() -> String? {
         guard SamaeTerminusAccess.ensureAccess() else {
             return SamaeTerminusAccess.statusText.isEmpty
-                ? "Terminus is not active." : SamaeTerminusAccess.statusText
+                ? L("Terminus is not active.") : SamaeTerminusAccess.statusText
         }
         return nil
     }
@@ -43,7 +43,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusApplyCarPlayWithoutSiri(&error)
             return ok
                 ? (true, L("CarPlay now works without Siri until the car disconnects. Close and reopen Samae before another Terminus tweak."))
-                : (false, (error as String?) ?? "CarPlay did not accept the change.")
+                : (false, (error as String?) ?? L("CarPlay did not accept the change."))
         }
     }
 
@@ -54,7 +54,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusApplyPowercuff(level, &error)
             return ok
                 ? (true, L("Powercuff level applied. Close and reopen Samae before another Terminus tweak."))
-                : (false, (error as String?) ?? "Powercuff could not be applied.")
+                : (false, (error as String?) ?? L("Powercuff could not be applied."))
         }
     }
 
@@ -67,7 +67,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
                 ? (true, rules.isEmpty
                     ? L("Carrier names restored.")
                     : L("Carrier names applied."))
-                : (false, (error as String?) ?? "The carrier names could not be applied.")
+                : (false, (error as String?) ?? L("The carrier names could not be applied."))
         }
     }
 
@@ -78,7 +78,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusStopCarrierAlias(&error)
             return ok
                 ? (true, L("The real carrier names were restored."))
-                : (false, (error as String?) ?? "The real carrier names could not be restored.")
+                : (false, (error as String?) ?? L("The real carrier names could not be restored."))
         }
     }
 
@@ -89,7 +89,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusEnableFastLockX(diagnosticLogging, retryInterval, &error)
             return ok
                 ? (true, L("FastLockX Lite Always On is armed in SpringBoard until Disable or a respring."))
-                : (false, (error as String?) ?? "FastLockX Lite could not arm its timers.")
+                : (false, (error as String?) ?? L("FastLockX Lite could not arm its timers."))
         }
     }
 
@@ -100,7 +100,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusDisableFastLockX(&error)
             return ok
                 ? (true, L("FastLockX Lite Always On was disabled."))
-                : (false, (error as String?) ?? "FastLockX Lite could not be disabled.")
+                : (false, (error as String?) ?? L("FastLockX Lite could not be disabled."))
         }
     }
 
@@ -111,7 +111,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusProbeFastLockX(&error)
             return ok
                 ? (true, L("FastLockX Lite found the required Lock Screen classes and selectors."))
-                : (false, (error as String?) ?? "FastLockX Lite probe failed.")
+                : (false, (error as String?) ?? L("FastLockX Lite probe failed."))
         }
     }
 
@@ -122,7 +122,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             let ok = SamaeTerminusTestFastLockX(diagnosticLogging, retryInterval, &error)
             return ok
                 ? (true, L("One FastLockX Lite pulse and unlock request completed."))
-                : (false, (error as String?) ?? "The FastLockX Lite test failed.")
+                : (false, (error as String?) ?? L("The FastLockX Lite test failed."))
         }
     }
 }
@@ -284,8 +284,8 @@ struct SamaeTerminusDeviceTweaksTool: View {
             Section {
                 Slider(value: $fastLockXRetry, in: 0.1...2.0, step: 0.1) {
                     Text(L("Retry interval"))
-                } minimumValueLabel: { Text("0.1s") } maximumValueLabel: { Text("2.0s") }
-                LabeledContent(L("Retry interval"), value: String(format: "%.1fs", fastLockXRetry))
+                } minimumValueLabel: { Text(L("0.1s")) } maximumValueLabel: { Text(L("2.0s")) }
+                LabeledContent(L("Retry interval"), value: String(format: L("%.1fs"), fastLockXRetry))
                 Toggle(L("Diagnostic logging"), isOn: $fastLockXDiagnostics)
                 Button {
                     Task {

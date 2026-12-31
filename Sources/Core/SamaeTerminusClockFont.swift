@@ -197,10 +197,10 @@ enum SamaeTerminusClockFont {
     static func apply(fontData: Data, scale: Double, spacing: Double) -> ApplyResult {
         guard SamaeTerminusAccess.ensureAccess() else {
             return ApplyResult(ok: false, message: SamaeTerminusAccess.statusText
-                .isEmpty ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                .isEmpty ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
         }
         guard let file = locate() else {
-            return ApplyResult(ok: false, message: "could not find the Lock Screen clock font on this device")
+            return ApplyResult(ok: false, message: L("could not find the Lock Screen clock font on this device"))
         }
         // Always generate from the pristine ORIGINAL (the first-run backup), so
         // re-applying a different font never compounds edits.
@@ -214,35 +214,35 @@ enum SamaeTerminusClockFont {
             originalData = disk
             try? disk.write(to: backup)          // snapshot the real original once
         } else {
-            return ApplyResult(ok: false, message: "could not read the device clock font")
+            return ApplyResult(ok: false, message: L("could not read the device clock font"))
         }
         var err: NSError?
         guard let ttc = SamaeTerminusClockFontGenerate(originalData, fontData, scale, spacing, &err), !ttc.isEmpty else {
-            return ApplyResult(ok: false, message: err?.localizedDescription ?? "could not build the clock font")
+            return ApplyResult(ok: false, message: err?.localizedDescription ?? L("could not build the clock font"))
         }
         guard Int64(ttc.count) <= file.fileSize else {
             return ApplyResult(ok: false, message:
-                "the generated font (\(ttc.count) B) is larger than the original (\(file.fileSize) B)")
+                L("the generated font (\(ttc.count) B) is larger than the original (\(file.fileSize) B)"))
         }
         let r = SamaeTerminusFileBackend.shared.stageOrWrite(data: ttc, targetPath: file.path, label: "clockfont")
-        return r.ok ? ApplyResult(ok: true, message: "applied")
+        return r.ok ? ApplyResult(ok: true, message: L("applied"))
                     : ApplyResult(ok: false, message: r.message)
     }
 
     static func restore() -> ApplyResult {
         guard SamaeTerminusAccess.ensureAccess() else {
             return ApplyResult(ok: false, message: SamaeTerminusAccess.statusText
-                .isEmpty ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                .isEmpty ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
         }
         guard let file = locate() else {
-            return ApplyResult(ok: false, message: "could not find the clock font")
+            return ApplyResult(ok: false, message: L("could not find the clock font"))
         }
         guard let data = try? Data(contentsOf: backupURL()), !data.isEmpty else {
-            return ApplyResult(ok: false, message: "no backup")
+            return ApplyResult(ok: false, message: L("no backup"))
         }
         let r = SamaeTerminusFileBackend.shared.stageOrWrite(data: data, targetPath: file.path, label: "clockfont-restore")
         if r.ok { try? FileManager.default.removeItem(at: backupURL()) }
-        return ApplyResult(ok: r.ok, message: r.ok ? "restored" : r.message)
+        return ApplyResult(ok: r.ok, message: r.ok ? L("restored") : r.message)
     }
 
     static func hasBackup() -> Bool { FileManager.default.fileExists(atPath: backupURL().path) }

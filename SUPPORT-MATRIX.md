@@ -99,7 +99,7 @@ Supported means the allowlist admits the pair; check the Tested column for on-de
 
 | Device | Model | Chip | Status | Kernel group | Tested |
 | --- | --- | --- | --- | --- | --- |
-| iPhone 11 | iPhone12,1 | A13 | Supported | 813be26a (1 model) | no |
+| iPhone 11 | iPhone12,1 | A13 | Supported | 813be26a (1 model) | yes |
 | iPhone 12 mini | iPhone13,1 | A14 | Supported | 76e0da78 (4 models) | yes |
 | iPhone 15 Pro | iPhone16,1 | A17 Pro | Supported | 71d3232a (2 models) | yes |
 | iPhone 16 Pro | iPhone17,1 | A18 Pro | Supported | fa07057b (4 models) | no |

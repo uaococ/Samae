@@ -321,7 +321,7 @@ final class SystemPosterStore: ObservableObject {
             let extensionsRoot = storeRootURL.appendingPathComponent("Extensions", isDirectory: true)
 
             guard fm.fileExists(atPath: extensionsRoot.path) else {
-                return ([], L("No PosterBoard extension store found (\(storeVersion))."))
+                return ([], L("找不到 PosterBoard 扩展存储（\(storeVersion)）。"))
             }
             let extGrant = wq.grantAccess(path: extensionsRoot.path)
             guard extGrant.0 else {

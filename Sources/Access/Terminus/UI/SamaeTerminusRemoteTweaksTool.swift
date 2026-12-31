@@ -38,13 +38,13 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
         await run {
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let ok = SamaeTerminusSetStatusBarTimeFormatLive(format, liveSeconds, &error)
             return ok
                 ? (true, L("The status bar time format was applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the format.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the format."))
         }
     }
 
@@ -53,13 +53,13 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
         await run {
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let ok = SamaeTerminusSetHomeScreenGrid(columns, rows, &error)
             return ok
                 ? (true, L("The Home Screen grid was applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the grid.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the grid."))
         }
     }
 
@@ -68,13 +68,13 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
         await run {
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let ok = SamaeTerminusEnableUpsideDown(&error)
             return ok
                 ? (true, L("Portrait upside-down rotation was enabled."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the change.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the change."))
         }
     }
 
@@ -83,13 +83,13 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
         await run {
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let ok = SamaeTerminusEnableDebugOverlay(&error)
             return ok
                 ? (true, L("The UIKit Debug Overlay is ready. Double-tap the status bar to open it."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the overlay.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the overlay."))
         }
     }
 
@@ -100,7 +100,7 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
             () -> (Int, String?) in
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (-1, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let value = SamaeTerminusGetPerformanceHUD(&error)
@@ -119,13 +119,13 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
         await run {
             guard SamaeTerminusAccess.ensureAccess() else {
                 return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? "Terminus is not active." : SamaeTerminusAccess.statusText)
+                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
             }
             var error: NSString?
             let ok = SamaeTerminusSetPerformanceHUD(selection, &error)
             return ok
                 ? (true, L("The Performance HUD setting was applied."))
-                : (false, (error as String?) ?? "SpringBoard did not accept the HUD setting.")
+                : (false, (error as String?) ?? L("SpringBoard did not accept the HUD setting."))
         }
         if alertMessage == nil {
             hudValue = selection

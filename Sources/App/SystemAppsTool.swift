@@ -32,62 +32,62 @@ struct SystemAppGroup: Identifiable {
 
 enum SystemAppCatalog {
     static let groups: [SystemAppGroup] = [
-        SystemAppGroup(title: "Diagnostics & Engineering", apps: [
-            SystemApp(id: "com.apple.Diagnostics", name: "Diagnostics", symbol: "stethoscope", tintHex: 0xFF3B30),
-            SystemApp(id: "com.apple.DiagnosticsReporter", name: "Diagnostics Reporter", symbol: "doc.text.magnifyingglass", tintHex: 0xFF9500),
-            SystemApp(id: "com.apple.FTMInternal", name: "Field Test", symbol: "antenna.radiowaves.left.and.right", tintHex: 0x0A84FF),
-            SystemApp(id: "com.apple.EnhancedLogging", name: "Enhanced Logging", symbol: "text.alignleft", tintHex: 0x8E8E93),
-            SystemApp(id: "com.apple.appleseed.FeedbackAssistant", name: "Feedback Assistant", symbol: "exclamationmark.bubble.fill", tintHex: 0x5856D6),
-            SystemApp(id: "com.apple.Batteries", name: "Batteries", symbol: "battery.100", tintHex: 0x34C759),
-            SystemApp(id: "com.apple.printcenter", name: "Print Center", symbol: "printer.fill", tintHex: 0x8E8E93),
+        SystemAppGroup(title: L("Diagnostics & Engineering"), apps: [
+            SystemApp(id: "com.apple.Diagnostics", name: L("Diagnostics"), symbol: "stethoscope", tintHex: 0xFF3B30),
+            SystemApp(id: "com.apple.DiagnosticsReporter", name: L("Diagnostics Reporter"), symbol: "doc.text.magnifyingglass", tintHex: 0xFF9500),
+            SystemApp(id: "com.apple.FTMInternal", name: L("Field Test"), symbol: "antenna.radiowaves.left.and.right", tintHex: 0x0A84FF),
+            SystemApp(id: "com.apple.EnhancedLogging", name: L("Enhanced Logging"), symbol: "text.alignleft", tintHex: 0x8E8E93),
+            SystemApp(id: "com.apple.appleseed.FeedbackAssistant", name: L("Feedback Assistant"), symbol: "exclamationmark.bubble.fill", tintHex: 0x5856D6),
+            SystemApp(id: "com.apple.Batteries", name: L("Batteries"), symbol: "battery.100", tintHex: 0x34C759),
+            SystemApp(id: "com.apple.printcenter", name: L("Print Center"), symbol: "printer.fill", tintHex: 0x8E8E93),
         ]),
         SystemAppGroup(title: "CarPlay", apps: [
             SystemApp(id: "com.apple.CarPlayApp", name: "CarPlay", symbol: "car.fill", tintHex: 0x0A84FF),
-            SystemApp(id: "com.apple.CarPlaySettings", name: "CarPlay Settings", symbol: "gearshape.fill", tintHex: 0x8E8E93),
-            SystemApp(id: "com.apple.CarClimate", name: "Climate", symbol: "fanblades.fill", tintHex: 0x32ADE6),
-            SystemApp(id: "com.apple.CarCharge", name: "Charge", symbol: "bolt.fill", tintHex: 0x34C759),
-            SystemApp(id: "com.apple.CarClosures", name: "Closures", symbol: "lock.fill", tintHex: 0x8E8E93),
-            SystemApp(id: "com.apple.CarTirePressure", name: "Tire Pressure", symbol: "gauge", tintHex: 0xFF9500),
-            SystemApp(id: "com.apple.CarTrip", name: "Trip", symbol: "map.fill", tintHex: 0x30D158),
-            SystemApp(id: "com.apple.CarRadio", name: "Media", symbol: "radio.fill", tintHex: 0xFF2D55),
+            SystemApp(id: "com.apple.CarPlaySettings", name: L("CarPlay Settings"), symbol: "gearshape.fill", tintHex: 0x8E8E93),
+            SystemApp(id: "com.apple.CarClimate", name: L("Climate"), symbol: "fanblades.fill", tintHex: 0x32ADE6),
+            SystemApp(id: "com.apple.CarCharge", name: L("Charge"), symbol: "bolt.fill", tintHex: 0x34C759),
+            SystemApp(id: "com.apple.CarClosures", name: L("Closures"), symbol: "lock.fill", tintHex: 0x8E8E93),
+            SystemApp(id: "com.apple.CarTirePressure", name: L("Tire Pressure"), symbol: "gauge", tintHex: 0xFF9500),
+            SystemApp(id: "com.apple.CarTrip", name: L("Trip"), symbol: "map.fill", tintHex: 0x30D158),
+            SystemApp(id: "com.apple.CarRadio", name: L("Media"), symbol: "radio.fill", tintHex: 0xFF2D55),
             SystemApp(id: "com.apple.CarCamera", name: "Camera", symbol: "camera.fill", tintHex: 0x5E5CE6),
-            SystemApp(id: "com.apple.AutoSettings", name: "Vehicle", symbol: "car.2.fill", tintHex: 0x64D2FF),
+            SystemApp(id: "com.apple.AutoSettings", name: L("Vehicle"), symbol: "car.2.fill", tintHex: 0x64D2FF),
         ]),
-        SystemAppGroup(title: "Setup & Utilities", apps: [
-            SystemApp(id: "com.apple.purplebuddy", name: "Setup", symbol: "sparkles", tintHex: 0x0A84FF),
-            SystemApp(id: "com.apple.tips", name: "Tips", symbol: "lightbulb.fill", tintHex: 0xFFB300),
-            SystemApp(id: "com.apple.Magnifier", name: "Magnifier", symbol: "plus.magnifyingglass", tintHex: 0x8E8E93),
-            SystemApp(id: "com.apple.BarcodeScanner", name: "Code Scanner", symbol: "qrcode.viewfinder", tintHex: 0x1C1C1E),
-            SystemApp(id: "com.apple.SafetyMonitorApp", name: "Check In", symbol: "checkmark.shield.fill", tintHex: 0x34C759),
-            SystemApp(id: "com.apple.NewDeviceOutreachApp", name: "Coverage Details", symbol: "checkmark.seal.fill", tintHex: 0xFF9500),
-            SystemApp(id: "com.apple.Migration", name: "Transfer to Android", symbol: "arrow.left.arrow.right", tintHex: 0x30D158),
-            SystemApp(id: "com.apple.SupportFlow", name: "Step-by-Step Help", symbol: "questionmark.circle.fill", tintHex: 0x0A84FF),
+        SystemAppGroup(title: L("Setup & Utilities"), apps: [
+            SystemApp(id: "com.apple.purplebuddy", name: L("Setup"), symbol: "sparkles", tintHex: 0x0A84FF),
+            SystemApp(id: "com.apple.tips", name: L("Tips"), symbol: "lightbulb.fill", tintHex: 0xFFB300),
+            SystemApp(id: "com.apple.Magnifier", name: L("Magnifier"), symbol: "plus.magnifyingglass", tintHex: 0x8E8E93),
+            SystemApp(id: "com.apple.BarcodeScanner", name: L("Code Scanner"), symbol: "qrcode.viewfinder", tintHex: 0x1C1C1E),
+            SystemApp(id: "com.apple.SafetyMonitorApp", name: L("Check In"), symbol: "checkmark.shield.fill", tintHex: 0x34C759),
+            SystemApp(id: "com.apple.NewDeviceOutreachApp", name: L("Coverage Details"), symbol: "checkmark.seal.fill", tintHex: 0xFF9500),
+            SystemApp(id: "com.apple.Migration", name: L("Transfer to Android"), symbol: "arrow.left.arrow.right", tintHex: 0x30D158),
+            SystemApp(id: "com.apple.SupportFlow", name: L("Step-by-Step Help"), symbol: "questionmark.circle.fill", tintHex: 0x0A84FF),
         ]),
-        SystemAppGroup(title: "System", apps: [
+        SystemAppGroup(title: L("System"), apps: [
             SystemApp(id: "com.apple.PosterBoard", name: "PosterBoard", symbol: "photo.on.rectangle.angled", tintHex: 0x5E5CE6),
             SystemApp(id: "com.apple.Spotlight", name: "Spotlight", symbol: "magnifyingglass", tintHex: 0x8E8E93),
-            SystemApp(id: "com.apple.ScreenTimeWidgetApplication", name: "Screen Time", symbol: "hourglass", tintHex: 0x5856D6),
-            SystemApp(id: "com.apple.family", name: "Family", symbol: "person.2.fill", tintHex: 0x34C759),
+            SystemApp(id: "com.apple.ScreenTimeWidgetApplication", name: L("Screen Time"), symbol: "hourglass", tintHex: 0x5856D6),
+            SystemApp(id: "com.apple.family", name: L("Family"), symbol: "person.2.fill", tintHex: 0x34C759),
             SystemApp(id: "com.apple.FinanceStub", name: "Wallet", symbol: "wallet.pass.fill", tintHex: 0x1C1C1E),
             SystemApp(id: "com.apple.icq", name: "iCloud+", symbol: "icloud.fill", tintHex: 0x32ADE6),
         ]),
-        SystemAppGroup(title: "Media & Intelligence", apps: [
-            SystemApp(id: "com.apple.AdaptiveMusicApp", name: "Ambient Music", symbol: "music.note", tintHex: 0xFF2D55),
-            SystemApp(id: "com.apple.musicrecognition", name: "Music Recognition", symbol: "waveform", tintHex: 0x0066FF),
-            SystemApp(id: "com.apple.ShazamEventsApp", name: "Shazam Events", symbol: "music.mic", tintHex: 0x0066FF),
-            SystemApp(id: "com.apple.VisualIntelligenceCamera", name: "Visual Intelligence", symbol: "camera.viewfinder", tintHex: 0x5E5CE6),
+        SystemAppGroup(title: L("Media & Intelligence"), apps: [
+            SystemApp(id: "com.apple.AdaptiveMusicApp", name: L("Ambient Music"), symbol: "music.note", tintHex: 0xFF2D55),
+            SystemApp(id: "com.apple.musicrecognition", name: L("Music Recognition"), symbol: "waveform", tintHex: 0x0066FF),
+            SystemApp(id: "com.apple.ShazamEventsApp", name: L("Shazam Events"), symbol: "music.mic", tintHex: 0x0066FF),
+            SystemApp(id: "com.apple.VisualIntelligenceCamera", name: L("Visual Intelligence"), symbol: "camera.viewfinder", tintHex: 0x5E5CE6),
             SystemApp(id: "com.apple.Jellyfish", name: "Memoji", symbol: "face.smiling.fill", tintHex: 0xFFB300),
         ]),
-        SystemAppGroup(title: "Accessibility", apps: [
-            SystemApp(id: "com.apple.accessibility.AccessibilityReader", name: "Accessibility Reader", symbol: "text.book.closed.fill", tintHex: 0x0A84FF),
-            SystemApp(id: "com.apple.HearingApp", name: "Hearing", symbol: "ear.fill", tintHex: 0xFF375F),
-            SystemApp(id: "com.apple.commandandcontrol", name: "Voice Control", symbol: "mic.fill", tintHex: 0x5856D6),
+        SystemAppGroup(title: L("Accessibility"), apps: [
+            SystemApp(id: "com.apple.accessibility.AccessibilityReader", name: L("Accessibility Reader"), symbol: "text.book.closed.fill", tintHex: 0x0A84FF),
+            SystemApp(id: "com.apple.HearingApp", name: L("Hearing"), symbol: "ear.fill", tintHex: 0xFF375F),
+            SystemApp(id: "com.apple.commandandcontrol", name: L("Voice Control"), symbol: "mic.fill", tintHex: 0x5856D6),
         ]),
-        SystemAppGroup(title: "Developer & Internal", apps: [
-            SystemApp(id: "com.apple.DemoApp", name: "Demo", symbol: "megaphone.fill", tintHex: 0xFF9F0A),
-            SystemApp(id: "com.apple.PreviewShell", name: "Xcode Previews", symbol: "hammer.fill", tintHex: 0x0A84FF),
-            SystemApp(id: "com.apple.sidecar", name: "Sidecar", symbol: "ipad", tintHex: 0x64D2FF),
-            SystemApp(id: "com.apple.NanoUniverse.AegirProxyApp", name: "Astronomy Wallpaper", symbol: "moon.stars.fill", tintHex: 0x5E5CE6),
+        SystemAppGroup(title: L("Developer & Internal"), apps: [
+            SystemApp(id: "com.apple.DemoApp", name: L("Demo"), symbol: "megaphone.fill", tintHex: 0xFF9F0A),
+            SystemApp(id: "com.apple.PreviewShell", name: L("Xcode Previews"), symbol: "hammer.fill", tintHex: 0x0A84FF),
+            SystemApp(id: "com.apple.sidecar", name: L("Sidecar"), symbol: "ipad", tintHex: 0x64D2FF),
+            SystemApp(id: "com.apple.NanoUniverse.AegirProxyApp", name: L("Astronomy Wallpaper"), symbol: "moon.stars.fill", tintHex: 0x5E5CE6),
         ]),
     ]
 }
@@ -256,7 +256,7 @@ struct SystemAppsTool: View {
         }
         .navigationTitle(L("System Apps"))
         .themedScreenBackground(themeID)
-        .samaeSearch(text: $query, prompt: "Search system apps")
+        .samaeSearch(text: $query, prompt: L("Search system apps"))
         .overlay { if model.busy { BusyOverlay(title: L("Adding…"), log: []) } }
         .alert(Brand.name, isPresented: Binding(
             get: { model.alert != nil },

@@ -53,24 +53,24 @@ enum KeypadThemeError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unavailable(let detail):
-            return "Native keypad artwork is unavailable." + "\n" + detail
+            return L("Native keypad artwork is unavailable.") + "\n" + detail
         case .invalidImages:
-            return "Choose a complete set of ten valid PNG key images."
+            return L("Choose a complete set of ten valid PNG key images.")
         case .limits:
-            return "Keypad image or file-count limits were exceeded."
+            return L("Keypad image or file-count limits were exceeded.")
         case .changed(let path):
-            return "The keypad files changed. Check again before applying." + "\n" + path
+            return L("The keypad files changed. Check again before applying.") + "\n" + path
         case .noBackup:
-            return "No saved keypad artwork backup is available."
+            return L("No saved keypad artwork backup is available.")
         case .backup(let detail):
-            return "Could not save or validate the saved keypad artwork backup." + "\n" + detail
+            return L("Could not save or validate the saved keypad artwork backup.") + "\n" + detail
         case .verify(let path):
-            return "Could not verify the written keypad artwork." + "\n" + path
+            return L("Could not verify the written keypad artwork.") + "\n" + path
         case .transaction(let path, let cause, let failures):
             let recovery = failures.isEmpty
-                ? "Previous data was verified for all files attempted."
-                : "Rollback failed for these files. Use Restore original passcode theme." + "\n" + failures.joined(separator: "\n")
-            return "Keypad operation failed." + "\n" + path + "\n" + cause + "\n" + recovery
+                ? L("Previous data was verified for all files attempted.")
+                : L("Rollback failed for these files. Use Restore original passcode theme.") + "\n" + failures.joined(separator: "\n")
+            return L("Keypad operation failed.") + "\n" + path + "\n" + cause + "\n" + recovery
         }
     }
 }

@@ -74,7 +74,7 @@ private func scanSideloadedApps() -> [ThreeAppBypassApp] {
 private func bypassSideloadedApps(_ paths: [String]) -> (Int, [String]) {
     guard SamaeTerminusAccess.ensureAccess() else {
         let reason = SamaeTerminusAccess.statusText
-        return (0, [reason.isEmpty ? "Terminus is not active." : reason])
+        return (0, [reason.isEmpty ? L("Terminus is not active.") : reason])
     }
     var changed = 0
     var failures: [String] = []
@@ -157,7 +157,7 @@ private func bypassSideloadedApps(_ paths: [String]) -> (Int, [String]) {
             if SamaeTerminusSetFileOwner(path, getuid(), getgid(), &ownerError) {
                 ownerChanged = true
             } else {
-                failure = (ownerError as String?) ?? "ownership change failed"
+                failure = (ownerError as String?) ?? L("ownership change failed")
             }
         }
         if failure == nil {
@@ -176,7 +176,7 @@ private func bypassSideloadedApps(_ paths: [String]) -> (Int, [String]) {
             if SamaeTerminusSetFileMode(path, originalMode | mode_t(S_IWUSR), &modeError) {
                 modeChanged = true
             } else {
-                failure = (modeError as String?) ?? "mode change failed"
+                failure = (modeError as String?) ?? L("mode change failed")
             }
         }
         if failure == nil {
@@ -191,7 +191,7 @@ private func bypassSideloadedApps(_ paths: [String]) -> (Int, [String]) {
             }
             failure = String(cString: strerror(errno))
         }
-        failures.append("\(name): \(failure ?? "the marker could not be removed")")
+        failures.append("\(name): \(failure ?? L("the marker could not be removed"))")
     }
     return (changed, failures)
 }
@@ -213,7 +213,7 @@ final class ThreeAppBypassModel: ObservableObject {
         let outcome = await Task.detached(priority: .userInitiated) { () -> (apps: [ThreeAppBypassApp], error: String?) in
             guard SamaeTerminusAccess.ensureAccess() else {
                 let detail = SamaeTerminusAccess.statusText
-                return ([], detail.isEmpty ? "Terminus is not active." : detail)
+                return ([], detail.isEmpty ? L("Terminus is not active.") : detail)
             }
             return (scanSideloadedApps(), nil)
         }.value

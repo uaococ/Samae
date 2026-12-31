@@ -147,7 +147,7 @@ struct CloudGalleryView: View {
             .padding(.bottom, 96)
         }
         .themedScreenBackground(AppThemeStore.fixedThemeID)
-        .navigationTitle(L("Cloud .tendies Gallery"))
+        .navigationTitle(L("云端 .tendies 图库"))
         .navigationBarTitleDisplayMode(.inline)
 
         .toolbar {
@@ -426,7 +426,7 @@ struct CloudGalleryView: View {
                         .font(.caption2.monospaced().weight(.semibold))
                         .foregroundStyle(.secondary)
                     if pack.category == "duo" {
-                        Text("· Duo Dual")
+                        Text("· 双屏模式")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(pack.accentColor)
                     } else if let fps = pack.fps {
@@ -434,7 +434,7 @@ struct CloudGalleryView: View {
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(pack.accentColor)
                     } else if pack.supportsClockDepth == true {
-                        Text("· Depth")
+                        Text("· 景深")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(pack.accentColor)
                     }
@@ -506,7 +506,7 @@ struct CloudGalleryView: View {
             VStack(spacing: 12) {
                 ProgressView()
                     .controlSize(.large)
-                Text(L("Syncing catalog from \(manager.selectedChannel.localizedTitle)…"))
+                Text(L("正在同步 \(manager.selectedChannel.localizedTitle) 的目录…"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             }
@@ -676,7 +676,7 @@ struct CloudGalleryView: View {
             VStack(spacing: 4) {
                 ProgressView(value: progress)
                     .tint(tint)
-                Text(L("Downloading \(Int(progress * 100))%"))
+                Text(L("正在下载 \(Int(progress * 100))%"))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
@@ -746,14 +746,14 @@ struct CloudGalleryView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(L("Path: \(pack.packagePath)"))
+                            Text(L("路径：\(pack.packagePath)"))
                                 .font(.caption2.monospaced())
                                 .foregroundStyle(.secondary)
-                            Text(L("Size: \(pack.formattedSize)"))
+                            Text(L("大小：\(pack.formattedSize)"))
                                 .font(.caption2.monospaced())
                                 .foregroundStyle(.secondary)
                             if !pack.sha256.isEmpty {
-                                Text("SHA-256: \(pack.sha256.prefix(24))…")
+                                Text("SHA-256：\(pack.sha256.prefix(24))…")
                                     .font(.caption2.monospaced())
                                     .foregroundStyle(.secondary)
                             }
@@ -886,20 +886,20 @@ struct CloudGalleryView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(L("Creator: \(pack.displayAuthor) · \(pack.channel.localizedTitle)"))
+                            Text(L("作者：\(pack.displayAuthor) · \(pack.channel.localizedTitle)"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             if let date = pack.dateString, !date.isEmpty {
-                                Text(L("Date: \(date)"))
+                                Text(L("日期：\(date)"))
                                     .font(.caption2.monospaced())
                                     .foregroundStyle(.secondary)
                             }
                             if let origin = pack.originTag, !origin.isEmpty {
-                                Text(L("Origin: \(origin)"))
+                                Text(L("来源：\(origin)"))
                                     .font(.caption2.monospaced())
                                     .foregroundStyle(.secondary)
                             }
-                            Text(L("Package: \(pack.fileRelativeOrAbsoluteURL)"))
+                            Text(L("包：\(pack.fileRelativeOrAbsoluteURL)"))
                                 .font(.caption2.monospaced())
                                 .foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -1010,7 +1010,7 @@ struct CloudGalleryView: View {
                 } else {
                     showApplyActions = false
                     alertTitle = L("Saved to Vault")
-                    alertMessage = L("\"\(pack.localizedTitle)\" passed SHA-256 verification and was saved to your Vault.")
+                    alertMessage = L("“\(pack.localizedTitle)”已通过 SHA-256 校验并保存到保险库。")
                     showAlert = true
                 }
             } catch is CancellationError {
@@ -1036,7 +1036,7 @@ struct CloudGalleryView: View {
                 } else {
                     showApplyActions = false
                     alertTitle = L("Saved to Vault")
-                    alertMessage = L("\"\(pack.name)\" was imported into your local Vault.")
+                    alertMessage = L("“\(pack.name)”已导入本地保险库。")
                     showAlert = true
                 }
             } catch is CancellationError {
@@ -1058,7 +1058,7 @@ struct CloudGalleryView: View {
             showApplyActions = true
             let destinationHint = PosterBoardBridge.galleryDestinationHint(for: [item])
             alertTitle = L("Applied to PosterBoard")
-            alertMessage = L("\"\(item.title)\" is injected into PosterBoard (\(destinationHint)). Respring or force-close PosterBoard, then long-press Lock Screen -> '+' to select it.")
+            alertMessage = L("“\(item.title)”已注入 PosterBoard（\(destinationHint)）。请刷新 SpringBoard 或强制关闭 PosterBoard，然后长按锁屏 -> “+” 选择它。")
         } else {
             SamaeHaptics.notify(.error)
             showApplyActions = false

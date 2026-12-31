@@ -440,20 +440,67 @@ enum SamaeTerminusFontPorter {
         let value: String
     }
 
-    static func loadPingFangNameSets(_ url: URL? = nil) -> [[NameRecordSpec]]? {
-        guard let url = url ?? Bundle.main.url(forResource: "PingFangUI-names", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let raw = (try? JSONSerialization.jsonObject(with: data)) as? [[[String: Any]]] else { return nil }
-        return raw.map { set in
-            set.compactMap { rec in
+    enum PingFangNameResourceError: LocalizedError {
+        case missing, unreadable, invalid
+
+        var errorDescription: String? {
+            switch self {
+            case .missing:
+                return L("PingFangUI-names.json is missing from the app bundle. Reinstall this build.")
+            case .unreadable:
+                return L("PingFangUI-names.json could not be read. Reinstall this build.")
+            case .invalid:
+                return L("PingFangUI-names.json is empty or invalid. Reinstall this build.")
+            }
+        }
+    }
+
+    /// Loads the 232 system face names used to build the PingFangUI collection.
+    /// Unlike the optional wrapper below, this reports why the resource could
+    /// not be used so the font UI can show a specific error.
+    static func loadPingFangNameSetsThrowing(_ url: URL? = nil) throws -> [[NameRecordSpec]] {
+        guard let url = url ?? Bundle.main.url(forResource: "PingFangUI-names", withExtension: "json") else {
+            throw PingFangNameResourceError.missing
+        }
+        guard let data = try? Data(contentsOf: url) else {
+            throw PingFangNameResourceError.unreadable
+        }
+        guard let raw = (try? JSONSerialization.jsonObject(with: data)) as? [[[String: Any]]],
+              !raw.isEmpty else {
+            throw PingFangNameResourceError.invalid
+        }
+        var sets: [[NameRecordSpec]] = []
+        for set in raw {
+            var records: [NameRecordSpec] = []
+            for rec in set {
                 guard let nameID = rec["nameID"] as? Int,
                       let platform = rec["platformID"] as? Int,
                       let encoding = rec["platEncID"] as? Int,
                       let lang = rec["langID"] as? Int,
-                      let value = rec["value"] as? String else { return nil }
-                return NameRecordSpec(platformID: platform, encodingID: encoding, langID: lang,
-                                      nameID: nameID, value: value)
+                      let value = rec["value"] as? String else {
+                    throw PingFangNameResourceError.invalid
+                }
+                records.append(NameRecordSpec(platformID: platform, encodingID: encoding, langID: lang,
+                                              nameID: nameID, value: value))
             }
+            guard !records.isEmpty else { throw PingFangNameResourceError.invalid }
+            sets.append(records)
+        }
+        return sets
+    }
+
+    static func loadPingFangNameSets(_ url: URL? = nil) -> [[NameRecordSpec]]? {
+        try? loadPingFangNameSetsThrowing(url)
+    }
+
+    /// nil when the bundled named resource is usable; otherwise a specific
+    /// message for the font UI. The converter calls this before converting.
+    static func pingFangNamesError() -> String? {
+        do {
+            _ = try loadPingFangNameSetsThrowing()
+            return nil
+        } catch {
+            return (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         }
     }
 

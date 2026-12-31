@@ -129,7 +129,7 @@ private struct ProfileEditor: View {
                 .themedCard()
             }
         }
-        .samaeSearch(text: $query, prompt: "Search switches")
+        .samaeSearch(text: $query, prompt: L("Search switches"))
         .navigationTitle(file.title)
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)

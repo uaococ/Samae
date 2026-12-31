@@ -341,7 +341,7 @@ enum SamaeProcessFormat {
     }
 
     static func secondsText(ticks: UInt64) -> String {
-        String(format: "%.3f s", seconds(ticks: ticks))
+        String(format: L("%.3f s"), seconds(ticks: ticks))
     }
 
     static func date(fromUnix seconds: UInt64) -> String {
@@ -380,7 +380,7 @@ enum SamaeProcessFormat {
     static func metric(_ sample: SamaeTerminusProcessMetricSample) -> String {
         let unit = sample.unit
         if unit == "byte" { return bytes(UInt64(max(sample.value, 0))) }
-        if unit == "ns" { return String(format: "%.3f s", sample.value / 1_000_000_000.0) }
+        if unit == "ns" { return String(format: L("%.3f s"), sample.value / 1_000_000_000.0) }
         let number = NumberFormatter.localizedString(from: NSNumber(value: sample.value), number: .decimal)
         return unit.isEmpty ? number : "\(number) \(unit)"
     }

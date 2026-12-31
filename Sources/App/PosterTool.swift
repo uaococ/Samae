@@ -307,7 +307,7 @@ struct TendiesBrowser: View {
         NavigationStack {
             Group {
                 if vm.hasSource {
-                    content.samaeSearch(text: $vm.query, prompt: "Search wallpapers")
+                    content.samaeSearch(text: $vm.query, prompt: L("Search wallpapers"))
                 } else {
                     content
                 }

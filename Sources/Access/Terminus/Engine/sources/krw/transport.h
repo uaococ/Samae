@@ -37,4 +37,9 @@ typedef NS_ENUM(NSUInteger, KRWModelOperation) {
 
 @end
 
+// See transport.m. The purge is called after the kernel session has closed;
+// the client and model objects stay retained until then.
+BOOL KRWIsUnkeyedPostStoreReject(NSError * _Nullable error);
+NSUInteger KRWExtPurgeLoadedModels(void);
+
 NS_ASSUME_NONNULL_END

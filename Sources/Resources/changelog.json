@@ -1,24 +1,66 @@
 {
   "versions": [
     {
-      "version": "3.9.1.1",
+      "version": "3.9.3",
       "date": "2026-12-31",
-      "notes": "# Samae 3.9.1.1\n\nA fixed Ocean-blue interface based on the official 3.9.1 release.\n\n## Interface\n\n- Ocean blue accents, the small interface size, Simplified Chinese and glass tool icons are fixed on, including for existing installs with saved appearance choices.\n- Settings uses a uniform #F2F2F2 background and white opaque cards. Shared function buttons use untinted glass without borders.\n- Large page-top banners and the Appearance, Language, Support, Updates and Credits & Licenses entries are removed. Diagnostics, access, app-data tools and the version number remain.\n\n## Build\n\n- Version **3.9.1.1 (37)**, arm64e.\n\n",
+      "notes": "# Samae 3.9.3\n\nPort JinSB 2.0.1 through 2.1.2 onto Samae Native Runtime; keep 3.9.2's Icon Themes fixes.\n\n## New compiled tweaks\n\n- RealActionButton: separate actions for one and two presses of the Action button; holding it keeps the iOS action.\n- ClipLog: history of copied text and images, opened by a swipe up from the keyboard or the Action button. It reads the pasteboard off SpringBoard's main thread.\n- Themes: SnowBoard and Anemone icon themes from Documents/Themes, with their own settings.\n\n## Tweaks\n\n- Atria adds switches for Home Screen, folder and App Library labels, welcome text and weather icon, and falls back to the stock App Library layout provider when it arrives late.\n- 2nd leaves two-line clock text alone; NetHUD applies the final colour in a burst of one-line updates.\n\n## Injection and battery\n\n- App injection finds the target's system libraries when they have their own shared-cache address, and relocates shared-cache pointers in both directions.\n- The lock swap checks the known 27.0.1 stack depth first, shortening the time the task lock is held.\n- The early iOS 27.0 beta ANE post-store reject (Program load failure 0x10004) is accepted.\n- The call pump sleeps until the target wakes it; tweak and JavaScript timers rest while the display is off; the keep-alive assertion asks RunningBoard for stronger termination resistance and a jetsam rank.\n\n## Cleanup and controls\n\n- Loaded and compiled ANE models are remembered and their copies purged after the kernel session. The Log tab's trash button asks iOS to run its dangling-model cleanup and logs free space for ten minutes; iOS keeps copies younger than a day.\n- The Log tab's gear button adds Inject when runtime opens and Return to Home Screen. These apply after you start Samae Native mode.\n- The standalone JinSB background Inject Shortcuts action is not included: Samae's native runtime is an explicit per-run choice and must release Terminus first.\n\n## Chinese Font Overwrite\n\n- The missing 232-face PingFangUI-names.json resource is now bundled. Chinese font preparation reports missing, unreadable or invalid resources specifically, and the IPA build verifies the table from the packaged archive.\n\n## Terminus on iPhone 11\n\n- The iPhone 11 on iOS 27.0.1 (24A446) derives redirected A13 planes (reads 237/238, writes 93/94), but the native H12 read model is baked for the legacy planes. The redirect target now uses the generic read graph, the H12 one-map zero graph, the H12 compiler-clone transport and max-write completion acceptance, with the exact-write caller procedure at plane 163.\n- Without the clone transport the max-write model failed with ANE error 53 (\"no memory\"), so the acknowledgement cache never redirected. This path now reaches a live KRW session and the Terminus sandbox tokens on a physical iPhone 11.\n- A failed start reports the engine's actual error instead of only the generic kernelcache/network suggestion.\n\n## Build\n\n- Version **3.9.3 (38)**, arm64e.\n\n## Important\n\n- Terminus kernel access on iPhone 11 / 24A446 was validated on a physical device. The rest of this release has compile and static checks only. The native runtime remains experimental and can freeze or restart SpringBoard or an app.\n\n",
       "items": [
         {
-          "icon": "paintpalette.fill",
-          "title": "Fixed Ocean appearance",
-          "detail": "Ocean blue, small interface, Simplified Chinese, glass tool icons, white opaque cards and #F2F2F2 Settings are fixed on."
+          "icon": "hand.tap",
+          "title": "Action button and clipboard",
+          "detail": "RealActionButton chooses actions for one and two presses. ClipLog keeps copied text and images and opens from the keyboard or the Action button."
         },
         {
-          "icon": "button.programmable",
-          "title": "Untinted glass actions",
-          "detail": "Shared function buttons use 0% tint and no border."
+          "icon": "paintpalette",
+          "title": "Icon themes",
+          "detail": "Themes applies SnowBoard or Anemone icon themes from Documents/Themes."
         },
         {
-          "icon": "rectangle.topthird.inset.filled",
-          "title": "Simplified navigation",
-          "detail": "Large page banners and the in-app Appearance, Language, Support, Updates and Credits & Licenses entries are removed; diagnostics and app-data tools remain."
+          "icon": "bolt",
+          "title": "Safer injection",
+          "detail": "Apps with their own shared-cache address work, the 27.0.1 lock is held for less time, and early 27.0 beta ANE errors are handled."
+        },
+        {
+          "icon": "battery.25percent",
+          "title": "Lower battery use",
+          "detail": "The call pump sleeps until woken and tweak timers rest while the display is off."
+        },
+        {
+          "icon": "trash",
+          "title": "Clean old ANE models",
+          "detail": "Loaded model copies are purged after the kernel session, and a trash button asks iOS to clean older copies in System Data."
+        },
+        {
+          "icon": "textformat.abc",
+          "title": "Chinese Font Overwrite fixed",
+          "detail": "The missing PingFangUI-names.json resource is bundled, verified in the IPA build and reported specifically if it cannot be used."
+        },
+        {
+          "icon": "cpu",
+          "title": "Terminus on iPhone 11",
+          "detail": "The A13 redirect carrier now starts Terminus on iPhone 11 / 24A446, validated on a physical device. A failed start reports the real engine error."
+        }
+      ]
+    },
+    {
+      "version": "3.9.2",
+      "date": "2026-12-31",
+      "notes": "# Samae 3.9.2\n\nIcon Themes: reach non-removable system apps and finish a batch after one icon is skipped.\n\n## Fix\n\n- Settings (com.apple.Preferences, Preferences.app) is a non-removable system app in /Applications; the real-icon engine only searched the user-app containers. App lookup now searches the container roots first and then /Applications and /System/Applications for Assets.car, bundle paths and icon loading, while a container copy still wins when both exist.\n- A failed icon no longer aborts the rest of an Icon Themes batch. Every failure is logged and reported, progress uses the real position, successful records stay restorable, and a partial batch still offers Refresh SpringBoard.\n- /Applications is treated as sealed system-volume storage, so the real-icon writer uses the kernel in-place mapping. If a rebuilt Assets.car cannot fit in the original file, that app is reported as failed and the batch continues.\n- The CoreUI icon engine's failure details are now English instead of mixed English and Chinese.\n\n## Build\n\n- Version **3.9.2 (37)**, arm64e.\n\n## Important\n\n- Compile and static verification only; no physical device was available.\n\n",
+      "items": [
+        {
+          "icon": "app.badge.checkmark",
+          "title": "Settings icons covered",
+          "detail": "The real-icon engine now checks /Applications and /System/Applications after user-app containers, so com.apple.Preferences can be themed."
+        },
+        {
+          "icon": "arrow.triangle.2.circlepath",
+          "title": "Batch continues",
+          "detail": "One failed icon no longer aborts the batch. The alert shows the applied count and every failed app, and partial success still offers Refresh SpringBoard."
+        },
+        {
+          "icon": "text.bubble",
+          "title": "Clearer errors",
+          "detail": "CoreUI icon-engine error details are now English instead of mixed English and Chinese."
         }
       ]
     },

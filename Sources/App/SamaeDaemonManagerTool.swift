@@ -152,7 +152,7 @@ struct SamaeDaemonManagerTool: View {
 
     var body: some View {
         listContent
-        .samaeSearch(text: $query, prompt: "Search daemons or labels")
+        .samaeSearch(text: $query, prompt: L("Search daemons or labels"))
         .navigationTitle(L("Daemon Manager"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)

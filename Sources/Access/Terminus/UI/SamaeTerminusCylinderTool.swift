@@ -32,7 +32,7 @@ final class SamaeTerminusCylinderModel: ObservableObject {
     private func ensureTerminus() -> String? {
         guard SamaeTerminusAccess.ensureAccess() else {
             return SamaeTerminusAccess.statusText.isEmpty
-                ? "Terminus is not active." : SamaeTerminusAccess.statusText
+                ? L("Terminus is not active.") : SamaeTerminusAccess.statusText
         }
         return nil
     }
@@ -44,7 +44,7 @@ final class SamaeTerminusCylinderModel: ObservableObject {
             let ok = SamaeTerminusApplyCylinder(effect, &error)
             return ok
                 ? (true, L("Cylinder is on. Swipe between Home Screen pages. Close and reopen Samae before another Terminus tweak."))
-                : (false, (error as String?) ?? "Cylinder could not install the effect on this Home Screen.")
+                : (false, (error as String?) ?? L("Cylinder could not install the effect on this Home Screen."))
         }
     }
 
@@ -55,7 +55,7 @@ final class SamaeTerminusCylinderModel: ObservableObject {
             let ok = SamaeTerminusStopCylinder(&error)
             return ok
                 ? (true, L("Cylinder was removed. Home Screen pages scroll normally again."))
-                : (false, (error as String?) ?? "Cylinder could not be removed. A respring clears it.")
+                : (false, (error as String?) ?? L("Cylinder could not be removed. A respring clears it."))
         }
     }
 }

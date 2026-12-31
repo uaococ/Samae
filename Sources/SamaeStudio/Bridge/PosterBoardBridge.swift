@@ -181,7 +181,7 @@ final class PosterBoardBridge: ObservableObject {
                 return (
                     false,
                     true,
-                    L("Cached container belongs to \(bid), not PosterBoard")
+                    L("缓存容器属于 \(bid)，不是 PosterBoard")
                 )
             }
         }
@@ -1166,7 +1166,7 @@ final class PosterBoardBridge: ObservableObject {
             if extID.localizedCaseInsensitiveContains("CollectionsPoster") {
                 label = L("Collections & Designed for iPhone")
             } else if extID.localizedCaseInsensitiveContains("MercuryPoster") {
-                label = L("Astronomy / Mercury")
+                label = L("天文 / 水星")
             } else if extID.localizedCaseInsensitiveContains("PhotosPoster") {
                 label = L("Photos")
             } else {

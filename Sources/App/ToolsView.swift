@@ -40,7 +40,7 @@ struct ToolsView: View {
 
     private var groups: [ToolGroup] {
         var all: [ToolGroup] = [
-            ToolGroup(title: "Display & Interface", tools: [
+            ToolGroup(title: L("Display & Interface"), tools: [
                 ToolDef(icon: "rectangle.ratio.3.to.4", tint: .indigo,
                         title: L("Change Resolution"), detail: L("Set a custom render resolution"),
                         destination: AnyView(ResolutionTool())),
@@ -57,7 +57,7 @@ struct ToolsView: View {
                         title: L("UIKit"), detail: L("Interface options for all apps or one app"),
                         destination: AnyView(UIKitTool())),
             ]),
-            ToolGroup(title: "Home Screen", tools: [
+            ToolGroup(title: L("Home Screen"), tools: [
                 ToolDef(icon: "square.grid.3x3.fill", tint: .indigo,
                         title: L("Layout & Sorting"), detail: L("Sort Home Screen pages with a preview"),
                         destination: AnyView(HomeScreenLayoutTool())),
@@ -68,7 +68,7 @@ struct ToolsView: View {
                         title: L("System Apps"), detail: L("Open hidden apps or add them to the Home Screen"),
                         destination: AnyView(SystemAppsTool())),
             ]),
-            ToolGroup(title: "System Tweaks", tools: [
+            ToolGroup(title: L("System Tweaks"), tools: [
                 ToolDef(icon: "switch.2", tint: .indigo,
                         title: L("System Tweaks"), detail: L("Hidden preference toggles"),
                         destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI, .tapToRadar, .wifiApp, .chronod], titleKey: "System Tweaks", hiddenGroups: SBProfileCatalog.experimentalGroups.union(["Liquid Glass", "Glass Debug", "Status Bar", "Phone", "Home Screen", "Apple TV Profile"]).union(ControlCenterPreferences.groups)))),
@@ -85,7 +85,7 @@ struct ToolsView: View {
                         title: L("Camera"), detail: L("Hidden camera switches"),
                         destination: AnyView(SpringBoardTool(domains: [.camera], titleKey: "Camera", flatGroups: true))),
             ]),
-            ToolGroup(title: "Software Updates", tools: [
+            ToolGroup(title: L("Software Updates"), tools: [
                 ToolDef(icon: "arrow.triangle.2.circlepath.circle", tint: .green,
                         title: L("Software Updates"), detail: L("Software update and beta controls"),
                         destination: AnyView(SpringBoardTool(domains: [.softwareUpdateServices, .softwareUpdateSettings, .softwareUpdateServicesUIiOS, .mobileAsset, .seeding, .feedbackAssistant, .globalPreferences], titleKey: "Software Updates", onlyGroups: Set(SUCatalog.groups)))),
@@ -93,7 +93,7 @@ struct ToolsView: View {
                         title: L("OTA Update"), detail: L("Block or restore iOS software updates"),
                         destination: AnyView(OTATool())),
             ]),
-            ToolGroup(title: "Maintenance", tools: [
+            ToolGroup(title: L("Maintenance"), tools: [
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
                         title: L("Process Viewer"),
                         detail: L("Userspace process list and live telemetry"),
@@ -111,13 +111,13 @@ struct ToolsView: View {
                         title: L("System Caches"), detail: L("Free space from system cache folders"),
                         destination: AnyView(SystemCachesView())),
             ]),
-            ToolGroup(title: "Utilities", tools: []),
+            ToolGroup(title: L("Utilities"), tools: []),
         ]
         // Tweak Sources and Samae Native Runtime both run through the
         // Terminus/native engine, which is available only on iOS 27.0 through
         // 27.2.1. Do not advertise either entry on any other iOS version.
         if SamaeTerminusAccess.isSupported {
-            let nativeGroup = ToolGroup(title: "Tweaks & Sources", tools: [
+            let nativeGroup = ToolGroup(title: L("Tweaks & Sources"), tools: [
                 ToolDef(icon: "tray.and.arrow.down.fill", tint: .indigo,
                         title: L("Tweak Sources"),
                         detail: L("Native JavaScript sources in the Samae source format"),
@@ -135,7 +135,7 @@ struct ToolsView: View {
         }
         if model.isTerminusUser {
             let terminusGroups = [
-                ToolGroup(title: "SpringBoard Tweaks", tools: [
+                ToolGroup(title: L("SpringBoard Tweaks"), tools: [
                     ToolDef(icon: "rectangle.bottomthird.inset.filled", tint: .blue,
                             title: L("5 App Dock"), detail: L("Put five icons in the Dock"),
                             destination: AnyView(SamaeTerminusSpringBoardTweakTool(kind: .fiveAppDock))),
@@ -168,13 +168,13 @@ struct ToolsView: View {
                             detail: L("SpringBoard plists and hidden switches"),
                             destination: AnyView(SamaeTerminusHiddenSpringBoardTool())),
                 ]),
-                ToolGroup(title: "Terminus Maintenance", tools: [
+                ToolGroup(title: L("Terminus Maintenance"), tools: [
                     ToolDef(icon: "gearshape.2.fill", tint: .indigo,
                             title: L("Daemon Manager"),
                             detail: L("Choose which launchd services start after a restart"),
                             destination: AnyView(SamaeDaemonManagerTool())),
                 ]),
-                ToolGroup(title: "App Tweaks", tools: [
+                ToolGroup(title: L("App Tweaks"), tools: [
                     ToolDef(icon: "lock.open.display", tint: .blue,
                             title: L("App Decrypt"),
                             detail: L("Make an unsigned decrypted IPA of an installed app"),
@@ -244,9 +244,9 @@ struct ToolsView: View {
 
         return List {
             SamaeScrollablePageHeader(title: L("Tools"))
-            SamaeSearchField(text: $query, prompt: "Search tools")
+            SamaeSearchField(text: $query, prompt: L("Search tools"))
             ForEach(results) { group in
-                let showRefreshInGroup = showRefresh && group.title == "Utilities"
+                let showRefreshInGroup = showRefresh && group.title == L("Utilities")
                 if !group.tools.isEmpty || showRefreshInGroup {
                     Section(L(group.title)) {
                         if showRefreshInGroup {

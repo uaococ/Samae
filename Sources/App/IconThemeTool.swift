@@ -574,7 +574,7 @@ private struct HomeScreenAppPickerSheet: View {
                     .themedCard()
                 }
             }
-            .samaeSearch(text: $query, prompt: "Search apps or Bundle ID")
+            .samaeSearch(text: $query, prompt: L("Search apps or Bundle ID"))
             .navigationTitle(L("Home Screen Apps"))
             .themedScreenBackground(themeID)
             .toolbar {

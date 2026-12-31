@@ -679,10 +679,10 @@ final class TendiesVaultStore: ObservableObject {
 
         let summary: String
         if uniqueExts.count > 1 {
-            summary = L("\(savedDescrNames.count) poster(s) · \(uniqueExts.count) extensions")
+            summary = L("\(savedDescrNames.count) 个壁纸 · \(uniqueExts.count) 个扩展")
         } else {
             let extTitle = PBProviderCatalog.sectionTitle(for: uniqueExts.first ?? detectedTarget.extensionIdentifier)
-            summary = L("\(savedDescrNames.count) poster(s) · \(extTitle)")
+            summary = L("\(savedDescrNames.count) 个壁纸 · \(extTitle)")
         }
         let trimmedPreferred = preferredTitle?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let finalTitle = !trimmedPreferred.isEmpty ? trimmedPreferred : (rawTitle.isEmpty ? "Tendies" : rawTitle)

@@ -189,7 +189,7 @@ struct AppCachesView: View {
         }
         .navigationTitle(L("App Caches"))
         .navigationBarTitleDisplayMode(.inline)
-        .samaeSearch(text: $query, prompt: "Search apps or Bundle ID")
+        .samaeSearch(text: $query, prompt: L("Search apps or Bundle ID"))
         .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

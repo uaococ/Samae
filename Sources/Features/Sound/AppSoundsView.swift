@@ -82,7 +82,7 @@ struct AppSoundsView: View {
         }
         .navigationTitle(L("App Sound Files"))
         .themedScreenBackground(themeID)
-        .samaeSearch(text: $query, prompt: "Search apps")
+        .samaeSearch(text: $query, prompt: L("Search apps"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button(L("Scan Again"), systemImage: "arrow.clockwise") {

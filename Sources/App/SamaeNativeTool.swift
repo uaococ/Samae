@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  SamaeNativeTool.swift
-//  Opt-in native SpringBoard hook runtime (from JinSB 1.0.14), compiled into
+//  Opt-in native SpringBoard hook runtime (JinSB 2.1.2), compiled into
 //  the Samae app and running on Samae's single Terminus engine.
 //
 
@@ -63,7 +63,7 @@ struct SamaeNativeTool: View {
                 Section {
                     ToolRow(icon: "checkmark.shield.fill", tint: .orange,
                             title: L("Native mode is active"),
-                            detail: L("Samae's Terminus engine is released for this run. Atria, MilkyWay, DuoMirror, 2nd, NetHUD and the other native tweaks live in the runtime panel. Its Apps tab adds Facebook, YouTube, X and TikTok tweaks."))
+                            detail: L("Samae's Terminus engine is released for this run. Atria, MilkyWay, DuoMirror, 2nd, NetHUD, RealActionButton, ClipLog, Themes and the other native tweaks live in the runtime panel. Its Apps tab adds Facebook, YouTube, X and TikTok tweaks."))
                     Button {
                         showRuntime = true
                     } label: {
@@ -105,7 +105,7 @@ struct SamaeNativeTool: View {
                     .foregroundStyle(.orange)
                 Label(L("Signing: the IPA must keep the arm64e slice. A signer that converts it to plain arm64 cannot run the native runtime."), systemImage: "signature")
                     .foregroundStyle(.secondary)
-                Label(L("Native runtime and tweaks from JinSB by 34306, included with permission: MilkyWay, Atria, DuoMirror, Dock5, NetHUD and 2nd, plus the app tweak engine. The built-in app tweaks are in the Apps tab. See Credits."), systemImage: "shippingbox.fill")
+                Label(L("Native runtime and tweaks from JinSB by 34306, included with permission: MilkyWay, Atria, DuoMirror, Dock5, NetHUD, 2nd, RealActionButton, ClipLog and Themes, plus the app tweak engine. The built-in app tweaks are in the Apps tab. See Credits."), systemImage: "shippingbox.fill")
                     .foregroundStyle(.secondary)
             } header: {
                 Text(L("Important"))

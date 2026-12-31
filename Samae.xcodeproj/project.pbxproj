@@ -69,6 +69,7 @@
 		29209D7170C54971446E8892 /* SamaeTerminusNiceBarLite.m in Sources */ = {isa = PBXBuildFile; fileRef = 0AD65647CA39961372C27FE7 /* SamaeTerminusNiceBarLite.m */; };
 		2964590C5E6498B0FA61B79A /* Atria_ARITweakManager.s in Sources */ = {isa = PBXBuildFile; fileRef = 8C7B1B34E93E71C914D43899 /* Atria_ARITweakManager.s */; };
 		299F9E8DA301DE3E93BBD13D /* IconThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C947B6AA4429CF2639999EE /* IconThemeStore.swift */; };
+		2A770DD97906767DBF539ED9 /* Themes_Tweak.s in Sources */ = {isa = PBXBuildFile; fileRef = C1B0B171ACE5CB7CCCA8B8CC /* Themes_Tweak.s */; };
 		2ABC69E1BD9E07AF3082236E /* VM.m in Sources */ = {isa = PBXBuildFile; fileRef = B9EFE4F65A51578F17C7EED7 /* VM.m */; };
 		2AF06A4137F469DD14D75BAD /* persistence.m in Sources */ = {isa = PBXBuildFile; fileRef = 1122934FDE93EA81AEAE9CD4 /* persistence.m */; };
 		2B15B966A3424BD91954E370 /* LICENSE-Cylinder-MIT.txt in Resources */ = {isa = PBXBuildFile; fileRef = 407F175AA915FD3E01963CF1 /* LICENSE-Cylinder-MIT.txt */; };
@@ -180,6 +181,7 @@
 		6B2F66C72323792A56EE2166 /* AE2_Bridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 5D114C7A4790930623909B4E /* AE2_Bridge.m */; };
 		6BFB30A0963EF0BEE53E2CFE /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F8E921BFE4796F2CCA65A /* ToolsView.swift */; };
 		6C0564F0926AA0E0A2612A97 /* AE2_Pump.m in Sources */ = {isa = PBXBuildFile; fileRef = A92F91B9F9260B0D78E73B59 /* AE2_Pump.m */; };
+		6CC8197A445194468010608E /* RealActionButton_Tweak.s in Sources */ = {isa = PBXBuildFile; fileRef = A7045A6A0E61594C747489D3 /* RealActionButton_Tweak.s */; };
 		6DCB0605235243972B8B5C88 /* zero_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = 8121FC9E833F09AA7E92DD0C /* zero_template.hwx */; };
 		6DD440C84DCE3D9D247F3C01 /* AE3_Script.m in Sources */ = {isa = PBXBuildFile; fileRef = 6A09B561C28E3A047CA2D6E1 /* AE3_Script.m */; };
 		6E788E2167B8579F06A2D383 /* ltm.c in Sources */ = {isa = PBXBuildFile; fileRef = 4F6EF226C5CDCCD474404C7D /* ltm.c */; };
@@ -220,6 +222,7 @@
 		8B34F9B9938BE3F1D4D9942B /* lvm.c in Sources */ = {isa = PBXBuildFile; fileRef = 70948323C5FBE5FE6DF9B74A /* lvm.c */; };
 		8C032990B9F11950D345B82D /* SamaeTerminusLockScreenClockTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4F91146BA16A5C7E77DAA1 /* SamaeTerminusLockScreenClockTool.swift */; };
 		8C514128065E302273E68089 /* OTATool.swift in Sources */ = {isa = PBXBuildFile; fileRef = F93F8C1D88F7593F065502F2 /* OTATool.swift */; };
+		8C6A66AD2818FBA5D00862BE /* PingFangUI-names.json in Resources */ = {isa = PBXBuildFile; fileRef = 14EEF267FA636820C54DFE09 /* PingFangUI-names.json */; };
 		8E314887D7C914853B9932F5 /* terminus_backend.m in Sources */ = {isa = PBXBuildFile; fileRef = 1E2C11AA3FADEF13A8A0D35A /* terminus_backend.m */; };
 		8FD5270155D10A4B9DB4F1FD /* krw.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D313225984300FB4B11B659 /* krw.m */; };
 		8FFE233F6D763735DCDE71B4 /* PROVENANCE.txt in Resources */ = {isa = PBXBuildFile; fileRef = AE40A2117E9F5736D5AAD879 /* PROVENANCE.txt */; };
@@ -258,6 +261,7 @@
 		A50F1FACDB35585AE014D079 /* SamaeTerminusLiveTweaksTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF065AB99F0DA90E6B346E0 /* SamaeTerminusLiveTweaksTool.swift */; };
 		A56D17509DD1678E96A9AC70 /* StudioHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDE6ACCF94E886A8C75D42E /* StudioHomeView.swift */; };
 		A620DDE8908AAD0345294D0A /* AE3_Hook.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D6925E06C18F602AC9B6A74 /* AE3_Hook.m */; };
+		A8729E95DB1FDC67E34B4AE6 /* ClipLog_Tweak.s in Sources */ = {isa = PBXBuildFile; fileRef = 0E5E9E8A1E5EBD30985E5615 /* ClipLog_Tweak.s */; };
 		AABFC37492BBBC3CDE9F0593 /* CSStoreResolver.m in Sources */ = {isa = PBXBuildFile; fileRef = D5ADED8EDD315775A4397CED /* CSStoreResolver.m */; };
 		AB33E7AFE906F9FB15AE654B /* IconThemeRepoBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A315CBF7040387F34726A75 /* IconThemeRepoBrowser.swift */; };
 		AC52EE85199C71C91323B155 /* target_profile.m in Sources */ = {isa = PBXBuildFile; fileRef = 53AB6523FB2AEC265FB069DB /* target_profile.m */; };
@@ -453,6 +457,7 @@
 		0D1CFD84336D35B1EA04712B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0DC974B4E07A11771F2ADF37 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
 		0E2C3FB7A46E54CD02101753 /* LICENSE-partial */ = {isa = PBXFileReference; path = "LICENSE-partial"; sourceTree = "<group>"; };
+		0E5E9E8A1E5EBD30985E5615 /* ClipLog_Tweak.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = ClipLog_Tweak.s; sourceTree = "<group>"; };
 		0EF80E784EA48F40846E323E /* SamaeTerminusNiceBarLiteTrafficCounter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SamaeTerminusNiceBarLiteTrafficCounter.c; sourceTree = "<group>"; };
 		0F0BE6175F20DED66D9817E8 /* SystemAppsTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAppsTool.swift; sourceTree = "<group>"; };
 		0F12A68A8144A8A2EAC28DF0 /* LICENSE-Lua-MIT.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-Lua-MIT.txt"; sourceTree = "<group>"; };
@@ -474,6 +479,7 @@
 		13AFE4868848274FB98CB40F /* NetHUD_Tweak.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = NetHUD_Tweak.s; sourceTree = "<group>"; };
 		13F592156964833B8E0F8054 /* CCBitmapWriter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCBitmapWriter.m; sourceTree = "<group>"; };
 		14733699217AC41B50D14608 /* process.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = process.h; sourceTree = "<group>"; };
+		14EEF267FA636820C54DFE09 /* PingFangUI-names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "PingFangUI-names.json"; sourceTree = "<group>"; };
 		158154D5C5A0AC2BE4ED58DD /* SamaeTerminusCarIconWriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SamaeTerminusCarIconWriter.h; sourceTree = "<group>"; };
 		15A4659F4A56D001C6D9BBE5 /* terminus_sbx.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = terminus_sbx.m; sourceTree = "<group>"; };
 		16F6FA67200E25D12A517C54 /* SpringBoardProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringBoardProfiles.swift; sourceTree = "<group>"; };
@@ -798,6 +804,7 @@
 		A53B61DD5F1A70D9B01627D0 /* NOTICE-JinSB.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "NOTICE-JinSB.txt"; sourceTree = "<group>"; };
 		A6BAE7AA1096FD704EEF9225 /* LiquidGlassTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassTool.swift; sourceTree = "<group>"; };
 		A6FAA655B134F17E230EAC44 /* ltablib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ltablib.c; sourceTree = "<group>"; };
+		A7045A6A0E61594C747489D3 /* RealActionButton_Tweak.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = RealActionButton_Tweak.s; sourceTree = "<group>"; };
 		A71D05FC67DCA5007AC9DD1B /* terminus_proc_lookup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = terminus_proc_lookup.h; sourceTree = "<group>"; };
 		A772061BCE5739A7639FCEAC /* Atria_ARILabelView.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = Atria_ARILabelView.s; sourceTree = "<group>"; };
 		A7B851FAA2EEB605E889AC1B /* SamaeTerminusRemoteObjC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SamaeTerminusRemoteObjC.m; sourceTree = "<group>"; };
@@ -856,6 +863,7 @@
 		C02058BC8ADE66E3DC9130FF /* kernel_manifest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kernel_manifest.h; sourceTree = "<group>"; };
 		C042505E26CE888282241C14 /* read_h13_template.hwx */ = {isa = PBXFileReference; path = read_h13_template.hwx; sourceTree = "<group>"; };
 		C1AC146404E92FA79D841A21 /* SamaeProcessViewerTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamaeProcessViewerTool.swift; sourceTree = "<group>"; };
+		C1B0B171ACE5CB7CCCA8B8CC /* Themes_Tweak.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = Themes_Tweak.s; sourceTree = "<group>"; };
 		C216FC7DC6C05EB839A6B40F /* krw_private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = krw_private.h; sourceTree = "<group>"; };
 		C2C1C80947C8E32C422C94F1 /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
 		C4327D416A393CEEECE3949C /* kernel_layout.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kernel_layout.h; sourceTree = "<group>"; };
@@ -1324,6 +1332,14 @@
 			path = Engine;
 			sourceTree = "<group>";
 		};
+		6912BE41B479453F17731365 /* RealActionButton */ = {
+			isa = PBXGroup;
+			children = (
+				A7045A6A0E61594C747489D3 /* RealActionButton_Tweak.s */,
+			);
+			path = RealActionButton;
+			sourceTree = "<group>";
+		};
 		6A7ACF07D0EC1C679B576226 /* Tweaks */ = {
 			isa = PBXGroup;
 			children = (
@@ -1628,11 +1644,14 @@
 			children = (
 				3FE9A54695BF9A138986AFD1 /* 2nd */,
 				24A3931F733D3C85F51A2D6F /* Atria */,
+				B6610F6BF9B645D455F05A5F /* ClipLog */,
 				75B6CF8DE7F7C1D0B8F0348F /* Dock5 */,
 				0BF1E0DE7EED9CE68F0995EF /* DuoMirror */,
 				CAC152D55553CD8C1954CE30 /* MilkyWay */,
 				81C24FAACA65D46A102EB20E /* NetHUD */,
+				6912BE41B479453F17731365 /* RealActionButton */,
 				2A9CCF2C67645B43EF0F5FCB /* selftest */,
+				EB132F78821A07A22709A7BD /* Themes */,
 			);
 			path = Tweaks;
 			sourceTree = "<group>";
@@ -1748,6 +1767,14 @@
 				DE03D91CC1A072C62B4F4C48 /* xpaci.h */,
 			);
 			path = Kernel;
+			sourceTree = "<group>";
+		};
+		B6610F6BF9B645D455F05A5F /* ClipLog */ = {
+			isa = PBXGroup;
+			children = (
+				0E5E9E8A1E5EBD30985E5615 /* ClipLog_Tweak.s */,
+			);
+			path = ClipLog;
 			sourceTree = "<group>";
 		};
 		C5F6B724C3910B8B6A05595D /* Lua */ = {
@@ -1896,6 +1923,14 @@
 			path = Sound;
 			sourceTree = "<group>";
 		};
+		EB132F78821A07A22709A7BD /* Themes */ = {
+			isa = PBXGroup;
+			children = (
+				C1B0B171ACE5CB7CCCA8B8CC /* Themes_Tweak.s */,
+			);
+			path = Themes;
+			sourceTree = "<group>";
+		};
 		EE304DBAF75992A9931F956E /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -1980,6 +2015,7 @@
 			children = (
 				7CA0B0A6943C996B24B31E49 /* changelog.json */,
 				3C228F75E87A40E233CF30A1 /* Displays.json */,
+				14EEF267FA636820C54DFE09 /* PingFangUI-names.json */,
 				28C908BB4FE1FD1EA674AE1B /* VideoCAML */,
 				C4ECC2D79BC47345CB9CDC18 /* Localizable.strings */,
 			);
@@ -2109,6 +2145,7 @@
 				39A5B9C00133695CF5070BD3 /* NOTICE-JinSB.txt in Resources */,
 				E9FCD32239A77E9B0169E014 /* NOTICE-Terminus.txt in Resources */,
 				8FFE233F6D763735DCDE71B4 /* PROVENANCE.txt in Resources */,
+				8C6A66AD2818FBA5D00862BE /* PingFangUI-names.json in Resources */,
 				2F11A43CEF2F9A0EDE58F96C /* PosterSeed.bundle in Resources */,
 				0EB586F559C79013A63E6995 /* PresetGallery.bundle in Resources */,
 				CEACB0811B23EE04C8B4B75B /* README-terminus.md in Resources */,
@@ -2231,6 +2268,7 @@
 				74588072082A4D00EBE7C100 /* CategoryList.swift in Sources */,
 				E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */,
 				8647693DB1E766FE180ED095 /* CleanerView.swift in Sources */,
+				A8729E95DB1FDC67E34B4AE6 /* ClipLog_Tweak.s in Sources */,
 				56C43D29357BE6C3CB33D9A0 /* CloudGallery.swift in Sources */,
 				C52C9321CEDC4F420F237822 /* CloudGalleryManager.swift in Sources */,
 				F3946664FE5C9805A5C951CC /* CloudGalleryView.swift in Sources */,
@@ -2309,6 +2347,7 @@
 				8396E4C36F15FA3D90BC4991 /* ProfileStore.swift in Sources */,
 				BDA38F324BAE2D732E6F6FC1 /* ProfilesTool.swift in Sources */,
 				9372080502474ED944C1A24F /* Pump.m in Sources */,
+				6CC8197A445194468010608E /* RealActionButton_Tweak.s in Sources */,
 				4AA7EED1A65BF7CFA35DE2BE /* RemoteCall.m in Sources */,
 				C2B8D9D16DA5EC96CD5B6B34 /* ResolutionStore.swift in Sources */,
 				ED200EC3823D8C13B5B2A3DA /* ResolutionTool.swift in Sources */,
@@ -2425,6 +2464,7 @@
 				BA3B3C66B647E2B2D0EEE8D0 /* TendiesDetailSheet.swift in Sources */,
 				F5A1B1C9B072AE8499B4809C /* TendiesPackager.swift in Sources */,
 				652BAA1896DACF6D7C8D0366 /* ThemesView.swift in Sources */,
+				2A770DD97906767DBF539ED9 /* Themes_Tweak.s in Sources */,
 				DCA1028E0A4176B3B09161C4 /* Thread.m in Sources */,
 				9E59FEE4102B399BE275F5CF /* ThreeAppBypassTool.swift in Sources */,
 				963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */,
@@ -2599,7 +2639,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 38;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
@@ -2620,7 +2660,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 3.9.1;
+				MARKETING_VERSION = 3.9.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2713,7 +2753,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 38;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
@@ -2728,7 +2768,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 3.9.1;
+				MARKETING_VERSION = 3.9.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

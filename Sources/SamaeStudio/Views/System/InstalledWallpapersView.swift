@@ -107,7 +107,7 @@ struct InstalledWallpapersView: View {
             titleVisibility: .visible
         ) {
             Button(
-                L("Remove (\(pendingDeleteTargets.count))"),
+                L("删除（\(pendingDeleteTargets.count)）"),
                 role: .destructive
             ) {
                 let targets = pendingDeleteTargets
@@ -315,7 +315,7 @@ struct InstalledWallpapersView: View {
     private var batchSelectionBar: some View {
         let targets = filteredItems.filter { selectedIDs.contains($0.id) }
         return collectionSummaryLayout {
-            Text(L("\(targets.count) Selected"))
+            Text(L("已选择 \(targets.count) 项"))
                 .font(.subheadline.weight(.semibold))
             Button(role: .destructive) {
                 requestDelete(targets)

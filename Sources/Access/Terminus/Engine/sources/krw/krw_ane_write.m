@@ -91,8 +91,9 @@ static BOOL UsesH12Carrier(const KRWTarget *target) {
     BOOL expected = result && !result.exceptionRaised && !result.loaded &&
         result.programHandle == 0 && result.loadError &&
         [result.loadError.domain isEqualToString:@"com.apple.appleneuralengine"] &&
-        (result.loadError.code == 53 || result.loadError.code == 59) &&
-        underlying.unsignedIntValue == 1 && stage.unsignedIntValue == 4;
+        (((result.loadError.code == 53 || result.loadError.code == 59) &&
+          underlying.unsignedIntValue == 1 && stage.unsignedIntValue == 4) ||
+         KRWIsUnkeyedPostStoreReject(result.loadError));
     if (!expected) {
         return [self fail:[NSString stringWithFormat:
             @"%@ did not reach the pinned post-store failure: loaded=%d handle=%llu error=%@",
@@ -328,18 +329,19 @@ static BOOL UsesH12Carrier(const KRWTarget *target) {
         operation:KRWModelOperationMaximum
         error:error];
     if (!result) return [self fail:@"write64_max transport failure" code:27 error:error];
-    BOOL redirectCompleted = _target.zeroMapCount == 2 &&
-        !result.exceptionRaised && result.loaded && result.programHandle != 0 &&
-        result.numInputs == 7 && result.numOutputs == 1;
+    const BOOL completedShape = !result.exceptionRaised && result.loaded &&
+        result.programHandle != 0 && result.numInputs == 7 &&
+        result.numOutputs == 1 && !result.loadError;
+    BOOL redirectCompleted = _target.zeroMapCount == 2 && completedShape;
     const BOOL s6Completed = _target.hwxCPUSubtype == 6 &&
-        _target.writeLowPlane == 93 && !result.exceptionRaised &&
-        result.loaded && result.programHandle != 0 &&
-        result.numInputs == 7 && result.numOutputs == 1;
+        _target.writeLowPlane == 93 && completedShape;
+    const BOOL a13RedirectCompleted =
+        _target.writeMaxCompletes && completedShape;
     const BOOL confirmedCompleted = _target.acceptsCompletedLoad &&
         !result.exceptionRaised && result.loaded &&
         result.programHandle != 0 && !result.loadError;
     if (!redirectCompleted && !s6Completed &&
-        !confirmedCompleted &&
+        !a13RedirectCompleted && !confirmedCompleted &&
         ![self expectedFailResult:result op:@"write64_max" error:error]) return NO;
     if (loadResult) *loadResult = result;
     return YES;

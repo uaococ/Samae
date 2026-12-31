@@ -905,7 +905,7 @@ struct MorphEditorView: View {
                             .foregroundStyle(.secondary)
                     }
                 } else if isLive, let seq = sequence {
-                    Text("\(seq.frameJPEGs.count)f · \(seq.fps) FPS · \(seq.pixelWidth)×\(seq.pixelHeight)")
+                    Text("\(seq.frameJPEGs.count) 帧 · \(seq.fps) FPS · \(seq.pixelWidth)×\(seq.pixelHeight)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                 } else {
@@ -2187,7 +2187,7 @@ struct MorphEditorView: View {
                     SamaeHaptics.notify(.success)
                     showOpenPosterBoardAction = true
                     alertTitle = L("Injected into Lock Screen Gallery")
-                    alertMessage = L("\"\(item.title)\" has been injected into PosterBoard (not under Photos).\n\n1. Tap 'Respring Now' (or open PosterBoard and swipe it up in App Switcher) so iOS reloads descriptors;\n2. Long-press Lock Screen -> tap '+' and look in the model-exclusive wallpaper row (card #2 next to default) or scroll down to 'Collections'!")
+                    alertMessage = L("“\(item.title)”已注入 PosterBoard（不在“照片”中）。\n\n1. 点击“立即刷新”（或打开 PosterBoard 并在多任务切换器中上滑关闭），让 iOS 重新加载描述符；\n2. 长按锁屏 -> 点击“+”，在机型专属壁纸行（默认项旁的第 2 张卡片）中查找，或向下滚动到“精选”！")
                     showResultAlert = true
                 } else {
                     SamaeHaptics.notify(.warning)
@@ -2236,7 +2236,7 @@ struct MorphEditorView: View {
                 SamaeHaptics.notify(.success)
                 showOpenPosterBoardAction = false
                 alertTitle = L("Saved to Vault")
-                alertMessage = L("\"\(item.title)\" has been saved to your Vault.")
+                alertMessage = L("“\(item.title)”已保存到保险库。")
                 showResultAlert = true
             } catch {
                 SamaeHaptics.notify(.error)

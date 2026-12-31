@@ -213,7 +213,7 @@ enum LaunchImagesStore {
         case "com.apple.Preferences": return L("Settings")
         case "com.apple.camera": return L("Camera")
         case "com.apple.mobileslideshow": return L("Photos")
-        case "com.apple.Spotlight": return "Spotlight"
+        case "com.apple.Spotlight": return L("Spotlight")
         default: return bundleID
         }
     }

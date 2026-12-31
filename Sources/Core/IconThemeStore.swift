@@ -958,7 +958,8 @@ final class IconThemeModel: ObservableObject {
         await applyBatch([icon], hideOriginal: hideOriginal)
     }
 
-    /// Serialize writes to the same layouts. Stop on failure and keep earlier records restorable.
+    /// Serialize writes to the same layouts. Continue past a failed icon and keep
+    /// earlier records restorable; every failure is reported at the end.
     func applyBatch(_ icons: [IconImport], hideOriginal: Bool) async {
         guard !busy, !icons.isEmpty else { return }
         busy = true
@@ -1002,10 +1003,11 @@ final class IconThemeModel: ObservableObject {
 
         let realIcons = IconThemeStore.prefersTerminusRealIcons
         var completed = 0
-        for icon in targets {
+        var failures: [String] = []
+        for (index, icon) in targets.enumerated() {
             busyTitle = (realIcons ? L("Replacing app icon through Terminus…")
                                    : L("Applying custom icon…"))
-                + " \(completed + 1)/\(targets.count)"
+                + " \(index + 1)/\(targets.count)"
             do {
                 let hideLabel = UserDefaults.standard.bool(forKey: IconThemeStore.hideLabelsDefaultsKey)
                 _ = try await Task.detached(priority: .userInitiated) {
@@ -1018,19 +1020,21 @@ final class IconThemeModel: ObservableObject {
             } catch {
                 let message = L("Failed: ") + icon.id + " · " + error.localizedDescription
                 collector.add(message)
-                alertMessage = "\(completed)/\(targets.count) · " + message
-                break
+                failures.append(message)
             }
         }
         await refreshApps()
         busy = false
         log = collector.snapshot
-        if completed == targets.count {
+        if failures.isEmpty {
             offerRespring = true
             let note = skipped > 0 ? String(format: L("Applied %d icon(s); skipped %d not installed. "), completed, skipped) : ""
             alertMessage = note + (realIcons
                 ? L("App icon replaced through Terminus. Refresh SpringBoard to see it on your Home Screen.")
                 : L("Custom icon applied. Refresh SpringBoard to see it on your Home Screen."))
+        } else {
+            offerRespring = completed > 0
+            alertMessage = "\(completed)/\(targets.count) · " + failures.joined(separator: "\n")
         }
     }
 

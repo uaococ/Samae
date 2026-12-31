@@ -79,5 +79,36 @@ mkdir -p "$STAGE/Payload"
 cp -R "$APP" "$STAGE/Payload/"
 (cd "$STAGE" && zip -qr "$IPA_PATH" Payload)
 
+# The Chinese Font Overwrite converter needs the 232-face PingFang name table.
+# Check the packaged IPA, not just the source tree: a target/resource wiring
+# mistake must fail CI before an unusable release can be uploaded.
+python3 - "$IPA_PATH" <<'PY'
+import json
+import sys
+import zipfile
+
+resource = "PingFangUI-names.json"
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    matches = [name for name in archive.namelist() if name.endswith("/" + resource)]
+    if len(matches) != 1:
+        raise SystemExit(f"IPA resource check failed: expected one {resource}, found {matches}")
+    try:
+        names = json.loads(archive.read(matches[0]).decode("utf-8"))
+    except Exception as error:
+        raise SystemExit(f"IPA resource check failed: {resource} is not valid JSON ({error})")
+fields = {"nameID", "platformID", "platEncID", "langID", "value"}
+if len(names) != 232 or not all(
+    isinstance(record_set, list) and record_set
+    and all(isinstance(record, dict) and fields <= record.keys()
+            and isinstance(record["value"], str) for record in record_set)
+    for record_set in names
+):
+    raise SystemExit(f"IPA resource check failed: {resource} does not contain 232 valid face name sets")
+postscript = {r["value"] for records in names for r in records if r["nameID"] == 6}
+if len(postscript) != 232:
+    raise SystemExit(f"IPA resource check failed: {resource} has {len(postscript)} unique PostScript names, expected 232")
+print(f"Verified {resource} in the IPA: 232 faces")
+PY
+
 echo "IPA: $IPA_PATH"
 echo "SHA-256: $(shasum -a 256 "$IPA_PATH" | awk '{print $1}')"
