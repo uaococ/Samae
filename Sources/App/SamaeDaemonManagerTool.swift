@@ -231,10 +231,10 @@ struct SamaeDaemonManagerTool: View {
             }
             Spacer()
             Button(L("Discard")) { model.discard() }
-                .buttonStyle(.bordered)
+                .buttonStyle(.plain)
                 .disabled(model.saving)
             Button(L("Save")) { showSaveConfirm = true }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.plain)
                 .disabled(model.saving || !model.kernelReady || !riskAcknowledged)
         }
         .padding(.horizontal, 16)
@@ -390,7 +390,7 @@ private struct SamaeDaemonGroupDetail: View {
                         .font(.footnote)
                     Spacer()
                     Button(L("Discard")) { model.discard() }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
@@ -491,7 +491,7 @@ private struct SamaeDaemonRiskSheet: View {
                     }
                     .buttonStyle(SamaeActionStyle(prominent: true))
                     Button(L("Not Now")) { onDecline() }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)

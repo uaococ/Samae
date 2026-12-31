@@ -544,6 +544,7 @@ struct UIKitTool: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply(glassOnly: glassOnly) } }
+                    .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(model.busy)
             }

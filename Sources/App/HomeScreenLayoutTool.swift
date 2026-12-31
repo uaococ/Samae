@@ -240,6 +240,7 @@ struct HomeScreenLayoutTool: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }
+                    .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(model.busy || !model.loaded)
             }

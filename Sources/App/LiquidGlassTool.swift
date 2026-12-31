@@ -57,6 +57,7 @@ struct LiquidGlassTool: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await sb.apply(domains: glassDomains, keys: glassKeys) } }
+                    .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(sb.busy || !sb.isDirty(for: glassDomains, keys: glassKeys))
             }

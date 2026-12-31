@@ -105,9 +105,10 @@ private struct ControlCenterEditor: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if file == .layout, pages.indices.contains(selectedPage), pages[selectedPage].controls.count > 1 {
-                    EditButton()
+                    EditButton().buttonStyle(.plain)
                 }
                 Button(L("Apply")) { Task { await run(.apply) } }
+                    .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(busy || baseline == nil || !hasChanges)
             }

@@ -540,6 +540,7 @@ struct SkinPreviewSheet: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(onApply == nil ? L("Export PNG") : L("Apply Artwork")) { renderArtwork() }
+                        .buttonStyle(.plain)
                         .fontWeight(.semibold)
                         .disabled(normalized == nil || rendering || viewportSize == .zero)
                 }

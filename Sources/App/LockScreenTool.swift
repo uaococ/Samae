@@ -87,6 +87,7 @@ struct LockScreenTool: View {
                 } label: {
                     Text(L("Apply"))
                 }
+                .buttonStyle(.plain)
                 .fontWeight(.semibold)
                 .disabled(busy || loadingKeyImage || themeImport.isBusy || !canApply)
                 .accessibilityIdentifier("keypad-apply-button")

@@ -259,22 +259,12 @@ private struct SamaeActionSurfaceStyle: ViewModifier {
     let radius: CGFloat
     let prominent: Bool
     let destructive: Bool
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         content
             .foregroundStyle(destructive ? Color.red : Color.primary)
-            .background {
-                ZStack {
-                    if reduceTransparency {
-                        shape.fill(Color(uiColor: .secondarySystemGroupedBackground))
-                    } else {
-                        shape.fill(.thinMaterial)
-                    }
-                    if prominent { shape.fill(Color.white.opacity(0.08)) }
-                }
-            }
+            .background(Color.clear, in: shape)
             .contentShape(shape)
     }
 }

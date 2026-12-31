@@ -129,6 +129,7 @@ struct IconBatchView: View {
                             await model.applyBatch(selected, hideOriginal: hide)
                         }
                     }
+                    .buttonStyle(.plain)
                     .disabled(reading || model.busy || icons.isEmpty || icons.contains {
                         $0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                     })

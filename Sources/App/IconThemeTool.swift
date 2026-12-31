@@ -486,6 +486,7 @@ private struct IconThemeEditorSheet: View {
                             }
                         }
                     }
+                    .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(!canApply)
                 }

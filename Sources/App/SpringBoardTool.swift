@@ -105,6 +105,7 @@ struct SpringBoardTool: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply(domains: domains, keys: preferenceKeys) } }
+                    .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(model.busy || !model.isDirty(for: domains, keys: preferenceKeys))
             }

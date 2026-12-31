@@ -88,10 +88,9 @@ struct WelcomeView: View {
                 Button(action: { onContinue(); dismiss() }) {
                     Text(L("Continue"))
                         .font(.headline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(theme.accent)
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
-                        .samaeGlassCapsule(interactive: true, tint: theme.accent)
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal)
