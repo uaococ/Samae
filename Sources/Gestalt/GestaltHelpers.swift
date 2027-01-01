@@ -494,7 +494,7 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
         }
         return (true, 0, "succeeded")
     }
-    // hotd0g/Splork is its own route with its own switch: it never
+    // hotd0g/Splork has no switch and is tried directly: it never
     // starts Terminus and does not need the Terminus manual gate. The
     // extra per-path grant stays behind that gate, as before.
     _ = MCMExploit.acquireSplorkOnly()
@@ -521,7 +521,7 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
     return (writable, -2, "worse_query 已被当前系统封堵，无法获取写入权限")
 }
 
-/// Test Access probes each route on its own switch. Neither helper
+/// Test Access probes hotd0g and worse_query directly (no switch). Neither helper
 /// starts Terminus or opens the manual gate for tools; write access is
 /// verified with access(W_OK) only, file content is never modified.
 func mgTestHotd0gRoute() -> Bool {

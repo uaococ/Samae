@@ -407,10 +407,10 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Each access route has its own switch and is probed on its own:
-    /// Terminus only when the user already started it manually in
-    /// Settings (Test Access never enables it), then hotd0g/Splork,
-    /// then worse_query. A route that is off does not block the others.
+    /// Only Terminus has a manual switch: it is probed only when the
+    /// user already started it in Settings (Test Access never enables
+    /// it). hotd0g and worse_query have no switch and are tried
+    /// directly, one by one.
     func testAccess() {
         guard !isTestingAccess else { return }
         isTestingAccess = true
@@ -516,10 +516,10 @@ final class AppModel: ObservableObject {
                 if terminusOK && readable() {
                     route = "Terminus"
                 }
-                if route.isEmpty && Hotd0g.isManualAccessAuthorized &&
-                    (!SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive) {
-                    try? Hotd0g.grant(path)
-                    if readable() { route = "hotd0g" }
+                // hotd0g has no switch: try it directly, without
+                // opening the Terminus manual gate.
+                if route.isEmpty && Hotd0g.testRouteGrant(path) && readable() {
+                    route = "hotd0g"
                 }
                 if route.isEmpty && worseQueryCovered && wqTestRoute(path: path) && readable() {
                     route = "worse_query"
@@ -535,7 +535,7 @@ final class AppModel: ObservableObject {
             }
 
             // --- MobileGestalt cache, one route at a time ---
-            // Each route has its own switch: Terminus only if already
+            // Only Terminus has a switch: probed only if already
             // started manually, hotd0g/Splork on its own, worse_query on
             // its own. Write is probed with access(W_OK) only; file
             // content is never modified by the test.
@@ -560,7 +560,7 @@ final class AppModel: ObservableObject {
                   hotd0gRouteOK ? L("MobileGestalt cache readable and writable")
                                 : L("Could not open the MobileGestalt cache"))
             sections.append("   " + badge(hotd0gRouteOK) + " hotd0g")
-            // Route 3: worse_query — independent of both switches above.
+            // Route 3: worse_query — direct, no switch.
             let worseQueryRouteOK = mgTestWorseQueryRoute()
             check(L("worse_query route"), worseQueryRouteOK ? .works : .unavailable,
                   worseQueryRouteOK ? L("MobileGestalt cache readable and writable")

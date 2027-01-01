@@ -37,6 +37,7 @@ assert "wqTestRoute(path: path)" in test_access
 assert "ContainerLookup.dataRoot, true" in test_access
 assert "ContainerLookup.appGroupRoot, true" in test_access
 assert '"/Applications", false' in test_access
+assert "Hotd0g.testRouteGrant(path)" in test_access
 assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in model
 assert "guard isManualAccessAuthorized else { return false }" in hotd0g
 assert "guard isManualAccessAuthorized else {" in hotd0g

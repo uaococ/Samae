@@ -387,6 +387,23 @@ enum Hotd0g {
         return withTransportLock { dict(hd_connect())["ok"] as? Bool == true }
     }
 
+    /// Test Access hotd0g probe: hotd0g has no switch and needs no
+    /// manual gate. Carrier discovery + helper connect + per-path grant
+    /// only, never Terminus, and the manual gate stays as it was, so
+    /// tools are not released by testing.
+    @discardableResult
+    static func testRouteGrant(_ path: String) -> Bool {
+        if isUnsandboxed || hasTokenCoverage(for: path) { return true }
+        carrierLock.lock()
+        _ = discoverCarrierLocked()
+        carrierLock.unlock()
+        let connected = withTransportLock { dict(hd_connect())["ok"] as? Bool == true }
+        guard connected else { return false }
+        let result = withTransportLock { dict(hd_grant_path(path)) }
+        return result["ok"] as? Bool == true || hasTokenCoverage(for: path)
+            || access(path, R_OK) == 0
+    }
+
     static func grant(_ path: String) throws {
         guard isManualAccessAuthorized else {
             throw Hotd0gError.access(L("Open Settings and tap Set Up Access first."))
