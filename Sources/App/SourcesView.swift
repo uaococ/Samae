@@ -357,7 +357,6 @@ private struct SourceAddSheet: View {
                 }
             }
             .onChange(of: kind) { _ in errorMessage = nil }
-            }
         }
     }
 
