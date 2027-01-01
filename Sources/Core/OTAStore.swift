@@ -3,9 +3,8 @@
 //  OTAStore.swift
 //  Blocks or restores iOS over-the-air software updates.
 //
-//  The preference-plist layer, applied from the OTA tool together with the
-//  update-daemon layer (SamaeDaemonStore, launchd's disabled.plist) and the
-//  Apple TV profile layer below:
+//  Two layers, applied together from the OTA tool. The preference-plist
+//  layer:
 //         /var/mobile/Library/Preferences/com.apple.softwareupdateservicesd.plist
 //         /var/mobile/Library/Preferences/com.apple.MobileSoftwareUpdate.plist
 //       The SUQueryCustomerBuilds key is set to NO when blocking and to YES
@@ -13,6 +12,7 @@
 //       explicit YES (not a bare removal) is used to restore, because cfprefsd
 //       caches the domain and re-flushes its old NO over a plain key removal,
 //       which left the block impossible to reverse.
+//  The Apple TV profile layer is below (tvOS seed MobileAsset redirect).
 //
 //  Based on public-domain OTA disable logic.
 //

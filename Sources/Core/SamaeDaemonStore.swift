@@ -47,22 +47,6 @@ final class SamaeDaemonStore: ObservableObject {
 
     var hasChanges: Bool { !staged.isEmpty }
     var changeCount: Int { staged.count }
-    var isLoaded: Bool { loaded }
-
-    /// The catalog's Software Updates group (the four OTA daemons), whether or
-    /// not disabling them is supported on this device. The OTA tool uses this
-    /// same group so both screens read and write one shared list.
-    var otaGroup: SamaeDaemonGroupInfo? {
-        samaeTerminusDaemonCatalog_groups()
-            .first { $0.identifier == "ota" }
-            .map { Self.info(from: $0, legacy: false) }
-    }
-
-    /// False when iOS force-enables one of the OTA daemons, so writing it to
-    /// disabled.plist would be ignored by launchd.
-    var otaDisableSupported: Bool {
-        samaeTerminusDaemonCatalog_ota_disable_supported()
-    }
 
     func load() async {
         guard !loading, !saving else { return }
@@ -204,9 +188,7 @@ final class SamaeDaemonStore: ObservableObject {
     }
 
     /// Why the staged changes can't be saved right now, or nil when they can.
-    /// Callers that save other things alongside (the OTA tool) check this
-    /// first so a daemon failure never leaves a half-applied batch.
-    func validateStaged() -> String? {
+    private func validateStaged() -> String? {
         guard !staged.isEmpty else { return nil }
         guard loaded else {
             return L("The daemon list couldn't be read.")

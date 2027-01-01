@@ -1135,6 +1135,7 @@
 "Block or restore iOS software updates" = "阻止或恢复 iOS 软件更新";
 "Block OTA software updates" = "阻止 OTA 软件更新";
 "Block OTA updates" = "阻止 OTA 更新";
+"Prevents iOS from offering over-the-air updates. Two layers: the two Software Update preference plists, and the Apple TV profile. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "阻止 iOS 提供 OTA 更新。共两层：两个软件更新偏好 plist、Apple TV 描述文件。不能阻止通过 iTunes/Finder 或 IPSW 更新，只拦 OTA。";
 "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "影响 com.apple.softwareupdateservicesd.plist 和 com.apple.MobileSoftwareUpdate.plist。";
 "Preference plists" = "偏好 plist";
 "Current status" = "当前状态";
@@ -4882,12 +4883,3 @@
 "OK: Terminus access active" = "正常：Terminus 访问已启用";
 "Terminus failed" = "Terminus 启动失败";
 "Terminus escaped but reported no covered roots" = "Terminus 已运行，但未报告覆盖的根目录";
-"Disable update daemons" = "禁用更新守护进程";
-"Update daemons" = "更新守护进程";
-"Disabled" = "已禁用";
-"Not disabled" = "未禁用";
-"One or more update daemons are force-enabled by iOS and can't be disabled on this version." = "一个或多个更新守护进程被 iOS 强制启用，此版本无法禁用。";
-"Update daemons disabled. Restart to apply." = "更新守护进程已禁用。重启后生效。";
-"Update daemons enabled. Restart to apply." = "更新守护进程已恢复。重启后生效。";
-"Prevents iOS from offering over-the-air updates. Three layers: the two Software Update preference plists, disabling the four update daemons in launchd's disabled list (restart to apply), and the Apple TV profile. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "阻止 iOS 提供 OTA 更新。共三层：两个软件更新偏好 plist、在 launchd 禁用名单里禁用四个更新守护进程（重启后生效）、Apple TV 描述文件。不能阻止通过 iTunes/Finder 或 IPSW 更新，只拦 OTA。";
-"Disables softwareupdated, OTATaskingAgent, softwareupdateservicesd and NRDUpdated in launchd's disabled.plist so the update services don't start. Restart to apply; turning it off removes them from the list and needs another restart." = "在 launchd 的 disabled.plist 里禁用 softwareupdated、OTATaskingAgent、softwareupdateservicesd 和 NRDUpdated，让更新服务不启动。重启后生效；关掉会把它们从名单移除，同样需要重启。";
