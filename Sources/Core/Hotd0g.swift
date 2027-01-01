@@ -447,7 +447,26 @@ enum Hotd0g {
             throw Hotd0gError.io("No such file or directory")
         }
         #endif
-        try withTransportLock { try check(dict(hd_grant_path(path))) }
+        do {
+            try withTransportLock { try check(dict(hd_grant_path(path))) }
+        } catch {
+            // worse_query fallback: hotd0g depends on the carrier
+            // bookmark, which dies when the signing ID differs from the
+            // certificate ID. worse_query needs no bookmark and grants
+            // concrete containers, so container paths fall back to it.
+            #if !WIDGET_EXTENSION
+            let target = normalizePath(path)
+            let containerRoots = ["/private/var/mobile/Containers/Data/Application",
+                                  "/private/var/mobile/Containers/Shared/AppGroup",
+                                  "/private/var/containers/Shared/SystemGroup"]
+            if containerRoots.contains(where: { target == $0 || target.hasPrefix($0 + "/") }) {
+                group = wq.getAppGroup()
+                let res = wq.grantAccess(path: target)
+                if res.0 || access(target, W_OK) == 0 { return }
+            }
+            #endif
+            throw error
+        }
     }
 
 
