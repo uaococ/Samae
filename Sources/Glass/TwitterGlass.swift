@@ -12,7 +12,7 @@ import Darwin
 
 enum TwitterGlassError: LocalizedError {
     case failed(String)
-    var errorDescription: String? { if case .failed(let m) = self { return m }; return nil }
+    var errorDescription: String? { if case .failed(let m) = self { return L(m) }; return nil }
 }
 
 /// NSKeyedArchiver surgery for X's `TFSFeatureSwitches` config: reads the
@@ -324,7 +324,7 @@ enum TwitterGlass {
         }
         guard anyValid else { return Result() }
         return Result(available: true, enabled: allEnabled,
-                      detail: accountLabel.isEmpty ? "" : "Account: \(accountLabel)",
+                      detail: accountLabel.isEmpty ? "" : String(format: L("Account: %@"), accountLabel),
                       displayName: name)
     }
 

@@ -524,9 +524,9 @@ static uint64_t tstr(const char *s) { return pump_call(&g_pumpA, pump_fn("CFStri
 static int target_alert(void) {
     uint64_t pid = pump_call(&g_pumpA, pump_fn("getpid"), 0), mainq = (uint32_t)pump_call(&g_pumpA, pump_fn("pthread_main_np"), 0);
     STEP("call channel on the target's main queue works (pid %llu, main thread %llu)", pid, mainq);
-    char msg[160]; snprintf(msg, sizeof msg, "Code is running inside %s (pid %llu), called from Samae Native (pid %d).", g_target.UTF8String, pid, getpid());
-    uint64_t ac = tm(TCLS("UIAlertController"), "alertControllerWithTitle:message:preferredStyle:", 3, tstr("Injection success"), tstr(msg), 1ull);
-    uint64_t act = tm(TCLS("UIAlertAction"), "actionWithTitle:style:handler:", 3, tstr("OK"), 0ull, 0ull);
+    NSString *msg = [NSString stringWithFormat:T(@"Code is running inside %@ (pid %llu), called from Samae Native (pid %d)."), g_target, pid, getpid()];
+    uint64_t ac = tm(TCLS("UIAlertController"), "alertControllerWithTitle:message:preferredStyle:", 3, tstr(T(@"Injection success").UTF8String), tstr(msg.UTF8String), 1ull);
+    uint64_t act = tm(TCLS("UIAlertAction"), "actionWithTitle:style:handler:", 3, tstr(T(@"OK").UTF8String), 0ull, 0ull);
     CHECK(ac && act, "alert objects (0x%llx 0x%llx)", ac, act); tm(ac, "addAction:", 1, act);
     uint64_t app = tm(TCLS("UIApplication"), "sharedApplication", 0), win = tm(app, "keyWindow", 0);
     if (!win) win = tm(tm(app, "windows", 0), "firstObject", 0);

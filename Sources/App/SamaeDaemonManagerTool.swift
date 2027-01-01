@@ -92,7 +92,7 @@ struct SamaeDaemonManagerTool: View {
                     .buttonStyle(SamaeActionStyle(prominent: true))
                 }
                 if model.directoryRestorePending {
-                    Label(L("launchd's folder permissions still need to be restored before the next save. Open Settings → Access → Run Terminus, then return here."),
+                    Label(L("launchd's folder permissions still need to be restored before the next save. Open Settings → Access → Test Access, then return here."),
                           systemImage: "exclamationmark.shield")
                         .font(.footnote)
                         .foregroundStyle(.orange)
@@ -251,7 +251,7 @@ struct SamaeDaemonManagerTool: View {
         if !app.isTerminusUser {
             return L("This tool is available only while Terminus access is active.")
         }
-        return L("Saving needs a live Terminus kernel session. Open Settings → Access → Run Terminus, then return here.")
+        return L("Saving needs a live Terminus kernel session. Open Settings → Access → Test Access, then return here.")
     }
 
     private func daemonRow(_ group: SamaeDaemonGroupInfo) -> some View {

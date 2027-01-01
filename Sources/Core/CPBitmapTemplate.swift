@@ -22,7 +22,7 @@ enum CarPlayError: LocalizedError {
         switch self {
         case .containerNotFound: return L("Couldn't find the CarPlay wallpaper container. Open CarPlay (connect once) and try again.")
         case .cacheNotFound:     return L("No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers.")
-        case .unrecognizedTemplate(let n): return L("Unrecognised CPBitmap template (\(n) bytes).")
+        case .unrecognizedTemplate(let n): return String(format: L("Unrecognised CPBitmap template (%lld bytes)."), Int64(n))
         case .renderFailed:      return L("Could not render the image into the wallpaper format.")
         case .verifyFailed:      return L("The file could not be verified after writing.")
         case .backupFailed:      return L("Backup failed; the original was not overwritten.")

@@ -347,7 +347,7 @@ struct VideoEditorView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(.green)
-                    Text(L("Ready: \(seq.frameJPEGs.count) frames · \(String(format: "%.1f", seq.durationSeconds))s @ \(seq.fps) FPS (\(seq.pixelWidth)×\(seq.pixelHeight))"))
+                    Text(String(format: L("Ready: %@ frames · %@s @ %@ FPS (%@×%@)"), String(seq.frameJPEGs.count), String(format: "%.1f", seq.durationSeconds), String(seq.fps), String(seq.pixelWidth), String(seq.pixelHeight)))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                     Spacer()

@@ -34,25 +34,25 @@
 BOOL SamaeTerminusAppDecryptAvailable(NSString **error)
 {
     if (!terminus_backend_target_supported()) {
-        if (error) *error = @"App Decrypt requires an iOS 27.0–27.2.1 Terminus target.";
+        if (error) *error = NSLocalizedString(@"App Decrypt requires an iOS 27.0–27.2.1 Terminus target.", nil);
         return NO;
     }
     if (terminus_backend_file_tools_only()) {
-        if (error) *error = @"SpringBoard sessions aren't available on this iOS 27 beta build. App Decrypt needs one.";
+        if (error) *error = NSLocalizedString(@"SpringBoard sessions aren't available on this iOS 27 beta build. App Decrypt needs one.", nil);
         return NO;
     }
     const BOOL duo = TerminusDuoRemoteCallSupported() && !terminus_backend_is_helper_client();
     const BOOL a13 = TerminusA13LegacyDevice();
     if (!duo && !a13) {
-        if (error) *error = @"This device can't open the Terminus SpringBoard session App Decrypt needs.";
+        if (error) *error = NSLocalizedString(@"This device can't open the Terminus SpringBoard session App Decrypt needs.", nil);
         return NO;
     }
     if (duo && TerminusDuoSessionUsedUp()) {
-        if (error) *error = @"Reopen Samae to decrypt another app. Terminus releases its SpringBoard session after each operation.";
+        if (error) *error = NSLocalizedString(@"Reopen Samae to decrypt another app. Terminus releases its SpringBoard session after each operation.", nil);
         return NO;
     }
     if (terminus_requires_manual_start() && !terminus_backend_is_ready()) {
-        if (error) *error = @"A18/M4 requires a manual Terminus start. Open Settings → Access → Run Terminus first.";
+        if (error) *error = NSLocalizedString(@"A18/M4 requires a manual Terminus start. Open Settings → Access → Test Access first.", nil);
         return NO;
     }
     return YES;
@@ -69,8 +69,8 @@ NSArray<NSDictionary *> *SamaeTerminusAppDecryptStoreApps(NSString **errorOut)
     NSArray<NSString *> *containers = [fm contentsOfDirectoryAtPath:root error:&listError];
     if (!containers) {
         if (errorOut) {
-            *errorOut = [NSString stringWithFormat:@"The app folder couldn't be read: %@",
-                         listError.localizedDescription ?: @"root file access is required"];
+            *errorOut = [NSString stringWithFormat:NSLocalizedString(@"The app folder couldn't be read: %@", nil),
+                         listError.localizedDescription ?: NSLocalizedString(@"root file access is required", nil)];
         }
         return @[];
     }
@@ -336,18 +336,18 @@ static void ad_process_scan_once(ADProcess *proc, NSSet<NSData *> *wanted, BOOL 
 
 static BOOL ad_process_scan(ADProcess *proc, NSSet<NSData *> *wanted, NSString **why)
 {
-    if (!kexploit_krw_ready()) { *why = @"kernel access isn't active"; return NO; }
+    if (!kexploit_krw_ready()) { *why = NSLocalizedString(@"kernel access isn't active", nil); return NO; }
     char comm[64] = {0};
     uint64_t kproc = proc_find(proc.pid);
     const char *name = kproc ? proc_get_p_name(kproc) : NULL;
     if (name) strlcpy(comm, name, sizeof(comm));
     if (!kproc) {
-        *why = [NSString stringWithFormat:@"process %d not found", proc.pid];
+        *why = [NSString stringWithFormat:NSLocalizedString(@"process %d not found", nil), proc.pid];
         return NO;
     }
     uint64_t task = proc_task(kproc);
     proc.vmMap = task ? task_get_vm_map(task) : 0;
-    if (!proc.vmMap) { *why = @"the app's memory map wasn't found"; return NO; }
+    if (!proc.vmMap) { *why = NSLocalizedString(@"the app's memory map wasn't found", nil); return NO; }
 
     NSUInteger execCount = 0;
     for (int attempt = 0; attempt < 3; attempt++) {
@@ -359,7 +359,7 @@ static BOOL ad_process_scan(ADProcess *proc, NSSet<NSData *> *wanted, NSString *
     }
     printf("[DECRYPT] process %d (%s): %lu executable entries, %lu of %lu images found\n", proc.pid, comm,
            (unsigned long)execCount, (unsigned long)proc.bases.count, (unsigned long)wanted.count);
-    if (!proc.bases.count) { *why = @"the app's code wasn't found in its memory"; return NO; }
+    if (!proc.bases.count) { *why = NSLocalizedString(@"the app's code wasn't found in its memory", nil); return NO; }
     return YES;
 }
 
@@ -368,7 +368,7 @@ static BOOL ad_process_scan(ADProcess *proc, NSSet<NSData *> *wanted, NSString *
 static BOOL ad_process_copy(ADProcess *proc, const ADEncryptedSlice *s, int out, NSString **why)
 {
     NSNumber *baseNum = s->hasUUID ? proc.bases[ad_uuid_key(s->uuid)] : nil;
-    if (!baseNum) { *why = @"not loaded in the running app"; return NO; }
+    if (!baseNum) { *why = NSLocalizedString(@"not loaded in the running app", nil); return NO; }
     uint64_t base = baseNum.unsignedLongLongValue;   // address of the slice's file offset 0
     size_t page = (size_t)getpagesize();
     const struct VMEntryInfo *e = proc.entries.bytes;
@@ -380,18 +380,18 @@ static BOOL ad_process_copy(ADProcess *proc, const ADEncryptedSlice *s, int out,
         uint64_t pageAddr = addr & ~((uint64_t)page - 1);
         const struct VMEntryInfo *hit = NULL;
         for (NSUInteger i = 0; i < n; i++) if (pageAddr >= e[i].start && pageAddr < e[i].end) { hit = &e[i]; break; }
-        if (!hit) { *why = [NSString stringWithFormat:@"address 0x%llx isn't mapped in the app", addr]; return NO; }
+        if (!hit) { *why = [NSString stringWithFormat:NSLocalizedString(@"address 0x%llx isn't mapped in the app", nil), addr]; return NO; }
         uint64_t chunk = MIN(hit->end - pageAddr, 1ULL << 20);
         uint64_t want = fileEnd - pos + (addr - pageAddr);
         chunk = MIN(chunk, (want + page - 1) & ~((uint64_t)page - 1));
         struct VMShmem m = vm_map_object_range(hit->object, hit->offset + (pageAddr - hit->start), chunk);
-        if (!m.used) { *why = [NSString stringWithFormat:@"mapping 0x%llx failed", pageAddr]; return NO; }
+        if (!m.used) { *why = [NSString stringWithFormat:NSLocalizedString(@"mapping 0x%llx failed", nil), pageAddr]; return NO; }
         uint64_t avail = chunk - (addr - pageAddr);
         uint64_t take = MIN(avail, fileEnd - pos);
         BOOL wrote = ad_pwrite_all(out, (const uint8_t *)m.localAddress + (addr - pageAddr), (size_t)take,
                                    (off_t)(s->sliceOffset + pos));
         vm_shmem_release(&m, chunk);
-        if (!wrote) { *why = @"writing the copy failed"; return NO; }
+        if (!wrote) { *why = NSLocalizedString(@"writing the copy failed", nil); return NO; }
         pos += take;
         if (proc.copyProgress) proc.copyProgress((double)(pos - fileStart) / (double)(fileEnd - fileStart));
     }
@@ -404,7 +404,7 @@ static BOOL ad_process_copy(ADProcess *proc, const ADEncryptedSlice *s, int out,
 static int ad_launch_for_decrypt(NSString *bundleID, NSString **why)
 {
     uint64_t bid = r_cfstr(bundleID.UTF8String);
-    if (!bid) { *why = @"SpringBoard: no memory"; return 0; }
+    if (!bid) { *why = NSLocalizedString(@"SpringBoard: no memory", nil); return 0; }
     int pid = ad_pid_for_bundle(bid);
     if (pid > 0) return pid;
     uint64_t svc = r_class("FBSSystemService");
@@ -423,7 +423,7 @@ static int ad_launch_for_decrypt(NSString *bundleID, NSString **why)
         }
     }
     printf("[DECRYPT] background launch of %s failed\n", bundleID.UTF8String);
-    *why = @"the app didn't start in the background. Open it yourself, go back to Samae and try again";
+    *why = NSLocalizedString(@"the app didn't start in the background. Open it yourself, go back to Samae and try again", nil);
     return 0;
 }
 
@@ -433,15 +433,17 @@ static BOOL ad_decrypt_file(NSString *src, NSString *dst, ADProcess *proc,
     *decrypted = NO;
     int fd = open(src.fileSystemRepresentation, O_RDONLY | O_CLOEXEC);
     if (fd < 0) {
-        *errorOut = [NSString stringWithFormat:@"%@: can't be read (%s)",
-                     src.lastPathComponent, strerror(errno)];
+        NSString *reason = [NSString stringWithUTF8String:strerror(errno)] ?: @"";
+        *errorOut = [NSString stringWithFormat:NSLocalizedString(@"%@ can't be read (%@)", nil),
+                     src.lastPathComponent, reason];
         return NO;
     }
     struct stat st;
     if (fstat(fd, &st) != 0) {
         close(fd);
-        *errorOut = [NSString stringWithFormat:@"%@: can't be inspected (%s)",
-                     src.lastPathComponent, strerror(errno)];
+        NSString *reason = [NSString stringWithUTF8String:strerror(errno)] ?: @"";
+        *errorOut = [NSString stringWithFormat:NSLocalizedString(@"%@ can't be inspected (%@)", nil),
+                     src.lastPathComponent, reason];
         return NO;
     }
     NSMutableArray<NSValue *> *slices = [NSMutableArray array];
@@ -449,7 +451,7 @@ static BOOL ad_decrypt_file(NSString *src, NSString *dst, ADProcess *proc,
     if (!slices.count) { close(fd); return YES; }
     if (!proc) {
         close(fd);
-        *errorOut = [NSString stringWithFormat:@"%@: the app isn't running, so its decrypted pages can't be read.",
+        *errorOut = [NSString stringWithFormat:NSLocalizedString(@"%@: the app isn't running, so its decrypted pages can't be read.", nil),
                      src.lastPathComponent];
         return NO;
     }
@@ -458,14 +460,14 @@ static BOOL ad_decrypt_file(NSString *src, NSString *dst, ADProcess *proc,
     [NSFileManager.defaultManager removeItemAtPath:dst error:nil];
     if (![NSFileManager.defaultManager copyItemAtPath:src toPath:dst error:&err]) {
         close(fd);
-        *errorOut = [NSString stringWithFormat:@"%@: copy failed (%@)",
+        *errorOut = [NSString stringWithFormat:NSLocalizedString(@"%@: copy failed (%@)", nil),
                      src.lastPathComponent, err.localizedDescription];
         return NO;
     }
     int out = open(dst.fileSystemRepresentation, O_RDWR | O_CLOEXEC);
     if (out < 0) {
         close(fd);
-        *errorOut = @"The working copy can't be written.";
+        *errorOut = NSLocalizedString(@"The working copy can't be written.", nil);
         return NO;
     }
 
@@ -483,7 +485,7 @@ static BOOL ad_decrypt_file(NSString *src, NSString *dst, ADProcess *proc,
         printf("[DECRYPT] %s: from process %d: %s\n", src.lastPathComponent.UTF8String,
                proc.pid, procOK ? "ok" : procWhy.UTF8String);
         if (!procOK) {
-            *errorOut = [NSString stringWithFormat:@"%@: %@", src.lastPathComponent, procWhy];
+            *errorOut = [NSString stringWithFormat:NSLocalizedString(@"%@: %@", nil), src.lastPathComponent, procWhy];
             ok = NO;
             break;
         }
@@ -493,14 +495,14 @@ static BOOL ad_decrypt_file(NSString *src, NSString *dst, ADProcess *proc,
         if (ad_pread_all(fd, enc, probe, (off_t)start) &&
             pread(out, dec, probe, (off_t)start) == (ssize_t)probe &&
             memcmp(enc, dec, probe) == 0) {
-            *errorOut = [NSString stringWithFormat:@"%@: the kernel returned still-encrypted data",
+            *errorOut = [NSString stringWithFormat:NSLocalizedString(@"%@: the kernel returned still-encrypted data", nil),
                          src.lastPathComponent];
             ok = NO;
             break;
         }
         uint32_t zero = 0;
         if (!ad_pwrite_all(out, &zero, sizeof(zero), (off_t)s.cryptidFileOffset)) {
-            *errorOut = @"Writing the decrypted copy failed.";
+            *errorOut = NSLocalizedString(@"Writing the decrypted copy failed.", nil);
             ok = NO;
             break;
         }
@@ -722,20 +724,20 @@ static BOOL ad_rewrite_bundle_ids(NSString *appPath,
                                                                  options:0
                                                                    error:nil];
         if (!data) {
-            if (errorOut) *errorOut = [NSString stringWithFormat:@"Could not rewrite %@.", rel];
+            if (errorOut) *errorOut = [NSString stringWithFormat:NSLocalizedString(@"Could not rewrite %@.", nil), rel];
             return NO;
         }
         NSString *dst = [work stringByAppendingPathComponent:
                          [NSString stringWithFormat:@"plist-%lu.bin", (unsigned long)index++]];
         if (![data writeToFile:dst atomically:YES]) {
-            if (errorOut) *errorOut = [NSString stringWithFormat:@"Could not write %@.", rel];
+            if (errorOut) *errorOut = [NSString stringWithFormat:NSLocalizedString(@"Could not write %@.", nil), rel];
             return NO;
         }
         replaced[rel] = dst;
         changed++;
     }
     if (changed == 0) {
-        if (errorOut) *errorOut = @"The app's Info.plist could not be rewritten.";
+        if (errorOut) *errorOut = NSLocalizedString(@"The app's Info.plist could not be rewritten.", nil);
         return NO;
     }
     return YES;
@@ -757,9 +759,9 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
     NSString *appPath = app[@"path"];
     NSFileManager *fm = NSFileManager.defaultManager;
     NSString *errorText = nil;
-    if (!appPath.length || ![fm fileExistsAtPath:appPath]) { if (errorOut) *errorOut = @"The app is no longer installed."; return nil; }
+    if (!appPath.length || ![fm fileExistsAtPath:appPath]) { if (errorOut) *errorOut = NSLocalizedString(@"The app is no longer installed.", nil); return nil; }
     void (^report)(SamaeTerminusAppDecryptPhase, NSString *, double) = ^(SamaeTerminusAppDecryptPhase phase, NSString *detail, double f) { if (progress) progress(phase, detail, f); };
-    report(SamaeTerminusAppDecryptPhaseStartApp, @"Checking the app", 0);
+    report(SamaeTerminusAppDecryptPhaseStartApp, NSLocalizedString(@"Checking the app", nil), 0);
 
     // 1. Everything in the bundle (no symlinked folders followed), minus the
     //    FairPlay keys, which have no place in a decrypted copy.
@@ -778,7 +780,7 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
     NSDictionary *attrs = [fm attributesOfFileSystemForPath:outDir error:nil];
     uint64_t freeBytes = [attrs[NSFileSystemFreeSize] unsignedLongLongValue];
     if (freeBytes && freeBytes < totalBytes + totalBytes / 5 + 50ULL * 1024 * 1024) {
-        if (errorOut) *errorOut = [NSString stringWithFormat:@"Not enough free space: the IPA needs about %@.",
+        if (errorOut) *errorOut = [NSString stringWithFormat:NSLocalizedString(@"Not enough free space: the IPA needs about %@.", nil),
                                    [NSByteCountFormatter stringFromByteCount:(long long)totalBytes countStyle:NSByteCountFormatterCountStyleFile]];
         return nil;
     }
@@ -855,7 +857,7 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
             }
         }
         NSString *why = nil;
-        report(SamaeTerminusAppDecryptPhaseStartApp, @"Opening it in the background", 0);
+        report(SamaeTerminusAppDecryptPhaseStartApp, NSLocalizedString(@"Opening it in the background", nil), 0);
         int pid = [app[@"bundleID"] length] ? ad_launch_for_decrypt(app[@"bundleID"], &why) : 0;
         if (pid > 0) {
             ADProcess *p = [ADProcess new];
@@ -871,7 +873,7 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
     if (encryptedBytes > 0 && !startProcess()) {
         [fm removeItemAtPath:work error:nil];
         if (errorOut) *errorOut = procWhy.length ? procWhy
-            : @"The app couldn't be opened. Open it once, return to Samae and try again.";
+            : NSLocalizedString(@"The app couldn't be opened. Open it once, return to Samae and try again.", nil);
         return nil;
     }
     NSUInteger index = 0;
@@ -910,7 +912,7 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
         }
         if (decrypted) replaced[rel] = dst;
     }
-    if (!errorText && replaced.count == 0) errorText = @"Nothing in this app is encrypted, or it couldn't be read.";
+    if (!errorText && replaced.count == 0) errorText = NSLocalizedString(@"Nothing in this app is encrypted, or it couldn't be read.", nil);
     if (errorText) {
         [fm removeItemAtPath:work error:nil];
         log_user("[DECRYPT] Failed: %s\n", errorText.UTF8String);
@@ -922,12 +924,12 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
     // extension/Watch bundle ID that is derived from it. The caller still has
     // to sign the IPA with a profile that covers the new ID.
     if (!errorText && customBundleID.length) {
-        report(SamaeTerminusAppDecryptPhaseDecrypt, @"Changing the bundle ID", 0.45);
+        report(SamaeTerminusAppDecryptPhaseDecrypt, NSLocalizedString(@"Changing the bundle ID", nil), 0.45);
         NSString *rewriteError = nil;
         if (!ad_rewrite_bundle_ids(appPath, files, work,
                                    app[@"bundleID"], customBundleID,
                                    replaced, &rewriteError)) {
-            errorText = rewriteError ?: @"The bundle identifiers could not be rewritten.";
+            errorText = rewriteError ?: NSLocalizedString(@"The bundle identifiers could not be rewritten.", nil);
         } else {
             log_user("[DECRYPT] Bundle identifiers rewritten to %s\n", customBundleID.UTF8String);
         }
@@ -946,7 +948,7 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
                      [NSString stringWithFormat:@"%@_%@_decrypted%@.ipa", ad_safe_name(app[@"name"] ?: @"App"), ad_safe_name(version), suffix]];
     NSString *partial = [ipa stringByAppendingString:@".part"];
     int fd = open(partial.fileSystemRepresentation, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
-    if (fd < 0) { [fm removeItemAtPath:work error:nil]; if (errorOut) *errorOut = @"The IPA can't be created."; return nil; }
+    if (fd < 0) { [fm removeItemAtPath:work error:nil]; if (errorOut) *errorOut = NSLocalizedString(@"The IPA can't be created.", nil); return nil; }
     ADZipWriter *zip = [ADZipWriter new];
     zip.fd = fd;
     zip.central = [NSMutableData data];
@@ -978,7 +980,7 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
             struct stat fs;
             uint32_t crc = 0;
             if (stat(from.fileSystemRepresentation, &fs) != 0 || !ad_crc_file(from, &crc)) {
-                errorText = [NSString stringWithFormat:@"%@ can't be read.", rel];
+                errorText = [NSString stringWithFormat:NSLocalizedString(@"%@ can't be read.", nil), rel];
                 ok = NO; break;
             }
             void (^packProgress)(uint64_t) = ^(uint64_t written) {
@@ -1001,20 +1003,20 @@ NSString *SamaeTerminusAppDecryptMakeIPA(NSDictionary *app,
     [fm removeItemAtPath:work error:nil];
     if (!ok) {
         [fm removeItemAtPath:partial error:nil];
-        if (errorOut) *errorOut = errorText ?: @"Writing the IPA failed (disk full?).";
+        if (errorOut) *errorOut = errorText ?: NSLocalizedString(@"Writing the IPA failed (disk full?).", nil);
         return nil;
     }
     [fm removeItemAtPath:ipa error:nil];
     if (![fm moveItemAtPath:partial toPath:ipa error:nil]) {
-        if (errorOut) *errorOut = @"The finished IPA couldn't be saved.";
+        if (errorOut) *errorOut = NSLocalizedString(@"The finished IPA couldn't be saved.", nil);
         return nil;
     }
-    report(SamaeTerminusAppDecryptPhaseDisconnect, @"The IPA is saved. Closing the session.", 0.95);
+    report(SamaeTerminusAppDecryptPhaseDisconnect, NSLocalizedString(@"The IPA is saved. Closing the session.", nil), 0.95);
     if (droppedBundles.count && warningOut) {
         NSMutableArray<NSString *> *names = [NSMutableArray array];
         for (NSString *bundle in droppedBundles)
-            [names addObject:[bundle isEqualToString:@"Watch"] ? @"the Watch app" : bundle.lastPathComponent];
-        *warningOut = [NSString stringWithFormat:@"Left out (couldn't be decrypted): %@",
+            [names addObject:[bundle isEqualToString:@"Watch"] ? NSLocalizedString(@"the Watch app", nil) : bundle.lastPathComponent];
+        *warningOut = [NSString stringWithFormat:NSLocalizedString(@"Left out (couldn't be decrypted): %@", nil),
                        [names componentsJoinedByString:@", "]];
     }
     log_user("[DECRYPT] %s: %lu binar%s decrypted -> %s\n", [app[@"name"] UTF8String],

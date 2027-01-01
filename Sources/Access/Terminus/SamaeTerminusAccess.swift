@@ -185,14 +185,14 @@ enum SamaeTerminusAccess {
         }
         let consumed = (terminus_consumed_paths() as? [String]) ?? []
         var text = manualOnly
-            ? "A18/M4 requires a manual start. Open Settings → Access → Run Terminus."
+            ? L("A18/M4 requires a manual start. Open Settings → Access → Test Access.")
             : ((terminus_last_status() as? String) ?? "")
         if text.isEmpty {
-            text = ok ? "OK: Terminus access active" : "Terminus failed"
+            text = ok ? L("OK: Terminus access active") : L("Terminus failed")
         }
         if ok && consumed.isEmpty {
             ok = false
-            text = "Terminus escaped but reported no covered roots"
+            text = L("Terminus escaped but reported no covered roots")
         }
         if ok {
             for root in consumed {

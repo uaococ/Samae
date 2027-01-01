@@ -1,0 +1,6 @@
+"Clear badges and respring in ${applicationName}" = "在 ${applicationName} 中清除角标并刷新 SpringBoard";
+"Clear all app badges in ${applicationName}" = "在 ${applicationName} 中清除全部应用角标";
+"Clear badges with ${applicationName}" = "使用 ${applicationName} 清除角标";
+"Clear app badge in ${applicationName}" = "在 ${applicationName} 中清除应用角标";
+"Refresh SpringBoard in ${applicationName}" = "在 ${applicationName} 中刷新 SpringBoard";
+"Respring with ${applicationName}" = "使用 ${applicationName} 刷新 SpringBoard";

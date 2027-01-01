@@ -93,6 +93,8 @@ targets:
       - path: Sources/Core/BadgeStore.swift
       - path: Sources/App/BadgeIntents.swift
       - path: Sources/Widgets/Resources
+      - path: Sources/Resources/zh-Hans.lproj/AppShortcuts.strings
+        buildPhase: resources
     settings:
       base:
         PRODUCT_NAME: SamaeWidgets

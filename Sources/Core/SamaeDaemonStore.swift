@@ -68,7 +68,6 @@ final class SamaeDaemonStore: ObservableObject {
         presentLabels = outcome.present
         forceEnabled = Set(outcome.forceEnabled)
         rebuildGroups()
-        staged.removeAll()
         loaded = true
         restartPending = UserDefaults.standard.string(forKey: Self.changedBootKey) == Self.bootUUID()
         status = disabled.isEmpty
@@ -191,7 +190,7 @@ final class SamaeDaemonStore: ObservableObject {
         guard !saving, !staged.isEmpty, loaded else { return }
         guard SamaeTerminusKernelSessionActive() else {
             kernelReady = false
-            alertMessage = L("Saving needs an active Terminus kernel session. Open Settings → Access → Run Terminus, then return here.")
+            alertMessage = L("Saving needs an active Terminus kernel session. Open Settings → Access → Test Access, then return here.")
             return
         }
         for (label, disable) in staged {
@@ -343,7 +342,7 @@ final class SamaeDaemonStore: ObservableObject {
     private nonisolated static func writeSnapshot(changes: [String: Bool]) -> WriteOutcome {
         guard SamaeTerminusKernelSessionActive() else {
             return WriteOutcome(plist: [:], warning: nil, error:
-                "Saving needs an active Terminus kernel session. Open Settings → Access → Run Terminus first.")
+                "Saving needs an active Terminus kernel session. Open Settings → Access → Test Access first.")
         }
         guard SamaeTerminusAccess.ensureAccess() else {
             return WriteOutcome(plist: [:], warning: nil, error:

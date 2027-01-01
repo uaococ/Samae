@@ -222,7 +222,7 @@ enum SamaeTerminusClockFont {
         }
         guard Int64(ttc.count) <= file.fileSize else {
             return ApplyResult(ok: false, message:
-                L("the generated font (\(ttc.count) B) is larger than the original (\(file.fileSize) B)"))
+                String(format: L("the generated font (%@ B) is larger than the original (%@ B)"), String(ttc.count), String(file.fileSize)))
         }
         let r = SamaeTerminusFileBackend.shared.stageOrWrite(data: ttc, targetPath: file.path, label: "clockfont")
         return r.ok ? ApplyResult(ok: true, message: L("applied"))

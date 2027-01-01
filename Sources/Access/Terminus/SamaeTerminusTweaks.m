@@ -50,6 +50,7 @@
 #import <unistd.h>
 #import <pthread.h>
 #import <stdatomic.h>
+#import <stdarg.h>
 
 static const uint64_t kEntryFlagsOffset = 0x38;
 static const uint32_t kEntryProtMask = 0x70;
@@ -83,8 +84,17 @@ static BOOL gSamaeLiveNSBar = NO;
 static NSInteger gSamaeLiveNSBarPosition = 0;
 static BOOL gSamaeLiveNiceBar = NO;
 
+static NSString *LocalizedFormat(NSString *format, ...) {
+    va_list arguments;
+    va_start(arguments, format);
+    NSString *localizedFormat = NSLocalizedString(format, nil);
+    NSString *message = [[NSString alloc] initWithFormat:localizedFormat arguments:arguments];
+    va_end(arguments);
+    return message;
+}
+
 static void SetError(NSString **error, NSString *message) {
-    if (error) *error = message;
+    if (error) *error = NSLocalizedString(message, nil);
 }
 
 static BOOL EnsureBackend(NSString **error) {
@@ -98,7 +108,7 @@ static BOOL EnsureBackend(NSString **error) {
     // start one.
     if (terminus_requires_manual_start() && !terminus_backend_is_ready()) {
         SetError(error, @"A18/M4 requires a manual Terminus start. "
-            @"Open Settings → Access → Run Terminus.");
+            @"Open Settings → Access → Test Access.");
         return NO;
     }
     if (!terminus_warm_kernel_backend()) {
@@ -129,8 +139,7 @@ static BOOL EnsureDuoSpringBoardSession(NSString **error) {
     NSString *duoError = nil;
     if (!TerminusDuoGeneralSessionStart(&duoError)) {
         SetError(error, duoError.length
-            ? [NSString stringWithFormat:
-                @"Terminus could not open a SpringBoard Duo session: %@", duoError]
+            ? LocalizedFormat(@"Terminus could not open a SpringBoard Duo session: %@", duoError)
             : @"Terminus could not open a SpringBoard Duo session.");
         return NO;
     }
@@ -153,9 +162,9 @@ static RemoteCall *OpenSpringBoardCall(NSString **error) {
     if (!proc) {
         const char *reason = remote_call_init_failure_description(
             remote_call_last_init_failure());
-        SetError(error, [NSString stringWithFormat:
+        SetError(error, LocalizedFormat(
             @"Terminus could not open a SpringBoard RemoteCall session (%s).",
-            reason ?: "unknown"]);
+            reason ?: "unknown"));
     }
     return proc;
 }
@@ -259,8 +268,8 @@ static BOOL RunSpringBoardHandler(int (^handler)(RemoteCall *proc),
     EndSession();
 
     if (result != 0) {
-        SetError(error, [NSString stringWithFormat:
-            @"SpringBoard did not accept the change (%d).", result]);
+        SetError(error, LocalizedFormat(
+            @"SpringBoard did not accept the change (%d).", result));
         return NO;
     }
     return YES;
@@ -424,16 +433,16 @@ BOOL SamaeTerminusOverwriteFile(NSString *path, NSData *data,
     BOOL succeeded = NO;
     int fd = open(path.fileSystemRepresentation, O_RDONLY);
     if (fd < 0) {
-        SetError(error, [NSString stringWithFormat:@"Could not open %@: %s",
-            path.lastPathComponent, strerror(errno)]);
+        SetError(error, LocalizedFormat(@"Could not open %@: %s",
+            path.lastPathComponent, strerror(errno)));
         EndSession();
         return NO;
     }
     off_t targetSize = lseek(fd, 0, SEEK_END);
     if (targetSize <= 0 || (uint64_t)targetSize < (uint64_t)data.length) {
-        SetError(error, [NSString stringWithFormat:
+        SetError(error, LocalizedFormat(
             @"%@ is not large enough for the replacement data",
-            path.lastPathComponent]);
+            path.lastPathComponent));
         close(fd);
         EndSession();
         return NO;
@@ -441,8 +450,8 @@ BOOL SamaeTerminusOverwriteFile(NSString *path, NSData *data,
 
     void *mapped = mmap(NULL, (size_t)targetSize, PROT_READ, MAP_SHARED, fd, 0);
     if (mapped == MAP_FAILED) {
-        SetError(error, [NSString stringWithFormat:@"Could not map %@: %s",
-            path.lastPathComponent, strerror(errno)]);
+        SetError(error, LocalizedFormat(@"Could not map %@: %s",
+            path.lastPathComponent, strerror(errno)));
         close(fd);
         EndSession();
         return NO;
@@ -621,9 +630,9 @@ static BOOL SamaeRestoreDaemonDirectoryMode(mode_t mode, NSString **error)
         return YES;
     }
     SamaeSetDaemonDirRestoreRecord(YES, mode);
-    SetError(error, [NSString stringWithFormat:
+    SetError(error, LocalizedFormat(
         @"The launchd folder's permissions could not be restored (wanted %04o). "
-        @"Keep Samae open and save again before restarting the device.", mode & 07777]);
+        @"Keep Samae open and save again before restarting the device.", mode & 07777));
     return NO;
 }
 
@@ -650,7 +659,7 @@ BOOL SamaeTerminusRetryPendingDaemonDirRestore(NSString **error)
     if (!pending) return YES;
     if (!SamaeTerminusKernelSessionActive()) {
         SetError(error, @"The launchd folder's permissions still need to be restored. "
-            @"Run Terminus in Settings → Access first.");
+            @"Run Test Access in Settings → Access first.");
         return NO;
     }
     if (atomic_load(&gSamaeLiveActive)) {
@@ -679,7 +688,7 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
     }
     if (!SamaeTerminusKernelSessionActive()) {
         SetError(errorOut, @"Writing launchd's list needs a live Terminus kernel session. "
-            @"Open Settings → Access → Run Terminus first.");
+            @"Open Settings → Access → Test Access first.");
         return NO;
     }
     if (atomic_load(&gSamaeLiveActive)) {
@@ -688,7 +697,7 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
     }
     if (!terminus_backend_is_active() || !terminus_backend_is_ready()) {
         SetError(errorOut, @"The Terminus kernel backend isn't ready. "
-            @"Open Settings → Access → Run Terminus before changing daemons.");
+            @"Open Settings → Access → Test Access before changing daemons.");
         return NO;
     }
 
@@ -730,7 +739,7 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
                 break;
             }
         } else if (errno != ENOENT) {
-            failure = [NSString stringWithFormat:@"disabled.plist could not be inspected (errno %d).", errno];
+            failure = LocalizedFormat(@"disabled.plist could not be inspected (errno %d).", errno);
             break;
         }
 
@@ -760,9 +769,9 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
         if (existed) {
             if (clonefile(targetPath.fileSystemRepresentation,
                           tempPath.fileSystemRepresentation, CLONE_NOFOLLOW) != 0) {
-                failure = [NSString stringWithFormat:
+                failure = LocalizedFormat(
                     @"The original list couldn't be cloned (errno %d). Refusing to write a new inode "
-                    @"because its protection class would be lost.", errno];
+                    @"because its protection class would be lost.", errno);
                 break;
             }
             // A clone inherits the original root ownership. Hand the clone to
@@ -773,16 +782,16 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
             }
             if (chmod(tempPath.fileSystemRepresentation,
                       originalMode | S_IWUSR) != 0) {
-                failure = [NSString stringWithFormat:
-                    @"The cloned list's mode couldn't be prepared (errno %d).", errno];
+                failure = LocalizedFormat(
+                    @"The cloned list's mode couldn't be prepared (errno %d).", errno);
                 break;
             }
         } else {
             fd = open(tempPath.fileSystemRepresentation,
                       O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
             if (fd < 0) {
-                failure = [NSString stringWithFormat:
-                    @"A temporary list couldn't be created (errno %d).", errno];
+                failure = LocalizedFormat(
+                    @"A temporary list couldn't be created (errno %d).", errno);
                 break;
             }
         }
@@ -791,29 +800,29 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
             fd = open(tempPath.fileSystemRepresentation, O_WRONLY | O_CLOEXEC);
         }
         if (fd < 0) {
-            failure = [NSString stringWithFormat:
-                @"The temporary list couldn't be opened (errno %d).", errno];
+            failure = LocalizedFormat(
+                @"The temporary list couldn't be opened (errno %d).", errno);
             break;
         }
         if (!SamaeWriteAllBytes(fd, outData.bytes, outData.length)) {
-            failure = [NSString stringWithFormat:
-                @"Writing the temporary list failed (errno %d).", errno];
+            failure = LocalizedFormat(
+                @"Writing the temporary list failed (errno %d).", errno);
             break;
         }
         if (ftruncate(fd, (off_t)outData.length) != 0 || fsync(fd) != 0) {
-            failure = [NSString stringWithFormat:
-                @"The temporary list couldn't be flushed (errno %d).", errno];
+            failure = LocalizedFormat(
+                @"The temporary list couldn't be flushed (errno %d).", errno);
             break;
         }
         if (fchmod(fd, originalMode) != 0) {
-            failure = [NSString stringWithFormat:
-                @"The temporary list's mode couldn't be set (errno %d).", errno];
+            failure = LocalizedFormat(
+                @"The temporary list's mode couldn't be set (errno %d).", errno);
             break;
         }
         if (close(fd) != 0) {
             fd = -1;
-            failure = [NSString stringWithFormat:
-                @"The temporary list couldn't be closed (errno %d).", errno];
+            failure = LocalizedFormat(
+                @"The temporary list couldn't be closed (errno %d).", errno);
             break;
         }
         fd = -1;
@@ -822,9 +831,9 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
         gid_t finalGid = existed ? fileInfo.st_gid : 0;
         if (terminus_apfs_chown(tempPath.fileSystemRepresentation,
                                 finalUid, finalGid) != 0) {
-            failure = [NSString stringWithFormat:
+            failure = LocalizedFormat(
                 @"The replacement list's owner couldn't be restored to %u:%u.",
-                finalUid, finalGid];
+                finalUid, finalGid);
             break;
         }
         struct stat check = {0};
@@ -844,8 +853,8 @@ BOOL SamaeTerminusWriteDaemonPlist(NSDictionary<NSString *, id> *plist,
         }
 
         if (rename(tempPath.fileSystemRepresentation, targetPath.fileSystemRepresentation) != 0) {
-            failure = [NSString stringWithFormat:
-                @"The replacement list couldn't be put in place (errno %d).", errno];
+            failure = LocalizedFormat(
+                @"The replacement list couldn't be put in place (errno %d).", errno);
             break;
         }
 
@@ -926,9 +935,9 @@ static BOOL RunSpringBoardSession(BOOL (^work)(void), NSString **error) {
         EndSession();
         const char *reason = remote_call_init_failure_description(
             remote_call_last_init_failure());
-        SetError(error, [NSString stringWithFormat:
+        SetError(error, LocalizedFormat(
             @"Terminus could not open a SpringBoard RemoteCall session (%s).",
-            reason ?: "unknown"]);
+            reason ?: "unknown"));
         return NO;
     }
     __block BOOL ok = NO;
@@ -971,9 +980,9 @@ static BOOL RunCylinderSession(BOOL (^work)(void), NSString **error) {
         EndSession();
         const char *reason = remote_call_init_failure_description(
             remote_call_last_init_failure());
-        SetError(error, [NSString stringWithFormat:
+        SetError(error, LocalizedFormat(
             @"Terminus could not open a SpringBoard RemoteCall session (%s).",
-            reason ?: "unknown"]);
+            reason ?: "unknown"));
         return NO;
     }
     __block BOOL ok = NO;
@@ -1035,9 +1044,9 @@ NSString *SamaeTerminusDecryptApp(NSDictionary *app,
         EndSession();
         const char *failure = remote_call_init_failure_description(
             remote_call_last_init_failure());
-        SetError(errorOut, [NSString stringWithFormat:
+        SetError(errorOut, LocalizedFormat(
             @"Terminus could not open a SpringBoard RemoteCall session (%s).",
-            failure ?: "unknown"]);
+            failure ?: "unknown"));
         return nil;
     }
     __block NSString *ipa = nil;
@@ -1225,8 +1234,8 @@ BOOL SamaeTerminusEnableJIT(NSString *bundleID, NSString **error) {
     }, error);
     if (!ran) {
         if (status != 0 && error) {
-            SetError(error, [NSString stringWithFormat:
-                @"JIT could not be enabled (error %d). The app must be signed with get-task-allow.", status]);
+            SetError(error, LocalizedFormat(
+                @"JIT could not be enabled (error %d). The app must be signed with get-task-allow.", status));
         }
     }
     return ran;
