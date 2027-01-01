@@ -407,16 +407,13 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Reports current access state without starting anything the user
-    /// did not ask for: Test Access never enables Terminus. Terminus is
-    /// only reported when the user already started it manually in
-    /// Settings. The MobileGestalt cache file is probed in route order
-    /// Terminus (already active only) -> hotd0g/Splork -> worse_query,
-    /// stopping at the first route that can read and write it.
+    /// Each access route has its own switch and is probed on its own:
+    /// Terminus only when the user already started it manually in
+    /// Settings (Test Access never enables it), then hotd0g/Splork,
+    /// then worse_query. A route that is off does not block the others.
     func testAccess() {
         guard !isTestingAccess else { return }
         isTestingAccess = true
-        let wasManualAuthorized = Hotd0g.isManualAccessAuthorized
         Task.detached(priority: .userInitiated) {
             func badge(_ ok: Bool) -> String { ok ? "\u{2705}" : "\u{274C}" }
             let terminusBuild = SamaeTerminusAccess.isSupported
@@ -484,7 +481,7 @@ final class AppModel: ObservableObject {
             // XPC connect only on the hotd0g route and only inside a
             // manually opened session; Hotd0g.connect() would start
             // Terminus on Terminus builds, which Test Access must not do.
-            if wasManualAuthorized &&
+            if Hotd0g.isManualAccessAuthorized &&
                 (!SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive) {
                 let connected = Hotd0g.connect()
                 check(L("XPC connection"), connected ? .works : .unavailable)
@@ -512,9 +509,11 @@ final class AppModel: ObservableObject {
                 sections.append("   " + badge(readable) + " " + short + "  (" + path + ")")
             }
 
-            // --- MobileGestalt cache read/write, route by route ---
-            // Write is probed with access(W_OK) only; file content is
-            // never modified by the test.
+            // --- MobileGestalt cache, one route at a time ---
+            // Each route has its own switch: Terminus only if already
+            // started manually, hotd0g/Splork on its own, worse_query on
+            // its own. Write is probed with access(W_OK) only; file
+            // content is never modified by the test.
             sections.append("")
             sections.append("\u{1F4BE} " + L("MobileGestalt cache"))
             let mgPath = MGURL.fsGestaltURL.path
@@ -522,48 +521,44 @@ final class AppModel: ObservableObject {
                 access(mgPath, R_OK) == 0 && access(mgPath, W_OK) == 0
                     && (try? Data(contentsOf: MGURL.fsGestaltURL)) != nil
             }
-            var mgRoute = ""
-            if wasManualAuthorized {
-                if terminusOK {
-                    if !mgReadableWritable() {
-                        try? Hotd0g.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
-                    }
-                    if mgReadableWritable() { mgRoute = "Terminus" }
+            // Route 1: Terminus — only when its switch is already on.
+            var terminusRouteOK = false
+            if terminusOK {
+                if !mgReadableWritable() && Hotd0g.isManualAccessAuthorized {
+                    try? Hotd0g.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
                 }
-                if mgRoute.isEmpty {
-                    // hotd0g/Splork, then worse_query — only inside the
-                    // session the user opened manually in Settings. Test
-                    // Access never opens that gate itself.
-                    mgLastAccessRoute = ""
-                    _ = mgEnsureCacheWriteAccess()
-                    if mgReadableWritable() {
-                        mgRoute = mgLastAccessRoute.isEmpty ? "hotd0g" : mgLastAccessRoute
-                    }
-                }
+                terminusRouteOK = mgReadableWritable()
             }
+            // Route 2: hotd0g/Splork — independent of the Terminus switch.
+            let hotd0gRouteOK = mgTestHotd0gRoute()
+            check(L("hotd0g route"), hotd0gRouteOK ? .works : .unavailable,
+                  hotd0gRouteOK ? L("MobileGestalt cache readable and writable")
+                                : L("Could not open the MobileGestalt cache"))
+            sections.append("   " + badge(hotd0gRouteOK) + " hotd0g")
+            // Route 3: worse_query — independent of both switches above.
+            let worseQueryRouteOK = mgTestWorseQueryRoute()
+            check(L("worse_query route"), worseQueryRouteOK ? .works : .unavailable,
+                  worseQueryRouteOK ? L("MobileGestalt cache readable and writable")
+                                     : L("Could not open the MobileGestalt cache"))
+            sections.append("   " + badge(worseQueryRouteOK) + " worse_query")
+            let mgRoute = terminusRouteOK ? "Terminus"
+                : hotd0gRouteOK ? "hotd0g"
+                : worseQueryRouteOK ? "worse_query" : ""
             let mgOK = !mgRoute.isEmpty
-            let mgDetail = !wasManualAuthorized
-                ? L("Not tested. Tap Terminus Access in Settings first.")
-                : mgOK
-                    ? String(format: L("Readable and writable via %@"), mgRoute)
-                    : L("Not readable/writable via Terminus, hotd0g or worse_query")
-            check(L("MobileGestalt cache"),
-                  mgOK ? .works : (wasManualAuthorized ? .unavailable : .limited),
-                  mgDetail)
+            let mgDetail = mgOK
+                ? String(format: L("Readable and writable via %@"), mgRoute)
+                : L("Not readable/writable via Terminus, hotd0g or worse_query")
+            check(L("MobileGestalt cache"), mgOK ? .works : .unavailable, mgDetail)
             sections.append("   " + badge(mgOK) + " " + mgDetail)
 
             let text = sections.joined(separator: "\n")
             NSLog("[Samae] access-test\n%@", text)
             SamaeLog.shared.append("[access] " + text)
-            let routeSummary = !wasManualAuthorized
-                ? L("Access not started. Tap Terminus Access in Settings first.")
-                : terminusOK
-                    ? L("Access method: Terminus (iOS 27.0–27.2.1).")
-                    : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
+            let routeSummary = terminusOK
+                ? L("Access method: Terminus (iOS 27.0–27.2.1).")
+                : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
             let accessSummary: String
-            if !wasManualAuthorized {
-                accessSummary = L("Test Access only reports the current state. It does not start Terminus or any other access route.")
-            } else if mgOK && readablePaths == checkedPaths {
+            if mgOK && readablePaths == checkedPaths {
                 accessSummary = L("Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable.")
             } else if mgOK {
                 accessSummary = String(format: L("MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet."), mgRoute)

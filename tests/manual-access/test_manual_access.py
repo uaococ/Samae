@@ -28,11 +28,18 @@ assert 'L("Tap to obtain access for this session")' in settings
 test_access = model.split("func testAccess() {", 1)[1].split("private func runSamaeSelfTestIfNeeded", 1)[0]
 assert "beginManualAccessSession" not in test_access
 assert "requireManualAccess" not in test_access
-assert "wasManualAuthorized" in test_access
+assert "mgTestHotd0gRoute()" in test_access
+assert "mgTestWorseQueryRoute()" in test_access
+assert 'L("hotd0g route")' in test_access
+assert 'L("worse_query route")' in test_access
 assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in model
 assert "guard isManualAccessAuthorized else { return false }" in hotd0g
 assert "guard isManualAccessAuthorized else {" in hotd0g
 assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in terminus
+# Splork/hotd0g route has its own switch: acquireSplorkOnly is not
+# behind the Terminus manual gate, but acquireAutoToken still is.
+splork_only = mcm.split("static func acquireSplorkOnly()",1)[1].split("static func acquireAutoToken",1)[0]
+assert "isManualAccessAuthorized" not in splork_only
 assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in mcm
 
 assert "enteredBackground = true" in root_view

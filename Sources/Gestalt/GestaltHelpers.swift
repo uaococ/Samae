@@ -494,18 +494,16 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
         }
         return (true, 0, "succeeded")
     }
-    // hotd0g/Splork: only inside a manually opened access session, and
-    // never as a way to start Terminus from here. When Terminus is the
-    // preferred route but is not active, skip straight to worse_query.
-    if Hotd0g.isManualAccessAuthorized {
-        _ = MCMExploit.acquireSplorkOnly()
-        if !SamaeTerminusAccess.shouldUseTerminus {
-            try? Hotd0g.grant(cacheDir.path)
-        }
-        if FileManager.default.isWritableFile(atPath: filePath) {
-            mgLastAccessRoute = "hotd0g"
-            return (true, 0, "succeeded")
-        }
+    // hotd0g/Splork is its own route with its own switch: it never
+    // starts Terminus and does not need the Terminus manual gate. The
+    // extra per-path grant stays behind that gate, as before.
+    _ = MCMExploit.acquireSplorkOnly()
+    if !SamaeTerminusAccess.shouldUseTerminus && Hotd0g.isManualAccessAuthorized {
+        try? Hotd0g.grant(cacheDir.path)
+    }
+    if FileManager.default.isWritableFile(atPath: filePath) {
+        mgLastAccessRoute = "hotd0g"
+        return (true, 0, "succeeded")
     }
     // worse_query fallback.
     let os = ProcessInfo.processInfo.operatingSystemVersion
@@ -521,6 +519,27 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
     }
     let writable = FileManager.default.isWritableFile(atPath: filePath)
     return (writable, -2, "worse_query 已被当前系统封堵，无法获取写入权限")
+}
+
+/// Test Access probes each route on its own switch. Neither helper
+/// starts Terminus or opens the manual gate for tools; write access is
+/// verified with access(W_OK) only, file content is never modified.
+func mgTestHotd0gRoute() -> Bool {
+    _ = MCMExploit.acquireSplorkOnly()
+    let filePath = MGURL.fsGestaltURL.path
+    return access(filePath, R_OK) == 0 && access(filePath, W_OK) == 0
+        && (try? Data(contentsOf: MGURL.fsGestaltURL)) != nil
+}
+
+func mgTestWorseQueryRoute() -> Bool {
+    let os = ProcessInfo.processInfo.operatingSystemVersion
+    guard os.majorVersion < 27 || (os.majorVersion == 27 && os.minorVersion <= 2) else {
+        return false
+    }
+    group = wq.getAppGroup()
+    let res = wq.grantAccess(path: MGURL.fsGestaltURL.deletingLastPathComponent().path)
+    let filePath = MGURL.fsGestaltURL.path
+    return res.0 && access(filePath, R_OK) == 0 && access(filePath, W_OK) == 0
 }
 
 func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) -> (Bool, String) {
