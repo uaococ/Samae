@@ -105,7 +105,6 @@ struct SourcesView: View {
                 ForEach(model.builtIns) { source in
                     builtInRow(source)
                 }
-                }
                 ForEach(customSileoRepositories) { repository in
                     customSileoRow(repository)
                 }
