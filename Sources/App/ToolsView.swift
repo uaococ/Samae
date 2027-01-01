@@ -242,8 +242,7 @@ struct ToolsView: View {
         let showRefresh = matches(L("Utilities"), L("Refresh SpringBoard"), L("Reload the home screen to apply system changes"))
 
         return List {
-            SamaeScrollablePageHeader(title: L("Tools"))
-            SamaeSearchField(text: $query, prompt: L("Search tools"))
+            SamaeHomePageHeader(title: L("Tools"), searchText: $query, searchPrompt: L("Search tools"))
             ForEach(results) { group in
                 if !group.tools.isEmpty {
                     Section(L(group.title)) {

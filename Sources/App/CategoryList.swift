@@ -28,8 +28,7 @@ struct SamaeCategoryList: View {
             search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.detail.localizedCaseInsensitiveContains(search)
         }
         List {
-            SamaeScrollablePageHeader(title: L(titleKey))
-            SamaeSearchField(text: $query, prompt: L("Search options"))
+            SamaeHomePageHeader(title: L(titleKey), searchText: $query, searchPrompt: L("Search options"))
             if results.isEmpty {
                 ContentUnavailableView.search(text: search)
                     .listRowBackground(Color.clear)

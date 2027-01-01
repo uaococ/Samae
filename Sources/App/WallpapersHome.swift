@@ -13,7 +13,7 @@ struct WallpapersHome: View {
 
     var body: some View {
         List {
-            SamaeScrollablePageHeader(title: L("Wallpapers"))
+            SamaeHomePageHeader(title: L("Wallpapers"))
 
             Section {
                 NavigationLink { StudioHomeView().toolbar(.visible, for: .navigationBar) } label: {

@@ -140,7 +140,7 @@ struct SettingsView: View {
 
     var body: some View {
         List {
-            SamaeScrollablePageHeader(title: L("Settings"))
+            SamaeHomePageHeader(title: L("Settings"))
             if !model.isTerminusMode && Hotd0g.bundleMismatch() {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {

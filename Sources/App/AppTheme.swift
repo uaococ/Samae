@@ -143,46 +143,38 @@ struct ThemeBackground: View {
     }
 }
 
-struct SamaeScrollablePageHeader: View {
+/// Home-page title and optional search, laid out inside the List row bounds.
+struct SamaeHomePageHeader: View {
     let title: String
+    var searchText: Binding<String>? = nil
+    var searchPrompt: String? = nil
 
     var body: some View {
-        Text(title)
-            .font(.largeTitle.weight(.bold))
-            .foregroundStyle(.primary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 8)
-            .padding(.bottom, 8)
-            // Expand the row itself so the leading glyph stays inside the List cell.
-            .listRowInsets(SamaeCardLayout.edgeAlignedRowInsets)
-            .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear)
-    }
-}
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.largeTitle.weight(.bold))
+                .foregroundStyle(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 8)
+                .padding(.bottom, 8)
 
-struct SamaeSearchField: View {
-    @Binding var text: String
-    let prompt: String
-
-    var body: some View {
-        SamaeSearchInput(text: $text, prompt: prompt)
-            .background(ThemeStyle.searchFieldBackground, in: Capsule())
-            .padding(.bottom, 8)
-            // Expand the row rather than the input, keeping the pill and its contents un-clipped.
-            .listRowInsets(SamaeCardLayout.edgeAlignedRowInsets)
-            .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear)
+            if let searchText = searchText, let searchPrompt = searchPrompt {
+                SamaeSearchInput(text: searchText, prompt: searchPrompt)
+                    .background(ThemeStyle.searchFieldBackground, in: Capsule())
+                    .padding(.bottom, 8)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, SamaeCardLayout.horizontalInset)
+        // Zero row insets plus positive inner padding keeps both edges in bounds.
+        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+        .listRowSeparator(.hidden)
+        .listRowBackground(Color.clear)
     }
 }
 
 private enum SamaeCardLayout {
     static let horizontalInset: CGFloat = 20
-    static let edgeAlignedRowInsets = EdgeInsets(
-        top: 0,
-        leading: -horizontalInset,
-        bottom: 0,
-        trailing: -horizontalInset
-    )
 }
 
 private struct SamaeSearchInput: View {
