@@ -151,11 +151,10 @@ struct SamaeScrollablePageHeader: View {
             .font(.largeTitle.weight(.bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // List text is inset farther than the card background; cancel that inset.
-            .padding(.horizontal, -SamaeCardLayout.horizontalInset)
             .padding(.top, 8)
             .padding(.bottom, 8)
-            .listRowInsets(EdgeInsets())
+            // Expand the row itself so the leading glyph stays inside the List cell.
+            .listRowInsets(SamaeCardLayout.edgeAlignedRowInsets)
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
     }
@@ -168,9 +167,9 @@ struct SamaeSearchField: View {
     var body: some View {
         SamaeSearchInput(text: $text, prompt: prompt)
             .background(ThemeStyle.searchFieldBackground, in: Capsule())
-            .padding(.horizontal, -SamaeCardLayout.horizontalInset)
             .padding(.bottom, 8)
-            .listRowInsets(EdgeInsets())
+            // Expand the row rather than the input, keeping the pill and its contents un-clipped.
+            .listRowInsets(SamaeCardLayout.edgeAlignedRowInsets)
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
     }
@@ -178,6 +177,12 @@ struct SamaeSearchField: View {
 
 private enum SamaeCardLayout {
     static let horizontalInset: CGFloat = 20
+    static let edgeAlignedRowInsets = EdgeInsets(
+        top: 0,
+        leading: -horizontalInset,
+        bottom: 0,
+        trailing: -horizontalInset
+    )
 }
 
 private struct SamaeSearchInput: View {

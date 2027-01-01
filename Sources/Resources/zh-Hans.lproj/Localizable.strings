@@ -4037,7 +4037,7 @@
 "SpringBoard plists and hidden switches" = "SpringBoard plist 和隐藏开关";
 "Choose which launchd services start after a restart" = "选择重启后启动的 launchd 服务";
 "Make an unsigned decrypted IPA of an installed app" = "制作已安装应用的未签名解密 IPA";
-"Real App Icon" = "真实应用图标";
+"Real App Icon" = "替换应用图标";
 "Replace an app's actual Home Screen icon" = "替换应用的实际主屏图标";
 "Keyboard Skin" = "键盘皮肤";
 "Recolor the WeType keyboard, replace keys and import skin packs" = "为 WeType 键盘重新着色、替换按键并导入皮肤包";
