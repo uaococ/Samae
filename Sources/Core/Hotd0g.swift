@@ -127,6 +127,13 @@ enum Hotd0g {
     /// ("token;path", one per path) for pasting into other tools. Empty
     /// until the user has manually started Terminus in Settings; reading
     /// this never starts it. Tokens die at reboot.
+    /// Re-issue the export cache when Terminus is already active but
+    /// the cache is missing. Never starts Terminus.
+    static func refreshTerminusTokenCache() {
+        guard SamaeTerminusAccess.isActive else { return }
+        _ = terminus_sbx_ensure_token_cache()
+    }
+
     static var terminusExportTokens: [(path: String, line: String)] {
         guard SamaeTerminusAccess.isActive,
               let cache = UserDefaults.standard.dictionary(forKey: "TerminusRootFileTokens"),

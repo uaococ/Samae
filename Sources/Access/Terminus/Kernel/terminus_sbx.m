@@ -74,6 +74,7 @@ static const uint64_t kFsnodeInoOffset = 0x08;
 static const uint64_t kFsnodeOwnerOffset = 0x80;   // uid32, gid32
 static const uint64_t kFsnodeModeOffset = 0x88;    // mode16
 
+bool terminus_sbx_ensure_token_cache(void);
 static pthread_mutex_t gTSTokenLock = PTHREAD_MUTEX_INITIALIZER;
 static BOOL gTSEscaped = NO;
 static NSMutableArray<NSNumber *> *gTSHeldHandles;
@@ -303,6 +304,8 @@ static bool TSEscapeLocked(NSString **error)
 {
     if (TSVerifyRootAccess()) {
         gTSEscaped = YES;
+        // Existing access must not leave the export cache empty.
+        terminus_sbx_ensure_token_cache();
         return YES;
     }
     if (TSConsumeCachedTokens()) {
@@ -410,6 +413,32 @@ static bool TSEscapeLocked(NSString **error)
     }
     TSSaveTokens(tokens);
     gTSEscaped = YES;
+    return YES;
+}
+
+bool terminus_sbx_ensure_token_cache(void)
+{
+    NSDictionary *cache = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kTSTokenCacheKey];
+    NSString *boot = TSBootSessionUUID();
+    NSDictionary *cached = cache[@"tokens"];
+    if (boot && [cache[@"boot"] isEqual:boot] &&
+        [cached isKindOfClass:NSDictionary.class] &&
+        [cached[@"/"] length] && [cached[@"/private/var"] length]) {
+        return YES;
+    }
+    if (!TSVerifyRootAccess()) return NO;
+    NSMutableDictionary<NSString *, NSString *> *tokens = [NSMutableDictionary dictionary];
+    for (NSString *path in @[ @"/", @"/private/var" ]) {
+        char *token = sandbox_extension_issue_file(kTSReadWriteClass.UTF8String,
+                                                   path.fileSystemRepresentation, 0);
+        if (token) {
+            tokens[path] = @(token);
+            free(token);
+        }
+    }
+    if (!tokens.count) return NO;
+    TSSaveTokens(tokens);
+    log_user("[SBX-T] re-issued export token cache (%lu)\n", (unsigned long)tokens.count);
     return YES;
 }
 

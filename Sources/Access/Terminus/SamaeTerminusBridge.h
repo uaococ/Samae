@@ -33,6 +33,10 @@ bool terminus_requires_manual_start(void);
 // kernel work at all.
 bool terminus_consume_cached_tokens(void);
 
+// Re-issue/cache export tokens when root access is already live but the
+// cache is missing. Never starts the kernel chain.
+bool terminus_sbx_ensure_token_cache(void);
+
 // Full run: kernel read/write, read-write sandbox extension tokens for "/"
 // and the data volume, consume them, cache them for the rest of the boot.
 // Returns 0 on success.

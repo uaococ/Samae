@@ -22,13 +22,17 @@ struct SandboxTokenView: View {
                         .font(.title3)
                         .foregroundStyle(tokens.isEmpty ? Color.secondary : Color.green)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(tokens.isEmpty
-                             ? L("Terminus tokens not issued yet")
-                             : L("Terminus tokens issued"))
+                        Text(!tokens.isEmpty
+                             ? L("Terminus tokens issued")
+                             : SamaeTerminusAccess.isActive
+                                 ? L("Terminus is on, but no export tokens are cached")
+                                 : L("Terminus tokens not issued yet"))
                             .font(.body.weight(.semibold))
-                        Text(tokens.isEmpty
-                             ? L("Tap Terminus Access in Settings first. This page does not start it for you.")
-                             : L("Valid for this boot only; they stop working after a restart."))
+                        Text(!tokens.isEmpty
+                             ? L("Valid for this boot only; they stop working after a restart.")
+                             : SamaeTerminusAccess.isActive
+                                 ? L("Access is live, but the token cache is empty. Tap Run Terminus in Settings to re-issue tokens.")
+                                 : L("Tap Terminus Access in Settings first. This page does not start it for you."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -70,7 +74,10 @@ struct SandboxTokenView: View {
         .navigationTitle(L("Sandbox Token"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
-        .onAppear { tokens = Hotd0g.terminusExportTokens }
+        .onAppear {
+            Hotd0g.refreshTerminusTokenCache()
+            tokens = Hotd0g.terminusExportTokens
+        }
         .alert(Brand.name, isPresented: Binding(
             get: { statusMessage != nil },
             set: { if !$0 { statusMessage = nil } }

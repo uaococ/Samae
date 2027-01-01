@@ -28,6 +28,10 @@ bool terminus_sbx_is_escaped(void);
 // record behind: the temporary length change is undone by releasing its handle.
 // Blocking: call off the main thread.
 bool terminus_sbx_escape(NSString * _Nullable * _Nullable error);
+/// If root access is already live but the export token cache is missing
+/// (e.g. escape short-circuited on existing access), re-issue and cache
+/// the "/" and "/private/var" tokens. Never starts the kernel chain.
+bool terminus_sbx_ensure_token_cache(void);
 
 // Kernel-side APFS inode owner and mode changes on a mounted read-write APFS
 // volume. Check inode/uid/gid/mode against lstat() before writing, keep an open

@@ -4830,3 +4830,5 @@
 "MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet." = "MobileGestalt 缓存可读写，走 %@ 线路。个别检查位置还读不到。";
 "Samae couldn’t read the system locations it checked. Tap Terminus Access in Settings, then try again." = "检查的系统位置都读不到。先在设置里点「Terminus 访问」，再试一次。";
 "Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable." = "检查的系统位置都能读，MobileGestalt 缓存也可读写。";
+"Terminus is on, but no export tokens are cached" = "Terminus 已开通，但没有可导出的令牌缓存";
+"Access is live, but the token cache is empty. Tap Run Terminus in Settings to re-issue tokens." = "权限已开通，但令牌缓存为空。在设置里点「运行 Terminus」重新签发。";
