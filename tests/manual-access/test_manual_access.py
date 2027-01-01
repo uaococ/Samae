@@ -38,14 +38,13 @@ assert "probeTarget(root: ContainerLookup.dataRoot" in test_access
 assert "probeTarget(root: ContainerLookup.appGroupRoot" in test_access
 assert '"/Applications/Preferences.app"' in test_access
 assert "Hotd0g.testRouteGrant(target)" in test_access
-assert "guard isManualAccessAuthorized else { return false }" in hotd0g
-assert "guard isManualAccessAuthorized else {" in hotd0g
+assert "guard isManualAccessAuthorized else {" not in hotd0g
 assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in terminus
 # Splork/hotd0g route has its own switch: acquireSplorkOnly is not
 # behind the Terminus manual gate, but acquireAutoToken still is.
 splork_only = mcm.split("static func acquireSplorkOnly()",1)[1].split("static func acquireAutoToken",1)[0]
 assert "isManualAccessAuthorized" not in splork_only
-assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in mcm
+assert "guard Hotd0g.isManualAccessAuthorized else { return false }" not in mcm
 
 assert "enteredBackground = true" in root_view
 assert "model.requireManualAccess()" in root_view

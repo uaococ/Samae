@@ -201,10 +201,12 @@ enum Hotd0g {
             _ = autoDiscoverCarrier()
             return
         }
-        if !hasTokenCoverage(for: path) {
+        if !hasTokenCoverage(for: path) && isManualAccessAuthorized {
             let detail = SamaeTerminusAccess.statusText
             throw Hotd0gError.access(detail.isEmpty ? "Terminus is not active" : detail)
         }
+        // Terminus not opened manually: fall through to the hotd0g
+        // grant below instead of blocking file-class tools.
     }
     #else
     private static func ensureTerminus(for path: String, writable: Bool = false) throws {}
@@ -388,7 +390,9 @@ enum Hotd0g {
 
     @discardableResult
     static func connect() -> Bool {
-        guard isManualAccessAuthorized else { return false }
+        // hotd0g has no switch: connect directly. Terminus below only
+        // runs when the user already opened it manually (ensureAccess
+        // keeps that gate).
         if hasBroadToken { return true }
         #if !WIDGET_EXTENSION
         if SamaeTerminusAccess.shouldUseTerminus {
@@ -417,9 +421,8 @@ enum Hotd0g {
     }
 
     static func grant(_ path: String) throws {
-        guard isManualAccessAuthorized else {
-            throw Hotd0gError.access(L("Open Settings and tap Set Up Access first."))
-        }
+        // File-class grant: Terminus if already open, otherwise hotd0g
+        // directly, no manual gate.
         try ensureTerminus(for: path, writable: true)
         #if !WIDGET_EXTENSION
         _ = grantTerminusSystemGroupPath(path, writable: true)
@@ -492,9 +495,6 @@ enum Hotd0g {
     /// `force` asks again after a denied syscall; a refusal is kept for 20 s.
     @discardableResult
     static func grantStorageClassPath(_ path: String, force: Bool = false) throws -> String {
-        guard isManualAccessAuthorized else {
-            throw Hotd0gError.access(L("Open Settings and tap Set Up Access first."))
-        }
         if canUseWebClipsDirectly { return "direct (WebClips access)" }
         let target = storageClassGrantTarget(path)
         storageClassLock.lock()
@@ -618,7 +618,6 @@ enum Hotd0g {
     /// works. Returns true when a usable route exists.
     @discardableResult
     static func autoDiscoverCarrier() -> Bool {
-        guard isManualAccessAuthorized else { return false }
         carrierLock.lock()
         defer { carrierLock.unlock() }
         if isUnsandboxed || hasBroadToken { return true }
@@ -631,7 +630,6 @@ enum Hotd0g {
     /// Carrier discovery without the Terminus and broad-token shortcuts.
     @discardableResult
     static func discoverCarrierForHelperGrant() -> Bool {
-        guard isManualAccessAuthorized else { return false }
         carrierLock.lock()
         defer { carrierLock.unlock() }
         return discoverCarrierLocked()

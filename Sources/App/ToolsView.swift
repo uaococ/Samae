@@ -149,6 +149,16 @@ struct ToolsView: View {
                 ]),
             ]
             all.append(contentsOf: terminusGroups)
+        } else {
+            // Terminus-required tools (kernel / SpringBoard injection):
+            // shown with an explicit prompt instead of silently hidden
+            // or trying hotd0g/worse_query, which cannot do this work.
+            all.append(ToolGroup(title: L("SpringBoard Tweaks"), tools: [
+                ToolDef(icon: "lock.fill", tint: .gray,
+                        title: L("Terminus required"),
+                        detail: L("Open Settings and tap Terminus Access to enable SpringBoard and kernel tools."),
+                        destination: AnyView(EmptyView()), enabled: false),
+            ]))
         }
         return all
     }

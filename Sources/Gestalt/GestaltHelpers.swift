@@ -498,7 +498,7 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
     // starts Terminus and does not need the Terminus manual gate. The
     // extra per-path grant stays behind that gate, as before.
     _ = MCMExploit.acquireSplorkOnly()
-    if !SamaeTerminusAccess.shouldUseTerminus && Hotd0g.isManualAccessAuthorized {
+    if !SamaeTerminusAccess.isActive {
         try? Hotd0g.grant(cacheDir.path)
     }
     if FileManager.default.isWritableFile(atPath: filePath) {

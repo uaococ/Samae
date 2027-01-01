@@ -259,7 +259,6 @@ final class AppModel: ObservableObject {
     /// broad token, or an unsandboxed build all count. A failed Terminus run
     /// uses the same hotd0g/carrier readiness checks as the other versions.
     var accessReady: Bool {
-        guard Hotd0g.isManualAccessAuthorized else { return false }
         if Hotd0g.isUnsandboxed { return true }
         guard accessEstablished else { return false }
         if SamaeTerminusAccess.shouldUseTerminus {
@@ -295,7 +294,9 @@ final class AppModel: ObservableObject {
     /// the work rather than polling a flag that no longer warms at launch.
     @discardableResult
     func ensureAccessReady() async -> Bool {
-        guard Hotd0g.isManualAccessAuthorized else { return false }
+        // File-class tools: Terminus if already open, otherwise hotd0g
+        // then worse_query directly. Never opens Terminus by itself;
+        // forceEstablishAccess only tries Terminus behind the manual gate.
         // Let an explicit Settings-initiated Terminus attempt finish first.
         while isStartingTerminus || isPreparingFallback {
             try? await Task.sleep(nanoseconds: 100_000_000)
@@ -380,7 +381,7 @@ final class AppModel: ObservableObject {
         if Hotd0g.isUnsandboxed { return true }
         // Retry once even after a fallback latch. A transient kernelcache/ANE
         // failure should not make the user tap Set Up Access twice.
-        if SamaeTerminusAccess.isSupported,
+        if Hotd0g.isManualAccessAuthorized, SamaeTerminusAccess.isSupported,
            SamaeTerminusAccess.ensureAccess(retry: true, userInitiated: false) { return true }
         _ = Hotd0g.autoDiscoverCarrier()
         _ = Hotd0g.connect()
