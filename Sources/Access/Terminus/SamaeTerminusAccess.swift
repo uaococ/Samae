@@ -115,10 +115,11 @@ enum SamaeTerminusAccess {
     /// this off the main actor. Serialized: concurrent callers wait for one run.
     ///
     /// `retry` retries a failed attempt in this process. `userInitiated` means
-    /// an explicit Test Access / Run Terminus gesture and is required for a
-    /// fresh A18/M4 chain.
+    /// an explicit Set Up Access / Test Access / Run Terminus gesture and is
+    /// required for a fresh A18/M4 chain.
     @discardableResult
     static func ensureAccess(retry: Bool = false, userInitiated: Bool = false) -> Bool {
+        guard Hotd0g.isManualAccessAuthorized else { return false }
         guard isSupported else { return false }
 
         condition.lock()

@@ -10,7 +10,9 @@ struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @AppStorage("Samae.acceptedWelcome.v2") private var acceptedWelcome = false
     @Environment(\.dynamicTypeSize) private var systemTextSize
+    @Environment(\.scenePhase) private var scenePhase
     @State private var tab = 0
+    @State private var enteredBackground = false
 
     var body: some View {
         ZStack {
@@ -63,6 +65,14 @@ struct RootView: View {
         .onAppear {
             if RespringBridge.consumePending() {
                 model.respring()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background {
+                enteredBackground = true
+            } else if phase == .active, enteredBackground {
+                enteredBackground = false
+                model.requireManualAccess()
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .samaeTriggerRespring)) { _ in

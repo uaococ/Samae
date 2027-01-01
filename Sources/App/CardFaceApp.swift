@@ -24,7 +24,6 @@ struct SamaeApp: App {
         ThemeStyle.applyFixedPreferences()
         UINavigationBar.appearance().tintColor = UIColor.black
         UIToolbar.appearance().tintColor = UIColor.black
-        Hotd0g.consumeSavedTokens()
         UIDocumentPickerViewController.samaeInstallFolderPickerFix()
     }
 

@@ -1,5 +1,17 @@
 # Samae changelog
 
+## 3.9.3.5 (2027-01-01)
+
+Make system access a deliberate per-foreground-session action.
+
+- **No automatic startup access.** App launch no longer starts Terminus, discovers a carrier, consumes saved sandbox tokens, or warms MobileGestalt access. The Settings page's Set Up Access action starts the selected route, and Test Access remains an explicit manual action.
+- **Ask again after backgrounding.** Returning to the foreground closes the access gate. Access-dependent operations wait until Set Up Access is tapped again; normal startup and foreground UI work remains available.
+- **Validation:** added static checks for startup deferral, manual access gating, and foreground re-authorization.
+
+## Build
+
+- Version **3.9.3.5 (45)**, arm64e.
+
 ## 3.9.3 (2026-12-31)
 
 Port JinSB 2.0.1 through 2.1.2 onto Samae Native Runtime; keep 3.9.2's Icon Themes fixes.

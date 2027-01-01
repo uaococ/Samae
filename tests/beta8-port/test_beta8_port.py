@@ -129,15 +129,15 @@ check("| Supported | 161 |" in matrix and "| Experimental | 11 |" in matrix,
 
 # Release metadata.
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.3.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "41"' in project,
-      "project version is 3.9.3 (38)")
+check('MARKETING_VERSION: "3.9.3.5"' in project
+      and 'CURRENT_PROJECT_VERSION: "45"' in project,
+      "project version is 3.9.3.5 (45)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.8.0 (" in changelog,
       "CHANGELOG has the 3.8.0 entry")
 versions = json.loads(text(SRC / "Resources/changelog.json"))["versions"]
 notes = next((v for v in versions if v["version"] == "3.8.0"), None)
-check(notes is not None and "Version **3.8.0 (25)**" in notes["notes"],
+check(notes is not None and "版本 **3.8.0 (25)**" in notes["notes"],
       "in-app release history has the 3.8.0 build")
 check(notes is not None and "Beta 8" in notes["notes"]
       and "FastLockX" in notes["notes"] and "Call Recording" in notes["notes"],

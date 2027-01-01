@@ -1,6 +1,23 @@
 {
   "versions": [
     {
+      "version": "3.9.3.5",
+      "date": "2027-01-01",
+      "notes": "# Samae 3.9.3.5\n\n系统访问改为每次前台会话手动开启。\n\n## 手动获取权限\n\n- 启动时不再自动启动 Terminus、发现载体文件夹、消费已保存的沙盒令牌或预热 MobileGestalt 访问。请打开“设置”，点按“设置访问权限”开始本次会话。\n- 从后台返回前台后，访问门禁会重新关闭；再次点按“设置访问权限”后，访问依赖型工具才会初始化权限。\n- “测试访问”仍可作为手动检查与重试入口。\n\n## 构建\n\n- 版本 **3.9.3.5 (45)**，arm64e。\n\n",
+      "items": [
+        {
+          "icon": "hand.tap",
+          "title": "每次使用时手动获取权限",
+          "detail": "启动或从后台返回后，点按“设置访问权限”才会初始化系统访问。"
+        },
+        {
+          "icon": "moon.zzz",
+          "title": "返回前台后重新确认",
+          "detail": "每次从后台返回，访问会再次等待设置页中的手动操作。"
+        }
+      ]
+    },
+    {
       "version": "3.9.3",
       "date": "2026-12-31",
       "notes": "# Samae 3.9.3\n\n将 JinSB 2.0.1 至 2.1.2 移植到 Samae Native Runtime；同时保留 3.9.2 的图标主题修复。\n\n## 新增编译型调整\n\n- RealActionButton：为按一下和按两下 Action button 分别设置操作；按住则保留 iOS 操作。\n- ClipLog：记录复制过的文本和图像，可从键盘向上滑动或通过 Action button 打开。它会在 SpringBoard 的主线程之外读取粘贴板。\n- 主题：从 Documents/Themes 使用 SnowBoard 和 Anemone 图标主题，并提供各自的设置。\n\n## 调整\n\n- Atria 为 Home Screen、文件夹和 App Library 标签、欢迎文字及天气图标添加开关；如果 App Library 布局提供程序延迟出现，则回退到系统自带的提供程序。\n- 2nd 不再改动两行时钟文字；NetHUD 通过一连串单行更新应用最终颜色。\n\n## 注入与电池\n\n- 当目标应用拥有自己的共享缓存地址时，应用注入会找到目标的系统库，并对两个方向的共享缓存指针进行重定位。\n- 锁交换会先检查已知的 27.0.1 堆栈深度，从而缩短任务锁的持有时间。\n- 早期 iOS 27.0 beta 的 ANE 存储后拒绝（Program load failure 0x10004）现在会被接受。\n- 调用泵会休眠，直到目标唤醒它；显示屏关闭时，调整项计时器和 JavaScript 计时器会暂停；保活断言会向 RunningBoard 请求更强的终止抗性和 jetsam 排名。\n\n## 清理与控制\n\n- 系统会记住已加载和已编译的 ANE 模型，并在内核会话结束后清理其副本。Log 标签页的垃圾桶按钮会请求 iOS 执行悬空模型清理，并记录十分钟内的可用空间；iOS 会保留不到一天的副本。\n- Log 标签页的齿轮按钮会在运行时打开时添加 Inject 和 Return to Home Screen。这些操作会在你启动 Samae Native 模式后生效。\n- 不包含独立的 JinSB 后台 Inject Shortcuts 操作：Samae 的原生运行时是每次运行时明确选择的，并且必须先释放 Terminus。\n\n## Chinese Font Overwrite\n\n- 现在已随包提供缺失的 232-face PingFangUI-names.json 资源。中文字体准备过程会明确报告缺失、无法读取或无效的资源，IPA 构建还会从打包存档中验证该表。\n\n## Terminus on iPhone 11\n\n- iOS 27.0.1（24A446）上的 iPhone 11 会派生重定向的 A13 平面（读取 237/238，写入 93/94），但原生 H12 读取模型是按旧平面编译固化的。现在，重定向目标使用通用读取图、H12 单映射零图、H12 编译器克隆传输和最大写入完成接受逻辑，并在平面 163 使用精确写入调用方过程。\n- 如果没有克隆传输，最大写入模型会失败并返回 ANE error 53（\"no memory\"），因此确认缓存始终无法重定向。现在，这条路径可以在实体 iPhone 11 上进入有效的 KRW 会话和 Terminus 沙盒令牌。\n- 启动失败时现在会报告引擎的实际错误，而不再只显示通用的 kernelcache/network 建议。\n\n## 构建\n\n- 版本 **3.9.3 (38)**，arm64e。\n\n## 重要提示\n\n- Terminus 在 iPhone 11 / 24A446 上的内核访问已在实体设备上验证。本版本其余部分仅进行了编译和静态检查。原生运行时仍处于实验阶段，可能导致 SpringBoard 或某个应用冻结或重启。\n\n",

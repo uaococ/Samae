@@ -171,6 +171,7 @@ final class AppModel: ObservableObject {
     /// imported token, or an unsandboxed build all count. A failed Terminus run
     /// uses the same hotd0g/carrier readiness checks as the other versions.
     var accessReady: Bool {
+        guard Hotd0g.isManualAccessAuthorized else { return false }
         if Hotd0g.isUnsandboxed { return true }
         guard accessEstablished else { return false }
         if SamaeTerminusAccess.shouldUseTerminus {
@@ -196,18 +197,18 @@ final class AppModel: ObservableObject {
         return L("Pick any folder under On My iPhone")
     }
 
-    /// Waits briefly until file access is usable, kicking the access route if it
-    /// hasn't started yet. Tools that scan system paths when they appear call
-    /// this first so they don't run before the exploit/token is ready — which is
-    /// what made a first scan come back empty until Test Access was pressed.
+    /// Waits briefly until file access is usable, but only after the user has
+    /// opened the current foreground session from Settings. Tools that scan
+    /// system paths call this first so they don't run before access is ready.
     /// Actually opens full file access — the same establishment Test Access
     /// performs (a Terminus retry, then the hotd0g carrier + XPC broad token +
     /// MobileGestalt token). Runs off the main thread. Returns once access is
     /// usable. Tools that read system paths on appear call this first; it does
-    /// the work rather than polling a flag that the launch warm-up never flips.
+    /// the work rather than polling a flag that no longer warms at launch.
     @discardableResult
     func ensureAccessReady() async -> Bool {
-        // Let an in-flight launch Terminus attempt finish before starting our own.
+        guard Hotd0g.isManualAccessAuthorized else { return false }
+        // Let an explicit Settings-initiated Terminus attempt finish first.
         while isStartingTerminus || isPreparingFallback {
             try? await Task.sleep(nanoseconds: 100_000_000)
         }
@@ -239,6 +240,25 @@ final class AppModel: ObservableObject {
         return accessEstablished
     }
 
+    /// Opens the current foreground session's access gate from the Settings
+    /// button. Saved tokens are consumed here, never during app construction.
+    func beginManualAccessSession() {
+        Hotd0g.beginManualAccessSession()
+        carrierPath = Hotd0g.restoreCarrier()
+        accessEstablished = false
+        needsCarrier = !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken && !Hotd0g.carrierHasFpid
+        SamaeLog.shared.append("[access] manual access requested from Settings")
+    }
+
+    /// Returning from the background starts a new session that needs a fresh
+    /// Settings gesture before any access route can initialize again.
+    func requireManualAccess() {
+        Hotd0g.requireManualAccess()
+        accessEstablished = false
+        needsCarrier = !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken && !Hotd0g.carrierHasFpid
+        SamaeLog.shared.append("[access] waiting for manual Settings access after foreground return")
+    }
+
     /// The access-establishment work, off the main thread. This is the same
     /// route Test Access uses: retry Terminus when the build supports it,
     /// otherwise open the hotd0g carrier, connect the helper and grant every
@@ -247,9 +267,8 @@ final class AppModel: ObservableObject {
     /// file access is not held up by its App Group race.
     nonisolated static func forceEstablishAccess() -> Bool {
         if Hotd0g.isUnsandboxed { return true }
-        // Retry once even after a fallback latch. The launch path is allowed
-        // only one attempt; a transient kernelcache/ANE failure should not make
-        // the user press Test Access to try again.
+        // Retry once even after a fallback latch. A transient kernelcache/ANE
+        // failure should not make the user tap Set Up Access twice.
         if SamaeTerminusAccess.isSupported,
            SamaeTerminusAccess.ensureAccess(retry: true, userInitiated: false) { return true }
         _ = Hotd0g.autoDiscoverCarrier()
@@ -282,23 +301,7 @@ final class AppModel: ObservableObject {
         Hotd0g.installLogger()
         SamaeLog.shared.append("[app] Samae \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(DeviceIdentity.displayName)")
         SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
-        if SamaeTerminusAccess.shouldUseTerminus {
-            SamaeLog.shared.append("[access] Terminus preferred (iOS 27.0–27.2.1, build 24A/24B); automatic hotd0g/Splork fallback is enabled")
-            needsCarrier = false
-            carrierError = nil
-            startTerminus()
-        } else {
-            await prepareHotd0gAccess()
-            reportSigningMismatchIfNeeded()
-        }
-        // Establish the full route immediately, in the background. A carrier
-        // or Terminus token alone is not enough: the hotd0g path also needs
-        // its XPC connection and the per-path grants that System Caches, App
-        // Launch Images, App Sounds and Call Tones use.
-        Task { [weak self] in
-            _ = await self?.ensureAccessReady()
-        }
-        await rescan(showSpinner: cards.isEmpty)
+        SamaeLog.shared.append("[access] automatic startup setup skipped; open Settings and tap Set Up Access")
         await runSelfTestIfNeeded()
         await runSamaeSelfTestIfNeeded()
         if ProcessInfo.processInfo.environment["FACET_RESPRING"] != nil {
@@ -327,16 +330,17 @@ final class AppModel: ObservableObject {
         }
         // MobileGestalt token: latest Splork (legacy Caches symlink on <= 27.2,
         // LiveContainer-protected App Group race on 27.3+). Tokens die with the
-        // process, so this runs on every launch and after a Terminus fallback.
-        // The 27.3+ race can take seconds and is not needed for launch or plain
-        // file access, so warm it after the UI is up instead of blocking startup.
+        // process, so this runs after an explicit access request and after a
+        // Terminus fallback. The 27.3+ race can take seconds and is not needed
+        // for plain file access, so warm it after the UI is up.
         SamaeLog.shared.append("[access] Splork token warm-up queued in the background")
         prewarmSplorkToken()
         needsCarrier = carrierPath == nil && !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken
     }
 
-    /// Starts the Splork/MobileGestalt token race after launch. MobileGestalt
-    /// reads still acquire on demand; this only makes the token ready sooner.
+    /// Starts the Splork/MobileGestalt token race after the explicit setup.
+    /// MobileGestalt reads still acquire on demand; this only makes the token
+    /// ready sooner.
     private func prewarmSplorkToken() {
         Task.detached(priority: .utility) {
             let acquired = MCMExploit.acquireAutoToken()
@@ -361,7 +365,7 @@ final class AppModel: ObservableObject {
     /// exact kernelcache and take seconds, so it never blocks the UI. If it
     /// fails on iOS 27.0–27.2.1, the same process immediately switches to the
     /// automatic hotd0g carrier + Splork fallback. Explicit retries use
-    /// `retry: true`; the launch path tries once per process. `userInitiated`
+    /// `retry: true` after the user opens access in Settings. `userInitiated`
     /// is required for a fresh A18/M4 chain, matching Terminus's safety gate.
     func startTerminus(retry: Bool = false, userInitiated: Bool = false) {
         guard SamaeTerminusAccess.isSupported else { return }
@@ -422,6 +426,7 @@ final class AppModel: ObservableObject {
     /// main thread because the shim blocks on XPC replies.
     func testAccess() {
         guard !isTestingAccess else { return }
+        beginManualAccessSession()
         isTestingAccess = true
         Task.detached(priority: .userInitiated) {
             func badge(_ ok: Bool) -> String { ok ? "\u{2705}" : "\u{274C}" }
@@ -434,8 +439,8 @@ final class AppModel: ObservableObject {
                                                          userInitiated: true)
                 terminusStatus = SamaeTerminusAccess.statusText
             }
-            // If that failed on 27.0–27.2.1, prepare the same automatic
-            // hotd0g/Splork fallback used by the launch path before probing it.
+            // If that failed on 27.0–27.2.1, prepare the hotd0g/Splork
+            // fallback before probing it.
             if SamaeTerminusAccess.isFallbackActive {
                 _ = Hotd0g.autoDiscoverCarrier()
                 _ = MCMExploit.acquireAutoToken()

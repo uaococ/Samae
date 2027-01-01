@@ -163,23 +163,40 @@ struct SettingsView: View {
 
             Section {
                 Button {
-                    if model.isTerminusMode, !Hotd0g.storageClassNeedsCarrier {
-                        if !SamaeTerminusAccess.isActive ||
-                            (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive) {
-                            if SamaeTerminusAccess.requiresManualStart {
-                                pendingTerminusIntent = .run
+                    model.beginManualAccessSession()
+                    if model.isTerminusMode {
+                        if !Hotd0g.storageClassNeedsCarrier {
+                            if !SamaeTerminusAccess.isActive ||
+                                (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive) {
+                                if SamaeTerminusAccess.requiresManualStart {
+                                    pendingTerminusIntent = .run
+                                } else {
+                                    model.startTerminus(retry: true, userInitiated: true)
+                                }
                             } else {
-                                model.startTerminus(retry: true, userInitiated: true)
+                                Task {
+                                    if await model.ensureAccessReady() {
+                                        await model.rescan(showSpinner: false)
+                                    }
+                                }
                             }
+                        } else {
+                            showCarrierPicker = true
                         }
                     } else {
-                        showCarrierPicker = true
+                        Task {
+                            if await model.ensureAccessReady() {
+                                await model.rescan(showSpinner: false)
+                            } else if model.needsCarrier {
+                                showCarrierPicker = true
+                            }
+                        }
                     }
                 } label: {
                     ToolRow(icon: model.accessReady ? "checkmark.shield.fill" : (model.isTerminusMode ? "cpu" : "folder.badge.plus"),
                             tint: model.accessReady ? .green : .orange,
                             title: model.accessReady ? L("Access Connected") : (model.isTerminusMode ? L("Terminus Access") : L("Set Up Access")),
-                            detail: model.carrierDetail)
+                            detail: model.accessReady ? model.carrierDetail : L("Tap to obtain access for this session"))
                 }
                 .buttonStyle(.plain)
                 .sheet(isPresented: $showCarrierPicker) {
@@ -259,7 +276,7 @@ struct SettingsView: View {
                         .font(.footnote)
                 } else if !model.accessReady {
                     if model.isTerminusMode {
-                        Text(L("Terminus opens full file access automatically on iOS 27.0–27.2.1. Use Test Access to check the route."))
+                        Text(L("Tap Set Up Access to start Terminus and open full file access. Use Test Access to check the route."))
                             .font(.footnote)
                     } else {
                         Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))

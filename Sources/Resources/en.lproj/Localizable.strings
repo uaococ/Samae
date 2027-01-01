@@ -325,6 +325,8 @@
 "Leave empty to clear all apps." = "Leave empty to clear all apps.";
 "Clear badge for ${app} and respring" = "Clear badge for ${app} and respring";
 "Set Up Access" = "Set Up Access";
+"Tap to obtain access for this session" = "Tap to obtain access for this session";
+"Open Settings and tap Set Up Access first." = "Open Settings and tap Set Up Access first.";
 "Carrier Folder" = "Carrier Folder";
 "Test Access" = "Test Access";
 "Pick any folder under On My iPhone" = "Pick any folder under On My iPhone";
@@ -2652,6 +2654,7 @@
 "Snapshot and restore your settings" = "Snapshot and restore your settings";
 "The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MobileGestalt token only covers the MobileGestalt cache; Library tools need the matching signature." = "The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MobileGestalt token only covers the MobileGestalt cache; Library tools need the matching signature.";
 "Terminus Access" = "Terminus Access";
+"Tap Set Up Access to start Terminus and open full file access. Use Test Access to check the route." = "Tap Set Up Access to start Terminus and open full file access. Use Test Access to check the route.";
 "Terminus opens full file access automatically on iOS 27.0–27.2.1. Use Test Access to check or retry." = "Terminus opens full file access automatically on iOS 27.0–27.2.1. Use Test Access to check or retry.";
 "App Source & Updates" = "App Source & Updates";
 "Subscribe in a signing tool for 1-tap updates" = "Subscribe in a signing tool for 1-tap updates";

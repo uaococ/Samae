@@ -325,6 +325,8 @@
 "Leave empty to clear all apps." = "留空则清除全部应用。";
 "Clear badge for ${app} and respring" = "清除 ${app} 的红点角标并刷新 SpringBoard";
 "Set Up Access" = "设置访问权限";
+"Tap to obtain access for this session" = "点按此处获取本次使用的访问权限";
+"Open Settings and tap Set Up Access first." = "请先打开“设置”，点按“设置访问权限”。";
 "Carrier Folder" = "载体文件夹";
 "Test Access" = "测试访问";
 "Pick any folder under On My iPhone" = "在「我的 iPhone」下任选一个文件夹";
@@ -4014,7 +4016,7 @@
 "Profile" = "配置";
 "Samae Native mode owns this run. Samae's Terminus engine is off; terminate Samae to return to the normal Terminus route." = "本次运行由 Samae Native 模式接管。Samae 的 Terminus 引擎已关闭；终止 Samae 后可返回普通 Terminus 路径。";
 "A18/M4 requires a manual Terminus start because a fresh run can restart the iPhone. Save your work, then use Run Terminus." = "A18/M4 需要手动启动 Terminus，因为全新运行可能重启 iPhone。请保存工作，然后使用“运行 Terminus”。";
-"Terminus opens full file access automatically on iOS 27.0–27.2.1. Use Test Access to check the route." = "在 iOS 27.0–27.2.1 上，Terminus 会自动打开完整文件访问权限。使用“测试访问”检查路径。";
+"Tap Set Up Access to start Terminus and open full file access. Use Test Access to check the route." = "点按“设置访问权限”以启动 Terminus 并打开完整文件访问权限。使用“测试访问”检查路径。";
 "Experimental Terminus uses a provisional device profile. A run can fail or restart the iPhone. Save your work before using Run Terminus." = "实验性 Terminus 使用临时设备配置。运行可能失败或重启 iPhone。使用“运行 Terminus”前请保存工作。";
 "Run Terminus?" = "要运行 Terminus 吗？";
 "Test Access will first try to start Terminus." = "“测试访问”会先尝试启动 Terminus。";

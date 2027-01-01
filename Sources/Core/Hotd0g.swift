@@ -42,6 +42,37 @@ enum Hotd0gError: LocalizedError {
 }
 
 enum Hotd0g {
+    #if !WIDGET_EXTENSION
+    private static let manualAccessLock = NSLock()
+    private static var manualAccessAuthorized = false
+
+    /// Access is opened only after the user requests it in Settings for the
+    /// current foreground session. A background return closes this gate.
+    static var isManualAccessAuthorized: Bool {
+        manualAccessLock.lock(); defer { manualAccessLock.unlock() }
+        return manualAccessAuthorized
+    }
+
+    static func beginManualAccessSession() {
+        manualAccessLock.lock()
+        manualAccessAuthorized = true
+        manualAccessLock.unlock()
+        // Saved sandbox-extension tokens are access too; consume them only
+        // after the user's explicit Settings action.
+        _ = consumeSavedTokens()
+    }
+
+    static func requireManualAccess() {
+        manualAccessLock.lock()
+        manualAccessAuthorized = false
+        manualAccessLock.unlock()
+    }
+    #else
+    static var isManualAccessAuthorized: Bool { true }
+    static func beginManualAccessSession() {}
+    static func requireManualAccess() {}
+    #endif
+
     // The Objective-C transport has one pending XPC reply/error slot. All
     // features share it, so a per-feature lock cannot prevent overlapping calls.
     // Recursive locking keeps grant + create/remove sequences together when
@@ -150,7 +181,8 @@ enum Hotd0g {
     /// latches the process onto hotd0g/Splork. Wait for the automatic attempt;
     /// if it fails, prepare the automatic carrier and let the caller continue
     /// through the normal hotd0g path. The widget extension keeps its existing
-    /// path because Terminus runs in the app process.
+    /// path because Terminus runs in the app process; the app caller must first
+    /// be authorized by the Settings action for this foreground session.
     private static func ensureTerminus(for path: String, writable: Bool = false) throws {
         guard SamaeTerminusAccess.shouldUseTerminus else { return }
         if hasTokenCoverage(for: path) { return }
@@ -176,7 +208,8 @@ enum Hotd0g {
     private static func ensureTerminus(for path: String, writable: Bool = false) throws {}
     #endif
 
-    /// Consumes any previously saved tokens on launch. Returns the live roots.
+    /// Consumes previously saved tokens after the user opens access in Settings.
+    /// Returns the live roots.
     @discardableResult
     static func consumeSavedTokens() -> [String] {
         let saved = savedTokenStrings
@@ -196,6 +229,7 @@ enum Hotd0g {
     /// valid ones. Returns how many were consumed and the paths they added.
     @discardableResult
     static func importTokens(_ raw: String) -> (consumed: Int, paths: [String]) {
+        guard isManualAccessAuthorized else { return (0, []) }
         let candidates = raw.components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
@@ -400,6 +434,7 @@ enum Hotd0g {
 
     @discardableResult
     static func connect() -> Bool {
+        guard isManualAccessAuthorized else { return false }
         if hasBroadToken { return true }
         #if !WIDGET_EXTENSION
         if SamaeTerminusAccess.shouldUseTerminus {
@@ -411,6 +446,9 @@ enum Hotd0g {
     }
 
     static func grant(_ path: String) throws {
+        guard isManualAccessAuthorized else {
+            throw Hotd0gError.access(L("Open Settings and tap Set Up Access first."))
+        }
         try ensureTerminus(for: path, writable: true)
         #if !WIDGET_EXTENSION
         _ = grantTerminusSystemGroupPath(path, writable: true)
@@ -483,6 +521,9 @@ enum Hotd0g {
     /// `force` asks again after a denied syscall; a refusal is kept for 20 s.
     @discardableResult
     static func grantStorageClassPath(_ path: String, force: Bool = false) throws -> String {
+        guard isManualAccessAuthorized else {
+            throw Hotd0gError.access(L("Open Settings and tap Set Up Access first."))
+        }
         if canUseWebClipsDirectly { return "direct (WebClips access)" }
         let target = storageClassGrantTarget(path)
         storageClassLock.lock()
@@ -606,6 +647,7 @@ enum Hotd0g {
     /// works. Returns true when a usable route exists.
     @discardableResult
     static func autoDiscoverCarrier() -> Bool {
+        guard isManualAccessAuthorized else { return false }
         carrierLock.lock()
         defer { carrierLock.unlock() }
         if isUnsandboxed || hasBroadToken { return true }
@@ -618,6 +660,7 @@ enum Hotd0g {
     /// Carrier discovery without the Terminus and broad-token shortcuts.
     @discardableResult
     static func discoverCarrierForHelperGrant() -> Bool {
+        guard isManualAccessAuthorized else { return false }
         carrierLock.lock()
         defer { carrierLock.unlock() }
         return discoverCarrierLocked()
