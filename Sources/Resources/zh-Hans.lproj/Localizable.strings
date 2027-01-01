@@ -4819,6 +4819,9 @@
 "Not started. Tap Terminus Access in Settings to start it manually." = "未启动。在设置里点「Terminus 访问」手动启动。";
 "Readable and writable via %@" = "可读写，走 %@ 线路";
 "Not readable/writable via Terminus, hotd0g or worse_query" = "Terminus、hotd0g、worse_query 三条线路都不能读写";
+"Not tested. Tap Terminus Access in Settings first." = "未测。先在设置里点「Terminus 访问」。";
+"Access not started. Tap Terminus Access in Settings first." = "访问未启动。先在设置里点「Terminus 访问」。";
+"Test Access only reports the current state. It does not start Terminus or any other access route." = "测试访问只报告当前状态，不启动 Terminus，也不启动其他访问线路。";
 "Access method: hotd0g / Splork / worse_query (Terminus not started)." = "访问方式：hotd0g / Splork / worse_query（Terminus 未启动）。";
 "MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet." = "MobileGestalt 缓存可读写，走 %@ 线路。个别检查位置还读不到。";
 "Samae couldn’t read the system locations it checked. Tap Terminus Access in Settings, then try again." = "检查的系统位置都读不到。先在设置里点「Terminus 访问」，再试一次。";

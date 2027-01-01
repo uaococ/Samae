@@ -215,14 +215,29 @@ final class AppModel: ObservableObject {
     func beginManualAccessSession() {
         Hotd0g.beginManualAccessSession()
         carrierPath = Hotd0g.restoreCarrier()
-        accessEstablished = false
+        // Re-tapping while access is already live must not flip the
+        // Settings row back to disconnected: consumed tokens stay valid
+        // for the life of the process.
+        if !SamaeTerminusAccess.isActive && !Hotd0g.hasBroadToken {
+            accessEstablished = false
+        }
         needsCarrier = !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken && !Hotd0g.carrierHasFpid
         SamaeLog.shared.append("[access] manual access requested from Settings")
     }
 
-    /// Returning from the background starts a new session that needs a fresh
-    /// Settings gesture before any access route can initialize again.
+    /// Returning from the background keeps the real access state: tokens
+    /// consumed earlier stay valid for the life of the process, so an
+    /// established session stays connected and usable without another
+    /// Settings tap. Only a session that never established access goes
+    /// back to waiting for the manual Settings gesture, so nothing can
+    /// initialize on its own after a foreground return.
     func requireManualAccess() {
+        if accessEstablished || SamaeTerminusAccess.isActive ||
+            Hotd0g.hasBroadToken || Hotd0g.isUnsandboxed {
+            terminusActive = SamaeTerminusAccess.isActive
+            SamaeLog.shared.append("[access] access still active after foreground return")
+            return
+        }
         Hotd0g.requireManualAccess()
         accessEstablished = false
         needsCarrier = !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken && !Hotd0g.carrierHasFpid
@@ -466,9 +481,11 @@ final class AppModel: ObservableObject {
             sections.append("\u{1F4E6} " + L("App Group"))
             sections.append("   " + badge(groupReadable) + " " + groupID)
 
-            // XPC connect only on the hotd0g route; Hotd0g.connect() would
-            // start Terminus on Terminus builds, which Test Access must not do.
-            if !SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive {
+            // XPC connect only on the hotd0g route and only inside a
+            // manually opened session; Hotd0g.connect() would start
+            // Terminus on Terminus builds, which Test Access must not do.
+            if wasManualAuthorized &&
+                (!SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive) {
                 let connected = Hotd0g.connect()
                 check(L("XPC connection"), connected ? .works : .unavailable)
                 sections.append("")
@@ -506,40 +523,47 @@ final class AppModel: ObservableObject {
                     && (try? Data(contentsOf: MGURL.fsGestaltURL)) != nil
             }
             var mgRoute = ""
-            if terminusOK {
-                if !mgReadableWritable() && wasManualAuthorized {
-                    try? Hotd0g.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
+            if wasManualAuthorized {
+                if terminusOK {
+                    if !mgReadableWritable() {
+                        try? Hotd0g.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
+                    }
+                    if mgReadableWritable() { mgRoute = "Terminus" }
                 }
-                if mgReadableWritable() { mgRoute = "Terminus" }
-            }
-            if mgRoute.isEmpty {
-                // hotd0g/Splork, then worse_query. The hotd0g step needs a
-                // manually opened session; open it for this probe only and
-                // close it again afterwards so no later tool can start
-                // Terminus without the user's Settings tap.
-                if !wasManualAuthorized { Hotd0g.beginManualAccessSession() }
-                mgLastAccessRoute = ""
-                _ = mgEnsureCacheWriteAccess()
-                if mgReadableWritable() {
-                    mgRoute = mgLastAccessRoute.isEmpty ? "hotd0g" : mgLastAccessRoute
+                if mgRoute.isEmpty {
+                    // hotd0g/Splork, then worse_query — only inside the
+                    // session the user opened manually in Settings. Test
+                    // Access never opens that gate itself.
+                    mgLastAccessRoute = ""
+                    _ = mgEnsureCacheWriteAccess()
+                    if mgReadableWritable() {
+                        mgRoute = mgLastAccessRoute.isEmpty ? "hotd0g" : mgLastAccessRoute
+                    }
                 }
-                if !wasManualAuthorized { Hotd0g.requireManualAccess() }
             }
             let mgOK = !mgRoute.isEmpty
-            let mgDetail = mgOK
-                ? String(format: L("Readable and writable via %@"), mgRoute)
-                : L("Not readable/writable via Terminus, hotd0g or worse_query")
-            check(L("MobileGestalt cache"), mgOK ? .works : .unavailable, mgDetail)
+            let mgDetail = !wasManualAuthorized
+                ? L("Not tested. Tap Terminus Access in Settings first.")
+                : mgOK
+                    ? String(format: L("Readable and writable via %@"), mgRoute)
+                    : L("Not readable/writable via Terminus, hotd0g or worse_query")
+            check(L("MobileGestalt cache"),
+                  mgOK ? .works : (wasManualAuthorized ? .unavailable : .limited),
+                  mgDetail)
             sections.append("   " + badge(mgOK) + " " + mgDetail)
 
             let text = sections.joined(separator: "\n")
             NSLog("[Samae] access-test\n%@", text)
             SamaeLog.shared.append("[access] " + text)
-            let routeSummary = terminusOK
-                ? L("Access method: Terminus (iOS 27.0–27.2.1).")
-                : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
+            let routeSummary = !wasManualAuthorized
+                ? L("Access not started. Tap Terminus Access in Settings first.")
+                : terminusOK
+                    ? L("Access method: Terminus (iOS 27.0–27.2.1).")
+                    : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
             let accessSummary: String
-            if mgOK && readablePaths == checkedPaths {
+            if !wasManualAuthorized {
+                accessSummary = L("Test Access only reports the current state. It does not start Terminus or any other access route.")
+            } else if mgOK && readablePaths == checkedPaths {
                 accessSummary = L("Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable.")
             } else if mgOK {
                 accessSummary = String(format: L("MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet."), mgRoute)
