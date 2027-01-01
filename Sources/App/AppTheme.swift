@@ -165,8 +165,7 @@ struct SamaeHomePageHeader: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, SamaeCardLayout.horizontalInset)
-        // Zero row insets plus positive inner padding keeps both edges in bounds.
+        // List row bounds already sit at the card edges; no extra horizontal padding.
         .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
         .listRowSeparator(.hidden)
         .listRowBackground(Color.clear)
