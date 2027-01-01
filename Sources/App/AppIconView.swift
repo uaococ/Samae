@@ -68,7 +68,7 @@ enum IconStore {
 
     /// The system's own icon API used by Samae's System Apps screen. It can
     /// answer for installed and built-in apps even when the bundle container
-    /// is outside hotd0g's reach; the App Store remains the fallback.
+    /// is outside Terminus's reach; the App Store remains the fallback.
     private static func localIcon(for id: String) -> UIImage? {
         guard id.contains(".") else { return nil }
         guard let image = SamaeSystemAppIcon(id), image.size.width >= 20, image.size.height >= 20 else {
@@ -107,7 +107,7 @@ enum IconStore {
     /// iOS 27.0–27.2.1, a broad imported token, or an unsandboxed build. Only
     /// then are other apps' bundles under /var/containers readable.
     private static var canReadBundles: Bool {
-        SamaeTerminusAccess.isActive || Hotd0g.hasBroadToken
+        SamaeTerminusAccess.isActive || SamaeAccessCore.hasBroadToken
     }
 
     private static func bundleDirMap() -> [String: String] {
@@ -117,8 +117,8 @@ enum IconStore {
         let fm = FileManager.default
         func scan(_ appDir: String) {
             let infoPath = appDir + "/Info.plist"
-            try? Hotd0g.grant(appDir)
-            let data = ((try? Hotd0g.readOptional(infoPath)) ?? nil) ?? (try? Data(contentsOf: URL(fileURLWithPath: infoPath)))
+            try? SamaeAccessCore.grant(appDir)
+            let data = ((try? SamaeAccessCore.readOptional(infoPath)) ?? nil) ?? (try? Data(contentsOf: URL(fileURLWithPath: infoPath)))
             guard let data,
                   let info = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
                   let bid = info["CFBundleIdentifier"] as? String, map[bid] == nil
@@ -126,12 +126,12 @@ enum IconStore {
             map[bid] = appDir
         }
         for root in ["/Applications", "/private/var/containers/Bundle/Application"] {
-            try? Hotd0g.grant(root)
+            try? SamaeAccessCore.grant(root)
             guard let entries = try? fm.contentsOfDirectory(atPath: root) else { continue }
             for entry in entries {
                 let base = root + "/" + entry
                 if entry.hasSuffix(".app") { scan(base); continue }
-                try? Hotd0g.grant(base)
+                try? SamaeAccessCore.grant(base)
                 if let inner = try? fm.contentsOfDirectory(atPath: base) {
                     for i in inner where i.hasSuffix(".app") { scan(base + "/" + i) }
                 }
@@ -146,8 +146,8 @@ enum IconStore {
     private static func bundleIcon(for id: String) -> UIImage? {
         guard canReadBundles, id.contains("."), let dir = bundleDirMap()[id] else { return nil }
         let infoPath = dir + "/Info.plist"
-        try? Hotd0g.grant(dir)
-        let data = ((try? Hotd0g.readOptional(infoPath)) ?? nil) ?? (try? Data(contentsOf: URL(fileURLWithPath: infoPath)))
+        try? SamaeAccessCore.grant(dir)
+        let data = ((try? SamaeAccessCore.readOptional(infoPath)) ?? nil) ?? (try? Data(contentsOf: URL(fileURLWithPath: infoPath)))
         guard let data,
               let info = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
         else { return nil }
@@ -171,7 +171,7 @@ enum IconStore {
         let fm = FileManager.default
         for name in candidates where seen.insert(name).inserted {
             let path = dir + "/" + name
-            let bytes = ((try? Hotd0g.readOptional(path)) ?? nil) ?? fm.contents(atPath: path)
+            let bytes = ((try? SamaeAccessCore.readOptional(path)) ?? nil) ?? fm.contents(atPath: path)
             if let bytes, let img = UIImage(data: bytes) { save(img, for: id); return img }
         }
         return nil

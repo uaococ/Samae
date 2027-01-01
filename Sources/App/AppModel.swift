@@ -72,12 +72,8 @@ final class AppModel: ObservableObject {
     @Published var isRespringing = false
     /// True while Terminus releases its kernel session before the respring starts.
     @Published private(set) var isPreparingRespring = false
-    /// True when no carrier folder has been chosen yet (blobswap route).
-    @Published var needsCarrier = false
-    @Published var carrierPath: String?
     @Published var accessTestResult: AccessCheckReport?
     @Published private(set) var isTestingAccess = false
-    @Published var carrierError: String?
     @Published var terminusActive = false
     @Published var terminusStatus = ""
     @Published var isStartingTerminus = false
@@ -243,60 +239,37 @@ final class AppModel: ObservableObject {
 
     var cardsRoot: String? { CardStore.shared.cardsRoot }
     var accessMethod: String { CardStore.shared.accessMethod }
-    var hasCarrier: Bool { carrierPath != nil }
-    /// The effective route. This flips to false after Terminus fails, so the
-    /// Settings screen offers the hotd0g fallback instead of another dead end.
+    /// Terminus is the only route.
     var isTerminusMode: Bool {
         SamaeTerminusAccess.shouldUseTerminus
     }
-    /// Terminus-only tools are shown only while Terminus access is actually
-    /// active, not merely because the device is on a Terminus-capable build.
+    /// Whether Terminus access is actually active. Tools are always
+    /// shown; this only drives the enable-Termius prompt inside them.
     var isTerminusUser: Bool {
         isTerminusMode && (terminusActive || SamaeTerminusAccess.isActive)
     }
 
-    /// Whether file access actually works now — Terminus, a carrier, a
-    /// broad token, or an unsandboxed build all count. A failed Terminus run
-    /// uses the same hotd0g/carrier readiness checks as the other versions.
     var accessReady: Bool {
-        if Hotd0g.isUnsandboxed { return true }
-        guard accessEstablished else { return false }
-        if SamaeTerminusAccess.shouldUseTerminus {
-            return terminusActive || SamaeTerminusAccess.isActive || Hotd0g.hasBroadToken
-        }
-        return carrierPath != nil || Hotd0g.hasBroadToken || Hotd0g.carrierHasFpid
+        SamaeAccessCore.isUnsandboxed || terminusActive
+            || SamaeTerminusAccess.isActive || SamaeAccessCore.hasBroadToken
     }
-    var carrierDetail: String {
-        if Hotd0g.isUnsandboxed { return L("Full access — no sandbox") }
-        if SamaeTerminusAccess.shouldUseTerminus {
-            if terminusActive || SamaeTerminusAccess.isActive {
-                return L("Terminus kernel access")
-            }
-            if Hotd0g.hasBroadToken { return L("Connected via sandbox token") }
-            if isStartingTerminus { return L("Starting Terminus…") }
-            if !terminusStatus.isEmpty { return terminusStatus }
-            return L("Terminus (iOS 27.0–27.2.1)")
+    var accessDetail: String {
+        if SamaeAccessCore.isUnsandboxed { return L("Full access — no sandbox") }
+        if terminusActive || SamaeTerminusAccess.isActive {
+            return L("Terminus kernel access")
         }
-        if Hotd0g.hasBroadToken { return L("Connected via sandbox token") }
-        if let carrierPath { return carrierPath }
-        if Hotd0g.carrierHasFpid { return L("Connected automatically") }
-        if MCMExploit.isActive { return L("MobileGestalt token active") }
-        return L("Pick any folder under On My iPhone")
+        if SamaeAccessCore.hasBroadToken { return L("Connected via sandbox token") }
+        if isStartingTerminus { return L("Starting Terminus…") }
+        if !terminusStatus.isEmpty { return terminusStatus }
+        return L("Terminus (iOS 27.0–27.2.1)")
     }
 
-    /// Waits briefly until file access is usable, but only after the user has
-    /// opened the current foreground session from Settings. Tools that scan
-    /// system paths call this first so they don't run before access is ready.
-    /// Actually opens full file access — the same establishment Test Access
-    /// performs (a Terminus retry, then the hotd0g carrier + XPC broad token +
-    /// MobileGestalt token). Runs off the main thread. Returns once access is
-    /// usable. Tools that read system paths on appear call this first; it does
-    /// the work rather than polling a flag that no longer warms at launch.
+    /// Terminus-only establishment. Never opens Terminus by itself:
+    /// forceEstablishAccess only tries it behind the manual gate, so
+    /// tools opened before the Settings tap simply report not ready
+    /// and prompt to enable Terminus Access.
     @discardableResult
     func ensureAccessReady() async -> Bool {
-        // File-class tools: Terminus if already open, otherwise hotd0g
-        // then worse_query directly. Never opens Terminus by itself;
-        // forceEstablishAccess only tries Terminus behind the manual gate.
         // Let an explicit Settings-initiated Terminus attempt finish first.
         while isStartingTerminus || isPreparingFallback {
             try? await Task.sleep(nanoseconds: 100_000_000)
@@ -319,7 +292,6 @@ final class AppModel: ObservableObject {
         // Reflect the resulting state on the main actor.
         terminusActive = SamaeTerminusAccess.isActive
         if SamaeTerminusAccess.shouldUseTerminus { terminusStatus = SamaeTerminusAccess.statusText }
-        if carrierPath == nil { carrierPath = Hotd0g.restoreCarrier() }
         if ok { accessEstablished = true }
         if ok && !SamaePersistentBackups.isPersistent {
             // The app-container probe may fail before the access route is
@@ -328,7 +300,6 @@ final class AppModel: ObservableObject {
                 SamaePersistentBackups.prepare()
             }.value
         }
-        needsCarrier = !accessEstablished && !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken
         if SamaeTerminusAccess.isActive && !SamaeTerminusAccess.requiresManualStart {
             // Load the ANE/kernel backend in the background so the first
             // Terminus tweak does not have to wait for it.
@@ -340,15 +311,13 @@ final class AppModel: ObservableObject {
     /// Opens the current foreground session's access gate from the Settings
     /// button. Saved tokens are consumed here, never during app construction.
     func beginManualAccessSession() {
-        Hotd0g.beginManualAccessSession()
-        carrierPath = Hotd0g.restoreCarrier()
+        SamaeAccessCore.beginManualAccessSession()
         // Re-tapping while access is already live must not flip the
         // Settings row back to disconnected: consumed tokens stay valid
         // for the life of the process.
-        if !SamaeTerminusAccess.isActive && !Hotd0g.hasBroadToken {
+        if !SamaeTerminusAccess.isActive && !SamaeAccessCore.hasBroadToken {
             accessEstablished = false
         }
-        needsCarrier = !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken && !Hotd0g.carrierHasFpid
         SamaeLog.shared.append("[access] manual access requested from Settings")
     }
 
@@ -360,59 +329,30 @@ final class AppModel: ObservableObject {
     /// initialize on its own after a foreground return.
     func requireManualAccess() {
         if accessEstablished || SamaeTerminusAccess.isActive ||
-            Hotd0g.hasBroadToken || Hotd0g.isUnsandboxed {
+            SamaeAccessCore.hasBroadToken || SamaeAccessCore.isUnsandboxed {
             terminusActive = SamaeTerminusAccess.isActive
             SamaeLog.shared.append("[access] access still active after foreground return")
             return
         }
-        Hotd0g.requireManualAccess()
+        SamaeAccessCore.requireManualAccess()
         accessEstablished = false
-        needsCarrier = !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken && !Hotd0g.carrierHasFpid
         SamaeLog.shared.append("[access] waiting for manual Settings access after foreground return")
     }
 
-    /// The access-establishment work, off the main thread. This is the same
-    /// route Test Access uses: retry Terminus when the build supports it,
-    /// otherwise open the hotd0g carrier, connect the helper and grant every
-    /// root the system tools scan (Library, FrontBoard, app containers, shared
-    /// groups, SplashBoard and Caches). MobileGestalt is warmed separately so
-    /// file access is not held up by its App Group race.
     nonisolated static func forceEstablishAccess() -> Bool {
-        if Hotd0g.isUnsandboxed { return true }
-        // Retry once even after a fallback latch. A transient kernelcache/ANE
-        // failure should not make the user tap Set Up Access twice.
-        if Hotd0g.isManualAccessAuthorized, SamaeTerminusAccess.isSupported,
-           SamaeTerminusAccess.ensureAccess(retry: true, userInitiated: false) { return true }
-        _ = Hotd0g.autoDiscoverCarrier()
-        _ = Hotd0g.connect()
-
-        let paths = [
-            "/private/var/mobile/Library",
-            "/private/var/mobile/Library/FrontBoard",
-            "/private/var/mobile/Library/Caches",
-            "/private/var/mobile/Library/SplashBoard/Snapshots",
-            "/private/var/mobile/Library/CallServices/Greetings/default",
-            "/private/var/mobile/Containers/Data/Application",
-            ContainerLookup.appGroupRoot,
-            ContainerLookup.bundleRoot,
-        ]
-        var granted = 0
-        for path in Set(paths) {
-            do {
-                try Hotd0g.grant(path)
-                granted += 1
-            } catch {
-                SamaeLog.shared.append("[access] prepare grant failed for \(path): \(error.localizedDescription)")
-            }
+        if SamaeAccessCore.isUnsandboxed { return true }
+        guard SamaeAccessCore.isManualAccessAuthorized,
+              SamaeTerminusAccess.isSupported else {
+            return SamaeTerminusAccess.isActive
         }
-        return granted > 0 || SamaeTerminusAccess.isActive || Hotd0g.isUnsandboxed
+        return SamaeTerminusAccess.ensureAccess(retry: true, userInitiated: false)
     }
 
     func bootstrap() async {
         guard cards.isEmpty else { return }
-        Hotd0g.installLogger()
+        SamaeAccessCore.installLogger()
         SamaeLog.shared.append("[app] Samae \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(DeviceIdentity.displayName)")
-        SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
+        SamaeLog.shared.append("[app] signing: " + SamaeAccessCore.signingSummary())
         SamaeLog.shared.append("[access] automatic startup setup skipped; open Settings and tap Set Up Access")
         await runSelfTestIfNeeded()
         await runSamaeSelfTestIfNeeded()
@@ -422,63 +362,7 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Restores/auto-discovers the carrier before the MobileGestalt token:
-    /// Splork's 27.3+ App Group race gets its parent grant through the
-    /// carrier/Photos route. This is also the automatic route after Terminus
-    /// fails on iOS 27.0–27.2.1.
-    private func prepareHotd0gAccess() async {
-        carrierPath = Hotd0g.restoreCarrier()
-        if carrierPath == nil {
-            let found = await Task.detached { Hotd0g.autoDiscoverCarrier() }.value
-            if found, Hotd0g.carrierHasFpid {
-                carrierPath = Hotd0g.restoreCarrier() ?? L("Automatic (On My iPhone)")
-            }
-        }
-        SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
-        if let carrierPath {
-            SamaeLog.shared.append("[access] carrier folder: \(carrierPath)")
-        } else {
-            SamaeLog.shared.append("[access] no carrier folder yet; choose one under On My iPhone")
-        }
-        // MobileGestalt token: latest Splork (legacy Caches symlink on <= 27.2,
-        // LiveContainer-protected App Group race on 27.3+). Tokens die with the
-        // process, so this runs after an explicit access request and after a
-        // Terminus fallback. The 27.3+ race can take seconds and is not needed
-        // for plain file access, so warm it after the UI is up.
-        SamaeLog.shared.append("[access] Splork token warm-up queued in the background")
-        prewarmSplorkToken()
-        needsCarrier = carrierPath == nil && !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken
-    }
-
-    /// Starts the Splork/MobileGestalt token race after the explicit setup.
-    /// MobileGestalt reads still acquire on demand; this only makes the token
-    /// ready sooner.
-    private func prewarmSplorkToken() {
-        Task.detached(priority: .utility) {
-            let acquired = MCMExploit.acquireAutoToken()
-            SamaeLog.shared.append("[access] MobileGestalt: \(MCMExploit.statusDetail)")
-            if acquired {
-                SamaeLog.shared.append("[access] MobileGestalt token active for \(MCMExploit.defaultTarget)")
-            }
-        }
-    }
-
-    private func reportSigningMismatchIfNeeded() {
-        guard Hotd0g.bundleMismatch() else { return }
-        let appID = Hotd0g.signingAppIdentifier
-        let bundleID = Bundle.main.bundleIdentifier ?? "?"
-        SamaeLog.shared.append("[app] the signature application-identifier \(appID) does not match bundle \(bundleID); siriactionsd will refuse XPC (4097)")
-        alertMessage = L("This build's signature uses application-identifier ") + appID
-            + L(", but the bundle ID is ") + bundleID
-            + L(". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MobileGestalt token only covers the MobileGestalt cache; Library tools need the matching signature.")
-    }
-
-    /// Starts the automatic Terminus route. The full run can download the
-    /// exact kernelcache and take seconds, so it never blocks the UI. If it
-    /// fails on iOS 27.0–27.2.1, the same process immediately switches to the
-    /// automatic hotd0g carrier + Splork fallback. Explicit retries use
-    /// `retry: true` after the user opens access in Settings. `userInitiated`
-    /// is required for a fresh A18/M4 chain, matching Terminus's safety gate.
+    /// Starts Terminus after the manual Settings tap.
     func startTerminus(retry: Bool = false, userInitiated: Bool = false) {
         guard SamaeTerminusAccess.isSupported else { return }
         if isStartingTerminus { return }
@@ -507,44 +391,17 @@ final class AppModel: ObservableObject {
             self.terminusStatus = outcome.1
             SamaeLog.shared.append("[access] Terminus: \(outcome.1)")
             if outcome.0 {
-                self.needsCarrier = false
                 self.accessEstablished = true
                 self.terminusStatus = outcome.1
                 self.warmTerminusKernelInBackground()
-            } else if SamaeTerminusAccess.isFallbackActive {
+            } else {
                 self.accessEstablished = false
-                self.isPreparingFallback = true
-                await self.prepareHotd0gAccess()
-                self.reportSigningMismatchIfNeeded()
-                self.isPreparingFallback = false
             }
         }
     }
 
-    /// Persists the folder the user picked under "On My iPhone" and activates
-    /// blobswap's carrier route for every later grant.
-    func setCarrier(_ url: URL) {
-        do {
-            carrierPath = try Hotd0g.saveCarrier(url)
-            needsCarrier = false
-            carrierError = nil
-            accessEstablished = false
-            SamaeLog.shared.append("[access] carrier folder: \(carrierPath ?? "?")")
-            SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
-            Task { [weak self] in
-                _ = await self?.ensureAccessReady()
-            }
-        } catch {
-            needsCarrier = true
-            carrierError = L("The carrier folder could not be saved: ") + error.localizedDescription
-            SamaeLog.shared.append("[access] carrier failed: \(error.localizedDescription)")
-        }
-    }
-
-    /// Only Terminus has a manual switch: it is probed only when the
-    /// user already started it in Settings (Test Access never enables
-    /// it). hotd0g and worse_query have no switch and are tried
-    /// directly, one by one.
+    /// Terminus only: probed only when already started manually in
+    /// Settings (Test Access never enables it).
     func testAccess() {
         guard !isTestingAccess else { return }
         isTestingAccess = true
@@ -562,7 +419,7 @@ final class AppModel: ObservableObject {
             }
 
             // --- Signing & process context ---
-            let signing = Hotd0g.signingSummary()
+            let signing = SamaeAccessCore.signingSummary()
             sections.append("\u{1F527} " + L("Signing"))
             sections.append("   " + signing)
 
@@ -578,32 +435,10 @@ final class AppModel: ObservableObject {
                 }
             }
 
-            if !terminusOK {
-                // --- Carrier (blobswap) ---
-                let carrier = Hotd0g.carrierStatus()
-                let carrierSet = (carrier["set"] as? NSNumber)?.boolValue ?? false
-                let hasFpid = Hotd0g.carrierHasFpid
-                check(L("Carrier bookmark"), carrierSet ? .works : .unavailable)
-                check(L("FileProvider identifier"), hasFpid ? .works : .unavailable)
-                sections.append("")
-                sections.append("\u{1F4C1} " + L("Carrier (blobswap)"))
-                sections.append("   " + badge(carrierSet) + " " + L("Bookmark saved"))
-                sections.append("   " + badge(hasFpid) + " " + L("FileProvider identifier present"))
-
-                // --- MobileGestalt token (Splork) ---
-                let mcmActive = MCMExploit.isActive
-                let mcmDetail = MCMExploit.statusDetail
-                check(L("MobileGestalt token"), mcmActive ? .works : .unavailable, mcmDetail)
-                sections.append("")
-                sections.append("\u{1F511} " + L("MobileGestalt token (splork)"))
-                sections.append("   " + badge(mcmActive) + " " + L("Token minted and consumed"))
-                if !mcmDetail.isEmpty { sections.append("   " + mcmDetail) }
-            }
-
             // --- App Group ---
-            let hasGroup = Hotd0g.hasAppGroup
-            let groupID = Hotd0g.appGroupIdentifier ?? "-"
-            let groupReadable = Hotd0g.appGroupRoot.map {
+            let hasGroup = SamaeAccessCore.hasAppGroup
+            let groupID = SamaeAccessCore.appGroupIdentifier ?? "-"
+            let groupReadable = SamaeAccessCore.appGroupRoot.map {
                 (try? FileManager.default.contentsOfDirectory(atPath: $0)) != nil
             } ?? false
             check(L("App Groups"), groupReadable ? .works : (hasGroup ? .limited : .unavailable),
@@ -612,34 +447,17 @@ final class AppModel: ObservableObject {
             sections.append("\u{1F4E6} " + L("App Group"))
             sections.append("   " + badge(groupReadable) + " " + groupID)
 
-            // XPC connect only on the hotd0g route and only inside a
-            // manually opened session; Hotd0g.connect() would start
-            // Terminus on Terminus builds, which Test Access must not do.
-            if Hotd0g.isManualAccessAuthorized &&
-                (!SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive) {
-                let connected = Hotd0g.connect()
-                check(L("XPC connection"), connected ? .works : .unavailable)
-                sections.append("")
-                sections.append("\u{1F517} " + L("XPC connect"))
-                sections.append("   " + badge(connected) + " " + (connected ? L("Ready") : L("Refused")))
-            }
-
             // --- Representative paths, probed route by route ---
-            // Terminus (only if already started manually) -> hotd0g ->
-            // worse_query. worse_query covers the three container paths
             // (Data/Application, Shared/AppGroup, MobileGestalt cache
             // below); /Applications and the system Library need Terminus.
             sections.append("")
             sections.append("\u{1F4C2} " + L("Representative paths"))
             var checkedPaths = 0
             var readablePaths = 0
-            var worseQueryPaths = 0
-            // Probe a concrete child, not the root itself: hotd0g
-            // climbs to concrete directories and worse_query grants
-            // concrete containers, so the root directory is not an
-            // authorizable target and always failed even with live
-            // hotd0g access. Candidates are known-stable children;
-            // container roots pick the first listable child container.
+            // Probe a concrete child, not the root itself: the root
+            // directory is not an authorizable target. Candidates are
+            // known-stable children; container roots pick the first
+            // listable child container.
             func probeTarget(root: String, candidates: [String]) -> String {
                 for candidate in candidates where access(candidate, F_OK) == 0 {
                     return candidate
@@ -656,7 +474,7 @@ final class AppModel: ObservableObject {
                 }
                 return candidates.first ?? root
             }
-            let paths: [(String, String, String, Bool)] = [
+            let paths: [(String, String, String)] = [
                 (L("Applications"), "/Applications",
                  probeTarget(root: "/Applications",
                              candidates: ["/Applications/Preferences.app",
@@ -664,13 +482,13 @@ final class AppModel: ObservableObject {
                 (L("System Library"), "/private/var/mobile/Library",
                  probeTarget(root: "/private/var/mobile/Library",
                              candidates: ["/private/var/mobile/Library/Preferences",
-                                          "/private/var/mobile/Library/Caches"]), false),
+                                          "/private/var/mobile/Library/Caches"])),
                 (L("App Data"), ContainerLookup.dataRoot,
-                 probeTarget(root: ContainerLookup.dataRoot, candidates: []), true),
+                 probeTarget(root: ContainerLookup.dataRoot, candidates: [])),
                 (L("Shared App Groups"), ContainerLookup.appGroupRoot,
-                 probeTarget(root: ContainerLookup.appGroupRoot, candidates: []), true),
+                 probeTarget(root: ContainerLookup.appGroupRoot, candidates: [])),
             ]
-            for (short, path, target, worseQueryCovered) in paths {
+            for (short, path, target) in paths {
                 checkedPaths += 1
                 func readable() -> Bool {
                     access(target, R_OK) == 0
@@ -681,21 +499,6 @@ final class AppModel: ObservableObject {
                 if terminusOK {
                     tried.append("Terminus")
                     if readable() { route = "Terminus" }
-                }
-                // hotd0g has no switch: try it directly, without
-                // opening the Terminus manual gate.
-                if route.isEmpty {
-                    tried.append("hotd0g")
-                    if Hotd0g.testRouteGrant(target) && readable() {
-                        route = "hotd0g"
-                    }
-                }
-                if route.isEmpty && worseQueryCovered {
-                    tried.append("worse_query")
-                    if wqTestRoute(path: target, requireWrite: false) && readable() {
-                        route = "worse_query"
-                        worseQueryPaths += 1
-                    }
                 }
                 let ok = !route.isEmpty
                 if ok { readablePaths += 1 }
@@ -716,7 +519,6 @@ final class AppModel: ObservableObject {
 
             // --- MobileGestalt cache, one route at a time ---
             // Only Terminus has a switch: probed only if already
-            // started manually, hotd0g/Splork on its own, worse_query on
             // its own. Write is probed with access(W_OK) only; file
             // content is never modified by the test.
             sections.append("")
@@ -729,30 +531,16 @@ final class AppModel: ObservableObject {
             // Route 1: Terminus — only when its switch is already on.
             var terminusRouteOK = false
             if terminusOK {
-                if !mgReadableWritable() && Hotd0g.isManualAccessAuthorized {
-                    try? Hotd0g.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
+                if !mgReadableWritable() && SamaeAccessCore.isManualAccessAuthorized {
+                    try? SamaeAccessCore.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
                 }
                 terminusRouteOK = mgReadableWritable()
             }
-            // Route 2: hotd0g/Splork — independent of the Terminus switch.
-            let hotd0gRouteOK = mgTestHotd0gRoute()
-            check(L("hotd0g route"), hotd0gRouteOK ? .works : .unavailable,
-                  hotd0gRouteOK ? L("MobileGestalt cache readable and writable")
-                                : L("Could not open the MobileGestalt cache"))
-            sections.append("   " + badge(hotd0gRouteOK) + " hotd0g")
-            // Route 3: worse_query — direct, no switch.
-            let worseQueryRouteOK = mgTestWorseQueryRoute()
-            check(L("worse_query route"), worseQueryRouteOK ? .works : .unavailable,
-                  worseQueryRouteOK ? L("MobileGestalt cache readable and writable")
-                                     : L("Could not open the MobileGestalt cache"))
-            sections.append("   " + badge(worseQueryRouteOK) + " worse_query")
-            let mgRoute = terminusRouteOK ? "Terminus"
-                : hotd0gRouteOK ? "hotd0g"
-                : worseQueryRouteOK ? "worse_query" : ""
+            let mgRoute = terminusRouteOK ? "Terminus" : ""
             let mgOK = !mgRoute.isEmpty
             let mgDetail = mgOK
                 ? String(format: L("Readable and writable via %@"), mgRoute)
-                : L("Not readable/writable via Terminus, hotd0g or worse_query")
+                : L("Not readable/writable via Terminus. Tap Terminus Access in Settings to enable it.")
             check(L("MobileGestalt cache"), mgOK ? .works : .unavailable, mgDetail)
             sections.append("   " + badge(mgOK) + " " + mgDetail)
 
@@ -761,9 +549,7 @@ final class AppModel: ObservableObject {
             SamaeLog.shared.append("[access] " + text)
             let routeSummary = terminusOK
                 ? L("Access method: Terminus (iOS 27.0–27.2.1).")
-                : worseQueryPaths > 0
-                    ? L("Terminus not started. Container paths are readable via worse_query.")
-                    : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
+                : L("Terminus not started. Tap Terminus Access in Settings to enable it.")
             let accessSummary: String
             if mgOK && readablePaths == checkedPaths {
                 accessSummary = L("Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable.")
@@ -816,12 +602,12 @@ final class AppModel: ObservableObject {
             let desc: String = await Task.detached(priority: .userInitiated) {
                 let classic = "/private/var/mobile/Library/SpringBoard/statusBarOverrides"
                 var parts: [String] = []
-                if let data = (try? Hotd0g.readOptional(classic)) ?? nil {
+                if let data = (try? SamaeAccessCore.readOptional(classic)) ?? nil {
                     parts.append("classic=\(SamaeStatusBarDescribe(data))")
                 } else {
                     parts.append("classic=absent")
                 }
-                if let archive = (try? Hotd0g.readOptional(StatusBarArchive.path)) ?? nil {
+                if let archive = (try? SamaeAccessCore.readOptional(StatusBarArchive.path)) ?? nil {
                     try? archive.write(to: URL(fileURLWithPath: NSHomeDirectory() + "/Documents/StatusBarOverrides.archive"))
                     let names = StatusBarArchive.carrierNames(from: archive)
                     let utf8 = archive.range(of: Data("FACET".utf8)) != nil
@@ -862,8 +648,8 @@ final class AppModel: ObservableObject {
                     return "build failed"
                 }
                 do {
-                    try Hotd0g.writeCreating(StatusBarArchive.path, data)
-                    let readback = (try? Hotd0g.readOptional(StatusBarArchive.path)) ?? nil
+                    try SamaeAccessCore.writeCreating(StatusBarArchive.path, data)
+                    let readback = (try? SamaeAccessCore.readOptional(StatusBarArchive.path)) ?? nil
                     return "wrote bars=\(bars) \(data.count)B readback=\(readback?.count ?? 0)B"
                 } catch {
                     return "failed: \(error.localizedDescription)"
@@ -877,8 +663,8 @@ final class AppModel: ObservableObject {
                 let src = URL(fileURLWithPath: NSHomeDirectory() + "/Documents/test.archive")
                 guard let data = try? Data(contentsOf: src) else { return "no test.archive" }
                 do {
-                    try Hotd0g.writeCreating(StatusBarArchive.path, data)
-                    let readback = (try? Hotd0g.readOptional(StatusBarArchive.path)) ?? nil
+                    try SamaeAccessCore.writeCreating(StatusBarArchive.path, data)
+                    let readback = (try? SamaeAccessCore.readOptional(StatusBarArchive.path)) ?? nil
                     return "copied \(data.count)B readback=\(readback?.count ?? 0)B"
                 } catch {
                     return "failed: \(error.localizedDescription)"

@@ -3,7 +3,7 @@
 //  UIKitTool.swift
 //  Writes private UIKit preference keys into a chosen preference domain —
 //  .GlobalPreferences (all apps), a system app such as com.apple.Preferences,
-//  or a user app's own container — through hotd0g. Experimental.
+//  or a user app's own container — through Terminus. Experimental.
 //
 
 import SwiftUI
@@ -236,7 +236,7 @@ enum UIKitCatalog {
 }
 
 /// Reads and writes a preference-domain plist for an arbitrary bundle ID via
-/// hotd0g, resolving the right on-disk location for global, system and user apps.
+/// Terminus, resolving the right on-disk location for global, system and user apps.
 enum UIKitDefaultsStore {
     /// Returns the plist path to write and the subtree to grant.
     static func resolve(_ bid: String) -> (path: String, grant: String) {
@@ -256,7 +256,7 @@ enum UIKitDefaultsStore {
 
     static func read(_ bid: String) -> [String: Any] {
         let (path, grant) = resolve(bid)
-        _ = try? Hotd0g.grant(grant)
+        _ = try? SamaeAccessCore.grant(grant)
         let url = URL(fileURLWithPath: path)
         guard let data = (try? StoredFile.readIfPresent(url)) ?? nil, !data.isEmpty,
               let dict = try? StoredFile.dictionary(data, at: url) else { return [:] }
@@ -267,7 +267,7 @@ enum UIKitDefaultsStore {
     static func apply(bid: String, set: [String: Any], remove: Set<String>,
                       log: (String) -> Void) throws -> Bool {
         let (path, grant) = resolve(bid)
-        try Hotd0g.grant(grant)
+        try SamaeAccessCore.grant(grant)
         // Drop cfprefsd's cached copy up front so our direct on-disk write isn't
         // clobbered by a stale flush mid-apply.
         PlistStore.shared.flushCaches(identifier: bid)
@@ -291,7 +291,7 @@ enum UIKitDefaultsStore {
                 // as fresh below. A non-empty file we cannot parse is real data we
                 // must not clobber — abort instead of wiping it.
                 guard let d = try? StoredFile.dictionary(data, at: URL(fileURLWithPath: path)) else {
-                    throw Hotd0gError.io("existing preferences at \(path) are unreadable — not overwriting")
+                    throw SamaeAccessError.io("existing preferences at \(path) are unreadable — not overwriting")
                 }
                 dict = d                    // keep every existing key; only touch ours
             }

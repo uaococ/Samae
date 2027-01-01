@@ -34,7 +34,7 @@ final class SamaeTerminusFileBackend {
 
     func readFile(at path: String) -> Data? {
         guard SamaeTerminusAccess.isActive else { return nil }
-        return (try? Hotd0g.readOptional(path)) ?? nil
+        return (try? SamaeAccessCore.readOptional(path)) ?? nil
     }
 
     func stageOrWrite(data: Data, targetPath: String, label: String) -> ToolOperationResult {
@@ -170,11 +170,11 @@ final class SamaeTerminusFileBackend {
             }
         }
         do {
-            try Hotd0g.write(path, data)
+            try SamaeAccessCore.write(path, data)
         } catch {
             return ToolOperationResult(ok: false, message: error.localizedDescription)
         }
-        let readBack = (try? Hotd0g.readOptional(path)) ?? nil
+        let readBack = (try? SamaeAccessCore.readOptional(path)) ?? nil
         guard let readBack, readBack.count == data.count else {
             let size = readBack?.count ?? -1
             return ToolOperationResult(ok: false,

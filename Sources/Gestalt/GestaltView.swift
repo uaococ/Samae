@@ -67,19 +67,6 @@ struct GestaltView: View {
 
     var body: some View {
         List {
-                if isWorseQueryPatchedOS() {
-                    Section {
-                        CompactAlert(
-                            title: "当前系统版本已封堵 worse_query 漏洞",
-                            symbol: "exclamationmark.octagon.fill",
-                            text: "Apple 已于 iOS 27.3 beta 2+（及 26.7.3+）封堵 worse_query 沙盒漏洞，当前系统无法写入 MobileGestalt 或跨容器修改文件。最高仅支持至 iOS 27.3 beta 1，强烈建议停留在 iOS 27.2.1。",
-                            color: .red
-                        )
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                    }
-                }
-
                 Section {
                     HStack {
                         Text("本机型号")

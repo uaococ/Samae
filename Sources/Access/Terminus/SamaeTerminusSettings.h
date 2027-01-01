@@ -27,7 +27,6 @@ typedef NS_ENUM(NSInteger, SettingsSection) {
     SectionLayoutExtras,
     SectionNanoRegistry,
     SectionThemer,
-    SectionSnowBoardLite,
     SectionLiveWP,
     SectionLocationSim,
     SectionGravityLite,
@@ -182,8 +181,6 @@ extern NSString * const kSettingsThemerThemeID;
 extern NSString * const kSettingsThemerCustomThemePath;
 extern NSString * const kSettingsThemerCustomThemeName;
 
-extern NSString * const kSettingsSnowBoardLiteEnabled;
-extern NSString * const kSettingsSnowBoardLiteSelectedThemeID;
 
 extern NSString * const kSettingsLiveWPEnabled;
 extern NSString * const kSettingsLiveWPVideoPath;
@@ -269,8 +266,6 @@ BOOL settings_device_is_a18_family(void);
 // inline. Presented from `host`.
 BOOL settings_themer_has_selected_theme(void);
 NSString *settings_themer_selected_theme_display_name(void);
-BOOL settings_snowboardlite_has_selected_theme(void);
-NSString *settings_snowboardlite_selected_theme_display_name(void);
 
 BOOL settings_apply_call_recording_sound_disabled(BOOL disabled);
 BOOL settings_apply_hide_home_bar_hidden(BOOL hidden);
@@ -366,7 +361,7 @@ void settings_ensure_explicit_krw_async(UIViewController *presenter,
                                         NSString *toolName,
                                         void (^completion)(BOOL ready));
 // File work outside the sandbox for a tool screen (no SpringBoard): cached
-// root tokens/hotd0g first, then a live/parked kernel session, then `work` off
+// root tokens/Terminus first, then a live/parked kernel session, then `work` off
 // the main thread; it may set *message. Never starts a fresh chain on iOS 27.
 // Same allowFullExploit rules for older builds; completion(ok, message) on main.
 void settings_mobile_file_tool_async(const char *tag, BOOL (^work)(NSString **message),

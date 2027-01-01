@@ -40,7 +40,6 @@
 #import "Tweaks/SamaeTerminusCarrierAlias.h"
 #import "Tweaks/SamaeTerminusFastLockX.h"
 #import "Tweaks/SamaeTerminusCylinder.h"
-#import "Tweaks/SamaeTerminusIconThemer.h"
 #import "Tweaks/SamaeTerminusCircleIcons.h"
 #import "Tweaks/SamaeTerminusIconLayoutBackup.h"
 #import "SamaeTerminusAppDecrypt.h"
@@ -881,24 +880,6 @@ BOOL SamaeTerminusStopCylinder(NSString **error) {
     }, error);
     atomic_store(&gSamaeCylinderApplied, NO);
     return ok;
-}
-
-BOOL SamaeTerminusApplySnowBoardTheme(NSString *folderPath, BOOL hideLabels,
-                                      NSString **error) {
-    NSString *folder = [folderPath copy] ?: @"";
-    return RunSpringBoardSessionWithProc(^BOOL(RemoteCall *proc) {
-        if (!SamaeTerminusThemerApplyInSession(folder.fileSystemRepresentation))
-            return NO;
-        if (hideLabels && SamaeTerminusSpringBoardHideIconLabels(proc) <= 0)
-            return NO;
-        return YES;
-    }, error);
-}
-
-BOOL SamaeTerminusRestoreStockIcons(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusThemerRestoreStockInSession();
-    }, error);
 }
 
 BOOL SamaeTerminusApplySBCustomizer(

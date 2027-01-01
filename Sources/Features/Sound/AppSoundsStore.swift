@@ -209,7 +209,7 @@ enum AppSoundsStore {
         for rel in soundDirectories {
             let dir = container + "/" + rel
             if requestAccess {
-                try? Hotd0g.grant(dir)
+                try? SamaeAccessCore.grant(dir)
             } else {
                 let resolved = URL(fileURLWithPath: dir).resolvingSymlinksInPath().path
                 guard resolved.hasPrefix(containerPath + "/") else {
@@ -262,7 +262,7 @@ enum AppSoundsStore {
         guard data.count <= maxAudioBytes else { throw AppSoundsError.tooLarge }
         guard looksLikeAudio(data: data) else { throw AppSoundsError.notAudio }
         try backupIfNeeded(file: file, bundleID: app.bundleID)
-        try Hotd0g.write(file.path, data)
+        try SamaeAccessCore.write(file.path, data)
     }
 
     /// Writes the backup bytes back to the bundle, when a backup exists.
@@ -270,7 +270,7 @@ enum AppSoundsStore {
         let url = backupURL(for: file, bundleID: app.bundleID)
         guard FileManager.default.fileExists(atPath: url.path) else { return }
         let data = try Data(contentsOf: url)
-        try Hotd0g.write(file.path, data)
+        try SamaeAccessCore.write(file.path, data)
     }
 
     static func hasBackup(for file: AppSoundFile, in app: AppSoundApp) -> Bool {
@@ -293,7 +293,7 @@ enum AppSoundsStore {
     private static func backupIfNeeded(file: AppSoundFile, bundleID: String) throws {
         let url = backupURL(for: file, bundleID: bundleID)
         if FileManager.default.fileExists(atPath: url.path) { return }
-        guard let original = try Hotd0g.readOptional(file.path) else { return }
+        guard let original = try SamaeAccessCore.readOptional(file.path) else { return }
         try original.write(to: url, options: .atomic)
     }
 

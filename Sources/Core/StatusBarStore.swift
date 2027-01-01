@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  StatusBarStore.swift
-//  Status bar overrides via hotd0g.
+//  Status bar overrides via Terminus.
 //
 //  iOS 26+ SpringBoard reads /var/mobile/Library/SpringBoard/StatusBarOverrides.archive
 //  and reconciles it with systemstatusd's live status-bar-overrides domain. The
@@ -239,7 +239,7 @@ final class StatusBarStore {
         ProcessInfo.processInfo.isOperatingSystemAtLeast(
             OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0))
     }
-    var accessMethod: String { Hotd0g.accessRouteDescription }
+    var accessMethod: String { SamaeAccessCore.accessRouteDescription }
 
     private var backupURL: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -260,7 +260,7 @@ final class StatusBarStore {
         try fm.createDirectory(at: backupURL.deletingLastPathComponent(),
                                withIntermediateDirectories: true)
         if !fm.fileExists(atPath: backupURL.path) {
-            if let data = try Hotd0g.readOptional(file) {
+            if let data = try SamaeAccessCore.readOptional(file) {
                 try data.write(to: backupURL, options: .atomic)
                 log("backed up original statusBarOverrides (\(data.count)B)")
             } else {
@@ -269,7 +269,7 @@ final class StatusBarStore {
             }
         }
         if !fm.fileExists(atPath: archiveBackupURL.path) {
-            if let data = try Hotd0g.readOptional(archiveFile) {
+            if let data = try SamaeAccessCore.readOptional(archiveFile) {
                 try data.write(to: archiveBackupURL, options: .atomic)
                 log("backed up original StatusBarOverrides.archive (\(data.count)B)")
             } else {
@@ -287,8 +287,8 @@ final class StatusBarStore {
 
         if usesArchive {
             if !config.hasAnyArchiveOverride {
-                try Hotd0g.remove(archiveFile)
-                guard try Hotd0g.readOptional(archiveFile) == nil else {
+                try SamaeAccessCore.remove(archiveFile)
+                guard try SamaeAccessCore.readOptional(archiveFile) == nil else {
                     throw StatusBarStoreError.io(L("verification failed: StatusBarOverrides.archive"))
                 }
                 try? fm.removeItem(at: archiveBackupURL)
@@ -305,8 +305,8 @@ final class StatusBarStore {
             if let problem = StatusBarArchive.validateForSystem(data) {
                 throw StatusBarStoreError.io(L("status bar archive failed validation: ") + problem)
             }
-            try Hotd0g.writeCreating(archiveFile, data)
-            if let readback = try Hotd0g.readOptional(archiveFile), readback == data {
+            try SamaeAccessCore.writeCreating(archiveFile, data)
+            if let readback = try SamaeAccessCore.readOptional(archiveFile), readback == data {
                 log("wrote + verified StatusBarOverrides.archive (\(data.count)B)")
             } else {
                 throw StatusBarStoreError.io(L("verification failed: StatusBarOverrides.archive"))
@@ -321,9 +321,9 @@ final class StatusBarStore {
             throw StatusBarStoreError.io(L("Enable at least one status bar override before applying."))
         }
         let data = SamaeStatusBarOverrideData(config.toNative())
-        try Hotd0g.writeCreating(file, data)
+        try SamaeAccessCore.writeCreating(file, data)
         // Read back to confirm SpringBoard will see our bytes.
-        if let readback = try Hotd0g.readOptional(file), readback == data {
+        if let readback = try SamaeAccessCore.readOptional(file), readback == data {
             log("wrote + verified statusBarOverrides (\(data.count)B)")
         } else {
             throw StatusBarStoreError.io(L("verification failed: statusBarOverrides"))
@@ -336,13 +336,13 @@ final class StatusBarStore {
         // Stock iOS has neither statusBarOverrides nor StatusBarOverrides.archive.
         // Removing both directly avoids writing back a stale/modified backup
         // captured after a reinstall or bundle-ID change.
-        try Hotd0g.remove(file)
+        try SamaeAccessCore.remove(file)
         log("removed statusBarOverrides")
-        try Hotd0g.remove(archiveFile)
+        try SamaeAccessCore.remove(archiveFile)
         log("removed StatusBarOverrides.archive")
 
         let activePath = usesArchive ? archiveFile : file
-        if try Hotd0g.readOptional(activePath) != nil {
+        if try SamaeAccessCore.readOptional(activePath) != nil {
             let name = usesArchive ? "StatusBarOverrides.archive" : "statusBarOverrides"
             throw StatusBarStoreError.io(L("verification failed: ") + name)
         }
@@ -357,11 +357,11 @@ final class StatusBarStore {
     /// SpringBoard falls back to the real status bar. Unlike `restore`, this
     /// ignores any saved backup — it is the explicit "reset" action.
     func resetOverrides(log: (String) -> Void) throws -> Bool {
-        try? Hotd0g.remove(file)
-        try? Hotd0g.remove(archiveFile)
+        try? SamaeAccessCore.remove(file)
+        try? SamaeAccessCore.remove(archiveFile)
         log("deleted status bar override files")
         let activePath = usesArchive ? archiveFile : file
-        if try Hotd0g.readOptional(activePath) != nil {
+        if try SamaeAccessCore.readOptional(activePath) != nil {
             let name = (activePath as NSString).lastPathComponent
             throw StatusBarStoreError.io(L("could not delete ") + name)
         }
@@ -374,8 +374,8 @@ final class StatusBarStore {
     func restoreActiveOverride(log: (String) -> Void) throws {
         let destination = usesArchive ? archiveFile : file
         let name = (destination as NSString).lastPathComponent
-        try Hotd0g.remove(destination)
-        guard try Hotd0g.readOptional(destination) == nil else {
+        try SamaeAccessCore.remove(destination)
+        guard try SamaeAccessCore.readOptional(destination) == nil else {
             throw StatusBarStoreError.io(L("verification failed: ") + name)
         }
         try? fm.removeItem(at: usesArchive ? archiveBackupURL : backupURL)
@@ -437,17 +437,17 @@ final class StatusBarStore {
     }
 
     func diagnostics() -> String {
-        var lines: [String] = ["signing: " + Hotd0g.signingSummary()]
-        lines.append("connect: " + (Hotd0g.connect() ? "ok" : "failed"))
+        var lines: [String] = ["signing: " + SamaeAccessCore.signingSummary()]
+        lines.append("terminus: " + (SamaeTerminusAccess.isActive ? "active" : "inactive"))
         lines.append("route: \(usesArchive ? "StatusBarOverrides.archive (iOS 26+)" : "classic struct")")
         do {
-            let current = try Hotd0g.readOptional(file)
+            let current = try SamaeAccessCore.readOptional(file)
             lines.append("statusBarOverrides: \(current.map { "\($0.count)B" } ?? "absent") (struct \(SamaeStatusBarOverrideDataSize())B)")
         } catch {
             lines.append("statusBarOverrides: read failed (\(error.localizedDescription))")
         }
         do {
-            let archive = try Hotd0g.readOptional(archiveFile)
+            let archive = try SamaeAccessCore.readOptional(archiveFile)
             if let archive {
                 let summary: String
                 if let names = StatusBarArchive.carrierNames(from: archive) {

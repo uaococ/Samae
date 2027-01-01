@@ -97,7 +97,7 @@ enum PlistStoreError: LocalizedError {
 final class PlistStore {
     static let shared = PlistStore()
 
-    var accessMethod: String { Hotd0g.accessRouteDescription }
+    var accessMethod: String { SamaeAccessCore.accessRouteDescription }
     private let recordKey = "Samae.prefs.written.v1"
 
     // MARK: - Keys Samae has written (for restore)
@@ -192,7 +192,7 @@ final class PlistStore {
         }
     }
 
-    // MARK: - Direct system plist I/O via hotd0g
+    // MARK: - Direct system plist I/O via Terminus
 
     /// Reads the real system preference file under `/private/var/mobile/Library/Preferences/`.
     /// We must NOT use `CFPreferencesCopyAppValue` / `CFPreferencesSetAppValue` for
@@ -202,7 +202,7 @@ final class PlistStore {
         readDiskDictionary(domain)?[key]
     }
 
-    /// Reads the entire preference dictionary once (avoids repeated hotd0g grants during load).
+    /// Reads the entire preference dictionary once (avoids repeated Terminus grants during load).
     func dictionary(for domain: PlistDomain) -> [String: Any] {
         readDiskDictionary(domain) ?? [:]
     }
@@ -212,7 +212,7 @@ final class PlistStore {
     }
 
     private func readDiskDictionary(_ domain: PlistDomain) -> [String: Any]? {
-        guard (try? Hotd0g.grant("/private/var/mobile/Library")) != nil else { return nil }
+        guard (try? SamaeAccessCore.grant("/private/var/mobile/Library")) != nil else { return nil }
         // Flush cfprefsd before reading so any pending dirty keys in memory are
         // committed to disk first and cfprefsd drops its cached _plist / fd.
         flushPreferencesDaemon(for: domain)
@@ -256,7 +256,7 @@ final class PlistStore {
     private func writeFileFallback(_ domain: PlistDomain, changes: [String: Any?],
                                    captureOriginals: Bool, log: (String) -> Void) throws {
         do {
-            try Hotd0g.grant("/private/var/mobile/Library")
+            try SamaeAccessCore.grant("/private/var/mobile/Library")
         } catch {
             throw PlistStoreError.io("Library grant failed: \(error.localizedDescription)")
         }

@@ -84,7 +84,7 @@ struct IconBatchView: View {
                         .disabled(model.usesTerminusRealIcons)
                 } footer: {
                     if model.usesTerminusRealIcons {
-                        Text(L("Terminus replaces each app’s actual icon. WebClips and the hotd0g helper are not used. Apps without an Assets.car cannot be themed in this mode."))
+                        Text(L("Terminus replaces each app’s actual icon. WebClips and the Terminus are not used. Apps without an Assets.car cannot be themed in this mode."))
                     } else {
                         Text(L("Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying."))
                     }

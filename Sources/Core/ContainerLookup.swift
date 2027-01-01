@@ -3,7 +3,7 @@
 //  ContainerLookup.swift
 //  One place for resolving app data containers, app-group containers and
 //  bundle directories by bundle identifier — the same robust metadata/xattr
-//  method the Cleaner uses. All reads go through Hotd0g; callers get absolute
+//  method the Cleaner uses. All reads go through SamaeAccessCore; callers get absolute
 //  paths they can grant and read. Grant the relevant root before matching;
 //  these helpers grant each child container as they go.
 //
@@ -33,7 +33,7 @@ enum ContainerLookup {
         }
 
         let meta = container + "/.com.apple.mobile_container_manager.metadata.plist"
-        if let data = try? Hotd0g.readOptional(meta),
+        if let data = try? SamaeAccessCore.readOptional(meta),
            let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
            let bid = d["MCMMetadataIdentifier"] as? String, csLooksLikeIdentity(bid) {
             return bid
@@ -161,14 +161,14 @@ enum ContainerLookup {
     /// unreadable. Grants the Containers parent once, then the root and each
     /// child.
     static func dataContainer(forApp bundleID: String) -> String? {
-        try? Hotd0g.grant("/private/var/mobile/Containers")
-        try? Hotd0g.grant(dataRoot)
+        try? SamaeAccessCore.grant("/private/var/mobile/Containers")
+        try? SamaeAccessCore.grant(dataRoot)
         let fm = FileManager.default
         guard let uuids = try? fm.contentsOfDirectory(atPath: dataRoot) else { return nil }
         let known = knownInstalledIDs()
         for uuid in uuids {
             let container = dataRoot + "/" + uuid
-            try? Hotd0g.grant(container)
+            try? SamaeAccessCore.grant(container)
             if matches(container: container, bundleID: bundleID, known: known) { return container }
         }
         return nil
@@ -178,16 +178,16 @@ enum ContainerLookup {
     /// the LaunchServices bundle-container UUID first, then matches each
     /// container's Info.plist CFBundleIdentifier.
     static func bundleDirectory(forApp bundleID: String, hintUUID: String? = nil) -> String? {
-        try? Hotd0g.grant(bundleRoot)
+        try? SamaeAccessCore.grant(bundleRoot)
         let fm = FileManager.default
         func appInside(_ container: String) -> String? {
-            try? Hotd0g.grant(container)
+            try? SamaeAccessCore.grant(container)
             guard let entries = try? fm.contentsOfDirectory(atPath: container) else { return nil }
             let apps = entries.filter { $0.hasSuffix(".app") }
             guard !apps.isEmpty else { return nil }
             for name in apps {
                 let appDir = container + "/" + name
-                if let data = try? Hotd0g.readOptional(appDir + "/Info.plist"),
+                if let data = try? SamaeAccessCore.readOptional(appDir + "/Info.plist"),
                    let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
                    let bid = plist["CFBundleIdentifier"] as? String,
                    bid.caseInsensitiveCompare(bundleID) == .orderedSame {
@@ -210,7 +210,7 @@ enum ContainerLookup {
     static func appGroupIdentifiers(forApp bundleID: String, hintUUID: String? = nil) -> [String] {
         guard let appDir = bundleDirectory(forApp: bundleID, hintUUID: hintUUID) else { return [] }
         let xcent = appDir + "/archived-expanded-entitlements.xcent"
-        guard let data = try? Hotd0g.readOptional(xcent),
+        guard let data = try? SamaeAccessCore.readOptional(xcent),
               let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
               let groups = plist["com.apple.security.application-groups"] as? [String] else { return [] }
         return groups
@@ -222,14 +222,14 @@ enum ContainerLookup {
     static func appGroupContainers(forApp bundleID: String, hintUUID: String? = nil) -> [(group: String, path: String)] {
         let wanted = Set(appGroupIdentifiers(forApp: bundleID, hintUUID: hintUUID))
         guard !wanted.isEmpty else { return [] }
-        try? Hotd0g.grant("/private/var/mobile/Containers")
-        try? Hotd0g.grant(appGroupRoot)
+        try? SamaeAccessCore.grant("/private/var/mobile/Containers")
+        try? SamaeAccessCore.grant(appGroupRoot)
         let fm = FileManager.default
         guard let uuids = try? fm.contentsOfDirectory(atPath: appGroupRoot) else { return [] }
         var out: [(group: String, path: String)] = []
         for uuid in uuids {
             let container = appGroupRoot + "/" + uuid
-            try? Hotd0g.grant(container)
+            try? SamaeAccessCore.grant(container)
             if let id = CleanerStore.bundleID(forContainer: container, known: wanted), wanted.contains(id) {
                 out.append((id, container))
             }

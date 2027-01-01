@@ -2,7 +2,7 @@
 //
 //  AppCatalog.swift
 //  Installed-app info from the LaunchServices CoreServicesStore (CSStore), read
-//  through Samae's own Hotd0g access. Replaces LSApplicationWorkspace, which
+//  through Samae's own SamaeAccessCore access. Replaces LSApplicationWorkspace, which
 //  iOS 27 returns nothing from for a sandboxed app.
 //
 

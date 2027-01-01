@@ -223,8 +223,8 @@ actor ControlCenterStore {
     private func data(_ file: File) throws -> Data {
         let path = path(file)
         if let data = try? Data(contentsOf: URL(fileURLWithPath: path)) { return data }
-        try Hotd0g.grant("/private/var/mobile/Library/ControlCenter")
-        guard let data = try Hotd0g.readOptional(path) else { throw ControlCenterStoreError.missing(file.rawValue) }
+        try SamaeAccessCore.grant("/private/var/mobile/Library/ControlCenter")
+        guard let data = try SamaeAccessCore.readOptional(path) else { throw ControlCenterStoreError.missing(file.rawValue) }
         return data
     }
 
@@ -241,15 +241,15 @@ actor ControlCenterStore {
     private func writeVerified(_ updated: Data, replacing previous: Data, file: File) throws {
         guard updated != previous else { return }
         let path = path(file)
-        try? Hotd0g.grant("/private/var/mobile/Library/ControlCenter")
+        try? SamaeAccessCore.grant("/private/var/mobile/Library/ControlCenter")
         guard try data(file) == previous else { throw ControlCenterStoreError.changed }
         do {
-            try Hotd0g.write(path, updated)
+            try SamaeAccessCore.write(path, updated)
             guard try data(file) == updated else { throw ControlCenterStoreError.verification }
         } catch {
             if (try? data(file)) != previous {
                 do {
-                    try Hotd0g.write(path, previous)
+                    try SamaeAccessCore.write(path, previous)
                     guard try data(file) == previous else { throw ControlCenterStoreError.recoveryFailed }
                 } catch {
                     throw ControlCenterStoreError.recoveryFailed

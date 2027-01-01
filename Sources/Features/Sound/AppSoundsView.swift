@@ -262,7 +262,7 @@ struct AppSoundsDetailView: View {
 
     private func togglePlay(_ file: AppSoundFile) {
         if player.playingPath == file.path { player.stop(); return }
-        guard let bytes = try? Hotd0g.readOptional(file.path) else { return }
+        guard let bytes = try? SamaeAccessCore.readOptional(file.path) else { return }
         player.toggle(path: file.path, data: bytes)
     }
 

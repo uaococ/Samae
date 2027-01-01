@@ -4,7 +4,7 @@
 //  PosterBoard container resolution for the Studio bridge.
 //
 //  Discovery runs entirely through Samae's Spark access (PosterStore.findContainer).
-//  The old worse_query inode scan (pathleak) and CSStore2 store-walk fallback
+//  The old Terminus inode scan (pathleak) and CSStore2 store-walk fallback
 //  have been removed — Spark does the same and more across iOS 26.0–27.4 beta 1.
 //
 

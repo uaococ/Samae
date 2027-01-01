@@ -131,7 +131,6 @@ struct SettingsView: View {
     @AppStorage(AppDataReset.requestKey) private var pendingReset = ""
     @AppStorage(AppDataReset.failureKey) private var resetFailed = false
     @State private var pendingTerminusIntent: SamaeTerminusRunIntent?
-    @State private var showCarrierPicker = false
     @State private var experimentalAvailable = false
     @State private var experimentalEnabled = false
     @Environment(\.scenePhase) private var scenePhase
@@ -140,7 +139,7 @@ struct SettingsView: View {
     var body: some View {
         List {
             SamaeHomePageHeader(title: L("Settings"))
-            if !model.isTerminusMode && Hotd0g.bundleMismatch() {
+            if !model.isTerminusMode && SamaeAccessCore.bundleMismatch() {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
                         Label(L("Signature mismatch"), systemImage: "exclamationmark.triangle.fill")
@@ -148,7 +147,7 @@ struct SettingsView: View {
                         Text(L("The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MobileGestalt token only covers the MobileGestalt cache; Library tools need the matching signature."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
-                        Text(Hotd0g.signingSummary())
+                        Text(SamaeAccessCore.signingSummary())
                             .font(.caption.monospaced())
                             .foregroundStyle(.secondary)
                             .textSelection(.enabled)
@@ -163,31 +162,17 @@ struct SettingsView: View {
             Section {
                 Button {
                     model.beginManualAccessSession()
-                    if model.isTerminusMode {
-                        if !Hotd0g.storageClassNeedsCarrier {
-                            if !SamaeTerminusAccess.isActive ||
-                                (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive) {
-                                if SamaeTerminusAccess.requiresManualStart {
-                                    pendingTerminusIntent = .run
-                                } else {
-                                    model.startTerminus(retry: true, userInitiated: true)
-                                }
-                            } else {
-                                Task {
-                                    if await model.ensureAccessReady() {
-                                        await model.rescan(showSpinner: false)
-                                    }
-                                }
-                            }
+                    if !SamaeTerminusAccess.isActive ||
+                        (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive) {
+                        if SamaeTerminusAccess.requiresManualStart {
+                            pendingTerminusIntent = .run
                         } else {
-                            showCarrierPicker = true
+                            model.startTerminus(retry: true, userInitiated: true)
                         }
                     } else {
                         Task {
                             if await model.ensureAccessReady() {
                                 await model.rescan(showSpinner: false)
-                            } else if model.needsCarrier {
-                                showCarrierPicker = true
                             }
                         }
                     }
@@ -195,15 +180,9 @@ struct SettingsView: View {
                     ToolRow(icon: model.accessReady ? "checkmark.shield.fill" : (model.isTerminusMode ? "cpu" : "folder.badge.plus"),
                             tint: model.accessReady ? .green : .orange,
                             title: model.accessReady ? L("Access Connected") : (model.isTerminusMode ? L("Terminus Access") : L("Set Up Access")),
-                            detail: model.accessReady ? model.carrierDetail : L("Tap to obtain access for this session"))
+                            detail: model.accessReady ? model.accessDetail : L("Tap to obtain access for this session"))
                 }
                 .buttonStyle(.plain)
-                .sheet(isPresented: $showCarrierPicker) {
-                    CarrierFolderPicker { url in
-                        model.setCarrier(url)
-                    }
-                    .ignoresSafeArea()
-                }
                 if SamaeTerminusAccess.isSupported &&
                     (!SamaeTerminusAccess.isActive ||
                      (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive)) {
@@ -357,14 +336,6 @@ struct SettingsView: View {
         .sheet(item: $model.accessTestResult) { report in
             AccessCheckView(report: report)
         }
-        .alert(L("Access"), isPresented: Binding(
-            get: { model.carrierError != nil },
-            set: { if !$0 { model.carrierError = nil } }
-        )) {
-            Button(L("OK")) { model.carrierError = nil }
-        } message: {
-            Text(model.carrierError ?? "")
-        }
         .alert(L("Run Terminus?"), isPresented: Binding(
             get: { pendingTerminusIntent != nil },
             set: { if !$0 { pendingTerminusIntent = nil } }
@@ -424,31 +395,3 @@ struct SettingsView: View {
 
 }
 
-private struct CarrierFolderPicker: UIViewControllerRepresentable {
-    let onPick: @MainActor (URL) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
-
-    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false)
-        picker.allowsMultipleSelection = false
-        picker.delegate = context.coordinator
-        return picker
-    }
-
-    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
-
-    @MainActor
-    final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        private let onPick: @MainActor (URL) -> Void
-        private var completed = false
-
-        init(onPick: @escaping @MainActor (URL) -> Void) { self.onPick = onPick }
-
-        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-            guard !completed, let url = urls.first else { return }
-            completed = true
-            onPick(url)
-        }
-    }
-}

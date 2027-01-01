@@ -479,11 +479,8 @@ func mgIsDangerousCacheExtraKey(_ key: String) -> String? {
 /// Which route last opened the MobileGestalt cache (for Test Access).
 var mgLastAccessRoute = ""
 
-/// Acquires read-write access to the MobileGestalt cache directory.
-/// Order: Terminus (only when the user already started it manually in
-/// Settings — entering this page never starts it), then hotd0g/Splork,
-/// then worse_query as the fallback. Returns the same shape as
-/// WorseQuery.grantAccess so callers keep their error handling.
+/// MobileGestalt cache access via Terminus only. Entering this page
+/// never starts Terminus; without it this reports the prompt.
 @discardableResult
 func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
     let cacheDir = MGURL.fsGestaltURL.deletingLastPathComponent()
@@ -494,61 +491,12 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
         }
         return (true, 0, "succeeded")
     }
-    // hotd0g/Splork has no switch and is tried directly: it never
-    // starts Terminus and does not need the Terminus manual gate. The
-    // extra per-path grant stays behind that gate, as before.
-    _ = MCMExploit.acquireSplorkOnly()
-    if !SamaeTerminusAccess.isActive {
-        try? Hotd0g.grant(cacheDir.path)
-    }
+    try? SamaeAccessCore.grant(cacheDir.path)
     if FileManager.default.isWritableFile(atPath: filePath) {
-        mgLastAccessRoute = "hotd0g"
+        mgLastAccessRoute = "Terminus"
         return (true, 0, "succeeded")
     }
-    // worse_query fallback.
-    let os = ProcessInfo.processInfo.operatingSystemVersion
-    let worseQueryAvailable = os.majorVersion < 27 || (os.majorVersion == 27 && os.minorVersion <= 2)
-    if worseQueryAvailable {
-        group = wq.getAppGroup()
-        let res = wq.grantAccess(path: cacheDir.path)
-        if res.0 || FileManager.default.isWritableFile(atPath: filePath) {
-            mgLastAccessRoute = "worse_query"
-            return (true, res.1, "succeeded")
-        }
-        return res
-    }
-    let writable = FileManager.default.isWritableFile(atPath: filePath)
-    return (writable, -2, "worse_query 已被当前系统封堵，无法获取写入权限")
-}
-
-/// Test Access probes hotd0g and worse_query directly (no switch). Neither helper
-/// starts Terminus or opens the manual gate for tools; write access is
-/// verified with access(W_OK) only, file content is never modified.
-func mgTestHotd0gRoute() -> Bool {
-    _ = MCMExploit.acquireSplorkOnly()
-    let filePath = MGURL.fsGestaltURL.path
-    return access(filePath, R_OK) == 0 && access(filePath, W_OK) == 0
-        && (try? Data(contentsOf: MGURL.fsGestaltURL)) != nil
-}
-
-func mgTestWorseQueryRoute() -> Bool {
-    wqTestRoute(path: MGURL.fsGestaltURL.deletingLastPathComponent().path)
-        && access(MGURL.fsGestaltURL.path, R_OK) == 0
-        && access(MGURL.fsGestaltURL.path, W_OK) == 0
-}
-
-/// worse_query covers container paths: Data/Application containers,
-/// Shared/AppGroup containers and the MobileGestalt system-group cache.
-/// Probe one path on its own; write is access(W_OK) only, nothing is
-/// written. Never starts Terminus or opens the manual gate.
-func wqTestRoute(path: String, requireWrite: Bool = true) -> Bool {
-    let os = ProcessInfo.processInfo.operatingSystemVersion
-    guard os.majorVersion < 27 || (os.majorVersion == 27 && os.minorVersion <= 2) else {
-        return false
-    }
-    group = wq.getAppGroup()
-    let res = wq.grantAccess(path: path)
-    return res.0 && access(path, R_OK) == 0 && (!requireWrite || access(path, W_OK) == 0)
+    return (false, -2, "无法获取 MobileGestalt 写入权限：请先在设置里点 Terminus 访问开通")
 }
 
 func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) -> (Bool, String) {

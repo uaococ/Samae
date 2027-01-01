@@ -3,7 +3,7 @@
 //  SamaeShims.swift
 //  Bridges Samae's vendored engine onto Samae's infrastructure. SparkBridge
 //  uses SamaeAccess, which serves PosterBoard through active Terminus tokens
-//  first and only falls back to the shared hotd0g route when Terminus cannot
+//  first and only falls back to the shared Terminus route when Terminus cannot
 //  run. The app-group machinery Samae does not need is dropped here.
 //
 
@@ -16,7 +16,7 @@ final class SparkBridge: @unchecked Sendable {
     @discardableResult
     func grantAccess(path: String, requireWrite: Bool = true) -> (Bool, Int64, String) {
         // Route through Samae's single access path: active Terminus tokens
-        // first, then the shared hotd0g fallback when Terminus is unavailable.
+        // first, then the shared Terminus fallback when Terminus is unavailable.
         return SamaeAccess.grant(path) ? (true, 0, "") : (false, 0, "Spark grant failed: \(path)")
     }
     func releaseAccess(path: String) {}

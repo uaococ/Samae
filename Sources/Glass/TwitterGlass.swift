@@ -3,7 +3,7 @@
 //  TwitterGlass.swift
 //  Enables the X (Twitter) Liquid Glass redesign by editing the app's local
 //  TFSFeatureSwitches override archive and its persisted gate — data-layer
-//  only, no injection or re-signing. File access goes through Samae's Hotd0g
+//  only, no injection or re-signing. File access goes through Samae's SamaeAccessCore
 //  stack (token fast path, carrier, siriactionsd grant).
 //
 
@@ -226,7 +226,7 @@ enum TwitterGlass {
         let currentAccount: String
     }
 
-    // MARK: - Access helpers (via Samae's Hotd0g)
+    // MARK: - Access helpers (via Samae's SamaeAccessCore)
 
     private static func readData(_ path: String) -> Data? {
         try? Data(contentsOf: URL(fileURLWithPath: path))
@@ -269,13 +269,13 @@ enum TwitterGlass {
         let root = "/private/var/mobile/Containers/Data/Application"
         // One subtree grant on the parent reaches the app-data root even when
         // the deeper inode walk misses it.
-        try? Hotd0g.grant("/private/var/mobile/Containers")
-        guard (try? Hotd0g.grant(root)) != nil,
+        try? SamaeAccessCore.grant("/private/var/mobile/Containers")
+        guard (try? SamaeAccessCore.grant(root)) != nil,
               let names = try? FileManager.default.contentsOfDirectory(atPath: root) else { return [] }
         var out: [String] = []
         for n in names {
             let p = root + "/" + n
-            if (try? Hotd0g.grant(p)) != nil { out.append(p) }
+            if (try? SamaeAccessCore.grant(p)) != nil { out.append(p) }
         }
         return out
     }
@@ -304,7 +304,6 @@ enum TwitterGlass {
 
     static func probe() -> Result {
         if !SamaeTerminusAccess.shouldUseTerminus {
-            Hotd0g.autoDiscoverCarrier()
         }
         let name = AppCatalog.name(for: bundleID) ?? "X"
         let containers = twitterContainers()

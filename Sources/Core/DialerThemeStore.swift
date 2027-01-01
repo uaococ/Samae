@@ -2,7 +2,7 @@
 //
 //  DialerThemeStore.swift
 //  Replaces the Phone dialer key artwork in the MobilePhone app's
-//  TelephonyUI cache. All protected I/O goes through Hotd0g, and the original
+//  TelephonyUI cache. All protected I/O goes through SamaeAccessCore, and the original
 //  key images are backed up before the first change.
 //
 //  Layout of the cache (one per key, several appearance variants):
@@ -60,13 +60,13 @@ enum DialerThemeStore {
     /// Finds the MobilePhone data container's TelephonyUI cache by scanning the
     /// app-container folder for the one that holds the dialer key images.
     static func locateCache(log: (String) -> Void = { _ in }) throws -> URL {
-        try? Hotd0g.grant(appContainers)
+        try? SamaeAccessCore.grant(appContainers)
         let root = URL(fileURLWithPath: appContainers, isDirectory: true)
         let children = (try? fm.contentsOfDirectory(
             at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles])) ?? []
         for child in children {
             guard (try? child.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { continue }
-            try? Hotd0g.grant(child.path)
+            try? SamaeAccessCore.grant(child.path)
             for name in ["TelephonyUI-10", "TelephonyUI-9", "TelephonyUI-8"] {
                 let cache = child.appendingPathComponent("Library/Caches").appendingPathComponent(name)
                 var isDir = ObjCBool(false)
@@ -113,8 +113,8 @@ enum DialerThemeStore {
     /// The app bundle id a container belongs to, from its metadata plist.
     private static func metadataBundleID(_ container: URL) -> String? {
         let meta = container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
-        try? Hotd0g.grant(container.path)
-        let data = ((try? Hotd0g.readOptional(meta.path)) ?? nil) ?? (try? Data(contentsOf: meta))
+        try? SamaeAccessCore.grant(container.path)
+        let data = ((try? SamaeAccessCore.readOptional(meta.path)) ?? nil) ?? (try? Data(contentsOf: meta))
         guard let data,
               let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
         else { return nil }
@@ -125,14 +125,14 @@ enum DialerThemeStore {
     /// stock dialer keys on the next render. Returns the removed path.
     @discardableResult
     static func resetCache(log: (String) -> Void = { _ in }) throws -> String {
-        try? Hotd0g.grant(appContainers)
+        try? SamaeAccessCore.grant(appContainers)
         let root = URL(fileURLWithPath: appContainers, isDirectory: true)
         let children = (try? fm.contentsOfDirectory(
             at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles])) ?? []
         guard let phone = phoneContainer(in: children) else { throw DialerThemeError.containerNotFound }
         let cache = phone.appendingPathComponent("Library/Caches").appendingPathComponent("TelephonyUI-10")
         guard fm.fileExists(atPath: cache.path) else { return cache.path }
-        try? Hotd0g.grant(cache.path)
+        try? SamaeAccessCore.grant(cache.path)
         removeTree(cache.path)
         log("removed \(phone.lastPathComponent)/TelephonyUI-10")
         return cache.path
@@ -144,22 +144,22 @@ enum DialerThemeStore {
         var st = stat()
         guard lstat(path, &st) == 0 else { return }
         if (st.st_mode & S_IFMT) == S_IFDIR {
-            try? Hotd0g.grant(path)
+            try? SamaeAccessCore.grant(path)
             for k in (try? fm.contentsOfDirectory(atPath: path)) ?? [] { removeTree(path + "/" + k) }
             if rmdir(path) != 0 { try? fm.removeItem(atPath: path) }
         } else {
-            if unlink(path) != 0 { try? Hotd0g.remove(path) }
+            if unlink(path) != 0 { try? SamaeAccessCore.remove(path) }
         }
     }
 
     /// Creates `path` and any missing ancestors via mkdir, granting each parent
-    /// through hotd0g first (the sandbox extension is process-wide).
+    /// through Terminus first (the sandbox extension is process-wide).
     private static func ensureDirectory(_ path: String) {
         var isDir = ObjCBool(false)
         if fm.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue { return }
         let parent = (path as NSString).deletingLastPathComponent
         if parent.count > 1, !fm.fileExists(atPath: parent) { ensureDirectory(parent) }
-        try? Hotd0g.grant(parent)
+        try? SamaeAccessCore.grant(parent)
         _ = mkdir(path, 0o755)
     }
 
@@ -271,7 +271,7 @@ enum DialerThemeStore {
             for target in targets {
                 let size = pixelSize(of: target) ?? CGSize(width: 100, height: 100)
                 let data = Skins.png(from: picked, size: size, zoom: zoom) ?? raw
-                try Hotd0g.writeCreating(target.path, data)
+                try SamaeAccessCore.writeCreating(target.path, data)
                 written += 1
             }
         }
@@ -323,7 +323,7 @@ enum DialerThemeStore {
         for src in backups {
             guard let data = try? Data(contentsOf: src) else { continue }
             let target = cache.appendingPathComponent(src.lastPathComponent)
-            try Hotd0g.writeCreating(target.path, data)
+            try SamaeAccessCore.writeCreating(target.path, data)
             log("restored \(src.lastPathComponent)")
         }
     }

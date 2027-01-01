@@ -85,7 +85,7 @@ enum SystemActionsStore {
     // MARK: - Write helpers
 
     private static func writePlist(_ dict: [String: Any], to path: String) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         guard let data = try? PropertyListSerialization.data(fromPropertyList: dict, format: .binary, options: 0) else {
             throw SystemActionsError.io("encode plist")
         }
@@ -98,7 +98,7 @@ enum SystemActionsStore {
     }
 
     private static func readPlist(_ path: String) -> [String: Any] {
-        try? Hotd0g.grant(libraryRoot)
+        try? SamaeAccessCore.grant(libraryRoot)
         guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
               let obj = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil),
               let dict = obj as? [String: Any] else { return [:] }
@@ -114,7 +114,7 @@ enum SystemActionsStore {
     /// long as at least one of the two files was moved (or both were already
     /// moved); throws only if every present file failed to move.
     static func neutralizeScreenTime() throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         var anyMoved = false
         var anyPresent = false
         var lastError: Error?
@@ -162,7 +162,7 @@ enum SystemActionsStore {
     // MARK: - Restore
 
     private static func restore(path: String, name: String) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         let url = URL(fileURLWithPath: path)
         if fm.fileExists(atPath: absentMarkerURL(name).path) {
             try? fm.removeItem(at: url)
@@ -179,7 +179,7 @@ enum SystemActionsStore {
     /// in-place .bak created by neutralize; falls back to the app-Documents
     /// copy otherwise. Missing files are skipped silently.
     static func restoreScreenTime() throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         var lastError: Error?
         var anyRestored = false
         for path in screenTimePaths {

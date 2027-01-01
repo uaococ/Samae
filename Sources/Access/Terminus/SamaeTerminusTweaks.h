@@ -179,19 +179,6 @@ FOUNDATION_EXPORT BOOL SamaeTerminusApplyCylinder(
 FOUNDATION_EXPORT BOOL SamaeTerminusStopCylinder(
     NSString * _Nullable * _Nullable error);
 
-/// Applies a SnowBoard-style theme from a folder of PNG icons named by bundle
-/// identifier (common icon names and aliases are resolved) by subclassing
-/// SpringBoard's icon objects in memory. Every app with a matching icon is
-/// covered, including Phone and Settings. One SpringBoard session; a respring
-/// restores the stock icons. When `hideLabels` is true the theme's HideLabels
-/// option is applied in that same session.
-FOUNDATION_EXPORT BOOL SamaeTerminusApplySnowBoardTheme(
-    NSString *folderPath, BOOL hideLabels,
-    NSString * _Nullable * _Nullable error);
-/// Gives every icon its stock image back.
-FOUNDATION_EXPORT BOOL SamaeTerminusRestoreStockIcons(
-    NSString * _Nullable * _Nullable error);
-
 /// Keeps one SpringBoard Duo session open and refreshes the selected live
 /// overlays every second. Available only on the local Duo engine with the
 /// main-run-loop pump. Stopping uses up this launch's session.

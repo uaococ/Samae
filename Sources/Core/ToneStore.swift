@@ -8,7 +8,7 @@
 //  (GPL-3.0), with AirBeep by LinkPass888 and AirliftSilence by YiHoooong for
 //  the call-tone idea. The disclosure tones live in
 //  /private/var/mobile/Library/CallServices/Greetings/default, reached through
-//  the same hotd0g Library route as the Wallet card files.
+//  the same Terminus Library route as the Wallet card files.
 //
 
 import Foundation
@@ -40,7 +40,7 @@ final class ToneStore {
     static let shared = ToneStore()
 
     private let fm = FileManager.default
-    var accessMethod: String { Hotd0g.accessRouteDescription }
+    var accessMethod: String { SamaeAccessCore.accessRouteDescription }
 
     let files: [ToneFileSpec] = [
         ToneFileSpec(name: "StartDisclosureWithTone.m4a",
@@ -83,7 +83,7 @@ final class ToneStore {
     /// Safely reads a tone file, returning `nil` if absent or replaced with a directory by another tool.
     private func readToneFile(_ path: String) throws -> Data? {
         do {
-            return try Hotd0g.readOptional(path)
+            return try SamaeAccessCore.readOptional(path)
         } catch {
             let ns = error as NSError
             if ns.domain == NSPOSIXErrorDomain && ns.code == Int(EISDIR) {
@@ -113,7 +113,7 @@ final class ToneStore {
 
     func isLocked() -> Bool {
         for spec in files {
-            if Hotd0g.isLocked(spec.systemPath) == true { return true }
+            if SamaeAccessCore.isLocked(spec.systemPath) == true { return true }
         }
         return false
     }
@@ -159,12 +159,12 @@ final class ToneStore {
                 continue
             }
             let silent = try matchingSilence(for: current, spec: spec)
-            try Hotd0g.write(spec.systemPath, silent)
+            try SamaeAccessCore.write(spec.systemPath, silent)
             let writtenData: Data?
             do {
                 writtenData = try readToneFile(spec.systemPath)
             } catch {
-                try? Hotd0g.write(spec.systemPath, current)
+                try? SamaeAccessCore.write(spec.systemPath, current)
                 throw ToneStoreError.io(spec.name + ": " + error.localizedDescription)
             }
             guard let written = writtenData, written == silent else {
@@ -172,7 +172,7 @@ final class ToneStore {
             }
             guard isSilent(written, spec) else {
                 // Never leave a non-silent or half-understood file behind.
-                try? Hotd0g.write(spec.systemPath, current)
+                try? SamaeAccessCore.write(spec.systemPath, current)
                 throw ToneStoreError.io(L("the generated silence did not verify: ") + spec.name)
             }
             log("silenced \(spec.name)")
@@ -229,16 +229,16 @@ final class ToneStore {
             return
         }
         for (spec, current, data) in originals {
-            try Hotd0g.write(spec.systemPath, data)
+            try SamaeAccessCore.write(spec.systemPath, data)
             let writtenData: Data?
             do {
                 writtenData = try readToneFile(spec.systemPath)
             } catch {
-                try? Hotd0g.write(spec.systemPath, current)
+                try? SamaeAccessCore.write(spec.systemPath, current)
                 throw ToneStoreError.io(spec.name + ": " + error.localizedDescription)
             }
             guard let written = writtenData, written == data else {
-                try? Hotd0g.write(spec.systemPath, current)
+                try? SamaeAccessCore.write(spec.systemPath, current)
                 throw ToneStoreError.io(L("verification failed: ") + spec.name)
             }
             log("restored \(spec.name)")
@@ -253,14 +253,14 @@ final class ToneStore {
         for spec in files {
             let present = ((try? readToneFile(spec.systemPath)) ?? nil) != nil
             guard present else { continue }
-            try Hotd0g.setLocked(spec.systemPath, locked)
+            try SamaeAccessCore.setLocked(spec.systemPath, locked)
             log("\(locked ? "locked" : "unlocked") \(spec.name)")
         }
     }
 
     func diagnostics() -> String {
-        var lines: [String] = ["signing: " + Hotd0g.signingSummary()]
-        lines.append("connect: " + (Hotd0g.connect() ? "ok" : "failed"))
+        var lines: [String] = ["signing: " + SamaeAccessCore.signingSummary()]
+        lines.append("terminus: " + (SamaeTerminusAccess.isActive ? "active" : "inactive"))
         for spec in files {
             let present = ((try? readToneFile(spec.systemPath)) ?? nil) != nil
             lines.append("\(spec.name): present=\(present)")

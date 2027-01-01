@@ -3,7 +3,7 @@
 //  SpringBoardProfiles.swift
 //  Managed-defaults keys extracted from Apple diagnostic configuration
 //  profiles (.mobileconfig). Each writes its DefaultsData key/value into the
-//  named preference domain through hotd0g — the same path SBCatalog uses.
+//  named preference domain through Terminus — the same path SBCatalog uses.
 //  These normally ship as managed profiles, so writing them to the user-domain
 //  plist is experimental and may not take effect for every daemon.
 //

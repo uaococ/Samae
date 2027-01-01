@@ -101,7 +101,7 @@ struct ToolsView: View {
                         destination: AnyView(SystemCachesView())),
             ]),
         ]
-        if model.isTerminusUser {
+        do {
             let terminusGroups = [
                 ToolGroup(title: L("SpringBoard Tweaks"), tools: [
                     ToolDef(icon: "rectangle.bottomthird.inset.filled", tint: .blue,
@@ -143,22 +143,9 @@ struct ToolsView: View {
                     ToolDef(icon: "app.badge.checkmark", tint: .green,
                             title: L("3 App Bypass"), detail: L("Remove the free-profile 3 app limit marker"),
                             destination: AnyView(ThreeAppBypassTool())),
-                    ToolDef(icon: "square.stack.3d.up.fill", tint: .indigo,
-                            title: L("SnowBoard Lite"), detail: L("Import SnowBoard .theme icons and options"),
-                            destination: AnyView(SnowBoardThemeTool())),
                 ]),
             ]
             all.append(contentsOf: terminusGroups)
-        } else {
-            // Terminus-required tools (kernel / SpringBoard injection):
-            // shown with an explicit prompt instead of silently hidden
-            // or trying hotd0g/worse_query, which cannot do this work.
-            all.append(ToolGroup(title: L("SpringBoard Tweaks"), tools: [
-                ToolDef(icon: "lock.fill", tint: .gray,
-                        title: L("Terminus required"),
-                        detail: L("Open Settings and tap Terminus Access to enable SpringBoard and kernel tools."),
-                        destination: AnyView(EmptyView()), enabled: false),
-            ]))
         }
         return all
     }

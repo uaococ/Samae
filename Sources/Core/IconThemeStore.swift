@@ -133,7 +133,7 @@ final class IconThemeStore {
     // MARK: - Scan Home Screen Apps from IconState.plist
 
     func scanHomeScreenApps() throws -> [HomeScreenApp] {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         guard let data = fm.contents(atPath: iconStatePath),
               let obj = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil),
               let dict = obj as? [String: Any] else {
@@ -179,7 +179,7 @@ final class IconThemeStore {
         #if WIDGET_EXTENSION
         return false
         #else
-        return SamaeTerminusAccess.shouldUseTerminus && !Hotd0g.canUseWebClipsDirectly
+        return SamaeTerminusAccess.shouldUseTerminus && !SamaeAccessCore.canUseWebClipsDirectly
         #endif
     }
 
@@ -213,7 +213,7 @@ final class IconThemeStore {
             log("Terminus did not open access; falling back to the WebClips route")
         }
 
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         try backupIconStateIfNeeded(log)
 
         // Reuse existing webclip if this bundleID was already themed.
@@ -225,7 +225,7 @@ final class IconThemeStore {
         // 1. Grant /private/var/mobile/Library/WebClips directly (if it exists) before mkdir
         try ensureDirectory(webClipsDir)
         do {
-            try Hotd0g.grant(webClipsDir)
+            try SamaeAccessCore.grant(webClipsDir)
             log("WebClips access requested")
         } catch {
             log("direct WebClips grant failed (\(error.localizedDescription)), using Library lease")
@@ -319,7 +319,7 @@ final class IconThemeStore {
 
     /// Writes the theme icon into the app's own Assets.car through Terminus,
     /// then invalidates IconServices. This avoids the WebClips storage class
-    /// (and therefore the hotd0g XPC service) entirely.
+    /// (and therefore the Terminus service) entirely.
     private func applyTerminusRealIcon(bundleID: String, title: String, iconPNG: Data,
                                        hideOriginal: Bool, log: (String) -> Void) throws -> ThemedIconRecord {
         guard let image = UIImage(data: iconPNG), let cgImage = image.cgImage else {
@@ -339,7 +339,7 @@ final class IconThemeStore {
         guard feedback.kind == .success else {
             throw IconThemeError.io(Self.feedbackMessage(feedback))
         }
-        log("Terminus replaced \(bundleID)'s real app icon (no WebClip or hotd0g grant)")
+        log("Terminus replaced \(bundleID)'s real app icon (no WebClip or Terminus grant)")
         if hideOriginal == false {
             log("Terminus real icons replace the original in place; hide-original does not apply")
         }
@@ -389,7 +389,7 @@ final class IconThemeStore {
             return
         }
 
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         let clipDir = "\(webClipsDir)/\(record.webclipID).webclip"
         var records = try readRecords()
         guard let current = records.first(where: { $0.id == record.id && $0.webclipID == record.webclipID }) else {
@@ -417,7 +417,7 @@ final class IconThemeStore {
             throw CocoaError(.fileReadNoSuchFile)
         }
         if primary != nil || !webClipRecords.isEmpty {
-            try Hotd0g.grant(libraryRoot)
+            try SamaeAccessCore.grant(libraryRoot)
         }
         if let primary {
             _ = try StoredFile.dictionary(primary, at: iconStateBackupURL)
@@ -457,7 +457,7 @@ final class IconThemeStore {
     /// back to disk, independent of the themed-icon records. Use this to recover
     /// when the normal restore leaves the Home Screen in a bad state.
     func forceRestoreIconState(log: (String) -> Void) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         guard let primary = try StoredFile.readIfPresent(iconStateBackupURL) else {
             throw IconThemeError.io(L("No IconState backup to restore."))
         }
@@ -497,7 +497,7 @@ final class IconThemeStore {
     /// whichever theme is applied — can be restored later.
     @discardableResult
     func savePreset(name: String, log: (String) -> Void = { _ in }) throws -> HomePreset {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { throw IconThemeError.invalidInput(L("Enter a name for this Home Screen.")) }
         let safe = clean.replacingOccurrences(of: "/", with: "-")
@@ -519,9 +519,9 @@ final class IconThemeStore {
         return HomePreset(name: safe, date: Date())
     }
 
-    /// Writes a saved preset's IconState back to the device via hotd0g.
+    /// Writes a saved preset's IconState back to the device via Terminus.
     func restorePreset(name: String, log: (String) -> Void = { _ in }) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         let dir = presetsDir.appendingPathComponent(name, isDirectory: true)
         guard fm.fileExists(atPath: dir.path) else { throw IconThemeError.io(L("That Home Screen backup is missing.")) }
         var wrote = 0
@@ -654,7 +654,8 @@ final class IconThemeStore {
         }
         log("WebClip mkdir denied (errno \(code)); requesting the WebClips storage-class grant")
         do {
-            let route = try Hotd0g.grantStorageClassPath(webClipsDir, force: true)
+            try SamaeAccessCore.grant(webClipsDir)
+            let route = "Terminus"
             log("WebClips storage-class grant: \(route)")
         } catch {
             log("WebClips storage-class grant failed: \(error.localizedDescription)")
@@ -671,9 +672,8 @@ final class IconThemeStore {
 
     private func writeRawFile(_ path: String, data: Data) throws {
         var fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
-        if fd < 0, errno == EPERM || errno == EACCES, Hotd0g.isStorageClassPath(path) {
-            _ = try? Hotd0g.grantStorageClassPath((path as NSString).deletingLastPathComponent,
-                                                  force: true)
+        if fd < 0, errno == EPERM || errno == EACCES, SamaeAccessCore.isStorageClassPath(path) {
+            try? SamaeAccessCore.grant((path as NSString).deletingLastPathComponent)
             fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
         }
         guard fd >= 0 else {
@@ -700,8 +700,8 @@ final class IconThemeStore {
         guard fm.fileExists(atPath: dir) else { return }
         // Make sure the sandbox lease covers both the parent and the clip itself,
         // otherwise the delete silently fails on iOS 27.
-        try? Hotd0g.grant(webClipsDir)
-        try? Hotd0g.grant(dir)
+        try? SamaeAccessCore.grant(webClipsDir)
+        try? SamaeAccessCore.grant(dir)
         do {
             try fm.removeItem(atPath: dir)
             return
@@ -711,7 +711,7 @@ final class IconThemeStore {
         } catch {
             // FileManager deletes through the app sandbox, which the WebClips
             // grant does not always cover, so it fails with a permission error.
-            // Empty the clip through hotd0g (deepest first), then rmdir the
+            // Empty the clip through Terminus (deepest first), then rmdir the
             // directory with a direct syscall: the consumed sandbox extension is
             // process-wide, so rmdir()/unlink() see the access FileManager lacks.
             if let subs = try? fm.subpathsOfDirectory(atPath: dir) {
@@ -721,11 +721,11 @@ final class IconThemeStore {
                     if lstat(full, &st) == 0, (st.st_mode & S_IFMT) == S_IFDIR {
                         _ = rmdir(full)
                     } else {
-                        try? Hotd0g.remove(full)
+                        try? SamaeAccessCore.remove(full)
                     }
                 }
             }
-            try? Hotd0g.grant(webClipsDir)
+            try? SamaeAccessCore.grant(webClipsDir)
             if rmdir(dir) == 0 || !fm.fileExists(atPath: dir) { return }
             // Last resort through FileManager.
             try? fm.removeItem(atPath: dir)
@@ -745,7 +745,7 @@ final class IconThemeStore {
 
         // Primary, always-available source: the real app bundle IDs already on
         // this device, read from IconState.plist (home screens, folders, dock)
-        // through the same hotd0g access the icon tool uses. This does not need
+        // through the same Terminus access the icon tool uses. This does not need
         // any private entitlement.
         if let apps = try? shared.scanHomeScreenApps() {
             for app in apps where app.bundleID.contains(".") {
@@ -824,7 +824,7 @@ final class IconThemeStore {
     /// bundleID → real display name, read once from every app bundle's
     /// Info.plist and cached for the session. Scans the system app folder and
     /// the user-app containers, reading each `<App>.app/Info.plist` through the
-    /// same hotd0g access the icon tool already uses.
+    /// same Terminus access the icon tool already uses.
     private static var displayNameCache: [String: String]?
     static func displayNameMap() -> [String: String] {
         if let cached = displayNameCache { return cached }
@@ -833,9 +833,9 @@ final class IconThemeStore {
 
         func scanApp(_ appDir: String) {
             let infoPath = appDir + "/Info.plist"
-            try? Hotd0g.grant(appDir)
+            try? SamaeAccessCore.grant(appDir)
             let data: Data?
-            if let viaHotd0g = (try? Hotd0g.readOptional(infoPath)) ?? nil { data = viaHotd0g }
+            if let viaSamaeAccessCore = (try? SamaeAccessCore.readOptional(infoPath)) ?? nil { data = viaSamaeAccessCore }
             else { data = try? Data(contentsOf: URL(fileURLWithPath: infoPath)) }
             guard let data,
                   let info = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
@@ -846,13 +846,13 @@ final class IconThemeStore {
         }
 
         for root in ["/Applications", "/private/var/containers/Bundle/Application"] {
-            try? Hotd0g.grant(root)
+            try? SamaeAccessCore.grant(root)
             guard let entries = try? fm.contentsOfDirectory(atPath: root) else { continue }
             for entry in entries {
                 let base = root + "/" + entry
                 if entry.hasSuffix(".app") { scanApp(base); continue }
                 // User-app container (a UUID folder): find the .app inside it.
-                try? Hotd0g.grant(base)
+                try? SamaeAccessCore.grant(base)
                 if let inner = try? fm.contentsOfDirectory(atPath: base) {
                     for i in inner where i.hasSuffix(".app") { scanApp(base + "/" + i) }
                 }

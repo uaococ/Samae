@@ -17,7 +17,7 @@ final class SamaeLog: ObservableObject {
     nonisolated(unsafe) private var observer: NSObjectProtocol?
 
     nonisolated private init() {
-        // The hotd0g access layer forwards every step over this notification
+        // The Terminus access layer forwards every step over this notification
         // (connected / bootstrap / carrier / grant / lease …), so the session
         // log captures the full access sequence.
         observer = NotificationCenter.default.addObserver(
@@ -26,7 +26,7 @@ final class SamaeLog: ObservableObject {
             queue: nil
         ) { note in
             guard let message = note.userInfo?["message"] as? String else { return }
-            SamaeLog.shared.append("[hotd0g] \(message)")
+            SamaeLog.shared.append("[Terminus] \(message)")
         }
     }
 

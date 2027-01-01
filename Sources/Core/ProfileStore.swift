@@ -7,7 +7,7 @@
 //    CloudConfigurationDetails.plist — top-level supervision/pairing flags
 //
 //  Both live in a protected SystemGroup container, so every read/write goes
-//  through Hotd0g, and the originals are backed up before the first edit.
+//  through SamaeAccessCore, and the originals are backed up before the first edit.
 //
 
 import Foundation
@@ -91,8 +91,8 @@ enum ProfileStore {
     // MARK: - Reading
 
     private static func rawData(_ file: ProfileFile) throws -> Data {
-        try? Hotd0g.grant(directory)
-        guard let data = try Hotd0g.readOptional(path(file)) else {
+        try? SamaeAccessCore.grant(directory)
+        guard let data = try SamaeAccessCore.readOptional(path(file)) else {
             throw ProfileStoreError.missing(file.rawValue)
         }
         return data
@@ -180,7 +180,7 @@ enum ProfileStore {
             throw ProfileStoreError.io("re-encode " + file.rawValue)
         }
         try withFileLocksCleared([directory, path(file)]) {
-            try Hotd0g.write(path(file), out)
+            try SamaeAccessCore.write(path(file), out)
         }
         log("wrote \(changes.count) change(s) to \(file.rawValue)")
     }
@@ -199,9 +199,9 @@ enum ProfileStore {
         guard let data = try? Data(contentsOf: src) else {
             throw ProfileStoreError.missing(file.rawValue + " backup")
         }
-        try? Hotd0g.grant(directory)
+        try? SamaeAccessCore.grant(directory)
         try withFileLocksCleared([directory, path(file)]) {
-            try Hotd0g.write(path(file), data)
+            try SamaeAccessCore.write(path(file), data)
         }
         log("restored \(file.rawValue) from backup")
     }
@@ -221,8 +221,8 @@ enum ProfileStore {
     }
 
     private static func readSharedConfig() -> Data? {
-        try? Hotd0g.grant(directory)
-        return (try? Hotd0g.readOptional(sharedConfigPath)) ?? nil
+        try? SamaeAccessCore.grant(directory)
+        return (try? SamaeAccessCore.readOptional(sharedConfigPath)) ?? nil
     }
 
     /// The current Lock Screen footnote text, or empty when unset.
@@ -236,7 +236,7 @@ enum ProfileStore {
     /// Sets (or clears, when empty) the Lock Screen footnote. The file is
     /// created when missing, and the original is backed up before the first edit.
     static func setLockScreenFootnote(_ text: String, log: (String) -> Void = { _ in }) throws {
-        try Hotd0g.grant(directory)
+        try SamaeAccessCore.grant(directory)
         let existing = readSharedConfig()
         try backupSharedConfigOnce(existing)
 
@@ -257,7 +257,7 @@ enum ProfileStore {
             throw ProfileStoreError.io("re-encode " + sharedConfigName)
         }
         try withFileLocksCleared([directory, sharedConfigPath]) {
-            try Hotd0g.writeCreating(sharedConfigPath, out)
+            try SamaeAccessCore.writeCreating(sharedConfigPath, out)
         }
         log("set LockScreenFootnote")
     }
@@ -271,9 +271,9 @@ enum ProfileStore {
 
     /// Restores SharedDeviceConfiguration.plist from the pre-edit backup.
     static func restoreFootnote(log: (String) -> Void = { _ in }) throws {
-        try? Hotd0g.grant(directory)
+        try? SamaeAccessCore.grant(directory)
         if fm.fileExists(atPath: sharedConfigAbsentMarker.path) {
-            try Hotd0g.remove(sharedConfigPath)
+            try SamaeAccessCore.remove(sharedConfigPath)
             try? fm.removeItem(at: sharedConfigAbsentMarker)
             log("restored (removed) " + sharedConfigName)
             return
@@ -282,7 +282,7 @@ enum ProfileStore {
             throw ProfileStoreError.missing(sharedConfigName + " backup")
         }
         try withFileLocksCleared([directory, sharedConfigPath]) {
-            try Hotd0g.writeCreating(sharedConfigPath, data)
+            try SamaeAccessCore.writeCreating(sharedConfigPath, data)
         }
         try? fm.removeItem(at: sharedConfigBackup)
         log("restored " + sharedConfigName + " from backup")

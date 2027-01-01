@@ -76,8 +76,8 @@ struct SandboxTokenView: View {
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
         .onAppear {
-            failureReason = Hotd0g.refreshTerminusTokenCache()
-            tokens = Hotd0g.terminusExportTokens
+            failureReason = SamaeAccessCore.refreshTerminusTokenCache()
+            tokens = SamaeAccessCore.terminusExportTokens
             if !tokens.isEmpty { failureReason = nil }
         }
         .alert(Brand.name, isPresented: Binding(

@@ -3,7 +3,7 @@
 //  CarPlayWallpaperStore.swift
 //  Overwrites the CarPlay wallpaper image cache (.cpbitmap files) with your own
 //  photos, rendered into each file's original geometry. Access goes through
-//  hotd0g; the container is found via LaunchServices (AppCatalog) or a scan.
+//  Terminus; the container is found via LaunchServices (AppCatalog) or a scan.
 //  Inspired by CarCanvas (leminlimez/CarCanvas).
 //
 
@@ -33,18 +33,18 @@ enum CarPlayWallpaperStore {
 
     /// Returns the CarPlay wallpaper cache directory, granting access first.
     static func locateCacheDir(log: (String) -> Void = { _ in }) throws -> String {
-        try? Hotd0g.grant(appContainers)
+        try? SamaeAccessCore.grant(appContainers)
         // 1) LaunchServices: the container UUID registered for CarPlayWallpaper.
         if let uuid = AppCatalog.entries().first(where: { $0.bundleID == bundleID })?.containerUUID {
             let dir = appContainers + "/" + uuid + "/" + cacheRelative
-            try? Hotd0g.grant(appContainers + "/" + uuid)
+            try? SamaeAccessCore.grant(appContainers + "/" + uuid)
             if dirExists(dir) { log("found CarPlay cache via LaunchServices"); return dir }
         }
         // 2) Scan every Application container for the fixed cache path.
         if let uuids = try? fm.contentsOfDirectory(atPath: appContainers) {
             for uuid in uuids {
                 let container = appContainers + "/" + uuid
-                try? Hotd0g.grant(container)
+                try? SamaeAccessCore.grant(container)
                 let dir = container + "/" + cacheRelative
                 if dirExists(dir) { log("found CarPlay cache by scan: \(uuid)"); return dir }
             }
@@ -119,7 +119,7 @@ enum CarPlayWallpaperStore {
         let payload = try encode(image, original: original, pixelSize: pixelSize, order: order, log: log)
 
         try backUpOnce(path: path, fileName: item.fileName)
-        try? Hotd0g.grant(dir)
+        try? SamaeAccessCore.grant(dir)
         do { try payload.write(to: url) }
         catch { throw CarPlayError.io(error.localizedDescription) }
         guard let check = try? Data(contentsOf: url), check == payload else { throw CarPlayError.verifyFailed }
@@ -164,7 +164,7 @@ enum CarPlayWallpaperStore {
         let dir = try locateCacheDir(log: log)
         let url = URL(fileURLWithPath: dir + "/" + item.fileName)
         guard let data = try? Data(contentsOf: backupURL(item.fileName)) else { throw CarPlayError.backupFailed }
-        try? Hotd0g.grant(dir)
+        try? SamaeAccessCore.grant(dir)
         do { try data.write(to: url) }
         catch { throw CarPlayError.io(error.localizedDescription) }
         try? fm.removeItem(at: backupURL(item.fileName))
@@ -203,7 +203,7 @@ enum CarPlayWallpaperStore {
 
     /// Small preview of a cache file for the UI.
     static func preview(of item: CarPlayWallpaperItem) -> UIImage? {
-        guard (try? Hotd0g.grant((item.path as NSString).deletingLastPathComponent)) != nil else { return nil }
+        guard (try? SamaeAccessCore.grant((item.path as NSString).deletingLastPathComponent)) != nil else { return nil }
         let url = URL(fileURLWithPath: item.path)
         var err: NSError?
         if let cg = CCCopyCPBitmapImage(url, &err) { return UIImage(cgImage: cg) }

@@ -47,7 +47,7 @@ struct SamaeApp: App {
 extension UIDocumentPickerViewController {
     /// On newer iOS the system can force `asCopy = true` on a folder picker,
     /// which returns a URL whose bookmark lacks the FileProvider identifier the
-    /// carrier folder needs — so Hotd0g.saveCarrier rejects an otherwise valid
+    /// carrier folder needs — so SamaeAccessCore.saveCarrier rejects an otherwise valid
     /// folder. Swizzle the initializer so folder pickers always open in place.
     static func samaeInstallFolderPickerFix() {
         guard let original = class_getInstanceMethod(

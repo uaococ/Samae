@@ -35,7 +35,7 @@ struct IconThemeTool: View {
                 Section {
                     Toggle(L("Use real app icons through Terminus"), isOn: $useTerminusRealIcons)
                 } footer: {
-                    Text(L("When on, Icon Themes replaces each app’s actual icon through Terminus and skips the hotd0g helper. Apps without an Assets.car can’t use this mode, and Hide labels does not apply. Turn off to keep WebClips, which still needs the WebClips storage-class grant."))
+                    Text(L("When on, Icon Themes replaces each app’s actual icon through Terminus and skips the Terminus. Apps without an Assets.car can’t use this mode, and Hide labels does not apply. Turn off to keep WebClips, which still needs the WebClips storage-class grant."))
                 }
                 .themedCard()
             }
@@ -68,14 +68,6 @@ struct IconThemeTool: View {
                 .buttonStyle(.plain)
                 .disabled(model.busy)
 
-                NavigationLink {
-                    SnowBoardThemeTool()
-                } label: {
-                    ToolRow(icon: "square.stack.3d.up.fill", tint: .indigo,
-                            title: L("SnowBoard Lite"),
-                            detail: L("Import SnowBoard .theme folders, ZIPs and IconOptions"))
-                }
-                .disabled(model.busy)
             }
             .themedCard()
 

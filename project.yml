@@ -84,9 +84,7 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: Sources/Widgets/SamaeWidgets.swift
-      - path: Sources/Access/Hotd0gShim.m
-      - path: Sources/Access/bookmark.m
-      - path: Sources/Core/Hotd0g.swift
+      - path: Sources/Core/SamaeAccessCore.swift
       - path: Sources/Core/BadgeStore.swift
       - path: Sources/App/BadgeIntents.swift
       - path: Sources/Widgets/Resources

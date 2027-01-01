@@ -353,7 +353,7 @@ NSString *SamaeTerminusCarIconBuildPatched(NSString *carPath, NSString *iconName
 // MARK: - 清 iconservices 缓存
 
 NSInteger SamaeTerminusCarIconBustIconCache(NSString **failure) {
-    // [CALIBRATE] 这些目录属 root，普通删除会被拒；真机上应改走 KRW/hotd0g 删除。
+    // [CALIBRATE] 这些目录属 root，普通删除会被拒；真机上应改走 KRW/Terminus 删除。
     //   此处仅尝试普通删除并如实报告，便于先在设备上确认路径。
     NSArray *dirs = @[@"/private/var/mobile/Library/Caches/com.apple.iconservices.store",
                       @"/private/var/mobile/Library/Caches/com.apple.IconsCache"];

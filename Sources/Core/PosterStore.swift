@@ -5,7 +5,7 @@
 //
 //  Ported from ruter's "mond" PosterBoard helper, but every protected write
 //  goes through Samae's shared access transport: active Terminus tokens first,
-//  with Samae's existing hotd0g/blobswap + Splork route as the automatic
+//  with Samae's existing Terminus route as the automatic
 //  fallback. Unzipping relies on ZIPFoundation.
 //
 
@@ -42,7 +42,7 @@ enum PosterError: LocalizedError {
 
 /// Applies `.tendies` wallpaper packs to the on-device PosterBoard descriptor
 /// store. One shared instance; protected I/O uses Samae's shared access
-/// transport, so an active Terminus session serves it without hotd0g XPC.
+/// transport, so an active Terminus session serves it without Terminus.
 enum PosterStore {
     struct Report { let written: Int }
 
@@ -121,7 +121,7 @@ enum PosterStore {
     /// Samae's access transport first so the subsequent directory reads see it.
     static func findContainer(log: (String) -> Void = { _ in }) throws -> URL {
         for root in containerRoots {
-            try? Hotd0g.grant(root)
+            try? SamaeAccessCore.grant(root)
             let rootURL = URL(fileURLWithPath: root, isDirectory: true)
             guard let children = try? fm.contentsOfDirectory(
                 at: rootURL, includingPropertiesForKeys: [.isDirectoryKey], options: []
@@ -131,11 +131,11 @@ enum PosterStore {
                 guard (try? child.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
                 else { continue }
                 let extensions = extensionsRoot(container: child)
-                try? Hotd0g.grant(child.path)
+                try? SamaeAccessCore.grant(child.path)
                 var isDir = ObjCBool(false)
                 if fm.fileExists(atPath: extensions.path, isDirectory: &isDir), isDir.boolValue {
                     log("found PosterBoard container: \(child.lastPathComponent) "
-                        + "(access: \(Hotd0g.accessRouteDescription))")
+                        + "(access: \(SamaeAccessCore.accessRouteDescription))")
                     return child
                 }
             }
@@ -192,7 +192,7 @@ enum PosterStore {
     static func remove(_ item: InstalledWallpaper, log: (String) -> Void = { _ in }) throws {
         let container = try findContainer(log: log)
         let dir = descriptorsURL(container: container, ext: item.ext).appendingPathComponent(item.id)
-        try? Hotd0g.grant(dir.path)
+        try? SamaeAccessCore.grant(dir.path)
         if fm.fileExists(atPath: dir.path) { try removeTree(at: dir) }
         var list = installedWallpapers()
         list.removeAll { $0.id == item.id }
@@ -225,12 +225,12 @@ enum PosterStore {
     static func reset(log: (String) -> Void = { _ in }) throws {
         let container = try findContainer(log: log)
         let root = extensionsRoot(container: container)
-        try? Hotd0g.grant(root.path)
+        try? SamaeAccessCore.grant(root.path)
         guard fm.fileExists(atPath: root.path) else { return }
 
         for ext in (try? fm.contentsOfDirectory(atPath: root.path)) ?? [] {
             let desc = root.appendingPathComponent(ext).appendingPathComponent("descriptors")
-            try? Hotd0g.grant(desc.path)
+            try? SamaeAccessCore.grant(desc.path)
             guard fm.fileExists(atPath: desc.path) else { continue }
             for item in (try? fm.contentsOfDirectory(atPath: desc.path)) ?? [] {
                 try? removeTree(at: desc.appendingPathComponent(item))
@@ -253,7 +253,7 @@ enum PosterStore {
             .appendingPathComponent("com.apple.PosterKit")
         for sub in ["temp", "trash"] {
             let dir = support.appendingPathComponent(sub)
-            try? Hotd0g.grant(dir.path)
+            try? SamaeAccessCore.grant(dir.path)
             guard fm.fileExists(atPath: dir.path) else { continue }
             let items = (try? fm.contentsOfDirectory(atPath: dir.path)) ?? []
             for item in items { try? removeTree(at: dir.appendingPathComponent(item)) }
@@ -317,7 +317,7 @@ enum PosterStore {
     static func scanInstalled(log: (String) -> Void = { _ in }) -> [SystemPoster] {
         guard let container = try? findContainer(log: log) else { return [] }
         let root = extensionsRoot(container: container)
-        try? Hotd0g.grant(root.path)
+        try? SamaeAccessCore.grant(root.path)
         guard let providers = try? fm.contentsOfDirectory(
             at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]
         ) else { return [] }
@@ -329,7 +329,7 @@ enum PosterStore {
             for slot in ["descriptors", "configurations"] {
                 let slotDir = provider.appendingPathComponent(slot, isDirectory: true)
                 guard fm.fileExists(atPath: slotDir.path) else { continue }
-                try? Hotd0g.grant(slotDir.path)
+                try? SamaeAccessCore.grant(slotDir.path)
                 guard let bundles = try? fm.contentsOfDirectory(
                     at: slotDir, includingPropertiesForKeys: [.isDirectoryKey, .contentModificationDateKey],
                     options: [.skipsHiddenFiles]
@@ -373,8 +373,8 @@ enum PosterStore {
         // Screen). Callers also gate this in the UI; this is the hard backstop.
         for p in posters where p.isSamaeOrigin {
             let url = URL(fileURLWithPath: p.bundlePath, isDirectory: true)
-            try? Hotd0g.grant(url.deletingLastPathComponent().path)
-            try? Hotd0g.grant(p.bundlePath)
+            try? SamaeAccessCore.grant(url.deletingLastPathComponent().path)
+            try? SamaeAccessCore.grant(p.bundlePath)
             guard fm.fileExists(atPath: p.bundlePath) else { continue }
             do { try removeTree(at: url); removed += 1; uuids.insert(p.uuid) }
             catch { log("remove failed \(p.uuid): \(error.localizedDescription)") }
@@ -440,7 +440,7 @@ enum PosterStore {
         return UIImage(cgImage: cg).jpegData(compressionQuality: 0.78)
     }
 
-    // MARK: - Archive handling (app-sandbox temp dir — no Hotd0g needed)
+    // MARK: - Archive handling (app-sandbox temp dir — no SamaeAccessCore needed)
 
     private static func unzip(_ url: URL, log: (String) -> Void) throws -> URL {
         guard let data = try? Data(contentsOf: url), data.count >= 4,
@@ -611,13 +611,13 @@ enum PosterStore {
     private static func collectionsTarget(container: URL, log: (String) -> Void) -> String {
         let root = extensionsRoot(container: container)
         let legacyDir = root.appendingPathComponent(collectionsExt)
-        try? Hotd0g.grant(legacyDir.path)
+        try? SamaeAccessCore.grant(legacyDir.path)
         if hasProviderInfo(legacyDir) {
             log("collections provider: \(collectionsExt) (has ProviderInfo.plist)")
             return collectionsExt
         }
         let modernDir = root.appendingPathComponent(collectionsModernExt)
-        try? Hotd0g.grant(modernDir.path)
+        try? SamaeAccessCore.grant(modernDir.path)
         if !hasProviderInfo(modernDir) {
             ensureProviderInfo(at: modernDir, copyingFrom: legacyDir, log: log)
         }
@@ -631,13 +631,13 @@ enum PosterStore {
     private static func ensureProviderInfo(at extDir: URL, copyingFrom legacyDir: URL, log: (String) -> Void) {
         let dest = extDir.appendingPathComponent(providerInfoName)
         let legacy = legacyDir.appendingPathComponent(providerInfoName)
-        if let data = (try? Hotd0g.readOptional(legacy.path)) ?? nil, !data.isEmpty {
-            try? Hotd0g.writeCreating(dest.path, data)
+        if let data = (try? SamaeAccessCore.readOptional(legacy.path)) ?? nil, !data.isEmpty {
+            try? SamaeAccessCore.writeCreating(dest.path, data)
             log("copied ProviderInfo.plist into \(extDir.lastPathComponent)")
             return
         }
         if let data = try? NSKeyedArchiver.archivedData(withRootObject: [String: String](), requiringSecureCoding: false) {
-            try? Hotd0g.writeCreating(dest.path, data)
+            try? SamaeAccessCore.writeCreating(dest.path, data)
             log("created ProviderInfo.plist in \(extDir.lastPathComponent)")
         }
     }
@@ -650,11 +650,11 @@ enum PosterStore {
         guard let container = try? findContainer(log: log) else { return 2 }
         let target = collectionsTarget(container: container, log: log)
         let dir = descriptorsURL(container: container, ext: target)
-        try? Hotd0g.grant(dir.path)
+        try? SamaeAccessCore.grant(dir.path)
         var best = 0
         for d in (try? fm.contentsOfDirectory(atPath: dir.path)) ?? [] {
             let vdir = dir.appendingPathComponent(d).appendingPathComponent("versions")
-            try? Hotd0g.grant(vdir.path)
+            try? SamaeAccessCore.grant(vdir.path)
             for v in (try? fm.contentsOfDirectory(atPath: vdir.path)) ?? [] {
                 if let n = Int(v) { best = max(best, n) }
             }
@@ -668,7 +668,7 @@ enum PosterStore {
         let dest = destDir.appendingPathComponent(name)
 
         // Replace any existing descriptor of the same name (the dedupe step).
-        try? Hotd0g.grant(dest.path)
+        try? SamaeAccessCore.grant(dest.path)
         if fm.fileExists(atPath: dest.path) { try removeTree(at: dest) }
         try? Data("samae".utf8).write(to: src.appendingPathComponent(originMarkerFilename))
         try copyTree(from: src, to: dest)
@@ -712,13 +712,13 @@ enum PosterStore {
                 try copyTree(from: item, to: target)
             } else {
                 let data = try Data(contentsOf: item)
-                try Hotd0g.writeCreating(target.path, data)
+                try SamaeAccessCore.writeCreating(target.path, data)
             }
         }
     }
 
     private static func removeTree(at url: URL) throws {
-        try? Hotd0g.grant(url.path)
+        try? SamaeAccessCore.grant(url.path)
         let path = url.path
         var isDir: ObjCBool = false
         guard fm.fileExists(atPath: path, isDirectory: &isDir) else { return }
@@ -726,19 +726,19 @@ enum PosterStore {
             for child in (try? fm.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: [])) ?? [] {
                 try removeTree(at: child)
             }
-            // A directory needs rmdir once empty; Hotd0g.remove/FileManager
-            // can't drop it. Fall back to Hotd0g only if the syscall is denied.
-            if rmdir(path) != 0 { try? Hotd0g.remove(path) }
+            // A directory needs rmdir once empty; SamaeAccessCore.remove/FileManager
+            // can't drop it. Fall back to SamaeAccessCore only if the syscall is denied.
+            if rmdir(path) != 0 { try? SamaeAccessCore.remove(path) }
         } else {
-            if unlink(path) != 0 { try? Hotd0g.remove(path) }
+            if unlink(path) != 0 { try? SamaeAccessCore.remove(path) }
         }
     }
 
     /// Creates a directory inside a protected location by granting its parent.
     private static func ensureDirectory(_ url: URL) throws {
         if fm.fileExists(atPath: url.path) { return }
-        try? Hotd0g.grant(url.deletingLastPathComponent().path)
-        try? Hotd0g.grant(url.path)
+        try? SamaeAccessCore.grant(url.deletingLastPathComponent().path)
+        try? SamaeAccessCore.grant(url.path)
         try fm.createDirectory(at: url, withIntermediateDirectories: true)
     }
 

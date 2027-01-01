@@ -3,7 +3,7 @@
 //  CleanerStore.swift
 //  Frees disk space by emptying per-app caches (Library/Caches + tmp) and the
 //  system Logs folder. Sizes are measured before deletion so the UI can show
-//  how much each item will free. All access goes through hotd0g.
+//  how much each item will free. All access goes through Terminus.
 //
 
 import Foundation
@@ -210,14 +210,14 @@ enum CleanerStore {
         // Grant the Containers parent once: a single subtree grant covers
         // Data/Application, Shared/AppGroup and Data/PluginKitPlugin, which the
         // deeper per-root inode walk can miss.
-        try? Hotd0g.grant("/private/var/mobile/Containers")
+        try? SamaeAccessCore.grant("/private/var/mobile/Containers")
 
         // Pre-list every container first so the total is known up front and the
         // caller can show a determinate progress bar.
         var plan: [(kind: CacheKind, uuid: String)] = []
         var unreadable = 0
         for kind in CacheKind.allCases {
-            try? Hotd0g.grant(kind.root)
+            try? SamaeAccessCore.grant(kind.root)
             guard let uuids = try? fm.contentsOfDirectory(atPath: kind.root) else {
                 unreadable += 1
                 log("\(kind.rawValue): could not list \(kind.root)")
@@ -236,7 +236,7 @@ enum CleanerStore {
             try Task.checkCancellation()
             let kind = entry.kind
             let container = kind.root + "/" + entry.uuid
-            try? Hotd0g.grant(container)   // one grant covers the subtree
+            try? SamaeAccessCore.grant(container)   // one grant covers the subtree
             let normalized = normalizedContainerPath(container)
             defer {
                 done += 1
@@ -259,7 +259,7 @@ enum CleanerStore {
     }
 
     static func logsSize() -> Int64 {
-        try? Hotd0g.grant(logsPath)
+        try? SamaeAccessCore.grant(logsPath)
         return directorySize(logsPath)
     }
 
@@ -273,7 +273,7 @@ enum CleanerStore {
 
     /// Clears measured cache folders only and reports the size difference.
     static func cleanAppCache(_ item: AppCacheItem) -> AppCacheCleanup {
-        try? Hotd0g.grant(item.container)
+        try? SamaeAccessCore.grant(item.container)
         guard isCleanableContainer(item.container, kind: item.kind) else {
             return AppCacheCleanup(updated: item, removedBytes: 0, incomplete: true)
         }
@@ -316,7 +316,7 @@ enum CleanerStore {
         let normalized = normalizedContainerPath(path)
         let url = URL(fileURLWithPath: normalized)
         return normalized != normalizedContainerPath(NSHomeDirectory()) &&
-            normalized != Hotd0g.appGroupRoot.map(normalizedContainerPath) &&
+            normalized != SamaeAccessCore.appGroupRoot.map(normalizedContainerPath) &&
             url.deletingLastPathComponent().path == kind.root &&
             isCacheDirectory(normalized) &&
             normalizedContainerPath(url.resolvingSymlinksInPath().path) == normalized
@@ -345,7 +345,7 @@ enum CleanerStore {
     /// Empties the system Logs folder. Returns bytes freed.
     @discardableResult
     static func cleanLogs() -> Int64 {
-        try? Hotd0g.grant(logsPath)
+        try? SamaeAccessCore.grant(logsPath)
         let before = directorySize(logsPath)
         purgeContents(logsPath)
         return before
@@ -375,7 +375,7 @@ enum CleanerStore {
 
     /// Measures nonempty cache folders. Files at the root are outside the folder cleanup.
     static func scanSystemCaches(progress: (Int, Int, String?) -> Void) throws -> SystemCacheScan {
-        try? Hotd0g.grant(systemCachesRoot)
+        try? SamaeAccessCore.grant(systemCachesRoot)
         let names = try fm.contentsOfDirectory(atPath: systemCachesRoot).sorted()
         let folders = names.filter { isCacheDirectory(systemCachesRoot + "/" + $0) }
         progress(0, folders.count, nil)
@@ -385,7 +385,7 @@ enum CleanerStore {
             try Task.checkCancellation()
             progress(index, folders.count, name)
             let path = systemCachesRoot + "/" + name
-            try? Hotd0g.grant(path)
+            try? SamaeAccessCore.grant(path)
             do {
                 let bytes = try measureCacheFolder(path)
                 if bytes > 0 {
@@ -411,7 +411,7 @@ enum CleanerStore {
               item.path == systemCachesRoot + "/" + item.name, isCacheDirectory(item.path) else {
             throw CocoaError(.fileNoSuchFile)
         }
-        try? Hotd0g.grant(item.path)
+        try? SamaeAccessCore.grant(item.path)
         let before = try measureCacheFolder(item.path)
         purgeContents(item.path)
         let after = try measureCacheFolder(item.path)
@@ -458,7 +458,7 @@ enum CleanerStore {
 
     /// Removes everything inside `dir` but keeps `dir` itself.
     private static func purgeContents(_ dir: String) {
-        try? Hotd0g.grant(dir)
+        try? SamaeAccessCore.grant(dir)
         var st = stat()
         guard lstat(dir, &st) == 0, (st.st_mode & S_IFMT) == S_IFDIR else { return }
         guard let children = try? fm.contentsOfDirectory(atPath: dir) else { return }
@@ -472,13 +472,13 @@ enum CleanerStore {
         var st = stat()
         guard lstat(path, &st) == 0 else { return }
         if (st.st_mode & S_IFMT) == S_IFDIR {
-            try? Hotd0g.grant(path)
+            try? SamaeAccessCore.grant(path)
             if let kids = try? fm.contentsOfDirectory(atPath: path) {
                 for k in kids { removeTree(path + "/" + k) }
             }
             if rmdir(path) != 0 { try? fm.removeItem(atPath: path) }
         } else {
-            if unlink(path) != 0 { try? Hotd0g.remove(path) }
+            if unlink(path) != 0 { try? SamaeAccessCore.remove(path) }
         }
     }
 }

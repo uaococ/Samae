@@ -3,7 +3,7 @@
 //  CardStore.swift
 //  钱包卡面的读取、写入、缓存失效与备份还原。
 //
-//  通道：hotd0g（WCLab 2.x 实现）。到 /private/var/mobile/Library 走
+//  通道：Terminus（WCLab 2.x 实现）。到 /private/var/mobile/Library 走
 //  com.apple.FileProvider.LocalStorage 的 `fid=<inode>` 路由，先用
 //  /private/var/mobile 锚点逐级 readdir 求出 inode，再让 siriactionsd 发租约。
 //
@@ -34,7 +34,7 @@ final class CardStore {
     private let fm = FileManager.default
     private(set) var cardsRoot: String?
     private(set) var passesRoot: String?
-    private(set) var accessMethod = Hotd0g.accessRouteDescription
+    private(set) var accessMethod = SamaeAccessCore.accessRouteDescription
 
     private let candidates = [
         "/private/var/mobile/Library/Passes/Cards",
@@ -65,7 +65,7 @@ final class CardStore {
         for candidate in candidates {
             do {
                 // Same AirBeep shim the other tools use: one clean XPC client.
-                try Hotd0g.grant(candidate)
+                try SamaeAccessCore.grant(candidate)
             } catch {
                 failures.append("\(candidate): \(error.localizedDescription)")
                 continue
@@ -82,7 +82,7 @@ final class CardStore {
             }
             cardsRoot = root
             passesRoot = (root as NSString).deletingLastPathComponent
-            accessMethod = Hotd0g.accessRouteDescription
+            accessMethod = SamaeAccessCore.accessRouteDescription
             SamaeLog.shared.append("[wallet] grant \(root) via \(accessMethod)")
             return root
         }
@@ -395,11 +395,11 @@ final class CardStore {
     // MARK: - 诊断
 
     func diagnostics() -> String {
-        var lines: [String] = ["signing: " + Hotd0g.signingSummary()]
-        lines.append("connect: " + (Hotd0g.connect() ? "ok" : "failed"))
+        var lines: [String] = ["signing: " + SamaeAccessCore.signingSummary()]
+        lines.append("terminus: " + (SamaeTerminusAccess.isActive ? "active" : "inactive"))
         lines.append("cardsRoot: \(cardsRoot ?? "-")")
         for path in candidates {
-            do { try Hotd0g.grant(path); lines.append("grant(\(path)) = ok") }
+            do { try SamaeAccessCore.grant(path); lines.append("grant(\(path)) = ok") }
             catch { lines.append("grant(\(path)) = \(error.localizedDescription)") }
         }
         return lines.joined(separator: "\n")

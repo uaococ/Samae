@@ -2,5 +2,4 @@
 //
 //  WidgetBridge.h
 //
-
-#import "../Access/Hotd0gShim.h"
+#import <Foundation/Foundation.h>

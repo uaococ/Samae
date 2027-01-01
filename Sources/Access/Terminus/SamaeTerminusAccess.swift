@@ -6,11 +6,11 @@
 //  iOS 27.0–27.2.1 file-access route (builds 24A/24B). Terminus uses ANE
 //  kernel read/write to issue sandbox tokens for "/" and "/private/var"; this
 //  covers Samae's system paths and the MobileGestalt cache. The tokens are
-//  adopted as Hotd0g roots so all existing direct-I/O fast paths work without
-//  the carrier/hotd0g XPC route.
+//  adopted as SamaeAccessCore roots so all existing direct-I/O fast paths work without
+//  the Terminus route.
 //
 //  If Terminus cannot open on these builds, `hasFailed` latches and the rest
-//  of the app automatically uses the hotd0g/blobswap + Splork routes from
+//  of the app automatically uses the Terminus routes from
 //  iOS 27.3+ and iOS 26. A fresh process retries Terminus on devices where
 //  that is safe; A18/A18 Pro/M4 require an explicit Run Terminus action.
 //
@@ -72,7 +72,7 @@ enum SamaeTerminusAccess {
     }
 
     /// The effective route for access checks. Terminus is preferred while it
-    /// is working; once a run fails, all callers must use hotd0g/Splork instead.
+    /// is working; once a run fails, all callers must use Terminus instead.
     static var shouldUseTerminus: Bool {
         guard isSupported else { return false }
         condition.lock(); defer { condition.unlock() }
@@ -103,7 +103,7 @@ enum SamaeTerminusAccess {
     /// required for a fresh A18/M4 chain.
     @discardableResult
     static func ensureAccess(retry: Bool = false, userInitiated: Bool = false) -> Bool {
-        guard Hotd0g.isManualAccessAuthorized else { return false }
+        guard SamaeAccessCore.isManualAccessAuthorized else { return false }
         guard isSupported else { return false }
 
         condition.lock()
@@ -144,7 +144,7 @@ enum SamaeTerminusAccess {
             condition.broadcast()
             condition.unlock()
             if !result {
-                SamaeLog.shared.append("[access] Terminus unavailable; switching to hotd0g/Splork")
+                SamaeLog.shared.append("[access] Terminus unavailable; switching to Terminus")
             }
             return result
         }
@@ -177,7 +177,7 @@ enum SamaeTerminusAccess {
         }
         if ok {
             for root in consumed {
-                Hotd0g.adoptTokenRoot(root)
+                SamaeAccessCore.adoptTokenRoot(root)
             }
         }
         condition.lock()

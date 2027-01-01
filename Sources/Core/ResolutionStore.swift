@@ -3,7 +3,7 @@
 //  ResolutionStore.swift
 //  Changes the render resolution by writing canvas_width / canvas_height to
 //  com.apple.iokit.IOMobileGraphicsFamily.plist. Ported from ResSet, but every
-//  read/write goes through Hotd0g and the original plist is backed up first.
+//  read/write goes through SamaeAccessCore and the original plist is backed up first.
 //
 
 import Foundation
@@ -82,7 +82,7 @@ enum ResolutionStore {
     // MARK: - Read
 
     private static func readDict() throws -> [String: Any] {
-        try? Hotd0g.grant(libraryRoot)
+        try? SamaeAccessCore.grant(libraryRoot)
         guard fm.fileExists(atPath: plistPath), let data = try? Data(contentsOf: plistURL), !data.isEmpty else { return [:] }
         guard let dict = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
         else { return [:] }
@@ -99,7 +99,7 @@ enum ResolutionStore {
 
     static func setResolution(width: Int, height: Int, log: (String) -> Void = { _ in }) throws {
         guard width >= 320, height >= 480, width <= 4096, height <= 4096 else { throw ResolutionError.outOfBounds }
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         try backupIfNeeded(log: log)
 
         var dict = (try? readDict()) ?? [:]
@@ -135,12 +135,12 @@ enum ResolutionStore {
 
     /// Restores the original plist (or deletes the file if it did not exist before).
     static func restore(log: (String) -> Void = { _ in }) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         if let data = try? Data(contentsOf: backupFile) {
             try data.write(to: plistURL)
             log("restored original resolution plist")
         } else if fm.fileExists(atPath: absentMarker.path) {
-            if (try? fm.removeItem(at: plistURL)) == nil { try? Hotd0g.remove(plistPath) }
+            if (try? fm.removeItem(at: plistURL)) == nil { try? SamaeAccessCore.remove(plistPath) }
             log("removed resolution plist (was originally absent)")
         } else {
             throw ResolutionError.io(L("No resolution backup is available."))
@@ -151,9 +151,9 @@ enum ResolutionStore {
     /// native resolution. Unlike `restore`, this ignores backups — the explicit
     /// "reset" action. Backups are cleared too.
     static func resetResolution(log: (String) -> Void = { _ in }) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         if fm.fileExists(atPath: plistPath) {
-            if (try? fm.removeItem(atPath: plistPath)) == nil { try Hotd0g.remove(plistPath) }
+            if (try? fm.removeItem(atPath: plistPath)) == nil { try SamaeAccessCore.remove(plistPath) }
         }
         log("deleted resolution plist")
         if fm.fileExists(atPath: plistPath) {

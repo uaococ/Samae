@@ -4,7 +4,7 @@
 //  Samae
 //
 //  A shared browser for Sileo repositories and local .deb packages. It can
-//  hand extracted .theme folders to SnowBoard Lite/Icon Themes, or extracted
+//  hand extracted .theme folders to Icon Themes, or extracted
 //  fonts to Font Overwrite. Original .deb files and the repository list are
 //  saved for later use.
 //
@@ -421,7 +421,7 @@ private struct SileoThemeChoiceSheet: View {
                 } header: {
                     Text(L("Choose a Theme"))
                 } footer: {
-                    Text(L("The selected theme is loaded into SnowBoard Lite or Icon Themes. Every extracted theme stays in On My iPhone > Samae > Themes."))
+                    Text(L("The selected theme is loaded into Icon Themes. Every extracted theme stays in On My iPhone > Samae > Themes."))
                 }
                 .themedCard()
             }

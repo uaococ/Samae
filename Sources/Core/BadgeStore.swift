@@ -52,10 +52,10 @@ final class BadgeStore {
 
     private func ensureAccess(log: @escaping (String) -> Void) throws {
         do {
-            try Hotd0g.grant(frontBoardDir)
+            try SamaeAccessCore.grant(frontBoardDir)
             log("grant ok: \(frontBoardDir)")
         } catch {
-            try Hotd0g.grant("/private/var/mobile/Library")
+            try SamaeAccessCore.grant("/private/var/mobile/Library")
             log("grant ok via /Library")
         }
         guard fm.fileExists(atPath: dbPath) else {

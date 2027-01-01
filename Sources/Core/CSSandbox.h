@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //  CSSandbox.h — access shim: routes the csstore reader's grant calls through
-//  Samae's shared access stack (Terminus first, hotd0g fallback when Terminus
+//  Samae's shared access stack (Terminus first, Terminus fallback when Terminus
 //  is unavailable; see AccessBridge.swift / SamaeAccess).
 #import <Foundation/Foundation.h>
 NS_ASSUME_NONNULL_BEGIN

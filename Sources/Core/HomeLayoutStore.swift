@@ -3,7 +3,7 @@
 //  HomeLayoutStore.swift
 //  Reads, backs up, sorts and writes SpringBoard's IconState.plist (and
 //  DesiredIconState.plist, which SpringBoard treats as the source of truth on
-//  iOS 27) through Samae's own hotd0g file access. Only the page order changes;
+//  iOS 27) through Samae's own Terminus file access. Only the page order changes;
 //  the dock, folder contents, ignored list and widgets are preserved. A backup
 //  of the current layout is kept before the first Apply so it can be restored.
 //
@@ -55,7 +55,7 @@ final class HomeLayoutStore {
 
     /// Reads IconState.plist and the installed-app name map into the cache.
     func load() throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         guard let data = fm.contents(atPath: iconStatePath),
               let obj = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil),
               let dict = obj as? [String: Any] else {
@@ -100,7 +100,7 @@ final class HomeLayoutStore {
     /// Snapshots the current on-disk IconState.plist (and DesiredIconState.plist,
     /// when present) to the backup slot.
     func backupCurrent() throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         guard let data = fm.contents(atPath: iconStatePath) else {
             throw HomeLayoutError.io("IconState.plist could not be read")
         }
@@ -112,7 +112,7 @@ final class HomeLayoutStore {
     }
 
     func restoreBackup() throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         guard let data = fm.contents(atPath: backupURL.path) else {
             throw HomeLayoutError.io(L("No layout backup to restore."))
         }
@@ -132,7 +132,7 @@ final class HomeLayoutStore {
     /// time, writes the result to IconState.plist (and DesiredIconState.plist
     /// when it exists), and updates the cache.
     func applySorted(mode: IconLayout.SortMode) throws {
-        try Hotd0g.grant(libraryRoot)
+        try SamaeAccessCore.grant(libraryRoot)
         if !hasBackup() { try backupCurrent() }
         lock.lock(); let base = layout; let nameMap = names; lock.unlock()
         let sorted = IconLayout.sorted(base, mode: mode, names: nameMap)

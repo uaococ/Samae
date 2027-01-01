@@ -44,7 +44,7 @@ struct ShortcutOptionsStore {
     }
 
     private func clips() throws -> [String] {
-        try Hotd0g.grant(root.path)
+        try SamaeAccessCore.grant(root.path)
         return try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey])
             .filter { url in
                 guard validName(url.lastPathComponent),
@@ -72,13 +72,13 @@ struct ShortcutOptionsStore {
 
     private func writeVerified(_ data: Data, to path: String, original: Data) throws {
         do {
-            try Hotd0g.write(path, data)
-            guard let readback = try Hotd0g.readOptional(path),
+            try SamaeAccessCore.write(path, data)
+            guard let readback = try SamaeAccessCore.readOptional(path),
                   (try decode(readback) as NSDictionary).isEqual(try decode(data) as NSDictionary)
             else { throw CocoaError(.fileWriteUnknown) }
         } catch {
             // A failed in-place write may have truncated the file.
-            try? Hotd0g.write(path, original)
+            try? SamaeAccessCore.write(path, original)
             throw error
         }
     }
@@ -98,7 +98,7 @@ struct ShortcutOptionsStore {
         for name in names {
             do {
                 let path = try plistPath(for: name)
-                guard let original = try Hotd0g.readOptional(path) else { report.unchanged += 1; continue }
+                guard let original = try SamaeAccessCore.readOptional(path) else { report.unchanged += 1; continue }
                 let plist = try decode(original)
                 guard let edited = option.edit(plist) else { report.unchanged += 1; continue }
                 let data = try PropertyListSerialization.data(fromPropertyList: edited, format: .binary, options: 0)
@@ -131,7 +131,7 @@ struct ShortcutOptionsStore {
             do {
                 let path = try plistPath(for: name)
                 let original = try decode(Data(contentsOf: backup))
-                guard let currentData = try Hotd0g.readOptional(path) else { throw CocoaError(.fileReadNoSuchFile) }
+                guard let currentData = try SamaeAccessCore.readOptional(path) else { throw CocoaError(.fileReadNoSuchFile) }
                 var current = try decode(currentData)
                 if let value = original[option.key] { current[option.key] = value }
                 else { current.removeValue(forKey: option.key) }

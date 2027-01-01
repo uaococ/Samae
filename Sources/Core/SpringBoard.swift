@@ -7,7 +7,7 @@
 //  Key names and target domains are taken from leminlimez/Nugget's tweak_loader
 //  (GPL-3.0). Nugget delivers them through the Managed Preferences domain via a
 //  backup restore; Samae writes the matching user-domain preference file through
-//  hotd0g instead. These are private keys: a project using one does not mean it
+//  Terminus instead. These are private keys: a project using one does not mean it
 //  is honored on every iOS version or device.
 //
 
@@ -974,7 +974,7 @@ enum SBCatalog {
 
     /// SpringBoard does not pick up its bound-default keys from
     /// `.GlobalPreferences.plist` on iOS 27+, so SB* glass tweaks mirror their
-    /// writes into `com.apple.springboard` (direct plist write via hotd0g).
+    /// writes into `com.apple.springboard` (direct plist write via Terminus).
     /// Whether that file is writable from a sandboxed app on iOS 27+ is
     /// unverified; Apply attempts it, verifies by reading back, and reports
     /// failure instead of assuming. This flag only drives the UI warning.

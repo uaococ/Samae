@@ -137,7 +137,7 @@ enum LaunchImagesStore {
         var readError: Error?
         if app.bundleID.hasPrefix("com.apple.") {
             do {
-                try? Hotd0g.grant(sharedRoot)
+                try? SamaeAccessCore.grant(sharedRoot)
                 found = try sharedSlots(for: app.bundleID, at: sharedRoot)
             } catch {
                 readError = error
@@ -158,7 +158,7 @@ enum LaunchImagesStore {
     }
 
     static func sharedBundleIDs(at root: String, requestAccess: Bool = false) throws -> [String] {
-        if requestAccess { try? Hotd0g.grant(root) }
+        if requestAccess { try? SamaeAccessCore.grant(root) }
         return try entries(in: root).filter { id in
             id.hasPrefix("com.apple.") && isBundleID(id) && isDirectory(root + "/" + id)
         }
@@ -306,7 +306,7 @@ enum LaunchImagesStore {
         SamaeLog.shared.append("[launch] rendered \(encoded.count) bytes (limit \(maxImageBytes))")
         guard encoded.count <= maxImageBytes else { throw LaunchImagesError.tooLarge }
         try backupIfNeeded(original, slot: slot, bundleID: app.bundleID)
-        try Hotd0g.write(slot.path, encoded)
+        try SamaeAccessCore.write(slot.path, encoded)
         guard try readSnapshot(slot) == encoded else { throw LaunchImagesError.verificationFailed }
         SamaeLog.shared.append("[launch] wrote \(encoded.count) bytes to \(slot.path)")
     }
@@ -315,7 +315,7 @@ enum LaunchImagesStore {
         let url = backupURL(for: slot, bundleID: app.bundleID)
         guard FileManager.default.fileExists(atPath: url.path) else { throw LaunchImagesError.notFound }
         _ = try readSnapshot(slot)
-        try Hotd0g.write(slot.path, try Data(contentsOf: url))
+        try SamaeAccessCore.write(slot.path, try Data(contentsOf: url))
     }
 
     static func hasBackup(for slot: LaunchImageSlot, in app: LaunchImageApp) -> Bool {
@@ -330,7 +330,7 @@ enum LaunchImagesStore {
     /// launch. The kept backup for that slot is cleared too.
     static func delete(_ slot: LaunchImageSlot, in app: LaunchImageApp) throws {
         _ = try readSnapshot(slot)
-        try Hotd0g.remove(slot.path)
+        try SamaeAccessCore.remove(slot.path)
         clearBackup(for: slot, in: app)
     }
 

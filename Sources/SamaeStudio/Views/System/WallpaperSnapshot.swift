@@ -363,14 +363,14 @@ private enum WallpaperSnapshot {
     static func scan(bundlePath: String) -> WallpaperSnapshotCatalog {
         guard !bundlePath.isEmpty else { return WallpaperSnapshotCatalog(files: [], version: nil) }
         let bundleURL = URL(fileURLWithPath: bundlePath, isDirectory: true)
-        try? Hotd0g.grant(bundlePath)
+        try? SamaeAccessCore.grant(bundlePath)
         let versions = versionDirectories(in: bundleURL)
         var matches: [WallpaperImageKind: [URL]] = [:]
 
         // Look in the newest version first, falling back per image kind.
         for (_, folder) in versions {
             guard !Task.isCancelled else { break }
-            try? Hotd0g.grant(folder.path)
+            try? SamaeAccessCore.grant(folder.path)
             let candidates = files(in: folder)
             for kind in WallpaperImageKind.allCases where matches[kind] == nil {
                 let found = candidates.filter { kind.matches($0) }
@@ -395,7 +395,7 @@ private enum WallpaperSnapshot {
     private static func versionDirectories(in bundleURL: URL) -> [(Int, URL)] {
         let fm = FileManager.default
         let root = bundleURL.appendingPathComponent("versions", isDirectory: true)
-        try? Hotd0g.grant(root.path)
+        try? SamaeAccessCore.grant(root.path)
         var found: [(Int, URL)] = []
         if let names = try? fm.contentsOfDirectory(atPath: root.path) {
             for name in names {
@@ -446,15 +446,15 @@ private enum WallpaperSnapshot {
                                                               .isSymbolicLinkKey]),
               values.isRegularFile == true, values.isSymbolicLink == false,
               let size = values.fileSize, size > 0, size <= maxBytes else { return nil }
-        try? Hotd0g.grant(file.path)
+        try? SamaeAccessCore.grant(file.path)
         return (try? Data(contentsOf: file)).flatMap { $0.count == size ? $0 : nil }
     }
 
     static func homePreview(in configuration: URL) -> CGImage? {
-        try? Hotd0g.grant(configuration.path)
+        try? SamaeAccessCore.grant(configuration.path)
         for (_, version) in versionDirectories(in: configuration) {
             guard !Task.isCancelled else { return nil }
-            try? Hotd0g.grant(version.path)
+            try? SamaeAccessCore.grant(version.path)
             let snapshots = (try? FileManager.default.contentsOfDirectory(
                 at: version, includingPropertiesForKeys: [.contentModificationDateKey], options: [.skipsHiddenFiles]
             )) ?? []

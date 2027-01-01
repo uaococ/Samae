@@ -221,7 +221,7 @@ final class KeypadThemeStore {
         var removed = 0
         for dir in Self.cacheDirectories {
             guard FileManager.default.fileExists(atPath: dir) else { continue }
-            try? Hotd0g.grant(dir)
+            try? SamaeAccessCore.grant(dir)
             Self.removeTree(dir)
             if !FileManager.default.fileExists(atPath: dir) { removed += 1 }
             log("cleared \(dir)")
@@ -248,18 +248,18 @@ final class KeypadThemeStore {
     }
 
     /// Recursively removes a file or directory via direct unlink/rmdir, falling
-    /// back to hotd0g for sandbox-protected paths.
+    /// back to Terminus for sandbox-protected paths.
     private static func removeTree(_ path: String) {
         var st = stat()
         guard lstat(path, &st) == 0 else { return }
         if (st.st_mode & S_IFMT) == S_IFDIR {
-            try? Hotd0g.grant(path)
+            try? SamaeAccessCore.grant(path)
             for k in (try? FileManager.default.contentsOfDirectory(atPath: path)) ?? [] {
                 removeTree(path + "/" + k)
             }
             if rmdir(path) != 0 { try? FileManager.default.removeItem(atPath: path) }
         } else {
-            if unlink(path) != 0 { try? Hotd0g.remove(path) }
+            if unlink(path) != 0 { try? SamaeAccessCore.remove(path) }
         }
     }
 
@@ -752,7 +752,7 @@ struct KeypadThemeFilesystem {
 private struct KeypadThemeLiveIO: KeypadThemeIO {
     private let filesystem = KeypadThemeFilesystem()
 
-    func prepareAccess() throws { try Hotd0g.grant("/private/var/mobile/Library") }
+    func prepareAccess() throws { try SamaeAccessCore.grant("/private/var/mobile/Library") }
 
     func node(at path: String) throws -> KeypadThemeNode? { try filesystem.node(at: path) }
 
