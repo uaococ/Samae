@@ -11,10 +11,6 @@ import UIKit
 struct ToolsView: View {
     @EnvironmentObject private var model: AppModel
 
-    @State private var query = ""
-
-    private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
-
     /// A single navigable tool row, held as data with a consistent appearance.
     private struct ToolDef: Identifiable {
         // Several tools intentionally share a symbol ("Real App Icon" and
@@ -210,10 +206,6 @@ struct ToolsView: View {
         return all
     }
 
-    private func matches(_ fields: String...) -> Bool {
-        term.isEmpty || fields.contains { $0.localizedCaseInsensitiveContains(term) }
-    }
-
     // MARK: Rows
 
     @ViewBuilder
@@ -236,36 +228,24 @@ struct ToolsView: View {
     // MARK: Body
 
     var body: some View {
-        let results = groups.map { group in
-            ToolGroup(title: group.title, tools: group.tools.filter { matches(L(group.title), $0.title, $0.detail) })
-        }
-        let showRefresh = matches(L("Utilities"), L("Refresh SpringBoard"), L("Reload the home screen to apply system changes"))
-
-        return List {
-            SamaeHomePageHeader(title: L("Tools"), searchText: $query, searchPrompt: L("Search tools"))
-            ForEach(results) { group in
+        List {
+            SamaeHomePageHeader(title: L("Tools"))
+            ForEach(groups) { group in
                 if !group.tools.isEmpty {
                     Section(L(group.title)) {
                         ForEach(group.tools) { row($0) }
                     }
                 }
             }
-            if showRefresh {
-                Section {
-                    Button { model.respring() } label: {
-                        ToolRow(icon: "arrow.triangle.2.circlepath", tint: .purple,
-                                title: L("Refresh SpringBoard"),
-                                detail: L("Reload the home screen to apply system changes"))
-                    }
-                    .themedCard()
+            Section {
+                Button { model.respring() } label: {
+                    ToolRow(icon: "arrow.triangle.2.circlepath", tint: .purple,
+                            title: L("Refresh SpringBoard"),
+                            detail: L("Reload the home screen to apply system changes"))
                 }
-            }
-            if !showRefresh && results.allSatisfy({ $0.tools.isEmpty }) {
-                ContentUnavailableView.search(text: term)
-                    .listRowBackground(Color.clear)
+                .themedCard()
             }
         }
-        .scrollDismissesKeyboard(.interactively)
         .samaeHomeScreen()
     }
 }

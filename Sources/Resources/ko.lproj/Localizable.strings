@@ -1089,10 +1089,7 @@
 "Handwriting Synthesis" = "손글씨 합성";
 "Always-Listening Hey Siri" = "항상 대기 중인 Hey Siri";
 "iPad App Compatibility" = "iPad 앱 호환성";
-"Apple Internal Features" = "Apple 내부 기능";
-"Internal Build" = "내부 빌드";
 "Security Research Device" = "보안 연구 기기";
-"Internal Settings Bundle" = "내부 설정 번들";
 "Model number" = "모델 번호";
 "Enable Always-On Display. May increase power use." = "상시 표시 디스플레이를 활성화합니다. 전력 사용량이 늘어날 수 있습니다.";
 "Adjust Always-On rendering capabilities." = "상시 표시 렌더링 기능을 조정합니다.";
@@ -1123,10 +1120,7 @@
 "Expose Apple Pencil settings. Hardware support still required." = "Apple Pencil 설정을 노출합니다. 하드웨어 지원이 여전히 필요합니다.";
 "Expose Stage Manager support. Layout varies by device." = "스테이지 매니저 지원을 노출합니다. 레이아웃은 기기에 따라 다릅니다.";
 "Allow iPad app compatibility types on iPhone." = "iPhone에서 iPad 앱 호환성 유형을 허용합니다.";
-"Expose internal menus. Some services may behave differently." = "내부 메뉴를 노출합니다. 일부 서비스가 다르게 작동할 수 있습니다.";
-"Changes the system-wide InternalBuild flag. Services may behave differently." = "시스템 전체의 InternalBuild 플래그를 변경합니다. 서비스가 다르게 작동할 수 있습니다.";
 "Change the SRD capability flag. Does not turn the device into an Apple SRD." = "SRD 기능 플래그를 변경합니다. 기기를 Apple SRD로 바꾸지는 않습니다.";
-"Expose Apple's internal settings bundle." = "Apple의 내부 설정 번들을 노출합니다.";
 "Keep Current" = "현재 유지";
 "United States" = "미국";
 "Hong Kong" = "홍콩";
@@ -1147,15 +1141,9 @@
 "Block or restore iOS software updates" = "iOS 소프트웨어 업데이트 차단 또는 복원";
 "Block OTA software updates" = "OTA 소프트웨어 업데이트 차단";
 "Block OTA updates" = "OTA 업데이트 차단";
-"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "iOS가 무선(OTA) 업데이트를 제공하지 못하도록 합니다. 두 개의 소프트웨어 업데이트 환경설정 plist에 SUQueryCustomerBuilds를 기록하고, (지원되는 iOS에서는) 세 개의 MobileGestalt 내부 플래그를 설정하여 iOS가 서명된 OTA를 제공하지 않는 Apple 내부 카탈로그를 조회하도록 합니다. iTunes/Finder 또는 IPSW를 통한 업데이트는 막지 않습니다 — OTA만 해당됩니다.";
 "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "com.apple.softwareupdateservicesd.plist와 com.apple.MobileSoftwareUpdate.plist에 영향을 줍니다.";
-"Also use MobileGestalt" = "MobileGestalt도 사용";
-"MobileGestalt layer" = "MobileGestalt 레이어";
-"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt 레이어: iOS 26.0 – 27.3 베타 1에서만 지원됩니다.";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "기기 기능 캐시에 InternalBuild, InternalInstall, InternalSettings 플래그를 설정합니다. 이 레이어가 적용되려면 완전 전원 종료 후 재시동이 필요합니다. 첫 변경 전에 백업이 자동으로 캡처되며 — 문제가 생기면 MobileGestalt 도구의 복원을 사용하세요.";
 "Preference plists" = "환경설정 plist";
 "Current status" = "현재 상태";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "이제 OTA 업데이트가 차단되었습니다. 환경설정 plist와 MobileGestalt 플래그가 설정되었습니다. 적용하려면 리스프링하세요.";
 "OTA preference plists are set. Respring to apply." = "OTA 환경설정 plist가 설정되었습니다. 적용하려면 리스프링하세요.";
 "OTA block cleared. Respring to apply." = "OTA 차단이 해제되었습니다. 적용하려면 리스프링하세요.";
 "The change didn't stick. Nothing was saved." = "변경 사항이 적용되지 않았습니다. 아무것도 저장되지 않았습니다.";
@@ -1736,7 +1724,6 @@
 "Remove search field shadow" = "검색 필드 그림자 제거";
 "Removes the shadow behind the Home Screen search field." = "홈 화면 검색 필드 뒤의 그림자를 제거합니다.";
 
-"Search tools" = "도구 검색";
 "No tools match your search." = "검색과 일치하는 도구가 없습니다.";
 "%d card(s)" = "%d개 카드";
 "A pack remembers the artwork on each card right now. Apply it later to put that exact set back." = "팩은 지금 각 카드의 아트워크를 기억합니다. 나중에 적용하면 정확히 그 세트로 되돌립니다.";
@@ -2405,7 +2392,6 @@
 "Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "Dark 및/또는 Light 슬롯 옆의 Pick을 탭하고 사진을 선택한 다음 슬롯에 맞게 자르고 위치를 지정하세요.";
 
 // --- v2.8: iOS 27.4 range + Telephony clear ---
-"MobileGestalt layer: only supported on iOS 26.0 – 27.4 beta 1." = "MobileGestalt 레이어: iOS 26.0 – 27.4 beta 1에서만 지원됩니다.";
 "Device capability flags (iOS 26 – 27.4 beta 1)" = "기기 기능 플래그 (iOS 26 – 27.4 beta 1)";
 "Clear Telephony folder" = "Telephony 폴더 지우기";
 "Clear Telephony folder?" = "Telephony 폴더를 지우시겠습니까?";
@@ -2621,7 +2607,6 @@
 "Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 이후의 알려진 모든 MobileGestalt 기능 키. 활성화하면 값 1을 쓰고, 비활성화하면 재정의를 제거합니다. 대부분은 단순한 켜기/끄기 플래그가 아닙니다 — 기기에 없는 기능을 위장하면 불안정해질 수 있습니다. 백업을 유지하고 필요하면 복원을 사용하세요.";
 "Respring" = "Respring";
 "This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "이는 모든 MobileGestalt 변경 사항을 Samae가 편집하기 전의 기기 상태로 되돌립니다. 복원 후 respring을 실행할 수 있습니다.";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. Respring after applying this layer. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "기기 기능 캐시에 InternalBuild, InternalInstall, InternalSettings 플래그를 설정합니다. 이 레이어를 적용한 후 respring을 실행하세요. 첫 변경 전에 백업이 자동으로 캡처됩니다 — 문제가 생기면 MobileGestalt 도구의 복원을 사용하세요.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "파일 또는 사용자 지정 카탈로그에서 배경화면 팩을 가져옵니다.";
 "Browse Files" = "파일 탐색";
 "Choose Video from Photos" = "사진에서 동영상 선택";
@@ -3513,7 +3498,6 @@
 "Apple TV profile applied." = "Apple TV 프로파일을 적용했습니다.";
 "The Apple TV profile didn't stick." = "Apple TV 프로파일이 적용되지 않았습니다.";
 "Apple TV profile removed." = "Apple TV 프로파일을 제거했습니다.";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set." = "이제 OTA 업데이트가 차단되었습니다. 환경설정 plist와 MobileGestalt 플래그가 설정되었습니다.";
 "OTA preference plists are set." = "OTA 환경설정 plist가 설정되었습니다.";
 "The preference change didn't stick." = "환경설정 변경이 적용되지 않았습니다.";
 "OTA block cleared." = "OTA 차단을 해제했습니다.";

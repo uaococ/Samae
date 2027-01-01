@@ -967,10 +967,7 @@
 "Handwriting Synthesis" = "Handwriting Synthesis";
 "Always-Listening Hey Siri" = "Always-Listening Hey Siri";
 "iPad App Compatibility" = "iPad App Compatibility";
-"Apple Internal Features" = "Apple Internal Features";
-"Internal Build" = "Internal Build";
 "Security Research Device" = "Security Research Device";
-"Internal Settings Bundle" = "Internal Settings Bundle";
 "Model number" = "Numéro de modèle";
 "Enable Always-On Display. May increase power use." = "Activer l'ecran toujours active. Peut augmenter la consommation d'energie.";
 "Adjust Always-On rendering capabilities." = "Ajuste les capacites de rendu Always-On.";
@@ -1001,10 +998,7 @@
 "Expose Apple Pencil settings. Hardware support still required." = "Affiche les reglages Apple Pencil. Materiel compatible toujours requis.";
 "Expose Stage Manager support. Layout varies by device." = "Affiche la prise en charge Stage Manager. La disposition varie selon l'appareil.";
 "Allow iPad app compatibility types on iPhone." = "Autorise les types de compatibilite d'apps iPad sur iPhone.";
-"Expose internal menus. Some services may behave differently." = "Affiche les menus internes. Certains services peuvent se comporter differemment.";
-"Changes the system-wide InternalBuild flag. Services may behave differently." = "Modifie l'indicateur InternalBuild a l'echelle du systeme. Les services peuvent se comporter differemment.";
 "Change the SRD capability flag. Does not turn the device into an Apple SRD." = "Change l'indicateur SRD. Ne transforme pas l'appareil en Apple SRD.";
-"Expose Apple's internal settings bundle." = "Affiche le bundle de reglages internes d'Apple.";
 "Keep Current" = "Conserver actuel";
 "United States" = "Etats-Unis";
 "Hong Kong" = "Hong Kong";
@@ -1025,15 +1019,9 @@
 "Block or restore iOS software updates" = "Bloquer ou restaurer les mises à jour iOS";
 "Block OTA software updates" = "Bloquer les mises à jour OTA";
 "Block OTA updates" = "Bloquer les mises à jour OTA";
-"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "Empêche iOS de proposer des mises à jour OTA. Écrit SUQueryCustomerBuilds dans les deux plists de préférences Software Update et (sur iOS compatible) définit les trois indicateurs internes MobileGestalt afin qu'iOS interroge des catalogues internes d'Apple qui ne diffusent pas d'OTA signées. N'empêche pas la mise à jour via iTunes/Finder ou IPSW - uniquement OTA.";
 "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "Affecte com.apple.softwareupdateservicesd.plist et com.apple.MobileSoftwareUpdate.plist.";
-"Also use MobileGestalt" = "Utiliser aussi MobileGestalt";
-"MobileGestalt layer" = "Couche MobileGestalt";
-"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "Couche MobileGestalt : prise en charge uniquement sur iOS 26.0 - 27.3 bêta 1.";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Définit les indicateurs InternalBuild, InternalInstall et InternalSettings dans le cache de capacités. Cette couche requiert un redémarrage complet (arrêt/marche). Une sauvegarde est créée automatiquement avant la première modification - utilisez Restaurer dans l'outil MobileGestalt en cas de problème.";
 "Preference plists" = "Plists de préférences";
 "Current status" = "État actuel";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "Les mises à jour OTA sont bloquées. Plists et indicateurs MobileGestalt sont définis. Respring pour appliquer.";
 "OTA preference plists are set. Respring to apply." = "Plists de préférences OTA définis. Respring pour appliquer.";
 "OTA block cleared. Respring to apply." = "Blocage OTA levé. Respring pour appliquer.";
 "The change didn't stick. Nothing was saved." = "Le changement n'a pas tenu. Rien n'a été enregistré.";
@@ -1614,7 +1602,6 @@
 "Remove search field shadow" = "Supprimer l’ombre du champ de recherche";
 "Removes the shadow behind the Home Screen search field." = "Supprime l’ombre derrière le champ de recherche de l’écran d’accueil.";
 
-"Search tools" = "Rechercher des outils";
 "No tools match your search." = "Aucun outil ne correspond à votre recherche.";
 "%d card(s)" = "%d carte(s)";
 "A pack remembers the artwork on each card right now. Apply it later to put that exact set back." = "Un paquet mémorise l’image de chaque carte à cet instant. Appliquez-le plus tard pour restaurer exactement ce jeu.";
@@ -2283,7 +2270,6 @@
 "Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "Touchez Pick à côté de l'emplacement Dark et/ou Light, choisissez une photo, puis rognez-la et positionnez-la pour l'adapter à l'emplacement.";
 
 // --- v2.8: iOS 27.4 range + Telephony clear ---
-"MobileGestalt layer: only supported on iOS 26.0 – 27.4 beta 1." = "Couche MobileGestalt : prise en charge uniquement sur iOS 26.0 – 27.4 beta 1.";
 "Device capability flags (iOS 26 – 27.4 beta 1)" = "Indicateurs de capacité de l'appareil (iOS 26 – 27.4 beta 1)";
 "Clear Telephony folder" = "Vider le dossier Telephony";
 "Clear Telephony folder?" = "Vider le dossier Telephony ?";
@@ -2499,7 +2485,6 @@
 "Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Chaque clé de capacité MobileGestalt connue depuis iOS 14. L'activation écrit la valeur 1 ; la désactivation supprime le remplacement. La plupart ne sont pas de simples interrupteurs — simuler des capacités que votre appareil n'a pas peut provoquer de l'instabilité. Conservez la sauvegarde et utilisez Restaurer si nécessaire.";
 "Respring" = "Respring";
 "This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "Ceci annule toutes les modifications MobileGestalt pour revenir à l'état de votre appareil avant que Samae ne le modifie. Vous pouvez faire un respring après la restauration.";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. Respring after applying this layer. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Définit les indicateurs InternalBuild, InternalInstall et InternalSettings dans le cache de capacités de l'appareil. Faites un respring après avoir appliqué cette couche. Une sauvegarde est capturée automatiquement avant la première modification — utilisez Restaurer dans l'outil MobileGestalt en cas de problème.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Importez des packs de fonds d'écran depuis Fichiers ou un catalogue personnalisé.";
 "Browse Files" = "Parcourir Fichiers";
 "Choose Video from Photos" = "Choisir une vidéo depuis Photos";
@@ -3391,7 +3376,6 @@
 "Apple TV profile applied." = "Profil Apple TV appliqué.";
 "The Apple TV profile didn't stick." = "Le profil Apple TV n'a pas été conservé.";
 "Apple TV profile removed." = "Profil Apple TV supprimé.";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set." = "Les mises à jour OTA sont désormais bloquées. Les plists de préférences et les indicateurs MobileGestalt sont définis.";
 "OTA preference plists are set." = "Les plists de préférences OTA sont définis.";
 "The preference change didn't stick." = "La modification des préférences n'a pas été conservée.";
 "OTA block cleared." = "Blocage OTA levé.";

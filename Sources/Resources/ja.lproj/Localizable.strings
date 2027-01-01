@@ -967,10 +967,7 @@
 "Handwriting Synthesis" = "Handwriting Synthesis";
 "Always-Listening Hey Siri" = "Always-Listening Hey Siri";
 "iPad App Compatibility" = "iPad App Compatibility";
-"Apple Internal Features" = "Apple Internal Features";
-"Internal Build" = "Internal Build";
 "Security Research Device" = "Security Research Device";
-"Internal Settings Bundle" = "Internal Settings Bundle";
 "Model number" = "モデル番号";
 "Enable Always-On Display. May increase power use." = "常時表示ディスプレイを有効にします。電力消費が増える場合があります。";
 "Adjust Always-On rendering capabilities." = "Always-On のレンダリング機能を調整します。";
@@ -1001,10 +998,7 @@
 "Expose Apple Pencil settings. Hardware support still required." = "Apple Pencil の設定を公開。対応ハードウェアが必要。";
 "Expose Stage Manager support. Layout varies by device." = "Stage Manager 対応を公開。レイアウトはデバイスによります。";
 "Allow iPad app compatibility types on iPhone." = "iPhone 上で iPad アプリの互換性タイプを許可。";
-"Expose internal menus. Some services may behave differently." = "内部メニューを公開。一部サービスの動作が変わる可能性があります。";
-"Changes the system-wide InternalBuild flag. Services may behave differently." = "システム全体の InternalBuild フラグを変更。サービスの動作が変わる可能性。";
 "Change the SRD capability flag. Does not turn the device into an Apple SRD." = "SRD の機能フラグを変更。デバイスを Apple SRD に変えるわけではありません。";
-"Expose Apple's internal settings bundle." = "Apple の内部設定バンドルを公開。";
 "Keep Current" = "現在の値を維持";
 "United States" = "アメリカ合衆国";
 "Hong Kong" = "香港";
@@ -1025,15 +1019,9 @@
 "Block or restore iOS software updates" = "iOS ソフトウェアアップデートをブロックまたは復元";
 "Block OTA software updates" = "OTA ソフトウェアアップデートをブロック";
 "Block OTA updates" = "OTA アップデートをブロック";
-"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "iOS が OTA アップデートを提示するのを防ぎます。2 つの Software Update 設定 plist に SUQueryCustomerBuilds を書き込み、対応 iOS では 3 つの MobileGestalt 内部フラグを設定して、iOS が署名済み OTA を提供しない Apple の内部カタログに問い合わせるようにします。iTunes/Finder または IPSW 経由の更新は止めません - OTA のみです。";
 "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "com.apple.softwareupdateservicesd.plist と com.apple.MobileSoftwareUpdate.plist に影響します。";
-"Also use MobileGestalt" = "MobileGestalt も使用";
-"MobileGestalt layer" = "MobileGestalt レイヤー";
-"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt レイヤー: iOS 26.0 - 27.3 beta 1 のみ対応。";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "デバイス機能キャッシュに InternalBuild、InternalInstall、InternalSettings フラグを設定します。このレイヤーの反映には完全な電源オフ再起動が必要です。最初の変更前にバックアップが自動取得されます - 問題があれば MobileGestalt ツールの「復元」を使用してください。";
 "Preference plists" = "設定 plist";
 "Current status" = "現在の状態";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA アップデートはブロックされました。設定 plist と MobileGestalt フラグが設定されました。再スプリングで適用。";
 "OTA preference plists are set. Respring to apply." = "OTA 設定 plist が設定されました。再スプリングで適用。";
 "OTA block cleared. Respring to apply." = "OTA ブロックを解除しました。再スプリングで適用。";
 "The change didn't stick. Nothing was saved." = "変更が保持されませんでした。何も保存されていません。";
@@ -1614,7 +1602,6 @@
 "Remove search field shadow" = "検索フィールドの影を削除";
 "Removes the shadow behind the Home Screen search field." = "ホーム画面の検索フィールドの背後の影を削除します。";
 
-"Search tools" = "ツールを検索";
 "No tools match your search." = "検索に一致するツールはありません。";
 "%d card(s)" = "%d枚のカード";
 "A pack remembers the artwork on each card right now. Apply it later to put that exact set back." = "パックは現在の各カードのアートワークを記憶します。後で適用すると、その同じセットに戻せます。";
@@ -2283,7 +2270,6 @@
 "Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "Dark または Light スロットの横の Pick をタップして写真を選び、スロットに合わせてトリミングして配置します。";
 
 // --- v2.8: iOS 27.4 range + Telephony clear ---
-"MobileGestalt layer: only supported on iOS 26.0 – 27.4 beta 1." = "MobileGestalt レイヤー: iOS 26.0 – 27.4 beta 1 のみ対応。";
 "Device capability flags (iOS 26 – 27.4 beta 1)" = "デバイス機能フラグ (iOS 26 – 27.4 beta 1)";
 "Clear Telephony folder" = "Telephony フォルダをクリア";
 "Clear Telephony folder?" = "Telephony フォルダをクリアしますか？";
@@ -2499,7 +2485,6 @@
 "Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 以降の既知の MobileGestalt 機能キーすべて。有効にすると値 1 を書き込み、無効にすると上書きを削除します。これらの多くは単純なオン/オフフラグではありません——デバイスが持っていない機能を偽装すると不安定になる場合があります。バックアップを保持し、必要に応じて「復元」を使ってください。";
 "Respring" = "Respring";
 "This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "これは、Samae が編集する前のデバイスの状態に、すべての MobileGestalt の変更を戻します。復元の後に respring を実行できます。";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. Respring after applying this layer. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "デバイス機能キャッシュに InternalBuild、InternalInstall、InternalSettings のフラグを設定します。このレイヤーを適用した後に respring を実行してください。最初の変更の前にバックアップが自動的に取得されます——問題が発生した場合は MobileGestalt ツールの「復元」を使ってください。";
 "Bring in wallpaper packs from Files or a custom catalogue." = "「ファイル」またはカスタムカタログから壁紙パックを取り込みます。";
 "Browse Files" = "ファイルを閲覧";
 "Choose Video from Photos" = "「写真」から動画を選択";
@@ -3391,7 +3376,6 @@
 "Apple TV profile applied." = "Apple TV プロファイルを適用しました。";
 "The Apple TV profile didn't stick." = "Apple TV プロファイルは適用されませんでした。";
 "Apple TV profile removed." = "Apple TV プロファイルを削除しました。";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set." = "OTA アップデートがブロックされました。設定 plist と MobileGestalt フラグが設定されています。";
 "OTA preference plists are set." = "OTA 設定 plist が設定されています。";
 "The preference change didn't stick." = "設定の変更は適用されませんでした。";
 "OTA block cleared." = "OTA ブロックを解除しました。";

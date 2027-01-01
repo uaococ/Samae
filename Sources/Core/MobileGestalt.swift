@@ -18,8 +18,8 @@ struct MGTweak: Identifiable {
     let key: String
     let titleKey: String
     let detailKey: String
-    /// Extra keys enabled alongside this one (e.g. Apple Intelligence also
-    /// needs the internal flags, Camera Control the graphics-tier key).
+    /// Extra keys enabled alongside this one (e.g. Camera Control also
+    /// needs the graphics-tier key).
     var companions: [String] = []
     /// Custom value for keys that don't flip on with a plain 1.
     var value: Any = NSNumber(value: 1)
@@ -117,10 +117,7 @@ enum MobileGestalt {
     static let medusaPIP = "nVh/gwNpy7Jv1NOk00CMrw"
 
     // MARK: - Advanced
-    static let intInstall = "EqrsVvjcYDdxHBiQmGhAWw"
-    static let intStorage = "LBJfwOEzExRxzlAnSuI7eg"
     static let srd = "XYlJKKkj2hztRP1NWWnhlw"
-    static let internalSettings = "Oji6HRoPi7rH7HPdWVakuw"
     static let storeDemoMode = "aadL+4GFBDe6DdsUD2HGGw"
 
     // MARK: - String-valued keys
@@ -190,10 +187,7 @@ enum MobileGestalt {
         stageMgr: "DeviceSupportsEnhancedMultitasking",
         ipadApps: "SupportedDeviceFamilies",
         ipad: "ipad",
-        intInstall: "apple-internal-install",
-        intStorage: "InternalBuild",
         srd: "ResearchFuse",
-        internalSettings: "HasInternalSettingsBundle",
         storeDemoMode: "StoreDemoMode",
     ]
 
@@ -307,17 +301,8 @@ enum MobileGestalt {
             ]
         case .advanced:
             return [
-                MGTweak(key: intInstall, titleKey: "Apple Internal Features",
-                        detailKey: "Expose internal menus. Some services may behave differently.",
-                        caution: true),
-                MGTweak(key: intStorage, titleKey: "Internal Build",
-                        detailKey: "Changes the system-wide InternalBuild flag. Services may behave differently.",
-                        caution: true),
                 MGTweak(key: srd, titleKey: "Security Research Device",
                         detailKey: "Change the SRD capability flag. Does not turn the device into an Apple SRD.",
-                        caution: true),
-                MGTweak(key: internalSettings, titleKey: "Internal Settings Bundle",
-                        detailKey: "Expose Apple's internal settings bundle.",
                         caution: true),
                 MGTweak(key: storeDemoMode, titleKey: "Store Demo Mode",
                         detailKey: "Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect.",
@@ -440,15 +425,4 @@ enum MobileGestalt {
         s.insert(prodType); s.insert(modelNumber)
         return s
     }()
-}
-
-/// iOS-version / build gate for the MobileGestalt tool.
-enum MGCompat {
-    /// True on iOS 26.0 through 27.4 beta 1. Terminus (27.0–27.2.1) or
-    /// Splork's updated App Group race (27.3+) restores the MobileGestalt write.
-    static var isSupported: Bool {
-        let v = ProcessInfo.processInfo.operatingSystemVersion
-        guard v.majorVersion >= 26, v.majorVersion <= 27 else { return false }
-        return v.majorVersion < 27 || v.minorVersion <= 4
-    }
 }

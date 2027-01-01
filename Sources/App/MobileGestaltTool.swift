@@ -78,12 +78,6 @@ final class MGModel: ObservableObject {
                         self.enabled[MobileGestalt.stageMgr] = value || self.independentStageManager
                         self.touchedKeys.insert(MobileGestalt.stageMgr)
                     }
-                    if key == MobileGestalt.appIntell && value {
-                        for internalKey in [MobileGestalt.intStorage, MobileGestalt.intInstall] {
-                            self.enabled[internalKey] = false
-                            self.touchedKeys.insert(internalKey)
-                        }
-                    }
                 })
     }
 
@@ -478,9 +472,7 @@ struct MobileGestaltTool: View {
                             }
                             .disabled(model.busy || !model.loaded ||
                                 (tweak.key == MobileGestalt.stageMgr && model.enabled[MobileGestalt.ipad] == true) ||
-                                (tweak.key == MobileGestalt.ipad && DeviceIdentity.isIPhoneDuo) ||
-                                ([MobileGestalt.intStorage, MobileGestalt.intInstall].contains(tweak.key) &&
-                                 model.enabled[MobileGestalt.appIntell] == true))
+                                (tweak.key == MobileGestalt.ipad && DeviceIdentity.isIPhoneDuo))
                         }
                     }
                     .themedCard()

@@ -1081,10 +1081,7 @@
 "Handwriting Synthesis" = "Handwriting Synthesis";
 "Always-Listening Hey Siri" = "Always-Listening Hey Siri";
 "iPad App Compatibility" = "iPad App Compatibility";
-"Apple Internal Features" = "Apple Internal Features";
-"Internal Build" = "Internal Build";
 "Security Research Device" = "Security Research Device";
-"Internal Settings Bundle" = "Internal Settings Bundle";
 "Model number" = "型號";
 "Enable Always-On Display. May increase power use." = "啟用永遠顯示。可能增加耗電。";
 "Adjust Always-On rendering capabilities." = "調整永遠顯示的渲染能力。";
@@ -1115,10 +1112,7 @@
 "Expose Apple Pencil settings. Hardware support still required." = "顯示 Apple Pencil 設定。仍需硬體支援。";
 "Expose Stage Manager support. Layout varies by device." = "顯示幕前調度支援。版面依裝置而異。";
 "Allow iPad app compatibility types on iPhone." = "在 iPhone 上允許 iPad App 相容類型。";
-"Expose internal menus. Some services may behave differently." = "顯示內部選單。部分服務行為可能不同。";
-"Changes the system-wide InternalBuild flag. Services may behave differently." = "變更系統級 InternalBuild 旗標。服務行為可能不同。";
 "Change the SRD capability flag. Does not turn the device into an Apple SRD." = "變更 SRD 能力旗標。不會把裝置變成 Apple SRD。";
-"Expose Apple's internal settings bundle." = "顯示 Apple 的內部設定套件。";
 "Keep Current" = "保留目前";
 "United States" = "美國";
 "Hong Kong" = "香港";
@@ -1139,15 +1133,9 @@
 "Block or restore iOS software updates" = "阻止或恢復 iOS 軟體更新";
 "Block OTA software updates" = "阻止 OTA 軟體更新";
 "Block OTA updates" = "阻止 OTA 更新";
-"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "防止 iOS 提供 OTA 更新。將 SUQueryCustomerBuilds 寫入兩個軟體更新偏好 plist，並在支援的 iOS 上設定三個 MobileGestalt 內部旗標，使 iOS 查詢不提供已簽署 OTA 的 Apple 內部目錄。不會阻止透過 iTunes/Finder 或 IPSW 更新 - 僅限 OTA。";
 "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "影響 com.apple.softwareupdateservicesd.plist 與 com.apple.MobileSoftwareUpdate.plist。";
-"Also use MobileGestalt" = "同時使用 MobileGestalt";
-"MobileGestalt layer" = "MobileGestalt 層";
-"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt 層：僅在 iOS 26.0 - 27.3 beta 1 上支援。";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "在裝置能力快取中設定 InternalBuild、InternalInstall 和 InternalSettings 旗標。此層需要完全關機重啟才能生效。首次變更前會自動備份 - 若出問題，請使用 MobileGestalt 工具的恢復。";
 "Preference plists" = "偏好 plist";
 "Current status" = "目前狀態";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA 更新已被阻止。偏好 plist 和 MobileGestalt 旗標已設定。重啟介面以套用。";
 "OTA preference plists are set. Respring to apply." = "OTA 偏好 plist 已設定。重啟介面以套用。";
 "OTA block cleared. Respring to apply." = "已解除 OTA 阻止。重啟介面以套用。";
 "The change didn't stick. Nothing was saved." = "變更未生效。未保存任何內容。";
@@ -1728,7 +1716,6 @@
 "Remove search field shadow" = "移除搜尋欄位陰影";
 "Removes the shadow behind the Home Screen search field." = "移除主畫面搜尋欄位後方的陰影。";
 
-"Search tools" = "搜尋工具";
 "No tools match your search." = "沒有符合搜尋的工具。";
 "%d card(s)" = "%d 張卡片";
 "A pack remembers the artwork on each card right now. Apply it later to put that exact set back." = "外觀包會記住每張卡片目前的圖案。之後套用即可還原這組圖案。";
@@ -2397,7 +2384,6 @@
 "Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "點按 Dark 和/或 Light 欄位旁的 Pick，選擇一張相片，然後裁剪並定位以符合該欄位。";
 
 // --- v2.8: iOS 27.4 range + Telephony clear ---
-"MobileGestalt layer: only supported on iOS 26.0 – 27.4 beta 1." = "MobileGestalt 層：僅支援 iOS 26.0 – 27.4 beta 1。";
 "Device capability flags (iOS 26 – 27.4 beta 1)" = "裝置功能旗標 (iOS 26 – 27.4 beta 1)";
 "Clear Telephony folder" = "清除 Telephony 資料夾";
 "Clear Telephony folder?" = "清除 Telephony 資料夾？";
@@ -2613,7 +2599,6 @@
 "Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "自 iOS 14 起每個已知的 MobileGestalt 功能鍵。啟用會寫入值 1；停用會移除覆寫。其中大多數並非簡單的開／關旗標——偽裝你的裝置不具備的功能可能導致不穩定。請保留備份，並在需要時使用「回復」。";
 "Respring" = "Respring";
 "This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "這會將每一項 MobileGestalt 變更還原為 Samae 編輯之前你裝置的狀態。回復後可執行 respring。";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. Respring after applying this layer. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "在裝置功能快取中設定 InternalBuild、InternalInstall 與 InternalSettings 旗標。套用此層後請執行 respring。首次變更前會自動擷取備份——若出現任何問題，請使用 MobileGestalt 工具中的「回復」。";
 "Bring in wallpaper packs from Files or a custom catalogue." = "從「檔案」或自訂型錄引入牆紙包。";
 "Browse Files" = "瀏覽檔案";
 "Choose Video from Photos" = "從「照片」選擇影片";
@@ -3505,7 +3490,6 @@
 "Apple TV profile applied." = "已套用 Apple TV 描述檔。";
 "The Apple TV profile didn't stick." = "Apple TV 描述檔未生效。";
 "Apple TV profile removed." = "已移除 Apple TV 描述檔。";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set." = "OTA 更新現已封鎖。偏好設定 plist 和 MobileGestalt 旗標已設定。";
 "OTA preference plists are set." = "OTA 偏好設定 plist 已設定。";
 "The preference change didn't stick." = "偏好設定變更未生效。";
 "OTA block cleared." = "已清除 OTA 封鎖。";

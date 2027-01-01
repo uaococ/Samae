@@ -1089,10 +1089,7 @@
 "Handwriting Synthesis" = "Handwriting Synthesis";
 "Always-Listening Hey Siri" = "Always-Listening Hey Siri";
 "iPad App Compatibility" = "iPad App Compatibility";
-"Apple Internal Features" = "Apple Internal Features";
-"Internal Build" = "Internal Build";
 "Security Research Device" = "Security Research Device";
-"Internal Settings Bundle" = "Internal Settings Bundle";
 "Model number" = "Model number";
 "Enable Always-On Display. May increase power use." = "Paganahin ang Always-On Display. Maaaring tumaas ang paggamit ng kuryente.";
 "Adjust Always-On rendering capabilities." = "I-adjust ang mga Always-On rendering capability.";
@@ -1123,10 +1120,7 @@
 "Expose Apple Pencil settings. Hardware support still required." = "Ilantad ang Apple Pencil settings. Kailangan pa rin ng suporta ng hardware.";
 "Expose Stage Manager support. Layout varies by device." = "Ilantad ang Stage Manager support. Nag-iiba ang layout ayon sa device.";
 "Allow iPad app compatibility types on iPhone." = "Payagan ang mga iPad app compatibility type sa iPhone.";
-"Expose internal menus. Some services may behave differently." = "Ilantad ang mga internal menu. Maaaring iba ang kilos ng ilang serbisyo.";
-"Changes the system-wide InternalBuild flag. Services may behave differently." = "Binabago ang system-wide na InternalBuild flag. Maaaring iba ang kilos ng mga serbisyo.";
 "Change the SRD capability flag. Does not turn the device into an Apple SRD." = "Baguhin ang SRD capability flag. Hindi nito ginagawang Apple SRD ang device.";
-"Expose Apple's internal settings bundle." = "Ilantad ang internal settings bundle ng Apple.";
 "Keep Current" = "Panatilihin ang Kasalukuyan";
 "United States" = "Estados Unidos";
 "Hong Kong" = "Hong Kong";
@@ -1147,15 +1141,9 @@
 "Block or restore iOS software updates" = "I-block o ibalik ang mga iOS software update";
 "Block OTA software updates" = "I-block ang mga OTA software update";
 "Block OTA updates" = "I-block ang mga OTA update";
-"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "Pinipigilan ang iOS na mag-alok ng over-the-air na update. Isinusulat ang SUQueryCustomerBuilds sa dalawang Software Update preference plist, at (sa suportadong iOS) itinatakda ang tatlong MobileGestalt internal flag para mag-query ang iOS ng internal Apple catalog na walang signed OTA. Hindi nito pinipigilan ang pag-update sa pamamagitan ng iTunes/Finder o IPSW — OTA lang.";
 "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "Nakakaapekto sa com.apple.softwareupdateservicesd.plist at com.apple.MobileSoftwareUpdate.plist.";
-"Also use MobileGestalt" = "Gamitin din ang MobileGestalt";
-"MobileGestalt layer" = "MobileGestalt layer";
-"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt layer: suportado lang sa iOS 26.0 – 27.3 beta 1.";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Itinatakda ang InternalBuild, InternalInstall at InternalSettings flag sa device-capability cache. Kailangan ng ganap na power-off restart para matuloy ang layer na ito. Awtomatikong kinukuha ang backup bago ang unang pagbabago — gamitin ang Restore ng MobileGestalt tool kung may mali.";
 "Preference plists" = "Mga preference plist";
 "Current status" = "Kasalukuyang status";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "Naka-block na ngayon ang mga OTA update. Naitakda ang mga preference plist at MobileGestalt flag. Mag-respring para i-apply.";
 "OTA preference plists are set. Respring to apply." = "Naitakda ang mga OTA preference plist. Mag-respring para i-apply.";
 "OTA block cleared. Respring to apply." = "Na-clear ang OTA block. Mag-respring para i-apply.";
 "The change didn't stick. Nothing was saved." = "Hindi natuloy ang pagbabago. Walang na-save.";
@@ -1736,7 +1724,6 @@
 "Remove search field shadow" = "Alisin ang shadow ng search field";
 "Removes the shadow behind the Home Screen search field." = "Inaalis ang anino sa likod ng search field ng Home Screen.";
 
-"Search tools" = "Maghanap ng tools";
 "No tools match your search." = "Walang tool na tumutugma sa iyong paghahanap.";
 "%d card(s)" = "%d (na) card";
 "A pack remembers the artwork on each card right now. Apply it later to put that exact set back." = "Tinatandaan ng pack ang artwork ng bawat card ngayon. I-apply ito mamaya para ibalik ang eksaktong set na iyon.";
@@ -2405,7 +2392,6 @@
 "Tap Pick next to the Dark and/or Light slot, choose a photo, then crop and position it to fit the slot." = "I-tap ang Pick katabi ng Dark at/o Light slot, pumili ng larawan, pagkatapos ay i-crop at iposisyon ito para kasya sa slot.";
 
 // --- v2.8: iOS 27.4 range + Telephony clear ---
-"MobileGestalt layer: only supported on iOS 26.0 – 27.4 beta 1." = "MobileGestalt layer: suportado lang sa iOS 26.0 – 27.4 beta 1.";
 "Device capability flags (iOS 26 – 27.4 beta 1)" = "Mga device capability flag (iOS 26 – 27.4 beta 1)";
 "Clear Telephony folder" = "I-clear ang Telephony folder";
 "Clear Telephony folder?" = "I-clear ang Telephony folder?";
@@ -2621,7 +2607,6 @@
 "Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Bawat kilalang MobileGestalt capability key mula iOS 14 pataas. Ang pag-enable ay nagsusulat ng halagang 1; ang pag-disable ay nag-aalis ng override. Karamihan sa mga ito ay hindi simpleng on/off flag — ang pag-spoof ng mga kakayahang wala sa iyong device ay maaaring magdulot ng kawalang-katatagan. Itabi ang backup at gamitin ang Restore kung kailangan.";
 "Respring" = "Respring";
 "This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "Ibinabalik nito ang bawat pagbabago sa MobileGestalt sa kung paano ang iyong device bago ito i-edit ng Samae. Puwede kang mag-respring pagkatapos mag-restore.";
-"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. Respring after applying this layer. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Itinatakda nito ang mga InternalBuild, InternalInstall, at InternalSettings flag sa device-capability cache. Mag-respring pagkatapos ilapat ang layer na ito. Awtomatikong kinukuha ang backup bago ang unang pagbabago — gamitin ang Restore sa MobileGestalt tool kung may mali.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Magdala ng mga wallpaper pack mula sa Files o isang custom na catalog.";
 "Browse Files" = "Mag-browse sa Files";
 "Choose Video from Photos" = "Pumili ng Video mula sa Photos";
@@ -3513,7 +3498,6 @@
 "Apple TV profile applied." = "Na-apply na ang Apple TV profile.";
 "The Apple TV profile didn't stick." = "Hindi natuloy ang Apple TV profile.";
 "Apple TV profile removed." = "Inalis na ang Apple TV profile.";
-"OTA updates are now blocked. Preference plists and MobileGestalt flags are set." = "Naka-block na ang OTA updates. Nakatakda na ang preference plists at MobileGestalt flags.";
 "OTA preference plists are set." = "Nakatakda na ang OTA preference plists.";
 "The preference change didn't stick." = "Hindi natuloy ang pagbabago sa preference.";
 "OTA block cleared." = "Na-clear na ang OTA block.";

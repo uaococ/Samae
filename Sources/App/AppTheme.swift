@@ -143,27 +143,17 @@ struct ThemeBackground: View {
     }
 }
 
-/// Home-page title and optional search, laid out inside the List row bounds.
+/// Home-page title, laid out inside the List row bounds.
 struct SamaeHomePageHeader: View {
     let title: String
-    var searchText: Binding<String>? = nil
-    var searchPrompt: String? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .font(.largeTitle.weight(.bold))
-                .foregroundStyle(.primary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 8)
-                .padding(.bottom, 8)
-
-            if let searchText = searchText, let searchPrompt = searchPrompt {
-                SamaeSearchInput(text: searchText, prompt: searchPrompt)
-                    .background(ThemeStyle.searchFieldBackground, in: Capsule())
-                    .padding(.bottom, 8)
-            }
-        }
+        Text(title)
+            .font(.largeTitle.weight(.bold))
+            .foregroundStyle(.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 8)
+            .padding(.bottom, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
         // List row bounds already sit at the card edges; no extra horizontal padding.
         .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))

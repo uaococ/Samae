@@ -20,32 +20,20 @@ struct SamaeCategoryList: View {
     let titleKey: String
     let entries: [SamaeToolEntry]
 
-    @State private var query = ""
-
     var body: some View {
-        let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let results = entries.filter {
-            search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.detail.localizedCaseInsensitiveContains(search)
-        }
         List {
-            SamaeHomePageHeader(title: L(titleKey), searchText: $query, searchPrompt: L("Search options"))
-            if results.isEmpty {
-                ContentUnavailableView.search(text: search)
-                    .listRowBackground(Color.clear)
-            } else {
-                Section {
-                    ForEach(results) { entry in
-                        NavigationLink {
-                            entry.destination.toolbar(.visible, for: .navigationBar)
-                        } label: {
-                            ToolRow(icon: entry.icon, tint: entry.tint, title: entry.title, detail: entry.detail)
-                        }
+            SamaeHomePageHeader(title: L(titleKey))
+            Section {
+                ForEach(entries) { entry in
+                    NavigationLink {
+                        entry.destination.toolbar(.visible, for: .navigationBar)
+                    } label: {
+                        ToolRow(icon: entry.icon, tint: entry.tint, title: entry.title, detail: entry.detail)
                     }
                 }
-                .themedCard()
             }
+            .themedCard()
         }
-        .scrollDismissesKeyboard(.interactively)
         .samaeHomeScreen()
     }
 }

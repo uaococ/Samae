@@ -47,6 +47,22 @@ final class SamaeDaemonStore: ObservableObject {
 
     var hasChanges: Bool { !staged.isEmpty }
     var changeCount: Int { staged.count }
+    var isLoaded: Bool { loaded }
+
+    /// The catalog's Software Updates group (the four OTA daemons), whether or
+    /// not disabling them is supported on this device. The OTA tool uses this
+    /// same group so both screens read and write one shared list.
+    var otaGroup: SamaeDaemonGroupInfo? {
+        samaeTerminusDaemonCatalog_groups()
+            .first { $0.identifier == "ota" }
+            .map { Self.info(from: $0, legacy: false) }
+    }
+
+    /// False when iOS force-enables one of the OTA daemons, so writing it to
+    /// disabled.plist would be ignored by launchd.
+    var otaDisableSupported: Bool {
+        samaeTerminusDaemonCatalog_ota_disable_supported()
+    }
 
     func load() async {
         guard !loading, !saving else { return }
@@ -63,6 +79,7 @@ final class SamaeDaemonStore: ObservableObject {
             loaded = false
             return
         }
+        alertMessage = nil
         plist = outcome.plist
         updateDisabled()
         presentLabels = outcome.present
@@ -186,22 +203,38 @@ final class SamaeDaemonStore: ObservableObject {
         return message
     }
 
-    func save() async {
-        guard !saving, !staged.isEmpty, loaded else { return }
-        guard SamaeTerminusKernelSessionActive() else {
-            kernelReady = false
-            alertMessage = L("Saving needs an active Terminus kernel session. Open Settings → Access → Test Access, then return here.")
-            return
+    /// Why the staged changes can't be saved right now, or nil when they can.
+    /// Callers that save other things alongside (the OTA tool) check this
+    /// first so a daemon failure never leaves a half-applied batch.
+    func validateStaged() -> String? {
+        guard !staged.isEmpty else { return nil }
+        guard loaded else {
+            return L("The daemon list couldn't be read.")
+        }
+        kernelReady = SamaeTerminusKernelSessionActive()
+        guard kernelReady else {
+            return L("Saving needs an active Terminus kernel session. Open Settings → Access → Test Access, then return here.")
+        }
+        if directoryRestorePending {
+            return L("launchd's folder permissions still need to be restored before the next save. Open Settings → Access → Test Access, then return here.")
         }
         for (label, disable) in staged {
             guard samaeTerminusDaemonCatalog_change_is_allowed(label, disable) else {
-                alertMessage = String(format: L("%@ can't be changed by this catalog."), label)
-                return
+                return String(format: L("%@ can't be changed by this catalog."), label)
             }
             if disable, !canChange(label, disable: true) {
-                alertMessage = String(format: L("%@ can't be disabled on this iOS version or is force-enabled by iOS."), label)
-                return
+                return String(format: L("%@ can't be disabled on this iOS version or is force-enabled by iOS."), label)
             }
+        }
+        return nil
+    }
+
+    @discardableResult
+    func save() async -> Bool {
+        guard !saving, !staged.isEmpty else { return false }
+        if let problem = validateStaged() {
+            alertMessage = problem
+            return false
         }
         saving = true
         let changes = staged
@@ -211,7 +244,7 @@ final class SamaeDaemonStore: ObservableObject {
         saving = false
         if let failure = outcome.error {
             alertMessage = failure
-            return
+            return false
         }
         plist = outcome.plist
         updateDisabled()
@@ -224,6 +257,7 @@ final class SamaeDaemonStore: ObservableObject {
             alertMessage = warning
         }
         status = L("Saved. Restart the device to apply the daemon changes.")
+        return true
     }
 
     func clearAlert() { alertMessage = nil }

@@ -3,8 +3,9 @@
 //  OTAStore.swift
 //  Blocks or restores iOS over-the-air software updates.
 //
-//  Two layers, applied together:
-//    1) Preference plists (always available through Hotd0g):
+//  The preference-plist layer, applied from the OTA tool together with the
+//  update-daemon layer (SamaeDaemonStore, launchd's disabled.plist) and the
+//  Apple TV profile layer below:
 //         /var/mobile/Library/Preferences/com.apple.softwareupdateservicesd.plist
 //         /var/mobile/Library/Preferences/com.apple.MobileSoftwareUpdate.plist
 //       The SUQueryCustomerBuilds key is set to NO when blocking and to YES
@@ -12,11 +13,6 @@
 //       explicit YES (not a bare removal) is used to restore, because cfprefsd
 //       caches the domain and re-flushes its old NO over a plain key removal,
 //       which left the block impossible to reverse.
-//    2) MobileGestalt internal flags (iOS 26.0 – 27.4 beta 1):
-//         LBJfwOEzExRxzlAnSuI7eg, EqrsVvjcYDdxHBiQmGhAWw, Oji6HRoPi7rH7HPdWVakuw
-//       These mark the device as "internal", which makes iOS query internal
-//       Apple catalogs that don't ship signed OTAs — the strongest block
-//       Samae can do without a kexploit.
 //
 //  Based on public-domain OTA disable logic.
 //
@@ -26,11 +22,6 @@ import Foundation
 enum OTAStore {
     static let suQueryCustomerBuilds = "SUQueryCustomerBuilds"
     static let otaPrefs: [PlistDomain] = [.softwareUpdateServices, .mobileSoftwareUpdate]
-    static let mgInternalKeys: [String] = [
-        MobileGestalt.intStorage,
-        MobileGestalt.intInstall,
-        MobileGestalt.internalSettings,
-    ]
 
     /// True when BOTH preference plists currently have SUQueryCustomerBuilds=NO.
     static var isPrefsBlocked: Bool {
@@ -39,16 +30,9 @@ enum OTAStore {
         }
     }
 
-    /// True when all three MobileGestalt internal flags are set in CacheExtra.
-    static var isGestaltBlocked: Bool {
-        let extra = MobileGestaltStore.cacheExtra()
-        return mgInternalKeys.allSatisfy { (extra[$0] as? NSNumber)?.intValue == 1 }
-    }
-
-    /// Apply the OTA block. Writes the two prefs plists, and when
-    /// `useGestalt` is true also sets the three MobileGestalt internal flags.
-    /// Returns (prefsWritten, gestaltWritten). Throws on fatal IO failure.
-    static func block(useGestalt: Bool, log: @escaping (String) -> Void) throws -> (Bool, Bool) {
+    /// Apply the OTA block: write SUQueryCustomerBuilds=NO to both prefs
+    /// plists. Returns true when both writes stuck. Throws on fatal IO failure.
+    static func block(log: @escaping (String) -> Void) throws -> Bool {
         var prefsOK = true
         for domain in otaPrefs {
             do {
@@ -57,17 +41,11 @@ enum OTAStore {
                 if reverted { prefsOK = false }
             } catch { prefsOK = false; log("prefs \(domain.rawValue): \(error)") }
         }
-        var mgOK = false
-        if useGestalt && MGCompat.isSupported {
-            let set: [String: Any] = Dictionary(uniqueKeysWithValues: mgInternalKeys.map { ($0, NSNumber(value: 1)) })
-            mgOK = try MobileGestaltStore.apply(set: set, remove: [], log: log)
-        }
-        return (prefsOK, mgOK)
+        return prefsOK
     }
 
-    /// Clear the OTA block. Sets SUQueryCustomerBuilds=YES in both prefs, and
-    /// when `useGestalt` is true removes the three MobileGestalt internal flags.
-    static func unblock(useGestalt: Bool, log: @escaping (String) -> Void) throws -> (Bool, Bool) {
+    /// Clear the OTA block: write SUQueryCustomerBuilds=YES to both prefs.
+    static func unblock(log: @escaping (String) -> Void) throws -> Bool {
         var prefsOK = true
         for domain in otaPrefs {
             do {
@@ -79,11 +57,7 @@ enum OTAStore {
                 if reverted { prefsOK = false }
             } catch { prefsOK = false; log("prefs \(domain.rawValue): \(error)") }
         }
-        var mgOK = false
-        if useGestalt && MGCompat.isSupported {
-            mgOK = try MobileGestaltStore.apply(set: [:], remove: Set(mgInternalKeys), log: log)
-        }
-        return (prefsOK, mgOK)
+        return prefsOK
     }
 
     // MARK: - Apple TV (tvOS seed) MobileAsset profile
