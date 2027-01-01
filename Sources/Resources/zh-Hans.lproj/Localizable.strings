@@ -4823,6 +4823,9 @@
 "worse_query route" = "worse_query 线路";
 "MobileGestalt cache readable and writable" = "MobileGestalt 缓存可读写";
 "Could not open the MobileGestalt cache" = "打不开 MobileGestalt 缓存";
+"Readable via %@" = "通过 %@ 可读";
+"Not readable. Needs Terminus." = "不能读，需要 Terminus。";
+"Terminus not started. Container paths are readable via worse_query." = "Terminus 未启动。容器路径通过 worse_query 可读。";
 "Access method: hotd0g / Splork / worse_query (Terminus not started)." = "访问方式：hotd0g / Splork / worse_query（Terminus 未启动）。";
 "MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet." = "MobileGestalt 缓存可读写，走 %@ 线路。个别检查位置还读不到。";
 "Samae couldn’t read the system locations it checked. Tap Terminus Access in Settings, then try again." = "检查的系统位置都读不到。先在设置里点「Terminus 访问」，再试一次。";

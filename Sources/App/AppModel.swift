@@ -490,23 +490,48 @@ final class AppModel: ObservableObject {
                 sections.append("   " + badge(connected) + " " + (connected ? L("Ready") : L("Refused")))
             }
 
-            // --- Representative paths (read-only probe, grants nothing) ---
+            // --- Representative paths, probed route by route ---
+            // Terminus (only if already started manually) -> hotd0g ->
+            // worse_query. worse_query covers the three container paths
+            // (Data/Application, Shared/AppGroup, MobileGestalt cache
+            // below); /Applications and the system Library need Terminus.
             sections.append("")
             sections.append("\u{1F4C2} " + L("Representative paths"))
             var checkedPaths = 0
             var readablePaths = 0
-            let library = (L("System Library"), "/private/var/mobile/Library")
-            let paths = (terminusOK
-                ? [(L("Applications"), "/Applications"), library]
-                : [library, ("FrontBoard", "/private/var/mobile/Library/FrontBoard")])
-                + [(L("App Data"), "/private/var/mobile/Containers/Data/Application"),
-                   (L("Shared App Groups"), ContainerLookup.appGroupRoot)]
-            for (short, path) in paths {
+            var worseQueryPaths = 0
+            let paths: [(String, String, Bool)] = [
+                (L("Applications"), "/Applications", false),
+                (L("System Library"), "/private/var/mobile/Library", false),
+                (L("App Data"), ContainerLookup.dataRoot, true),
+                (L("Shared App Groups"), ContainerLookup.appGroupRoot, true),
+            ]
+            for (short, path, worseQueryCovered) in paths {
                 checkedPaths += 1
-                let readable = FileManager.default.isReadableFile(atPath: path)
-                check(short, readable ? .works : .unavailable, path)
-                if readable { readablePaths += 1 }
-                sections.append("   " + badge(readable) + " " + short + "  (" + path + ")")
+                func readable() -> Bool {
+                    FileManager.default.isReadableFile(atPath: path)
+                        && (try? FileManager.default.contentsOfDirectory(atPath: path)) != nil
+                }
+                var route = ""
+                if terminusOK && readable() {
+                    route = "Terminus"
+                }
+                if route.isEmpty && Hotd0g.isManualAccessAuthorized &&
+                    (!SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive) {
+                    try? Hotd0g.grant(path)
+                    if readable() { route = "hotd0g" }
+                }
+                if route.isEmpty && worseQueryCovered && wqTestRoute(path: path) && readable() {
+                    route = "worse_query"
+                    worseQueryPaths += 1
+                }
+                let ok = !route.isEmpty
+                if ok { readablePaths += 1 }
+                let detail = ok
+                    ? path + " · " + String(format: L("Readable via %@"), route)
+                    : path + " · " + L("Not readable. Needs Terminus.")
+                check(short, ok ? .works : .unavailable, detail)
+                sections.append("   " + badge(ok) + " " + short + "  (" + detail + ")")
             }
 
             // --- MobileGestalt cache, one route at a time ---
@@ -556,7 +581,9 @@ final class AppModel: ObservableObject {
             SamaeLog.shared.append("[access] " + text)
             let routeSummary = terminusOK
                 ? L("Access method: Terminus (iOS 27.0–27.2.1).")
-                : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
+                : worseQueryPaths > 0
+                    ? L("Terminus not started. Container paths are readable via worse_query.")
+                    : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
             let accessSummary: String
             if mgOK && readablePaths == checkedPaths {
                 accessSummary = L("Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable.")

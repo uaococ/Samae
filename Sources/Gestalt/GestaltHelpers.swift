@@ -532,14 +532,23 @@ func mgTestHotd0gRoute() -> Bool {
 }
 
 func mgTestWorseQueryRoute() -> Bool {
+    wqTestRoute(path: MGURL.fsGestaltURL.deletingLastPathComponent().path)
+        && access(MGURL.fsGestaltURL.path, R_OK) == 0
+        && access(MGURL.fsGestaltURL.path, W_OK) == 0
+}
+
+/// worse_query covers container paths: Data/Application containers,
+/// Shared/AppGroup containers and the MobileGestalt system-group cache.
+/// Probe one path on its own; write is access(W_OK) only, nothing is
+/// written. Never starts Terminus or opens the manual gate.
+func wqTestRoute(path: String) -> Bool {
     let os = ProcessInfo.processInfo.operatingSystemVersion
     guard os.majorVersion < 27 || (os.majorVersion == 27 && os.minorVersion <= 2) else {
         return false
     }
     group = wq.getAppGroup()
-    let res = wq.grantAccess(path: MGURL.fsGestaltURL.deletingLastPathComponent().path)
-    let filePath = MGURL.fsGestaltURL.path
-    return res.0 && access(filePath, R_OK) == 0 && access(filePath, W_OK) == 0
+    let res = wq.grantAccess(path: path)
+    return res.0 && access(path, R_OK) == 0 && access(path, W_OK) == 0
 }
 
 func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) -> (Bool, String) {
