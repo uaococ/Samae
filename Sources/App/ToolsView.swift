@@ -207,7 +207,7 @@ struct ToolsView: View {
                 }
             }
             Section {
-                Button { model.respring() } label: {
+                Button { model.confirmRespring(title: "确认刷新 SpringBoard？") } label: {
                     ToolRow(icon: "arrow.triangle.2.circlepath", tint: .purple,
                             title: L("Refresh SpringBoard"),
                             detail: L("Reload the home screen to apply system changes"))

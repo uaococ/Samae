@@ -20,7 +20,7 @@ struct CompactAlert: View {
     var title = ""
     var symbol = ""
     var text: String
-    var color = Color.accentColor
+    var color = Color(red: 0, green: 0.48, blue: 1) // Gestalt original blue; Color.accentColor resolves to Samae teal asset
     
     public var body: some View {
         HStack(spacing: 10) {

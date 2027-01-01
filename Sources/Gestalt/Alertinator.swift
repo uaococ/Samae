@@ -23,7 +23,9 @@ public class Alertinator {
                     self.scheduleNextDrain()
                 })
             }
-            alert.view.tintColor = UIColor(named: "AccentColor")
+            // Gestalt original blue (0, 0.48, 1). UIColor(named: "AccentColor")
+            // would resolve to Samae's teal asset, not the theme accent.
+            alert.view.tintColor = UIColor(red: 0, green: 0.48, blue: 1, alpha: 1)
             self.enqueue(alert)
         }
     }
@@ -44,7 +46,9 @@ public class Alertinator {
                 // 取消做首选按钮：蓝底白字；确认恢复原来的颜色
                 alert.preferredAction = cancelAction
             }
-            alert.view.tintColor = UIColor(named: "AccentColor")
+            // Gestalt original blue (0, 0.48, 1). UIColor(named: "AccentColor")
+            // would resolve to Samae's teal asset, not the theme accent.
+            alert.view.tintColor = UIColor(red: 0, green: 0.48, blue: 1, alpha: 1)
             self.enqueue(alert)
         }
     }
