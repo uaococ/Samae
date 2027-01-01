@@ -8,9 +8,23 @@ Samae incorporates ideas, protocols, or code adapted from the following open-sou
   - https://github.com/lostfnm/hotd0g
 - **Terminus** — `0xjohnny`, `ecc521` and the Terminus team; ANE kernel read/write, KASLR/patchfinder, and sandbox token generation, licensed under **GPL-3.0**.
   - Bundled under `Sources/Access/Terminus` with its GPL-3.0 license at `Sources/Access/Terminus/Engine/LICENSE-Terminus-GPL-3.0.txt`.
+- **F0nt** — YangJiiii, **GPL-3.0**, https://github.com/YangJiiii/F0nt. The font-store client, ZIP pack planner, WOFF2 fitting, TrueType variation synthesis, status-bar battery and Lock Screen clock builders, keyboard-cache re-apply logic, and backup/restore layout are adapted from F0nt under `Sources/Core/SamaeFont*` and `Sources/Core/SamaeStatusBarFontBuilder.swift`. Samae keeps its own Terminus engine, permission grants and file writer; F0nt's kernel bridge and grant code are not copied. A copy of F0nt's GPL-3.0 license is at `Sources/Core/LICENSE-F0nt-GPL-3.0.txt`.
+  - F0nt builds on **WDBFontOverwrite** by `ginsudev` (https://github.com/ginsudev/WDBFontOverwrite), the original system-font project. Samae credits that lineage but does not bundle WDBFontOverwrite or F0nt's kernel bridge.
+- **F0nt-Store** (https://github.com/YangJiiii/F0nt-Store) is the built-in default font source. Its index and font packs are fetched at runtime, not bundled in the app. The store repository declares no separate license in its tree; Samae only links to it and downloads the user-selected packs. The store index and packs remain the work of their authors and are not relicensed by Samae.
+- **CameraClick** — `elixss`, **GPL-3.0**, https://github.com/elixss/CameraClick. The Camera Control one/two/three-click tweak is included as a built-in JavaScript source package (`com.hitori.samae.cameraclick`) under `source/tweaks/CameraClick`, with authorship and its GPL-3.0 credit preserved. Samae's native runtime executes it on supported iOS 27 devices; it is off until installed from the built-in source.
 - **JinSB Terminus extensions** — `34306` (Little 34306), **GPL-3.0**, adapted in `Sources/Access/Terminus/Engine/Sources/KRW/SamaeTerminusStoreTiming.*` with calibrated waits in the KRW bulk, write, socket and transport paths, plus the 1.0.13 beta-build fixes to the function-start and host-statistics signature scans and the early rejection of iOS 27.0 beta 1/2.
   - https://github.com/34306/jinsb
 - **PingFangUI_TTCMaker name fixture** — `skyxy13`, https://github.com/skyxy13/PingFangUI_TTCMaker. Its 232-face PingFangUI name table is bundled as `Sources/Resources/PingFangUI-names.json` for the Chinese Font Overwrite converter. The upstream repository declares no licence; this resource contains the Apple PingFang face metadata needed to name the generated system collection.
+  - https://github.com/34306/jinsb
+- **Facebook Plus** — S. SHAJON, **GPL-3.0**. Facebook Plus Lite's hooked methods follow Facebook Plus. The Lite package credits the author in its metadata and script.
+  - https://github.com/shajon-dev/Facebook-Plus
+- **YouTube-X / YouMod** — YouTube-X by PoomSmart and YouMod by Tonwalter888. YouTube Lite's hooked methods follow those projects; their licences are stated upstream.
+  - https://github.com/PoomSmart/YouTube-X
+  - https://github.com/Tonwalter888/YouMod
+- **NeoFreeBird** — **GPL-3.0**. X Lite's hooked methods follow NeoFreeBird; the package credits the author.
+  - https://github.com/NeoFreeBird/app
+- **BHTikTok** — BandarHL. TikTok Lite follows its ad marker; the package credits the author.
+  - https://github.com/BandarHL/BHTikTok
 - **FilzaJailed27** — Terminus bridge and sandbox-escape reference, licensed under **GPL-3.0**.
   - Adapted in `Sources/Access/Terminus/SamaeTerminusBridge.m`.
 - **libgrabkernel2** — Copyright 2024 Alfie CG, MIT; bundled via Terminus.
@@ -35,6 +49,8 @@ Samae incorporates ideas, protocols, or code adapted from the following open-sou
   - https://www.lua.org/
 - **Cylinder integration** — `vishalvinjapuri` and the upstream Cyanide contributors. The sampler, recorder glue, SpringBoard binder and UI adaptation are **AGPL-3.0-only**, adapted in `Sources/Access/Terminus/Tweaks/SamaeTerminusCylinder*` and `Sources/Access/Terminus/UI/SamaeTerminusCylinderTool.swift`.
   - https://github.com/vishalvinjapuri/ios-cylinder
+- **SnowBoard-style icon themer and alias map** — `d1y` and the Cyanide contributors, **AGPL-3.0-only**, adapted in `Sources/Access/Terminus/Tweaks/SamaeTerminusIconThemer.*` and `Sources/Access/Terminus/Tweaks/SamaeTerminusIconThemeMap.*`. Samae added the image preflight, the SpringBoard session wiring, Restore Stock Icons and the Fonts/status-bar integrations.
+  - https://github.com/d1y/cyanide-ios
 - **App Decrypt** — `kolbicz` and the Cyanide contributors, **AGPL-3.0-only**, adapted in `Sources/Access/Terminus/Tweaks/SamaeTerminusAppDecrypt.*`. The original idea is from lara by `rooootdev`; the mremap approach is as used by flexdecrypt. Samae keeps the process-backed FairPlay pager path from the iOS 18+ implementation and does not expose custom bundle IDs. The output IPA is unsigned and is not signed or installed by Samae.
   - https://github.com/kolbicz/Cyanide-terminus
 - **Process Viewer telemetry** — `kolbicz` and the Cyanide contributors, **AGPL-3.0-only**, adapted in `Sources/Access/Terminus/Utils/SamaeTerminusProcessTelemetry.*`; based on research from SysMetricMeasurement by `abooodix0` (https://github.com/abooodix0/SysMetricMeasurement). It reads Apple's MetricMeasurement trace and private MXM metrics; no kernel memory is read.

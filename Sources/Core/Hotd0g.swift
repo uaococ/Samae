@@ -129,15 +129,20 @@ enum Hotd0g {
     /// this never starts it. Tokens die at reboot.
     /// Re-issue the export cache when Terminus is already active but
     /// the cache is missing. Never starts Terminus.
-    static func refreshTerminusTokenCache() {
-        guard SamaeTerminusAccess.isActive else { return }
-        _ = terminus_sbx_ensure_token_cache()
+    /// Returns the real failure reason when no tokens can be exported.
+    @discardableResult
+    static func refreshTerminusTokenCache() -> String? {
+        guard SamaeTerminusAccess.isActive else {
+            return L("Terminus is not started yet.")
+        }
+        if terminus_sbx_ensure_token_cache() { return nil }
+        return terminus_sbx_token_cache_error()
+            ?? L("Export tokens could not be re-issued.")
     }
 
     static var terminusExportTokens: [(path: String, line: String)] {
-        guard SamaeTerminusAccess.isActive,
-              let cache = UserDefaults.standard.dictionary(forKey: "TerminusRootFileTokens"),
-              let tokens = cache["tokens"] as? [String: String] else { return [] }
+        guard SamaeTerminusAccess.isActive else { return [] }
+        let tokens = terminus_sbx_export_tokens()
         return ["/", "/private/var"].compactMap { path in
             guard let token = tokens[path], !token.isEmpty else { return nil }
             let line = token.hasSuffix(";" + path) ? token : token + ";" + path

@@ -33,12 +33,11 @@ assert "mgTestWorseQueryRoute()" in test_access
 assert 'L("hotd0g route")' in test_access
 assert 'L("worse_query route")' in test_access
 # worse_query covers three container paths, each probed on its own.
-assert "wqTestRoute(path: path)" in test_access
-assert "ContainerLookup.dataRoot, true" in test_access
-assert "ContainerLookup.appGroupRoot, true" in test_access
-assert '"/Applications", false' in test_access
-assert "Hotd0g.testRouteGrant(path)" in test_access
-assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in model
+assert "wqTestRoute(path: target, requireWrite: false)" in test_access
+assert "probeTarget(root: ContainerLookup.dataRoot" in test_access
+assert "probeTarget(root: ContainerLookup.appGroupRoot" in test_access
+assert '"/Applications/Preferences.app"' in test_access
+assert "Hotd0g.testRouteGrant(target)" in test_access
 assert "guard isManualAccessAuthorized else { return false }" in hotd0g
 assert "guard isManualAccessAuthorized else {" in hotd0g
 assert "guard Hotd0g.isManualAccessAuthorized else { return false }" in terminus

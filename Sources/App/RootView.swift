@@ -54,6 +54,12 @@ struct RootView: View {
             if RespringBridge.consumePending() {
                 model.respring()
             }
+            model.resumeTerminusAfterRespring()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                model.resumeTerminusAfterRespring()
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {

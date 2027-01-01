@@ -118,6 +118,7 @@ check("SamaeTerminusApplyCylinder" in cyl_tool and "Combine effects" in cyl_tool
 
 # Tools are registered.
 tools = text(SRC / "App/ToolsView.swift")
+springboard_hub = text(SRC / "App/SpringBoardHubView.swift")
 for name in ("SamaeTerminusDeviceTweaksTool", "SamaeTerminusLiveTweaksTool",
              "SamaeTerminusCylinderTool"):
     check(name + "()" in tools, f"Tools tab lists {name}")
@@ -149,7 +150,7 @@ hits = [p.name for p in ui_files if brand.search(text(p))]
 check(not hits, "new UI files carry no legacy vendor branding" + (f" ({', '.join(hits)})" if hits else ""))
 
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.3.1"' in project and 'CURRENT_PROJECT_VERSION: "41"' in project,
+check('MARKETING_VERSION: "3.9.3.11"' in project and 'CURRENT_PROJECT_VERSION: "51"' in project,
       "project version is 3.9.3 (38)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.6 (" in changelog, "CHANGELOG has the 3.6 entry")

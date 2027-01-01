@@ -503,10 +503,12 @@ struct SamaeTerminusSystemFontTool: View {
     @EnvironmentObject private var model: AppModel
     private let registry = SamaeTerminusFileBackend.shared
     @StateObject private var catalog = SamaeTerminusFontCatalogStore()
+    @ObservedObject private var sileo = SileoRepoStore.shared
 
     @State private var target: SamaeTerminusFontTarget = .regular
     @State private var showingImporter = false
     @State private var showingCustomFontPicker = false
+    @State private var showingSileoFonts = false
     @AppStorage("samae.terminus.font.customReplacePath") private var customReplacePath = ""
     @State private var showingRepoSheet = false
     @State private var feedback: ToolOperationFeedback?
@@ -519,10 +521,12 @@ struct SamaeTerminusSystemFontTool: View {
     @State private var showingRestoreFontsConfirm = false
     @State private var needsSpringBoardRefresh = false
     @State private var refreshSummaryTitle = ""
+    @State private var isImporting = false
     // Font library: live preview text (rendered in each font's own glyphs) and
     // a search filter for large imported libraries.
     @State private var previewText = SamaeTerminusSystemFontTool.defaultPreviewText
     @State private var fontSearch = ""
+    @State private var applyToAllTargets = false
 
     /// Default per-font preview string (WCPulse's): one line covering a Chinese
     /// word, full-width punctuation, lowercase Latin and digits.
@@ -533,7 +537,7 @@ struct SamaeTerminusSystemFontTool: View {
     }
 
     private var isBusy: Bool {
-        isApplying
+        isApplying || isImporting
     }
 
     private var filteredLocalFonts: [SamaeTerminusImportedFont] {
@@ -569,6 +573,7 @@ struct SamaeTerminusSystemFontTool: View {
             List {
 
                 SamaeTerminusAccessNotice(isActive: model.isTerminusUser)
+
                 Section {
                     Picker(L("Target"), selection: $target) {
                         ForEach(SamaeTerminusFontTarget.allCases) { item in
@@ -599,7 +604,7 @@ struct SamaeTerminusSystemFontTool: View {
                 } header: {
                     Text(L("Target Font"))
                 } footer: {
-                    Text(L("Replacement fonts cannot exceed the original file size. Changes revert after reboot."))
+                    Text(L("Replacement fonts cannot exceed the original file size. A Regular font also regenerates the status-bar battery and Lock Screen clock fonts, unless you use the separate Lock Screen Clock tool afterward. Changes revert after reboot."))
                 }
                 .themedCard()
 
@@ -614,7 +619,13 @@ struct SamaeTerminusSystemFontTool: View {
                     Button {
                         showingImporter = true
                     } label: {
-                        Label(L("Import Local Fonts (.ttf / .ttc / .otf)"), systemImage: "plus.circle.fill")
+                        Label(L("Import Local Fonts (.ttf / .ttc / .otf / .deb)"), systemImage: "plus.circle.fill")
+                    }
+                    .disabled(isBusy)
+                    Button {
+                        showingSileoFonts = true
+                    } label: {
+                        Label(L("Browse Sileo Font Repositories"), systemImage: "shippingbox")
                     }
                     .disabled(isBusy)
 
@@ -647,6 +658,10 @@ struct SamaeTerminusSystemFontTool: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     } else {
+                        if target != .emoji {
+                            Toggle(L("Apply to all text targets"), isOn: $applyToAllTargets)
+                                .disabled(isBusy)
+                        }
                         ForEach(filteredLocalFonts) { font in
                             localFontRow(font)
                                 .swipeActions {
@@ -664,7 +679,9 @@ struct SamaeTerminusSystemFontTool: View {
                          ? L("Local Fonts")
                          : L("Local Fonts") + " (\(filteredLocalFonts.count)/\(catalog.localFonts.count))")
                 } footer: {
-                    Text(L("Each row renders the preview text in that font. Select a target above, then tap Apply on any font. Swipe left to delete."))
+                    Text(applyToAllTargets && target != .emoji
+                         ? L("Apply replaces the Regular, Mono and Italic system fonts with the chosen font, and Chinese too when the font has Chinese glyphs. Emoji stays unchanged. Some targets may be too small; failures are reported after applying.")
+                         : L("Each row renders the preview text in that font. Select a target above, then tap Apply on any font. Swipe left to delete. Font .deb packages are extracted into this library, and their original .deb files are kept in Samae > Packages."))
                 }
                 .themedCard()
 
@@ -788,6 +805,7 @@ struct SamaeTerminusSystemFontTool: View {
             }
         }
         .onChange(of: target) { _ in
+            if target == .emoji { applyToAllTargets = false }
             refreshTargetSizes()
         }
         .onChange(of: model.isTerminusUser) { active in
@@ -798,34 +816,17 @@ struct SamaeTerminusSystemFontTool: View {
             // owns, so their bytes are readable without a security-scoped
             // bookmark. The plain SwiftUI `.fileImporter` greys out non-owned
             // font files and its security-scoped copy fails for them.
-            SamaeTerminusCopyDocumentPicker(types: SamaeTerminusFontTypes.fontTypes) { urls in
+            SamaeTerminusCopyDocumentPicker(types: SamaeTerminusFontTypes.fontAndDebTypes) { urls in
                 showingImporter = false
                 guard !urls.isEmpty else { return }
-                var ok = 0
-                var lastError: String?
-                for url in urls {
-                    do { try catalog.importLocalFont(from: url); ok += 1 }
-                    catch { lastError = error.localizedDescription }
-                }
-                if ok > 0 {
-                    // Auto-select the matching target so a Chinese font doesn't
-                    // land on the small English (SFUI) slot and look "too large".
-                    if let first = urls.first, let data = try? Data(contentsOf: first),
-                       let detected = Self.detectTarget(fromData: data) {
-                        target = detected
-                    }
-                    feedback = ToolOperationFeedback(
-                        kind: .info,
-                        title: urls.count == 1
-                            ? String(format: L("Imported font: %@"), urls[0].lastPathComponent)
-                            : String(format: L("Imported %d fonts"), ok),
-                        detail: lastError)
-                } else {
-                    feedback = ToolOperationFeedback(
-                        kind: .error,
-                        title: L("Could not import font"),
-                        detail: lastError)
-                }
+                Task { await importSelectedFonts(urls) }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showingSileoFonts) {
+            SileoRepoBrowser(kind: .font) { urls in
+                showingSileoFonts = false
+                Task { await importExtractedFonts(urls, sourceName: L("Sileo font package")) }
             }
             .ignoresSafeArea()
         }
@@ -856,6 +857,101 @@ struct SamaeTerminusSystemFontTool: View {
             sizes[item] = Self.targetFileSize(item)
         }
         targetSizes = sizes
+    }
+
+    @MainActor
+    private func importSelectedFonts(_ urls: [URL]) async {
+        guard !isBusy else { return }
+        isImporting = true
+        progressTitle = L("Importing fonts…")
+        progressSubtitle = nil
+        defer {
+            isImporting = false
+            progressTitle = ""
+            progressSubtitle = nil
+        }
+        var imported = 0
+        var failures: [String] = []
+        var firstFont: URL?
+        for url in urls {
+            if url.pathExtension.lowercased() == "deb" {
+                do {
+                    let result = try await sileo.importLocalDeb(url, kind: .font)
+                    for fontURL in result.fonts {
+                        do {
+                            try catalog.importLocalFont(from: fontURL)
+                            imported += 1
+                            if firstFont == nil { firstFont = fontURL }
+                        } catch {
+                            failures.append("\(fontURL.lastPathComponent): \(error.localizedDescription)")
+                        }
+                    }
+                } catch {
+                    failures.append("\(url.lastPathComponent): \(error.localizedDescription)")
+                }
+            } else {
+                do {
+                    try catalog.importLocalFont(from: url)
+                    imported += 1
+                    if firstFont == nil { firstFont = url }
+                } catch {
+                    failures.append("\(url.lastPathComponent): \(error.localizedDescription)")
+                }
+            }
+        }
+        finishFontImport(
+            imported: imported, failures: failures, firstFont: firstFont,
+            title: urls.count == 1
+                ? String(format: L("Imported: %@"), urls[0].lastPathComponent)
+                : String(format: L("Imported %d fonts"), imported))
+    }
+
+    @MainActor
+    private func importExtractedFonts(_ urls: [URL], sourceName: String) async {
+        guard !isBusy else { return }
+        isImporting = true
+        progressTitle = L("Importing fonts…")
+        progressSubtitle = sourceName
+        defer {
+            isImporting = false
+            progressTitle = ""
+            progressSubtitle = nil
+        }
+        var imported = 0
+        var failures: [String] = []
+        var firstFont: URL?
+        for fontURL in urls {
+            do {
+                try catalog.importLocalFont(from: fontURL)
+                imported += 1
+                if firstFont == nil { firstFont = fontURL }
+            } catch {
+                failures.append("\(fontURL.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+        finishFontImport(
+            imported: imported, failures: failures, firstFont: firstFont,
+            title: String(format: L("Imported %d fonts from %@"), imported, sourceName))
+    }
+
+    @MainActor
+    private func finishFontImport(imported: Int, failures: [String], firstFont: URL?, title: String) {
+        let detail = failures.isEmpty ? nil : failures.prefix(3).joined(separator: "\n")
+        guard imported > 0 else {
+            feedback = ToolOperationFeedback(kind: .error,
+                title: L("Could not import font"), detail: detail)
+            return
+        }
+        // Auto-select the matching target so a Chinese font doesn't land on the
+        // small English (SFUI) slot and look "too large".
+        if let firstFont, let data = try? Data(contentsOf: firstFont),
+           let detected = Self.detectTarget(fromData: data) {
+            target = detected
+        }
+        feedback = ToolOperationFeedback(
+            kind: failures.isEmpty ? .info : .warning,
+            title: title,
+            detail: detail)
     }
 
     nonisolated private static func targetFileSize(_ target: SamaeTerminusFontTarget) -> Int64 {
@@ -942,9 +1038,17 @@ struct SamaeTerminusSystemFontTool: View {
         progressTitle = String(format: L("Applying %@…"), url.lastPathComponent)
         defer { isApplying = false; progressTitle = ""; progressSubtitle = nil }
 
+        guard SamaeFontBackupStore.ensureBackup(of: path) else {
+            isApplying = false
+            feedback = ToolOperationFeedback(
+                kind: .error, title: L("Could not back up the original"),
+                detail: L("Samae will not overwrite a font it cannot restore."))
+            return
+        }
         let result = await registry.stageOrWriteAsync(
             data: data, targetPath: path, label: "font:custom")
         if result.ok {
+            _ = SamaeAppliedFontStore.remember(path: path, data: data)
             feedback = ToolOperationFeedback(
                 kind: .info,
                 title: String(format: L("Replaced %@"), (path as NSString).lastPathComponent),
@@ -965,7 +1069,11 @@ struct SamaeTerminusSystemFontTool: View {
 
     private func evaluateFit(fontSize: Int64, hasCJK: Bool?) -> FontFitEvaluation {
         let targets: [SamaeTerminusFontTarget]
-        if target == .chinese {
+        if applyToAllTargets && target != .emoji {
+            // Enable the row from the main targets; Mono and Italic are attempted
+            // too and any size failure is reported per target after applying.
+            targets = (hasCJK == true) ? [.regular, .chinese] : [.regular]
+        } else if target == .chinese {
             if hasCJK == false { return .missingChineseForTarget }
             targets = [.chinese]
         } else if target == .regular {
@@ -1166,9 +1274,17 @@ struct SamaeTerminusSystemFontTool: View {
     private static func resolveTargets(
         selectedTarget: SamaeTerminusFontTarget,
         forcedTarget: SamaeTerminusFontTarget?,
-        hasCJK: Bool
+        hasCJK: Bool,
+        allTargets: Bool = false
     ) -> [SamaeTerminusFontTarget] {
         if let forced = forcedTarget { return [forced] }
+        if allTargets && selectedTarget != .emoji {
+            var targets: [SamaeTerminusFontTarget] = [.regular]
+            if hasCJK { targets.append(.chinese) }
+            targets.append(.mono)
+            targets.append(.italic)
+            return targets
+        }
         if selectedTarget == .chinese {
             return hasCJK ? [.chinese] : []
         }
@@ -1221,7 +1337,8 @@ struct SamaeTerminusSystemFontTool: View {
         let targets = Self.resolveTargets(
             selectedTarget: selectedTarget,
             forcedTarget: forcedTarget,
-            hasCJK: readResult.hasCJK
+            hasCJK: readResult.hasCJK,
+            allTargets: applyToAllTargets && forcedTarget == nil && selectedTarget != .emoji
         )
         guard !targets.isEmpty else {
             feedback = ToolOperationFeedback(
@@ -1235,6 +1352,7 @@ struct SamaeTerminusSystemFontTool: View {
         var succeededTargets: [SamaeTerminusFontTarget] = []
         var failureReasons: [String] = []
         var technicalLines: [String] = []
+        var appliedSFUI: Data?
 
         for (idx, t) in targets.enumerated() {
             progressTitle = String(format: L("Applying %@…"), name)
@@ -1256,6 +1374,11 @@ struct SamaeTerminusSystemFontTool: View {
                 continue
             }
 
+            guard SamaeFontBackupStore.ensureBackup(of: t.systemPath) else {
+                failureReasons.append("\(t.title): \(L("Could not back up the original"))")
+                technicalLines.append("[\(t.title)] could not back up the original; refused to overwrite")
+                continue
+            }
             let result = await registry.stageOrWriteAsync(
                 data: payload,
                 targetPath: t.systemPath,
@@ -1264,15 +1387,47 @@ struct SamaeTerminusSystemFontTool: View {
             technicalLines.append("[\(t.title)] \(result.message)")
             if result.ok {
                 succeededTargets.append(t)
+                _ = SamaeAppliedFontStore.remember(path: t.systemPath, data: payload)
+                if t == .regular { appliedSFUI = payload }
                 reloadFontDaemons()
             } else {
                 failureReasons.append("\(t.title): \(L("Write failed"))")
             }
         }
 
+        // F0nt parity: the battery percentage and Lock Screen clock do not use
+        // SFUI, so regenerate them from the applied Regular font. Both writes
+        // go through the same backup and page-cache path; failures stay
+        // visible without undoing the system font that was just written.
+        if let sfui = appliedSFUI {
+            progressTitle = L("Generating battery and clock fonts…")
+            progressSubtitle = nil
+            switch await SamaeFontPackApplier.applyStatusBarFont(fromSFUI: sfui) {
+            case .success:
+                technicalLines.append("[Battery] generated from the applied Regular font")
+                reloadFontDaemons()
+            case .skipped:
+                technicalLines.append("[Battery] target not present on this build; skipped")
+            case .failure(let reason):
+                failureReasons.append(reason)
+                technicalLines.append("[Battery] \(reason)")
+            }
+            switch await SamaeFontPackApplier.applyClockFont(fromSFUI: sfui) {
+            case .success:
+                technicalLines.append("[Lock Screen clock] generated from the applied Regular font")
+                reloadFontDaemons()
+            case .skipped:
+                technicalLines.append("[Lock Screen clock] target not present on this build; skipped")
+            case .failure(let reason):
+                failureReasons.append(reason)
+                technicalLines.append("[Lock Screen clock] \(reason)")
+            }
+        }
+
         refreshTargetSizes()
 
-        let latinOnlyNote: String? = (selectedTarget == .regular && forcedTarget == nil && !readResult.hasCJK)
+        let latinOnlyNote: String? = ((selectedTarget == .regular || applyToAllTargets) &&
+                                      forcedTarget == nil && !readResult.hasCJK)
             ? L("This font has no Chinese glyphs; Chinese stays on its current font.")
             : nil
 
@@ -1437,48 +1592,22 @@ struct SamaeTerminusSystemFontTool: View {
             progressSubtitle = nil
         }
 
-        let items: [(SamaeTerminusFontTarget, Data)] = await Task.detached(priority: .userInitiated) {
-            var found: [(SamaeTerminusFontTarget, Data)] = []
-            if let data = SamaeTerminusFontTemplateStore.originalSFUIBackup() {
-                found.append((.regular, data))
-            }
-            if let data = SamaeTerminusFontTemplateStore.originalPingFangBackup() {
-                found.append((.chinese, data))
-            }
-            return found
-        }.value
-
-        guard !items.isEmpty else {
+        // Covers every font written by Font Overwrite, System Font Packs and
+        // the generated battery/clock companions. The shared per-build store
+        // also imports older Samae backups without overwriting them.
+        let result = await SamaeFontBackupStore.restoreAll()
+        let restoredCount = result.restored
+        let failedCount = result.failures.count
+        let technicalLines = result.failures
+        if restoredCount == 0, failedCount == 0 {
             feedback = ToolOperationFeedback(
                 kind: .info,
                 title: L("No font backups found"),
-                detail: L("No original font backups found. A reboot also restores default fonts.")
+                detail: L("No changed fonts need restoring. A reboot also restores default fonts.")
             )
             return
         }
-
-        var restoredCount = 0
-        var failedCount = 0
-        var technicalLines: [String] = []
-
-        for (idx, (t, data)) in items.enumerated() {
-            progressSubtitle = items.count > 1
-                ? String(format: L("%@ (%d of %d)"), t.title, idx + 1, items.count)
-                : t.title
-
-            let result = await registry.stageOrWriteAsync(
-                data: data,
-                targetPath: t.systemPath,
-                label: "font-restore-\(t.rawValue)"
-            )
-            technicalLines.append("[\(t.title)] \(result.message)")
-            if result.ok {
-                restoredCount += 1
-                reloadFontDaemons()
-            } else {
-                failedCount += 1
-            }
-        }
+        if restoredCount > 0 { reloadFontDaemons() }
 
         refreshTargetSizes()
 

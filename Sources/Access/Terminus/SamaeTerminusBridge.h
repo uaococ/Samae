@@ -36,6 +36,8 @@ bool terminus_consume_cached_tokens(void);
 // Re-issue/cache export tokens when root access is already live but the
 // cache is missing. Never starts the kernel chain.
 bool terminus_sbx_ensure_token_cache(void);
+NSDictionary<NSString *, NSString *> *terminus_sbx_export_tokens(void);
+NSString * _Nullable terminus_sbx_token_cache_error(void);
 
 // Full run: kernel read/write, read-write sandbox extension tokens for "/"
 // and the data volume, consume them, cache them for the rest of the boot.

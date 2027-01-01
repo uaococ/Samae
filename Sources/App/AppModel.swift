@@ -83,6 +83,12 @@ final class AppModel: ObservableObject {
     @Published var isStartingTerminus = false
     private var isEstablishingAccess = false
     private var isPreparingFallback = false
+    private var isResumingTerminusAfterRespring = false
+    private var isWarmingTerminusKernel = false
+    private var terminusWarmTask: Task<Bool, Never>?
+    private var lastTerminusWarmFailure: Date?
+    private static let terminusWarmFailureCooldown: TimeInterval = 30
+    private static let terminusResumeBootKey = "Samae.terminus.resumeBoot"
     /// True once the selected iOS-version route has finished the same full
     /// setup Test Access performs: connect the helper, grant the paths the
     /// system tools use, and open the Terminus backend where applicable.
@@ -96,6 +102,27 @@ final class AppModel: ObservableObject {
     func respring() {
         guard !isRespringing, !isPreparingRespring else { return }
         SamaeLog.shared.append("[springboard] respring requested")
+        // A warm-up started by the cached-token path can still be bringing the
+        // ANE carrier up. Waiting for it to finish means the normal cleanup
+        // below sees the resulting session and releases it, instead of the
+        // respring racing a fresh acquisition.
+        if let warm = terminusWarmTask {
+            isPreparingRespring = true
+            Task { [weak self] in
+                _ = await warm.value
+                guard let self else { return }
+                self.terminusWarmTask = nil
+                self.isWarmingTerminusKernel = false
+                self.isPreparingRespring = false
+                self.respring()
+            }
+            return
+        }
+        SamaeLog.shared.append("[springboard] respring requested (NeoSpring)")
+        if SamaeTerminusAccess.isSupported, SamaeTerminusAccess.shouldUseTerminus,
+           !SamaeTerminusAccess.requiresManualStart {
+            noteTerminusResumeAfterRespring()
+        }
         // A live session owns SpringBoard's target thread. Stop its loops and
         // clean up the live overlays before releasing the kernel for respring.
         SamaeTerminusLiveMode.shared.stop()
@@ -120,6 +147,97 @@ final class AppModel: ObservableObject {
             }
             self.isPreparingRespring = false
             self.isRespringing = true
+        }
+    }
+
+    // MARK: - Terminus resume after respring
+
+    private static var bootSessionIdentifier: String {
+        var buffer = [CChar](repeating: 0, count: 64)
+        var size = buffer.count
+        guard sysctlbyname("kern.bootsessionuuid", &buffer, &size, nil, 0) == 0 else { return "" }
+        return String(cString: buffer)
+    }
+
+    /// One background kernel warm-up at a time. File-access tokens can be live
+    /// while the ANE/kernel session is not, so this also runs after a launch
+    /// that reused cached tokens. The C backend has its own ready fast path.
+    private func warmTerminusKernelInBackground() {
+        // Opening another tool must not retry a failed ANE chain on every tap.
+        // A tool action still asks EnsureBackend directly, and an explicit
+        // Test Access / Run Terminus clears this cooldown.
+        if let failure = lastTerminusWarmFailure,
+           Date().timeIntervalSince(failure) < Self.terminusWarmFailureCooldown { return }
+        guard !isRespringing,
+              !isPreparingRespring,
+              !isWarmingTerminusKernel,
+              SamaeTerminusAccess.isSupported,
+              SamaeTerminusAccess.isActive,
+              !SamaeTerminusAccess.requiresManualStart,
+              !SamaeTerminusKernelSessionActive() else { return }
+        isWarmingTerminusKernel = true
+        SamaeLog.shared.append("[access] warming Terminus kernel session")
+        let warm = Task.detached(priority: .userInitiated) {
+            terminus_warm_kernel_backend()
+        }
+        terminusWarmTask = warm
+        Task { [weak self] in
+            let warmed = await warm.value
+            guard let self else { return }
+            self.isWarmingTerminusKernel = false
+            self.terminusWarmTask = nil
+            self.terminusActive = SamaeTerminusAccess.isActive
+            self.terminusStatus = SamaeTerminusAccess.statusText
+            if warmed {
+                self.lastTerminusWarmFailure = nil
+                SamaeLog.shared.append("[access] Terminus kernel session ready")
+            } else {
+                self.lastTerminusWarmFailure = Date()
+                SamaeLog.shared.append("[access] Terminus kernel warm-up did not finish")
+            }
+        }
+    }
+
+    /// A kernel/ANE session cannot be kept alive across a SpringBoard restart:
+    /// the socket carrier must be restored first or iOS can panic in sbflush.
+    /// The boot-scoped sandbox tokens can survive, so note the respring and
+    /// re-consume them plus warm the kernel backend automatically on return.
+    private func noteTerminusResumeAfterRespring() {
+        let boot = Self.bootSessionIdentifier
+        guard !boot.isEmpty else { return }
+        let defaults = UserDefaults.standard
+        defaults.set(boot, forKey: Self.terminusResumeBootKey)
+        defaults.synchronize()
+    }
+
+    /// Called when the app becomes active again. It does nothing unless Samae's
+    /// own respring path marked this boot for an automatic resume.
+    func resumeTerminusAfterRespring() {
+        guard SamaeTerminusAccess.isSupported,
+              SamaeTerminusAccess.shouldUseTerminus,
+              !SamaeTerminusAccess.requiresManualStart,
+              !isResumingTerminusAfterRespring else { return }
+        let defaults = UserDefaults.standard
+        guard let savedBoot = defaults.string(forKey: Self.terminusResumeBootKey) else { return }
+        guard !savedBoot.isEmpty, savedBoot == Self.bootSessionIdentifier else {
+            defaults.removeObject(forKey: Self.terminusResumeBootKey)
+            return
+        }
+        defaults.removeObject(forKey: Self.terminusResumeBootKey)
+        defaults.synchronize()
+        isResumingTerminusAfterRespring = true
+        lastTerminusWarmFailure = nil
+        SamaeLog.shared.append("[access] respring finished; restoring Terminus automatically")
+        Task { [weak self] in
+            guard let self else { return }
+            let ready = await self.ensureAccessReady()
+            if ready { self.warmTerminusKernelInBackground() }
+            self.isResumingTerminusAfterRespring = false
+            self.terminusActive = SamaeTerminusAccess.isActive
+            self.terminusStatus = SamaeTerminusAccess.statusText
+            if ready {
+                SamaeLog.shared.append("[access] Terminus access restored after respring")
+            }
         }
     }
 
@@ -182,7 +300,10 @@ final class AppModel: ObservableObject {
         while isStartingTerminus || isPreparingFallback {
             try? await Task.sleep(nanoseconds: 100_000_000)
         }
-        if accessEstablished { return true }
+        if accessEstablished {
+            warmTerminusKernelInBackground()
+            return true
+        }
         if isEstablishingAccess {
             while isEstablishingAccess && !accessEstablished {
                 try? await Task.sleep(nanoseconds: 100_000_000)
@@ -199,13 +320,18 @@ final class AppModel: ObservableObject {
         if SamaeTerminusAccess.shouldUseTerminus { terminusStatus = SamaeTerminusAccess.statusText }
         if carrierPath == nil { carrierPath = Hotd0g.restoreCarrier() }
         if ok { accessEstablished = true }
+        if ok && !SamaePersistentBackups.isPersistent {
+            // The app-container probe may fail before the access route is
+            // ready. Retry once access works, before a tool can create backups.
+            _ = await Task.detached(priority: .utility) {
+                SamaePersistentBackups.prepare()
+            }.value
+        }
         needsCarrier = !accessEstablished && !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken
         if SamaeTerminusAccess.isActive && !SamaeTerminusAccess.requiresManualStart {
             // Load the ANE/kernel backend in the background so the first
             // Terminus tweak does not have to wait for it.
-            Task.detached(priority: .utility) {
-                _ = terminus_warm_kernel_backend()
-            }
+            warmTerminusKernelInBackground()
         }
         return accessEstablished
     }
@@ -355,10 +481,15 @@ final class AppModel: ObservableObject {
     func startTerminus(retry: Bool = false, userInitiated: Bool = false) {
         guard SamaeTerminusAccess.isSupported else { return }
         if isStartingTerminus { return }
+        if retry || userInitiated { lastTerminusWarmFailure = nil }
         if retry { SamaeTerminusAccess.resetUnfinishedAttempts() }
         if SamaeTerminusAccess.isActive && !retry {
             terminusActive = true
             terminusStatus = SamaeTerminusAccess.statusText
+            // Cached boot tokens make access active without a live kernel
+            // session. Start its warm-up now instead of waiting for the first
+            // tool to ask for it.
+            warmTerminusKernelInBackground()
             return
         }
         isStartingTerminus = true
@@ -377,6 +508,8 @@ final class AppModel: ObservableObject {
             if outcome.0 {
                 self.needsCarrier = false
                 self.accessEstablished = true
+                self.terminusStatus = outcome.1
+                self.warmTerminusKernelInBackground()
             } else if SamaeTerminusAccess.isFallbackActive {
                 self.accessEstablished = false
                 self.isPreparingFallback = true
@@ -500,36 +633,82 @@ final class AppModel: ObservableObject {
             var checkedPaths = 0
             var readablePaths = 0
             var worseQueryPaths = 0
-            let paths: [(String, String, Bool)] = [
-                (L("Applications"), "/Applications", false),
-                (L("System Library"), "/private/var/mobile/Library", false),
-                (L("App Data"), ContainerLookup.dataRoot, true),
-                (L("Shared App Groups"), ContainerLookup.appGroupRoot, true),
+            // Probe a concrete child, not the root itself: hotd0g
+            // climbs to concrete directories and worse_query grants
+            // concrete containers, so the root directory is not an
+            // authorizable target and always failed even with live
+            // hotd0g access. Candidates are known-stable children;
+            // container roots pick the first listable child container.
+            func probeTarget(root: String, candidates: [String]) -> String {
+                for candidate in candidates where access(candidate, F_OK) == 0 {
+                    return candidate
+                }
+                if let children = try? FileManager.default.contentsOfDirectory(atPath: root) {
+                    for child in children.sorted() {
+                        let target = root + "/" + child
+                        var isDir: ObjCBool = false
+                        if FileManager.default.fileExists(atPath: target, isDirectory: &isDir),
+                           isDir.boolValue {
+                            return target
+                        }
+                    }
+                }
+                return candidates.first ?? root
+            }
+            let paths: [(String, String, String, Bool)] = [
+                (L("Applications"), "/Applications",
+                 probeTarget(root: "/Applications",
+                             candidates: ["/Applications/Preferences.app",
+                                          "/Applications/MobileSafari.app"]), false),
+                (L("System Library"), "/private/var/mobile/Library",
+                 probeTarget(root: "/private/var/mobile/Library",
+                             candidates: ["/private/var/mobile/Library/Preferences",
+                                          "/private/var/mobile/Library/Caches"]), false),
+                (L("App Data"), ContainerLookup.dataRoot,
+                 probeTarget(root: ContainerLookup.dataRoot, candidates: []), true),
+                (L("Shared App Groups"), ContainerLookup.appGroupRoot,
+                 probeTarget(root: ContainerLookup.appGroupRoot, candidates: []), true),
             ]
-            for (short, path, worseQueryCovered) in paths {
+            for (short, path, target, worseQueryCovered) in paths {
                 checkedPaths += 1
                 func readable() -> Bool {
-                    FileManager.default.isReadableFile(atPath: path)
-                        && (try? FileManager.default.contentsOfDirectory(atPath: path)) != nil
+                    access(target, R_OK) == 0
+                        && (try? FileManager.default.contentsOfDirectory(atPath: target)) != nil
                 }
                 var route = ""
-                if terminusOK && readable() {
-                    route = "Terminus"
+                var tried: [String] = []
+                if terminusOK {
+                    tried.append("Terminus")
+                    if readable() { route = "Terminus" }
                 }
                 // hotd0g has no switch: try it directly, without
                 // opening the Terminus manual gate.
-                if route.isEmpty && Hotd0g.testRouteGrant(path) && readable() {
-                    route = "hotd0g"
+                if route.isEmpty {
+                    tried.append("hotd0g")
+                    if Hotd0g.testRouteGrant(target) && readable() {
+                        route = "hotd0g"
+                    }
                 }
-                if route.isEmpty && worseQueryCovered && wqTestRoute(path: path) && readable() {
-                    route = "worse_query"
-                    worseQueryPaths += 1
+                if route.isEmpty && worseQueryCovered {
+                    tried.append("worse_query")
+                    if wqTestRoute(path: target, requireWrite: false) && readable() {
+                        route = "worse_query"
+                        worseQueryPaths += 1
+                    }
                 }
                 let ok = !route.isEmpty
                 if ok { readablePaths += 1 }
-                let detail = ok
-                    ? path + " · " + String(format: L("Readable via %@"), route)
-                    : path + " · " + L("Not readable. Needs Terminus.")
+                let detail: String
+                if ok {
+                    detail = path + " · " + String(format: L("Readable via %@"), route)
+                } else {
+                    errno = 0
+                    _ = access(target, R_OK)
+                    let reason = String(cString: strerror(errno))
+                    detail = path + " · " + String(
+                        format: L("Not readable via %@. Probe %@ failed: %@"),
+                        tried.joined(separator: "/"), target, reason)
+                }
                 check(short, ok ? .works : .unavailable, detail)
                 sections.append("   " + badge(ok) + " " + short + "  (" + detail + ")")
             }
@@ -865,5 +1044,22 @@ final class AppModel: ObservableObject {
         backups = CardStore.shared.backups()
     }
 
+    /// The persistent backup links may be created after the first scan (for
+    /// example after the access route becomes ready). Refresh the Wallet
+    /// backup list without running a full Wallet scan.
+    func reloadBackups() {
+        backups = CardStore.shared.backups()
+    }
+
+    func runDiagnostics() async {
+        guard !busy else { return }
+        busy = true
+        busyTitle = L("Running diagnostics…")
+        let text = await Task.detached(priority: .userInitiated) {
+            CardStore.shared.diagnostics()
+        }.value
+        diagnostics = text
+        busy = false
+    }
 
 }

@@ -21,6 +21,7 @@ struct SamaeTerminusLiveTweaksTool: View {
     @AppStorage("samae.live.statNetworkOnly") private var statNetworkOnly = false
     @AppStorage("samae.live.nsBar") private var useNSBar = false
     @AppStorage("samae.live.nsBarPosition") private var nsBarPosition = 2
+    @AppStorage("samae.live.nsBarTransparent") private var nsBarTransparent = false
     @AppStorage("samae.live.niceBar") private var useNiceBar = false
 
     @State private var busy = false
@@ -62,7 +63,7 @@ struct SamaeTerminusLiveTweaksTool: View {
                 Text(L("Session"))
             } footer: {
                 Text(live.isSupported
-                     ? L("Terminus allows one SpringBoard session per Samae launch. Live Tweaks uses it until you stop. After stopping, reopen Samae before starting again or using another Terminus session.")
+                     ? L("Live Tweaks keeps a SpringBoard session open while it runs. After you stop it, you can start again or use another Terminus session without reopening Samae.")
                      : L("Live Tweaks requires the local Duo SpringBoard session and its main-run-loop pump. It is unavailable on this device or route."))
             }
             .themedCard()
@@ -85,6 +86,7 @@ struct SamaeTerminusLiveTweaksTool: View {
                         Text(L("Bottom right")).tag(3)
                         Text(L("Center")).tag(4)
                     }
+                    Toggle(L("Transparent NSBar background"), isOn: $nsBarTransparent)
                 }
                 Toggle(L("NiceBar Lite (default layout)"), isOn: $useNiceBar)
                 if useNiceBar {
@@ -153,7 +155,8 @@ struct SamaeTerminusLiveTweaksTool: View {
             statBar: useStatBar, statCelsius: statCelsius,
             statNetwork: statNetwork, statCPU: statCPU,
             statLabels: statLabels, statNetworkOnly: statNetworkOnly,
-            nsBar: useNSBar, nsBarPosition: nsBarPosition, niceBar: useNiceBar)
+            nsBar: useNSBar, nsBarPosition: nsBarPosition,
+            nsBarTransparent: nsBarTransparent, niceBar: useNiceBar)
         busy = false
         if !outcome.0 { alertMessage = outcome.1 }
     }

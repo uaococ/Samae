@@ -14,7 +14,7 @@ regression here shows up as the generic "could not start" message.
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KRW = ROOT / "Sources/Access/Terminus/Engine/Sources/KRW"
+KRW = ROOT / "Sources/Access/Terminus/Engine/sources/KRW"
 ok = True
 
 
@@ -108,7 +108,7 @@ check("hwxCPUSubtype == 9" in proof and "readPostObjectLinkOffset == 0" in proof
 
 # A failed warm-up must report the engine's last error, with the short generic
 # hint kept for gates that fail before KRW records an error.
-check('#import "../Engine/Sources/KRW/krw.h"' in bridge,
+check('#import "../Engine/sources/KRW/krw.h"' in bridge,
       "the bridge imports the dynamic KRW API explicitly")
 check("NSString *detail = krw_last_error();" in bridge and
       '? [NSString stringWithFormat:@"Terminus could not start: %@", detail]' in bridge

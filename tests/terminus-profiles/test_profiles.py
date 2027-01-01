@@ -57,7 +57,7 @@ manual = {(m, b) for _, m, b in rows[len(generated):]}
 ok = len(generated) == len(profiles)
 print("ok  " if ok else "FAIL", f"{len(generated)} identity rows for {len(profiles)} profiles")
 bad += not ok
-manifest = (SRC / "Engine/Sources/KRW/kernel_manifest.h").read_text()
+manifest = (SRC / "Engine/sources/KRW/kernel_manifest.h").read_text()
 sha_rows = re.findall(r'\{ "([^"]+)", "([^"]+)", "([^"]+)", "([0-9a-f]{64})"', manifest)
 ok = len(sha_rows) == len(profiles) and {(m, b) for _, m, b, _ in sha_rows} == seen - manual
 print("ok  " if ok else "FAIL", f"{len(sha_rows)} manifest rows with kernel SHA")

@@ -19,6 +19,7 @@ struct IconThemeTool: View {
     @State private var showSaveSheet = false
     @State private var presetName = ""
     @State private var showThemes = false
+    @State private var showSileoThemes = false
     @State private var showFolder = false
     @State private var importError: String?
     @AppStorage("Samae.skipClockTheme") private var skipClock = true
@@ -57,6 +58,24 @@ struct IconThemeTool: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(model.busy)
+
+                Button {
+                    showSileoThemes = true
+                } label: {
+                    ToolRow(icon: "shippingbox.fill", tint: .indigo, title: L("Browse Sileo theme packages"),
+                            detail: L("Download .theme packages or install a .deb file"))
+                }
+                .buttonStyle(.plain)
+                .disabled(model.busy)
+
+                NavigationLink {
+                    SnowBoardThemeTool()
+                } label: {
+                    ToolRow(icon: "square.stack.3d.up.fill", tint: .indigo,
+                            title: L("SnowBoard Lite"),
+                            detail: L("Import SnowBoard .theme folders, ZIPs and IconOptions"))
+                }
+                .disabled(model.busy)
             }
             .themedCard()
 
@@ -77,6 +96,22 @@ struct IconThemeTool: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(model.busy)
+            }
+            .themedCard()
+
+            Section {
+                NavigationLink {
+                    SamaeTerminusAppIconTool()
+                } label: {
+                    ToolRow(icon: "app.badge.checkmark", tint: .pink,
+                            title: L("Real App Icon"),
+                            detail: L("Replace an app's actual Home Screen icon through Terminus"))
+                }
+                .disabled(model.busy)
+            } header: {
+                Text(L("Advanced"))
+            } footer: {
+                Text(L("Real App Icon rebuilds the app's Assets.car instead of creating a themed copy. It needs Terminus and an app whose icon is stored in its asset catalog."))
             }
             .themedCard()
 
@@ -188,6 +223,13 @@ struct IconThemeTool: View {
             ThemeRepoBrowser(kind: .icon, onIcons: { imported in
                 Task { await model.applyBatch(imported, hideOriginal: true) }
             })
+        }
+        .sheet(isPresented: $showSileoThemes) {
+            SileoRepoBrowser(kind: .theme) { url in
+                showSileoThemes = false
+                readFolder(url)
+            }
+            .ignoresSafeArea()
         }
         .sheet(isPresented: $showFolder) {
             ThemeFolderPicker { url in readFolder(url) }

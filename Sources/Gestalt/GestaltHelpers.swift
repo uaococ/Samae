@@ -541,14 +541,14 @@ func mgTestWorseQueryRoute() -> Bool {
 /// Shared/AppGroup containers and the MobileGestalt system-group cache.
 /// Probe one path on its own; write is access(W_OK) only, nothing is
 /// written. Never starts Terminus or opens the manual gate.
-func wqTestRoute(path: String) -> Bool {
+func wqTestRoute(path: String, requireWrite: Bool = true) -> Bool {
     let os = ProcessInfo.processInfo.operatingSystemVersion
     guard os.majorVersion < 27 || (os.majorVersion == 27 && os.minorVersion <= 2) else {
         return false
     }
     group = wq.getAppGroup()
     let res = wq.grantAccess(path: path)
-    return res.0 && access(path, R_OK) == 0 && access(path, W_OK) == 0
+    return res.0 && access(path, R_OK) == 0 && (!requireWrite || access(path, W_OK) == 0)
 }
 
 func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) -> (Bool, String) {

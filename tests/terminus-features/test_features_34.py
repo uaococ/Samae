@@ -19,21 +19,19 @@ def text(path):
 
 
 tools = text(SRC / "App/ToolsView.swift")
-for tool in (
-    "SamaeTerminusAppIconTool",
-    "SamaeTerminusKeyboardSkinTool",
-    "SamaeTerminusSystemFontTool",
-    "SamaeTerminusLockScreenClockTool",
-    "SamaeTerminusHiddenSpringBoardTool",
-):
-    check(tool + "()" in tools, f"Tools tab lists {tool}")
+fonts_hub = text(SRC / "App/FontsHubView.swift")
+icon_tool = text(SRC / "App/IconThemeTool.swift")
+for tool in ("SamaeTerminusKeyboardSkinTool", "SamaeTerminusSystemFontTool",
+             "SamaeTerminusLockScreenClockTool"):
+    check(tool + "()" in fonts_hub, f"Fonts hub lists {tool}")
+check("SamaeTerminusAppIconTool()" in icon_tool,
+      "Icon Themes lists the real app icon engine")
 
 expected_files = [
     "Access/Terminus/UI/SamaeTerminusAppIconTool.swift",
     "Access/Terminus/UI/SamaeTerminusKeyboardSkinTool.swift",
     "Access/Terminus/UI/SamaeTerminusSystemFontTool.swift",
     "Access/Terminus/UI/SamaeTerminusLockScreenClockTool.swift",
-    "Access/Terminus/UI/SamaeTerminusHiddenSpringBoardTool.swift",
     "Access/Terminus/UI/SamaeTerminusFontSupport.swift",
     "Core/SamaeTerminusCarIcon.h",
     "Core/SamaeTerminusCarIcon.m",
@@ -50,6 +48,10 @@ expected_files = [
 ]
 for relative in expected_files:
     check((SRC / relative).is_file(), f"exists: Sources/{relative}")
+
+check(not (SRC / "Access/Terminus/UI/SamaeTerminusHiddenSpringBoardTool.swift").exists()
+      and "SamaeTerminusHiddenSpringBoardTool" not in tools,
+      "Hidden SpringBoard Settings is removed from the Tools catalog and source tree")
 
 check(not (SRC / "Access/Terminus/UI/FontOverwriteTool.swift").exists(),
       "the older simpler Font Overwrite tool is retired")
@@ -92,7 +94,7 @@ for path in new_code:
 check(not hits, "no legacy brand names in new feature code" + (f" ({', '.join(hits)})" if hits else ""))
 
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.3.1"' in project and 'CURRENT_PROJECT_VERSION: "41"' in project,
+check('MARKETING_VERSION: "3.9.3.11"' in project and 'CURRENT_PROJECT_VERSION: "51"' in project,
       "project version is 3.9.3 (38)")
 check("## 3.4 (2026-12-29)" in text(ROOT / "CHANGELOG.md"),
       "CHANGELOG has the 3.4 entry")

@@ -9,7 +9,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 KRW = ROOT / "Sources/Access/Terminus/Engine/sources/krw"
-STORE_TIMING = ROOT / "Sources/Access/Terminus/Engine/Sources/KRW"
+STORE_TIMING = ROOT / "Sources/Access/Terminus/Engine/sources/KRW"
 ok = True
 
 

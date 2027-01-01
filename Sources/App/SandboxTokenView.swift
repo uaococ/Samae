@@ -13,6 +13,7 @@ struct SandboxTokenView: View {
     @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var tokens: [(path: String, line: String)] = []
     @State private var statusMessage: String?
+    @State private var failureReason: String?
 
     var body: some View {
         List {
@@ -31,7 +32,7 @@ struct SandboxTokenView: View {
                         Text(!tokens.isEmpty
                              ? L("Valid for this boot only; they stop working after a restart.")
                              : SamaeTerminusAccess.isActive
-                                 ? L("Access is live, but the token cache is empty. Tap Run Terminus in Settings to re-issue tokens.")
+                                 ? (failureReason ?? L("Access is live, but the token cache is empty."))
                                  : L("Tap Terminus Access in Settings first. This page does not start it for you."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -75,8 +76,9 @@ struct SandboxTokenView: View {
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
         .onAppear {
-            Hotd0g.refreshTerminusTokenCache()
+            failureReason = Hotd0g.refreshTerminusTokenCache()
             tokens = Hotd0g.terminusExportTokens
+            if !tokens.isEmpty { failureReason = nil }
         }
         .alert(Brand.name, isPresented: Binding(
             get: { statusMessage != nil },

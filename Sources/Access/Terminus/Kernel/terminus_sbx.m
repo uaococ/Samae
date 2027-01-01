@@ -56,6 +56,71 @@ extern void log_user(const char *fmt, ...);
 
 static NSString * const kTSReadWriteClass = @"com.apple.app-sandbox.read-write";
 static NSString * const kTSTokenCacheKey = @"TerminusRootFileTokens";
+static void TSSaveTokens(NSDictionary<NSString *, NSString *> *tokens);
+
+// The token strings are the only part of a sandbox grant that can outlive the
+// issuing process in the same boot. Keep them in a protected file rather than
+// relying on cfprefsd flushing UserDefaults before a SpringBoard respring.
+static NSString *TSTokenCachePath(void)
+{
+    static NSString *path = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSArray<NSURL *> *support = [[NSFileManager defaultManager]
+            URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask];
+        NSURL *directory = [support.firstObject URLByAppendingPathComponent:@"Samae" isDirectory:YES];
+        [[NSFileManager defaultManager] createDirectoryAtURL:directory
+                                 withIntermediateDirectories:YES
+                                                  attributes:nil error:NULL];
+        path = [[directory URLByAppendingPathComponent:@"TerminusRootFileTokens.plist"] path];
+    });
+    return path;
+}
+
+static NSDictionary<NSString *, id> *TSReadTokenCache(void)
+{
+    NSString *path = TSTokenCachePath();
+    NSData *data = path.length ? [NSData dataWithContentsOfFile:path] : nil;
+    if (data.length > 0) {
+        id plist = [NSPropertyListSerialization propertyListWithData:data
+                                                             options:0
+                                                              format:NULL
+                                                               error:NULL];
+        if ([plist isKindOfClass:NSDictionary.class]) return plist;
+    }
+    // One-release fallback for tokens written by an earlier Samae build.
+    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:kTSTokenCacheKey];
+}
+
+static void TSRemoveTokenCache(void)
+{
+    NSString *path = TSTokenCachePath();
+    if (path.length) unlink(path.fileSystemRepresentation);
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:kTSTokenCacheKey];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+static BOOL TSWriteTokenCache(NSDictionary<NSString *, id> *cache)
+{
+    if (![cache isKindOfClass:NSDictionary.class] || cache.count == 0) return NO;
+    NSData *data = [NSPropertyListSerialization dataWithPropertyList:cache
+                                                              format:NSPropertyListBinaryFormat_v1_0
+                                                             options:0 error:NULL];
+    NSString *path = TSTokenCachePath();
+    if (!data || !path.length) return NO;
+    NSDataWritingOptions options = NSDataWritingAtomic;
+#if TARGET_OS_IOS
+    options |= NSDataWritingFileProtectionCompleteUntilFirstUserAuthentication;
+#endif
+    BOOL written = [data writeToFile:path options:options error:NULL];
+    if (!written) return NO;
+    chmod(path.fileSystemRepresentation, 0600);
+    NSURL *url = [NSURL fileURLWithPath:path];
+    [url setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:NULL];
+    [[NSUserDefaults standardUserDefaults] removeObjectForKey:kTSTokenCacheKey];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    return YES;
+}
 
 // com.apple.security.sandbox layout on iOS 27.0 - 27.2.1 (same constants in
 // Terminus's sandbox_token.m and the upstream sandbox helper).
@@ -180,7 +245,7 @@ static NSUInteger TSConsumeTokens(NSDictionary<NSString *, NSString *> *tokens,
 
 static BOOL TSConsumeCachedTokens(void)
 {
-    NSDictionary *cache = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kTSTokenCacheKey];
+    NSDictionary *cache = TSReadTokenCache();
     NSString *boot = TSBootSessionUUID();
     if (!cache || !boot || ![cache[@"boot"] isEqual:boot]) return NO;
     NSDictionary *tokens = cache[@"tokens"];
@@ -190,11 +255,13 @@ static BOOL TSConsumeCachedTokens(void)
     BOOL ok = TSConsumeTokens(tokens, attemptHandles) > 0 && TSVerifyRootAccess();
     if (!ok) {
         TSReleaseAttemptHandles(attemptHandles);
-        [[NSUserDefaults standardUserDefaults] removeObjectForKey:kTSTokenCacheKey];
-        [[NSUserDefaults standardUserDefaults] synchronize];
+        TSRemoveTokenCache();
         log_user("[SBX-T] cached tokens did not restore access; released the attempt and cleared the cache\n");
         return NO;
     }
+    // Migrate an older UserDefaults copy into the protected file and drop the
+    // preferences copy so a cfprefsd restart cannot lose the session cache.
+    TSSaveTokens(tokens);
     return YES;
 }
 
@@ -202,9 +269,14 @@ static void TSSaveTokens(NSDictionary<NSString *, NSString *> *tokens)
 {
     NSString *boot = TSBootSessionUUID();
     if (!boot || !tokens.count) return;
-    [[NSUserDefaults standardUserDefaults] setObject:@{ @"boot": boot, @"tokens": tokens }
-                                              forKey:kTSTokenCacheKey];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    BOOL written = TSWriteTokenCache(@{ @"boot": boot, @"tokens": tokens });
+    if (!written) {
+        // Keep the old store as a fallback if the protected file cannot be
+        // written (for example on a read-only test container).
+        [[NSUserDefaults standardUserDefaults] setObject:@{ @"boot": boot, @"tokens": tokens }
+                                                  forKey:kTSTokenCacheKey];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    }
 }
 
 static uint64_t TSFindSelfProc(void)
@@ -416,28 +488,72 @@ static bool TSEscapeLocked(NSString **error)
     return YES;
 }
 
-bool terminus_sbx_ensure_token_cache(void)
+static NSString *gTSTokenCacheError = nil;
+
+NSString *terminus_sbx_token_cache_error(void)
 {
-    NSDictionary *cache = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kTSTokenCacheKey];
+    return gTSTokenCacheError;
+}
+
+NSDictionary<NSString *, NSString *> *terminus_sbx_export_tokens(void)
+{
+    // Read the same protected file TSSaveTokens writes. The old
+    // UserDefaults copy is deleted on every file write, so reading
+    // UserDefaults here (as the export page once did) always came back
+    // empty even though the tokens were cached.
+    NSDictionary *cache = TSReadTokenCache();
     NSString *boot = TSBootSessionUUID();
     NSDictionary *cached = cache[@"tokens"];
-    if (boot && [cache[@"boot"] isEqual:boot] &&
-        [cached isKindOfClass:NSDictionary.class] &&
-        [cached[@"/"] length] && [cached[@"/private/var"] length]) {
-        return YES;
+    if (!boot || ![cache[@"boot"] isEqual:boot] ||
+        ![cached isKindOfClass:NSDictionary.class]) {
+        return @{};
     }
-    if (!TSVerifyRootAccess()) return NO;
     NSMutableDictionary<NSString *, NSString *> *tokens = [NSMutableDictionary dictionary];
     for (NSString *path in @[ @"/", @"/private/var" ]) {
+        NSString *token = cached[path];
+        if ([token isKindOfClass:NSString.class] && token.length)
+            tokens[path] = token;
+    }
+    return tokens;
+}
+
+bool terminus_sbx_ensure_token_cache(void)
+{
+    if (terminus_sbx_export_tokens().count == 2) {
+        gTSTokenCacheError = nil;
+        return YES;
+    }
+    if (!TSVerifyRootAccess()) {
+        gTSTokenCacheError = @"Root access is not live in this process, so export tokens cannot be re-issued.";
+        return NO;
+    }
+    NSMutableDictionary<NSString *, NSString *> *tokens = [NSMutableDictionary dictionary];
+    NSMutableArray<NSString *> *refused = [NSMutableArray array];
+    for (NSString *path in @[ @"/", @"/private/var" ]) {
+        errno = 0;
         char *token = sandbox_extension_issue_file(kTSReadWriteClass.UTF8String,
                                                    path.fileSystemRepresentation, 0);
         if (token) {
             tokens[path] = @(token);
             free(token);
+        } else {
+            [refused addObject:[NSString stringWithFormat:@"%@ (errno %d)", path, errno]];
         }
     }
-    if (!tokens.count) return NO;
+    if (tokens.count != 2) {
+        gTSTokenCacheError = [NSString stringWithFormat:
+            @"The sandbox refused to re-issue export tokens for: %@.",
+            [refused componentsJoinedByString:@", "]];
+        log_user("[SBX-T] export token re-issue refused for %s\n",
+                 [refused componentsJoinedByString:@", "].UTF8String);
+        return NO;
+    }
     TSSaveTokens(tokens);
+    if (terminus_sbx_export_tokens().count != 2) {
+        gTSTokenCacheError = @"Export tokens were issued but the token cache file could not be written or read back.";
+        return NO;
+    }
+    gTSTokenCacheError = nil;
     log_user("[SBX-T] re-issued export token cache (%lu)\n", (unsigned long)tokens.count);
     return YES;
 }

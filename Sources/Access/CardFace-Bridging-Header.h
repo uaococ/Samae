@@ -3,6 +3,7 @@
 #import "CacheTokenAccess.h"
 #import "Terminus/SamaeTerminusBridge.h"
 #import "Terminus/SamaeTerminusTweaks.h"
+#import "Terminus/Tweaks/SamaeTerminusIconThemeMap.h"
 #import "Terminus/Utils/SamaeTerminusProcessTelemetry.h"
 #import "Terminus/Tweaks/SamaeTerminusAppDecrypt.h"
 #import "CCBitmapWriter.h"

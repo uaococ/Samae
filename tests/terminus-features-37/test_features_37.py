@@ -120,10 +120,12 @@ check("TerminusA13LegacyDevice" in vm and "krw_op_error_count" in vm,
 # Tool placement and branding
 # ---------------------------------------------------------------------------
 tools = text(SRC / "App/ToolsView.swift")
-terminus_start = tools.find("if model.isTerminusUser")
-base_tools = tools[:terminus_start]
-terminus_tools = tools[terminus_start:]
-check("SamaeProcessViewerTool()" in base_tools,
+springboard_hub = text(SRC / "App/SpringBoardHubView.swift")
+maintenance_start = tools.index('ToolGroup(title: "Maintenance"')
+maintenance_end = tools.index('ToolGroup(title: "Utilities"', maintenance_start)
+app_start = tools.index('let appGroup = ToolGroup(title: "App Tweaks"')
+app_end = tools.index('        return all', app_start)
+check("SamaeProcessViewerTool()" in tools[maintenance_start:maintenance_end],
       "Process Viewer is available on every supported iOS version")
 check("SamaeDaemonManagerTool" not in tools,
       "Daemon Manager entry is removed")
@@ -148,7 +150,7 @@ check("AGPL-3.0-only" in text(telemetry_h),
 # Release metadata
 # ---------------------------------------------------------------------------
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.3.1"' in project and 'CURRENT_PROJECT_VERSION: "41"' in project,
+check('MARKETING_VERSION: "3.9.3.11"' in project and 'CURRENT_PROJECT_VERSION: "51"' in project,
       "project version is 3.9.3 (38)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.7 (" in changelog, "CHANGELOG has the 3.7 entry")

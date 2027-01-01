@@ -91,11 +91,14 @@ enum AppDataReset: String {
             "StatusBarBackup", "PreferenceBackups", "ToneBackups", "ResolutionBackup",
             "ProfileBackups", "SystemActionsBackup", "DialerBackups", "CarPlayWallpaperBackups",
             "Badges/Backups", "IconTheme/Backups", "IconTheme/records.json", "PosterBoardBackups",
-            "LayoutBackups", "ControlCenterBackups"
+            "LayoutBackups", "ControlCenterBackups", "DaemonBackups"
         ]
         try remove(ownedFolder, keeping: self == .keepBackups ? backupPaths : [], fm: fm)
         try remove(documents.appendingPathComponent("CardFace"),
                    keeping: self == .keepBackups ? ["Backups", "applied.json"] : [], fm: fm)
+        // Imported system-font files and font-store downloads are working
+        // copies, not backups. Resetting app data removes them in both modes.
+        try remove(documents.appendingPathComponent("SystemFontImports"), keeping: [], fm: fm)
         try remove(documents.appendingPathComponent("SamaeVault"), keeping: [], fm: fm)
         try remove(documents.appendingPathComponent("theme-bg.jpg"), keeping: [], fm: fm)
 
@@ -119,11 +122,17 @@ enum AppDataReset: String {
             }
         }
         if let caches = caches?.resolvingSymlinksInPath() {
-            for directory in ["AppIcons", "SamaeRuntime"] {
+            for directory in ["AppIcons", "SamaeRuntime", "FontStore"] {
                 try remove(caches.appendingPathComponent(directory), keeping: [], fm: fm)
             }
         }
         try remove(temporary.resolvingSymlinksInPath().appendingPathComponent("SamaeExports"), keeping: [], fm: fm)
+        if self == .everything {
+            SamaePersistentBackups.removePersistentStore()
+        }
+        // Re-create the empty persistent backup links after a full reset so
+        // the next backup is written outside the app container again.
+        _ = SamaePersistentBackups.prepare()
     }
 
     func clearPreferences(_ defaults: UserDefaults) {

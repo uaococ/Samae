@@ -49,7 +49,7 @@ check("func apply(_ config: StatusBarConfig, log: (String) -> Void) throws -> Bo
 check("func restore(log: (String) -> Void) throws -> Bool" in store
       and "func resetOverrides(log: (String) -> Void) throws -> Bool" in store,
       "restore and reset also return the live-sync result")
-check("private func syncLiveOverride(archivePath: String?, log:" in store,
+check("private func syncLiveOverride(archivePath: String?, archiveData: Data? = nil,\n                                  log:" in store,
       "a single live-domain sync helper serves apply, restore and reset")
 check("SamaeStatusBarPublishLiveArchive(archivePath, &inAppError)" in store,
       "the store publishes the live override from inside Samae")
@@ -141,8 +141,8 @@ check(entitlements.get("com.apple.UIKit.status-bar-override-allow") is True,
 
 # Release metadata and the in-app What's New entry.
 project = text(ROOT / "project.yml")
-check('MARKETING_VERSION: "3.9.3.1"' in project
-      and 'CURRENT_PROJECT_VERSION: "41"' in project,
+check('MARKETING_VERSION: "3.9.3.11"' in project
+      and 'CURRENT_PROJECT_VERSION: "51"' in project,
       "project version is 3.9.3 (38)")
 changelog = text(ROOT / "CHANGELOG.md")
 check("## 3.7.3 (" in changelog,

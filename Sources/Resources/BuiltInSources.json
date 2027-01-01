@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "id": "sileo-themes",
+      "name": "siieo.github.io",
+      "kind": "sileo",
+      "purpose": "Themes and fonts (.deb)",
+      "description": "Default theme and font repository. Packages are downloaded as .deb files.",
+      "url": "https://siieo.github.io/",
+      "symbol": "paintpalette.fill",
+      "tint": "pink"
+    },
+    {
+      "id": "f0nt-store",
+      "name": "F0nt-Store",
+      "kind": "fontStore",
+      "purpose": "Font store",
+      "description": "Default font store. Browse previewed system-font packs and apply them in one tap.",
+      "url": "https://raw.githubusercontent.com/YangJiiii/F0nt-Store/main/index.json",
+      "website": "https://github.com/YangJiiii/F0nt-Store",
+      "symbol": "square.grid.2x2.fill",
+      "tint": "green"
+    }
+  ]
+}

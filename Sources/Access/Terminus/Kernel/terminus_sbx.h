@@ -32,6 +32,11 @@ bool terminus_sbx_escape(NSString * _Nullable * _Nullable error);
 /// (e.g. escape short-circuited on existing access), re-issue and cache
 /// the "/" and "/private/var" tokens. Never starts the kernel chain.
 bool terminus_sbx_ensure_token_cache(void);
+/// Cached export tokens for this boot (path -> token), read from the same
+/// protected file the escape path writes. Empty when none are cached.
+NSDictionary<NSString *, NSString *> *terminus_sbx_export_tokens(void);
+/// Why the last ensure/export attempt produced no tokens, or nil.
+NSString * _Nullable terminus_sbx_token_cache_error(void);
 
 // Kernel-side APFS inode owner and mode changes on a mounted read-write APFS
 // volume. Check inode/uid/gid/mode against lstat() before writing, keep an open
