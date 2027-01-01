@@ -35,6 +35,7 @@
 #include "SamaeNativeKernel.h"
 #include "Pump.h"
 #include "Inject.h"
+#import "Prefs.h"
 #import "SamaeNativeBundle.h"
 
 extern void app_log(const char *line);
