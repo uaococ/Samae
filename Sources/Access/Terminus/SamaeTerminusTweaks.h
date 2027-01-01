@@ -41,24 +41,6 @@ FOUNDATION_EXPORT BOOL SamaeTerminusGrantPath(
 FOUNDATION_EXPORT BOOL SamaeTerminusSetFileMode(
     NSString *path, mode_t mode, NSString * _Nullable * _Nullable error);
 
-/// Atomically replaces launchd's disabled.plist with an XML property list.
-/// Requires a live Terminus kernel session. Only entries in `changedEntries`
-/// are verified after the rename; their values are the expected values, or
-/// NSNull when the key was removed. The original owner, mode and protection
-/// class are preserved. A successful write may still set `warningOut` when
-/// launchd's folder mode could not be restored.
-FOUNDATION_EXPORT BOOL SamaeTerminusWriteDaemonPlist(
-    NSDictionary<NSString *, id> *plist,
-    NSDictionary<NSString *, id> *changedEntries,
-    NSString * _Nullable * _Nullable warningOut,
-    NSString * _Nullable * _Nullable errorOut);
-
-/// True when a previous write could not narrow launchd's folder again. Call
-/// SamaeTerminusRetryPendingDaemonDirRestore once kernel access returns.
-FOUNDATION_EXPORT BOOL SamaeTerminusDaemonDirRestorePending(void);
-FOUNDATION_EXPORT BOOL SamaeTerminusRetryPendingDaemonDirRestore(
-    NSString * _Nullable * _Nullable error);
-
 /// Additional Terminus SpringBoard RemoteCall actions. These reuse the live
 /// Terminus backend and open a SpringBoard session for the action, releasing it
 /// when the action finishes. A later tweak needs a fresh app process because

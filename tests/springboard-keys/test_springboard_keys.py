@@ -36,16 +36,11 @@ duplicates = {k: v for k, v in keys.items() if len(v) > 1}
 check(not duplicates, "SpringBoard SBTweak identifiers are unique"
       + (f" ({', '.join(sorted(duplicates))})" if duplicates else ""))
 
-software = text(SRC / "Core/SoftwareUpdateCatalog.swift")
 statusbar = text(SRC / "Core/StatusBarStore.swift")
-check('SBTweak(key: "SBIconVisibilityFeedbackAssistant", prefKey: "SBIconVisibility"' in software
-      and "domain: .feedbackAssistant" in software,
-      "Feedback Assistant uses a unique ID and keeps the real SBIconVisibility key")
 check('SBTweak(key: "SBIconVisibilityPerformanceTrace", prefKey: "SBIconVisibility"' in statusbar
       and "domain: .ccPerformanceTrace" in statusbar,
       "Performance Trace uses a unique ID and keeps the real SBIconVisibility key")
-check('SBTweak(key: "SBIconVisibility"' not in software
-      and 'SBTweak(key: "SBIconVisibility"' not in statusbar,
+check('SBTweak(key: "SBIconVisibility"' not in statusbar,
       "no SpringBoard entry still uses the old shared plain identifier")
 
 # The Hidden SpringBoard Settings page must not repeat keys the central catalog

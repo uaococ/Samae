@@ -40,28 +40,16 @@ struct RootView: View {
             startupOverlay
 
             if model.isPreparingRespring {
-                ZStack {
-                    Color.black.ignoresSafeArea()
-                    VStack(spacing: 16) {
-                        ProgressView()
-                            .controlSize(.large)
-                            .tint(.white)
-                        Text(L("Refreshing SpringBoard…"))
-                            .font(.headline)
-                            .foregroundStyle(.white)
-                    }
-                }
-                .transition(.opacity)
-                .zIndex(2)
+                Color.black.ignoresSafeArea().zIndex(2)
+            }
+            if model.isRespringing {
+                RespringView().brightness(-1.0).ignoresSafeArea().zIndex(3)
             }
         }
         .preferredColorScheme(.light)
         .environment(\.samaeInterfaceSize, .small)
         .environment(\.dynamicTypeSize, AppInterfaceSize.small.textSize(relativeTo: systemTextSize))
         .task { await model.bootstrap() }
-        .fullScreenCover(isPresented: $model.isRespringing) {
-            NeoSpringView()
-        }
         .onAppear {
             if RespringBridge.consumePending() {
                 model.respring()

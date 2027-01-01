@@ -54,44 +54,7 @@ check("firstSnapshot" in pv_model and "self.visible" in pv_model,
 check("SamaeProcessDetailView" in pv_tool and "sampleLiveMetrics(forPID:" in pv_tool,
       "per-process detail screen and live metrics are wired")
 
-# ---------------------------------------------------------------------------
-# Daemon Manager (kernel-gated, atomic XML write)
-# ---------------------------------------------------------------------------
-daemon_store = text(SRC / "Core/SamaeDaemonStore.swift")
-daemon_ui = text(SRC / "App/SamaeDaemonManagerTool.swift")
-daemon_catalog_h = SRC / "Access/Terminus/Tweaks/SamaeTerminusDaemonCatalog.h"
-check((SRC / "Access/Terminus/Tweaks/SamaeTerminusDaemonCatalog.m").is_file()
-      and daemon_catalog_h.is_file(),
-      "vetted launchd daemon catalog exists")
-check("SamaeTerminusKernelSessionActive()" in daemon_store,
-      "Daemon Manager gates saving on a live Terminus kernel session")
-check("SamaeTerminusWriteDaemonPlist" in daemon_store,
-      "Daemon Manager uses the atomic launchd writer")
-check("readPlistData()" in daemon_store and "writeSnapshot(changes: changes)" in daemon_store,
-      "saving re-reads disabled.plist instead of trusting a stale snapshot")
-check("stageOrWrite" not in daemon_store and "format: .binary" not in daemon_store,
-      "the old in-place binary writer is gone")
-check("DaemonBackups" in daemon_store,
-      "the original disabled.plist is backed up before writing")
-check("samaeTerminusDaemonCatalog_change_is_allowed" in daemon_store
-      and "samaeTerminusDaemonCatalog_change_is_allowed" in text(SRC / "Access/Terminus/Tweaks/SamaeTerminusDaemonCatalog.m"),
-      "only catalog-approved labels can be changed")
-
 tweaks_m = text(SRC / "Access/Terminus/SamaeTerminusTweaks.m")
-writer = tweaks_m
-check("SamaeTerminusWriteDaemonPlist" in writer and "NSPropertyListXMLFormat_v1_0" in writer,
-      "launchd's list is encoded as XML")
-check("clonefile(" in writer and "rename(" in writer,
-      "launchd's list is replaced by a cloned new inode, not written in place")
-check("UF_IMMUTABLE" in writer and "SamaeSetDaemonDirRestoreRecord(YES" in writer,
-      "the writer refuses locked files and journals the launchd folder mode")
-check("SamaeTerminusDaemonDirRestorePending" in writer
-      and "SamaeTerminusRetryPendingDaemonDirRestore" in writer,
-      "a crash-interrupted folder-mode restore is journaled and retried")
-check("SamaeDaemonGroupDetail" in daemon_ui and "SamaeDaemonRiskSheet" in daemon_ui,
-      "the UI has per-service detail and a first-use safety sheet")
-check("kernelReady" in daemon_ui and "accessDetail" in daemon_ui,
-      "the UI explains the kernel-session requirement instead of failing silently")
 
 # ---------------------------------------------------------------------------
 # App Decrypt (process-backed only, session-owned wrapper)
@@ -162,17 +125,15 @@ base_tools = tools[:terminus_start]
 terminus_tools = tools[terminus_start:]
 check("SamaeProcessViewerTool()" in base_tools,
       "Process Viewer is available on every supported iOS version")
-check("SamaeDaemonManagerTool()" not in base_tools and "SamaeDaemonManagerTool()" in terminus_tools,
-      "Daemon Manager is hidden until Terminus is active")
+check("SamaeDaemonManagerTool" not in tools,
+      "Daemon Manager entry is removed")
 check("SamaeAppDecryptTool()" in terminus_tools,
       "App Decrypt lives in the Terminus App Tweaks section")
 
 brand = re.compile(r"\b(Cyanide|DarkSword|Facet)\b", re.I)
 ui_files = [
     SRC / "App/SamaeProcessViewerTool.swift",
-    SRC / "App/SamaeDaemonManagerTool.swift",
     SRC / "App/SamaeAppDecryptTool.swift",
-    SRC / "Core/SamaeDaemonStore.swift",
     SRC / "Core/SamaeAppDecryptStore.swift",
 ]
 hits = [p.name for p in ui_files if brand.search(text(p))]
@@ -180,8 +141,8 @@ check(not hits, "new UI/model files carry no legacy vendor branding"
       + (f" ({', '.join(hits)})" if hits else ""))
 check("Samae" in decrypt_h.read_text() and "AGPL-3.0-only" in decrypt_h.read_text(),
       "App Decrypt keeps its AGPL provenance")
-check("AGPL-3.0-only" in text(telemetry_h) and "AGPL-3.0-only" in text(SRC / "Access/Terminus/Tweaks/SamaeTerminusDaemonCatalog.h"),
-      "the adapted telemetry and daemon catalog keep their AGPL license")
+check("AGPL-3.0-only" in text(telemetry_h),
+      "the adapted telemetry keeps its AGPL license")
 
 # ---------------------------------------------------------------------------
 # Release metadata

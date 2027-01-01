@@ -66,8 +66,6 @@
 "Restoring tones…" = "टोन पुनर्स्थापित हो रहे हैं…";
 "Restoring…" = "पुनर्स्थापित हो रहा है…";
 "Retry" = "पुनः प्रयास करें";
-"Run diagnostics" = "डायग्नोस्टिक्स चलाएँ";
-"Running diagnostics…" = "डायग्नोस्टिक्स चल रहा है…";
 "Scanning Wallet…" = "Wallet स्कैन हो रहा है…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "कॉल-रिकॉर्डिंग सूचना टोन को एक टैप में पुनर्स्थापना के साथ मौन करें।";
 "Silence the disclosure beeps" = "सूचना बीप मौन करें";
@@ -154,7 +152,6 @@
 "No entries match this filter." = "इस फ़िल्टर से कोई प्रविष्टि मेल नहीं खाती।";
 "Share Log" = "लॉग साझा करें";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae को GNU GPL v3 के तहत जारी किया गया है। स्रोत ऊपर दिए गए रिपॉज़िटरी में उपलब्ध है।";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring respring एक WebKit-आधारित तकनीक है। यह जेलब्रेक नहीं है और सिस्टम बाइनरीज़ को संशोधित नहीं करता।";
 "Silence recording tones" = "रिकॉर्डिंग टोन मौन करें";
 "Original tones backed up" = "मूल टोन का बैकअप हुआ";
 "Tones silenced" = "टोन मौन किए गए";
@@ -604,14 +601,10 @@
 "Clear Imported Tokens" = "आयात किए गए टोकन साफ़ करें";
 "Imported tokens cleared." = "आयात किए गए टोकन साफ़ हुए।";
 "Activation Helper" = "सक्रियण सहायक";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g हेल्पर से कॉपी किया गया सैंडबॉक्स टोकन पेस्ट करें ताकि Samae बिना सटीक प्रोफ़ाइल App ID के किसी भी Bundle ID के साथ चल सके।";
 "Active Token Paths" = "सक्रिय टोकन पथ";
-"Sandbox Token (blobswap)" = "सैंडबॉक्स टोकन (blobswap)";
 "Clipboard is empty." = "क्लिपबोर्ड खाली है।";
 "Token imported and activated." = "टोकन आयात और सक्रिय हुआ।";
-"Invalid or expired sandbox token." = "अमान्य या समाप्त सैंडबॉक्स टोकन।";
 "Sandbox Token" = "सैंडबॉक्स टोकन";
-"Run under any Bundle ID with a blobswap token" = "blobswap टोकन के साथ किसी भी Bundle ID पर चलाएँ";
 "Disable proximity sensor" = "प्रॉक्सिमिटी सेंसर अक्षम करें";
 "Screen Time" = "Screen Time";
 "Neutralize Screen Time Agent" = "Screen Time Agent निष्प्रभावी करें";
@@ -663,7 +656,6 @@
 "Logs" = "लॉग";
 "Scan Logs" = "लॉग स्कैन करें";
 "Clean Logs" = "लॉग साफ़ करें";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "/var/mobile/Library/Logs साफ़ करता है (क्रैश, डायग्नोस्टिक और सिस्टम लॉग)। हटाना सुरक्षित है।";
 "Cleaner" = "क्लीनर";
 "Free app caches and logs" = "ऐप कैश और लॉग मुक्त करें";
 "No app caches found. Tap Scan." = "कोई ऐप कैश नहीं मिला। Scan टैप करें।";
@@ -838,7 +830,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "WeChat, QQ, X, Weibo, Taobao, RED के लिए ग्लास रीडिज़ाइन";
 "Checking installed apps…" = "इंस्टॉल किए गए ऐप्स जाँच रहे हैं…";
 "File access isn't set up yet." = "फ़ाइल एक्सेस अभी सेट अप नहीं है।";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Tools → Set Up Access खोलें और “On My iPhone” के अंतर्गत कोई भी फ़ोल्डर चुनें, या एक Sandbox Token इंपोर्ट करें। Samae पहले स्वचालित रूप से खोजने की कोशिश करता है।";
 "The helper service is unavailable right now." = "सहायक सेवा अभी उपलब्ध नहीं है।";
 "Try again" = "फिर से प्रयास करें";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "टॉगल करने से पहले ऐप को पूरी तरह बंद करें, फिर डिवाइस को फोर्स-रीस्टार्ट करें ताकि सिस्टम पुराने मान वापस न लिखे।";
@@ -921,12 +912,8 @@
 "Unlock region restrictions" = "क्षेत्र प्रतिबंध अनलॉक करें";
 "Sets RegionCode to LL (US), lifting region limits." = "RegionCode को LL (US) पर सेट करता है, क्षेत्र सीमाएँ हटाता है।";
 "Reports a different device model identifier. Use with care." = "एक अलग डिवाइस मॉडल पहचानकर्ता रिपोर्ट करता है। सावधानी से उपयोग करें।";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "डिवाइस क्षमता कैश (MobileGestalt) संपादित करता है। बदलावों के लिए पूरा पावर-ऑफ रीस्टार्ट चाहिए, रीस्प्रिंग नहीं। जिन मानों का आपका डिवाइस वास्तव में समर्थन नहीं करता, उन्हें स्पूफ करने से गड़बड़ियाँ हो सकती हैं।";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "लागू हो गया। बदलाव लोड करने के लिए डिवाइस को पूरी तरह बंद करके चालू करें — रीस्प्रिंग पर्याप्त नहीं है।";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "बदलाव टिका नहीं। यह बिल्ड (संभवतः iOS 27.3 बीटा 2 या बाद का) अब MobileGestalt संपादन की अनुमति नहीं देता।";
 "Couldn't apply: " = "लागू नहीं हो सका: ";
-"MobileGestalt cache not found." = "MobileGestalt कैश नहीं मिला।";
-"MobileGestalt cache could not be parsed." = "MobileGestalt कैश पार्स नहीं हो सका।";
 "Device capability flags (iOS 26 – 27.3 b1)" = "डिवाइस क्षमता फ़्लैग (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -936,13 +923,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "मूल मान पुनर्स्थापित करें";
 "No backup yet" = "अभी कोई बैकअप नहीं";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "पहले बदलाव से पहले आपके मूल MobileGestalt मानों का बैकअप स्वचालित रूप से सहेजा जाता है। पुनर्स्थापना उन्हें वापस लाती है।";
 "Restore original values?" = "मूल मान पुनर्स्थापित करें?";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "यह प्रत्येक MobileGestalt बदलाव को उस स्थिति में लौटाता है जैसा Samae के संपादन से पहले था। पावर-ऑफ रीस्टार्ट आवश्यक है।";
 "Restored to the original values. Power your device fully off and on to load the change." = "मूल मानों में पुनर्स्थापित। बदलाव लोड करने के लिए डिवाइस को पूरी तरह बंद करके चालू करें।";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "पुनर्स्थापना टिकी नहीं। यह बिल्ड अब MobileGestalt संपादन की अनुमति नहीं देता।";
 "Couldn't restore: " = "पुनर्स्थापित नहीं हो सका: ";
-"No MobileGestalt backup found." = "कोई MobileGestalt बैकअप नहीं मिला।";
 "Override network type" = "नेटवर्क प्रकार अधिरोहित करें";
 
 /* MG expansion (GestaltX keys) */
@@ -1068,7 +1051,6 @@
 "Reset to default source" = "डिफ़ॉल्ट स्रोत पर रीसेट करें";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "आपके विकल्प सहेज लिए गए हैं, लेकिन सिस्टम ने लेखन अस्वीकार कर दिया। संभवतः iOS 27.3 बीटा 2 या बाद का जो अब MobileGestalt संपादन की अनुमति नहीं देता। टॉगल अभी भी आपकी पसंद दर्शाते हैं।";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "आपके विकल्प अभी भी सहेजे गए हैं और अगली बार Apply दबाने पर फिर से प्रयास किया जाएगा।";
 
 /* Test Access v2 */
@@ -1138,12 +1120,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = ", लेकिन बंडल ID है ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "। हेल्पर सेवा इस बेमेल को अस्वीकार करती है (4097)। ऐसे प्रोविज़निंग प्रोफ़ाइल से दोबारा साइन करें जिसका App ID बंडल ID (या वाइल्डकार्ड) से मेल खाता हो। MCM टोकन केवल MCM कंटेनर पथ (जैसे MobileGestalt कैश) कवर करता है; Library टूल्स को मेल खाने वाले हस्ताक्षर की ज़रूरत होती है।";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences (सभी ऐप्स)";
 "AI device spoof" = "AI के लिए डिवाइस स्पूफ़";
 "Advanced & Testing" = "उन्नत और परीक्षण";
 "All apps (global)" = "सभी ऐप्स (ग्लोबल)";
-"Allow Splat software updates" = "Splat सॉफ़्टवेयर अपडेट की अनुमति दें";
 "Allow updating Splat to the same version as currently installed splat" = "Splat को वर्तमान स्थापित संस्करण तक अपडेट करने की अनुमति दें";
 "Allows device to update to the same build version as currently installed version" = "डिवाइस को वर्तमान स्थापित संस्करण के समान बिल्ड संस्करण में अपडेट करने देता है";
 "Applied. Restart the affected app (or respring) to load the change." = "लागू किया गया। परिवर्तन लोड करने के लिए प्रभावित ऐप को पुनः आरंभ करें (या respring करें)।";
@@ -1178,7 +1158,6 @@
 "Diagnostic profile keys & experimental toggles" = "डायग्नोस्टिक प्रोफ़ाइल कुंजियाँ और प्रायोगिक टॉगल";
 "Disabled SU availability alerts" = "SU उपलब्धता अलर्ट अक्षम करता है";
 "Disabled Splat rollback" = "Splat रोलबैक अक्षम करता है";
-"Disabled automatic downloads of software update assets" = "सॉफ़्टवेयर अपडेट एसेट के स्वतः डाउनलोड अक्षम करता है";
 "Disabled full replacement fallback if prepare fails with patching error" = "यदि तैयारी पैचिंग त्रुटि के साथ विफल हो तो पूर्ण प्रतिस्थापन फ़ॉलबैक अक्षम करता है";
 "Disables build version number comparison" = "बिल्ड संस्करण संख्या तुलना अक्षम करता है";
 "Disables managed update requests" = "प्रबंधित अपडेट अनुरोध अक्षम करता है";
@@ -1189,7 +1168,6 @@
 "Enables managed update delay period" = "प्रबंधित अपडेट विलंब अवधि सक्षम करता है";
 "Enables/Disabled automatic update client setting" = "स्वतः अपडेट क्लाइंट सेटिंग सक्षम/अक्षम करता है";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "स्वतः अपडेट क्लाइंट सेटिंग सक्षम/अक्षम करता है (पिछली उपयोगकर्ता-निर्दिष्ट सेटिंग)। शायद यह वह नहीं है जो आप खोज रहे हैं; संभवतः आपको SUAutomaticUpdateV2Enabled चाहिए।";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 से आगे की सभी ज्ञात MobileGestalt क्षमता कुंजियाँ। सक्षम करने पर मान 1 लिखा जाता है; अक्षम करने पर मूल मान पुनर्स्थापित होता है या कुंजी हटा दी जाती है। इनमें से अधिकांश साधारण ऑन/ऑफ़ फ़्लैग नहीं हैं — आपके डिवाइस में न होने वाली क्षमताओं को स्पूफ़ करने से अस्थिरता हो सकती है। बैकअप रखें और आवश्यकता पड़ने पर पुनर्स्थापना का उपयोग करें।";
 "Fake Splat installed" = "नकली Splat इंस्टॉल दिखाएँ";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "क्लाइंट विकल्प और एसेट विशेषता के लिए Rapid Security Response स्वतः-इंस्टॉल सेटिंग को बलपूर्वक OFF करता है";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "क्लाइंट विकल्प और एसेट विशेषता के लिए Rapid Security Response स्वतः-इंस्टॉल सेटिंग को बलपूर्वक ON करता है";
@@ -1241,7 +1219,6 @@
 "Interval time in seconds between recommended update notifications" = "अनुशंसित अपडेट सूचनाओं के बीच सेकंड में अंतराल";
 "License" = "लाइसेंस";
 "Location Logging" = "स्थान लॉगिंग";
-"MCM token active for MobileGestalt only" = "MCM टोकन केवल MobileGestalt के लिए सक्रिय";
 "Marketing version (e.g. 27.2)" = "मार्केटिंग संस्करण (जैसे 27.2)";
 "Motion effects enabled" = "मोशन प्रभाव सक्षम";
 "No backup yet — one will be created automatically on your first Apply." = "अभी तक कोई बैकअप नहीं — पहली बार लागू करने पर स्वतः बन जाएगा।";
@@ -1323,7 +1300,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "एक MDM व्यवस्थापक द्वारा अनुरोधित उत्पाद मार्केटिंग संस्करण पुश करने का अनुकरण करता है";
 "Simulates unmet installation constraints" = "अपूर्ण इंस्टॉलेशन constraints का अनुकरण करता है";
 "Siri & Voice Logging" = "Siri और वॉइस लॉगिंग";
-"Software Updates" = "सॉफ़्टवेयर अपडेट";
 "Space & Reserve" = "स्थान और रिज़र्व";
 "Splat & Rollback" = "Splat और रोलबैक";
 "Spoof iOS version" = "iOS संस्करण स्पूफ़ करें";
@@ -1335,7 +1311,6 @@
 "Telephony Logging" = "टेलीफ़ोनी लॉगिंग";
 "The folder could not be opened." = "फ़ोल्डर नहीं खोला जा सका।";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Get-Off परीक्षण प्रवाह सक्षम करने की नमूना दर (संभावना)";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "हस्ताक्षरित application-identifier इस ऐप के बंडल ID से मेल नहीं खाता, इसलिए siriactionsd हेल्पर कनेक्शन अस्वीकार करता है (4097)। ऐसे प्रोफ़ाइल से दोबारा साइन करें जिसका App ID बंडल ID से मेल खाता हो। MCM टोकन केवल MCM कंटेनर पथ (जैसे MobileGestalt कैश) कवर करता है; Library टूल्स को मेल खाने वाले हस्ताक्षर की ज़रूरत होती है।";
 "This build's signature uses application-identifier " = "इस बिल्ड का हस्ताक्षर application-identifier का उपयोग करता है ";
 "Thread Network" = "Thread नेटवर्क";
 "To override the ramping portion of the session id" = "सत्र ID के रैम्पिंग भाग को ओवरराइड करने के लिए";
@@ -1344,7 +1319,6 @@
 "Version & MDM" = "संस्करण और MDM";
 "Wallet & Identity" = "Wallet और पहचान";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Apple Intelligence पात्रता के लिए DeviceSupportsGenerativeModelSystems लिखता है। iOS फिर भी असमर्थित हार्डवेयर पर AI अवरुद्ध कर सकता है।";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "MobileGestalt में ProductVersion और BuildVersion लिखता है। ऐप्स और सिस्टम घटक इन मानों को देखेंगे; OTA/अपडेट व्यवहार बाधित हो सकता है। वर्तमान बनाए रखने के लिए खाली छोड़ें।";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = ".GlobalPreferences में SBDisableAutomaticMallocStackLogging लिखता है।";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = ".GlobalPreferences में SBEnableDynamicJetsamLimits लिखता है।";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = ".GlobalPreferences में SBSearchDisabledDomains लिखता है। प्रायोगिक — यह कुंजी फ़्लैग के बजाय सूची मान की अपेक्षा कर सकती है।";
@@ -1353,15 +1327,12 @@
 "Writing to .GlobalPreferences affects every app." = ".GlobalPreferences में लिखना हर ऐप को प्रभावित करता है।";
 "Wrote the values, but couldn’t verify them on disk." = "मान लिखे गए, लेकिन उन्हें डिस्क पर सत्यापित नहीं किया जा सका।";
 "if set to true, scans will be initiated with inboxupdaterd" = "यदि सक्षम हो, तो स्कैन inboxupdaterd से आरंभ किए जाएँगे";
-"override the reserve size for software update on the device" = "डिवाइस पर सॉफ़्टवेयर अपडेट के लिए रिज़र्व आकार ओवरराइड करता है";
-"override the system growth estiamtion of the new software update" = "नए सॉफ़्टवेयर अपडेट के सिस्टम वृद्धि अनुमान को ओवरराइड करता है";
 "softwareupdateservicesd preference keys" = "softwareupdateservicesd प्राथमिकता कुंजियाँ";
 "verification failed: statusBarOverrides" = "सत्यापन विफल: statusBarOverrides";
 "Hidden Apps" = "छिपे ऐप्स";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Wi-Fi डायग्नोस्टिक्स ऐप";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "होम स्क्रीन पर Apple के आंतरिक बग-रिपोर्टर ऐप (com.apple.TapToRadar) का आइकन दिखाएँ।";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "होम स्क्रीन पर छिपे Wi-Fi डायग्नोस्टिक्स ऐप (com.apple.wifi.app) का आइकन दिखाएँ।";
 "Value: %d" = "मान: %d";
 "Disable Spotlight shortcuts" = "Spotlight शॉर्टकट बंद करें";
 "Turns off suggested app shortcuts in Spotlight search." = "Spotlight खोज में सुझाए गए ऐप शॉर्टकट बंद करता है।";
@@ -1416,7 +1387,6 @@
 "Disable availability alerts" = "उपलब्धता अलर्ट अक्षम करें";
 "Disable build number comparison" = "बिल्ड नंबर तुलना अक्षम करें";
 "Disable managed request" = "प्रबंधित अनुरोध अक्षम करें";
-"MDM software update path" = "MDM सॉफ़्टवेयर अपडेट पथ";
 "Query customer builds" = "ग्राहक बिल्ड क्वेरी करें";
 "Requested PMV" = "अनुरोधित PMV";
 "Update required from factory" = "फ़ैक्टरी से अपडेट आवश्यक";
@@ -1728,8 +1698,6 @@
 "Allow Deprecated Web Kit TLS" = "अप्रचलित वेब किट TLS की अनुमति दें";
 "Allow Device Name Modification" = "डिवाइस नाम संशोधन की अनुमति दें";
 "Allow Device Sleep" = "डिवाइस स्लीप की अनुमति दें";
-"Allow Diagnostic Submission" = "डायग्नोस्टिक सबमिशन की अनुमति दें";
-"Allow Diagnostic Submission Modification" = "डायग्नोस्टिक सबमिशन संशोधन की अनुमति दें";
 "Allow Dictation" = "डिक्टेशन की अनुमति दें";
 "Allow Driver Do Not Disturb Modifications" = "ड्राइवर Do Not Disturb संशोधन की अनुमति दें";
 "Allow ESIM Modification" = "ESIM संशोधन की अनुमति दें";
@@ -1850,7 +1818,6 @@
 "Allow Siri 3489" = "Siri 3489 की अनुमति दें";
 "Allow Siri Server Logging" = "Siri सर्वर लॉगिंग की अनुमति दें";
 "Allow Smart Punctuation" = "स्मार्ट विराम चिह्न की अनुमति दें";
-"Allow Software Updates" = "सॉफ़्टवेयर अपडेट की अनुमति दें";
 "Allow Speaker Volume Limit Modification" = "स्पीकर वॉल्यूम सीमित करें संशोधन की अनुमति दें";
 "Allow Spell Check" = "स्पेल जाँच की अनुमति दें";
 "Allow Spotlight" = "Spotlight की अनुमति दें";
@@ -1893,7 +1860,6 @@
 "Allow iTunes Social Pages" = "iTunes सोशल पेज की अनुमति दें";
 "Allowed Game Center Other Player Types" = "Game Center में अन्य खिलाड़ी के अनुमत प्रकार";
 "Cloud Configuration UI Complete" = "क्लाउड कॉन्फ़िगरेशन UI पूर्ण";
-"Enforced Software Update Delay" = "लागू किया गया सॉफ़्टवेयर अपडेट विलंब";
 "Force Air Drop Unmanaged" = "AirDrop अप्रबंधित बाध्य करें";
 "Force Air Play Outgoing Requests Pairing Password" = "AirPlay आउटगोइंग अनुरोध पेयरिंग पासवर्ड बाध्य करें";
 "Force Air Print Trusted TLS Requirement" = "AirPrint विश्वसनीय TLS आवश्यकता बाध्य करें";
@@ -1905,7 +1871,6 @@
 "Force Classroom Unprompted App And Device Lock" = "क्लासरूम बिना संकेत App और डिवाइस लॉक बाध्य करें";
 "Force Classroom Unprompted Screen Observation" = "क्लासरूम बिना संकेत स्क्रीन अवलोकन बाध्य करें";
 "Force Conference Room Display" = "कॉन्फ़्रेंस रूम डिस्प्ले बाध्य करें";
-"Force Delayed Software Updates" = "विलंबित सॉफ़्टवेयर अपडेट बाध्य करें";
 "Force Encrypted Backup" = "एन्क्रिप्टेड बैकअप बाध्य करें";
 "Force FIPS Verification" = "FIPS सत्यापन बाध्य करें";
 "Force Grant Supervisor Access In App Lock" = "अनुदान पर्यवेक्षक एक्सेस में App लॉक बाध्य करें";
@@ -2090,7 +2055,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "निजी डेटा सहित विस्तृत Bluetooth लॉगिंग सक्षम करता है।";
 "Enables internal and debug widgets in the widget gallery." = "विजेट गैलरी में इंटरनल और डिबग विजेट सक्षम करता है।";
 "Enables verbose performance tracing for the audio system." = "ऑडियो सिस्टम के लिए विस्तृत परफ़ॉर्मेंस ट्रेसिंग सक्षम करता है।";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 के बाद से हर ज्ञात MobileGestalt कैपेबिलिटी की। सक्षम करने पर मान 1 लिखा जाता है; अक्षम करने पर मूल मान बहाल होता है या की हट जाती है। इनमें से अधिकांश साधारण ऑन/ऑफ फ्लैग नहीं हैं — अपने डिवाइस में न मौजूद क्षमताओं की नकल अस्थिरता ला सकती है। बैकअप रखें और ज़रूरत हो तो रिस्टोर उपयोग करें।";
 "Folder where the GPS binary log is written." = "वह फ़ोल्डर जहाँ GPS बाइनरी लॉग लिखा जाता है।";
 "Folder where the GPS vendor log is written." = "वह फ़ोल्डर जहाँ GPS वेंडर लॉग लिखा जाता है।";
 "Full power logging" = "फुल पावर लॉगिंग";
@@ -2301,7 +2265,6 @@
 "Text" = "टेक्स्ट";
 "On / Off" = "चालू / बंद";
 "On" = "चालू";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "किसी भी MobileGestalt कुंजी को उसके सटीक नाम से जोड़ें और मान सेट करें। Samae आपके लिए नाम को उसकी कैश कुंजी में बदल देता है। ऊपर न दी गई कुंजियों के लिए — ऐसी क्षमताओं का दिखावा जो आपके डिवाइस में नहीं हैं, अस्थिरता पैदा कर सकता है; बैकअप रखें।";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Liquid Glass कुंजियाँ ग्लोबल प्रेफरेंस डोमेन में लिखी जाती हैं। iOS 26 पर ये रीस्टार्ट के बाद लागू होती हैं; iOS 27 पर सिस्टम इन्हें अनदेखा कर सकता है। Disable Liquid Glass केवल iOS 26 के लिए है; Solarium Fallback iOS 27 पर अब भी काम करता है। लागू करने के बाद डिवाइस को फ़ोर्स-रीस्टार्ट करें।";
 "System Apps" = "सिस्टम ऐप्स";
 "System apps" = "सिस्टम ऐप्स";
@@ -2367,7 +2330,6 @@
 "System Library" = "सिस्टम लाइब्रेरी";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "ऐक्सेस का तरीका: Terminus (iOS 27.0–27.2.1)।";
 "Access method: hotd0g / Splork." = "ऐक्सेस का तरीका: hotd0g / Splork।";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus शुरू नहीं हुआ, लेकिन सैंडबॉक्स टोकन जाँचे गए स्थानों के लिए उपलब्ध है।";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus ऐक्सेस नहीं खोल सका। सत्र लॉग देखें और ऐक्सेस की जाँच फिर से करें।";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "Samae के पास Terminus के ज़रिए कर्नेल ऐक्सेस है और वह जाँचे गए सभी सिस्टम स्थान पढ़ सका।";
 "Samae has Terminus access but could read only %d of %d system locations." = "Samae के पास Terminus ऐक्सेस है, लेकिन वह %2$d में से केवल %1$d सिस्टम स्थान पढ़ सका।";
@@ -2470,21 +2432,15 @@
 "Choose an image for this key" = "इस कुंजी के लिए छवि चुनें";
 "Artwork Zoom" = "आर्टवर्क ज़ूम";
 "Adjust how large the new artwork appears on each key." = "समायोजित करें कि हर कुंजी पर नई आर्टवर्क कितनी बड़ी दिखती है।";
-"Couldn't read MobileGestalt: " = "MobileGestalt पढ़ा नहीं जा सका: ";
 "Applied. Respring to refresh SpringBoard and load the changes." = "लागू किया गया। बदलाव लोड करने और SpringBoard रिफ़्रेश करने के लिए respring करें।";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "बदलाव टिका नहीं। MobileGestalt कैश ने लेखन अस्वीकार कर दिया।";
 "Restored to the original values. Respring to refresh SpringBoard." = "मूल मानों पर पुनर्स्थापित किया गया। SpringBoard रिफ़्रेश करने के लिए respring करें।";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "पुनर्स्थापना टिकी नहीं। MobileGestalt कैश ने लेखन अस्वीकार कर दिया।";
 "Custom device name" = "कस्टम डिवाइस नाम";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Samae पहले ही बदलाव से पहले आपके मूल मानों का बैकअप स्वतः सहेजता है, ताकि आप कभी भी Restore टैप कर सकें। बदलाव लागू या पुनर्स्थापित करने के बाद respring करें। ऐसी क्षमताओं की नकल करना जो आपके डिवाइस में वास्तव में नहीं हैं, अस्थिरता ला सकती है; ऐसा हो तो Restore उपयोग करें और respring करें।";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "स्विच स्पष्ट MobileGestalt ओवरराइड दिखाते हैं। किसी एक को बंद करने से उसका ओवरराइड हट जाता है; हार्डवेयर डिफ़ॉल्ट फिर भी सुविधा सक्षम कर सकते हैं।";
 "Device name" = "डिवाइस नाम";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "Dynamic Island को स्थानांतरित करने या डिवाइस आर्टवर्क बदलने के लिए ArtworkTraits डिक्शनरी के अंदर ArtworkDeviceSubType की नकल करता है। केवल iPhone। SpringBoard रिफ़्रेश करने के लिए respring करें।";
 "Restore device identity" = "डिवाइस पहचान पुनर्स्थापित करें";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 से आगे का हर ज्ञात MobileGestalt क्षमता कुंजी। सक्षम करने पर मान 1 लिखा जाता है; अक्षम करने पर ओवरराइड हटता है। इनमें से अधिकांश साधारण ऑन/ऑफ फ़्लैग नहीं हैं — ऐसी क्षमताओं की नकल जो आपके डिवाइस में नहीं हैं, अस्थिरता ला सकती है। बैकअप रखें और ज़रूरत पड़ने पर Restore उपयोग करें।";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "यह हर MobileGestalt बदलाव को उस स्थिति में वापस लाता है जिसमें आपका डिवाइस Samae द्वारा संपादित करने से पहले था। पुनर्स्थापना के बाद आप respring कर सकते हैं।";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Files या किसी कस्टम कैटलॉग से वॉलपेपर पैक लाएं।";
 "Browse Files" = "Files ब्राउज़ करें";
 "Choose Video from Photos" = "Photos से वीडियो चुनें";
@@ -2605,7 +2561,6 @@
 "The existing dialer backup is empty." = "मौजूदा डायलर बैकअप खाली है।";
 "The original dialer image is empty." = "मूल डायलर छवि खाली है।";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus ने फ़ाइल एक्सेस नहीं खोला। पुनः प्रयास करने या स्थिति देखने के लिए सेटिंग → Test Access खोलें।";
-"Could not access MobileGestalt: " = "MobileGestalt तक पहुँच नहीं हो सकी: ";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "इस डिवाइस का CacheData लेआउट पहचाना नहीं गया। iPadOS बदलाव नहीं लिखा गया।";
 "Enter a valid wallpaper feed URL." = "कोई मान्य वॉलपेपर फ़ीड URL दर्ज करें।";
 "Scanning launch snapshots" = "लॉन्च स्नैपशॉट स्कैन हो रहे हैं";
@@ -3354,7 +3309,6 @@
 "MobileAsset audience" = "MobileAsset ऑडियंस";
 "Allow OS version change" = "OS वर्ज़न बदलने की अनुमति दें";
 "Allow same-version full replacement" = "समान वर्ज़न के पूर्ण प्रतिस्थापन की अनुमति दें";
-"Asset server: Software Update" = "एसेट सर्वर: Software Update";
 "Asset server: Update Brain" = "एसेट सर्वर: Update Brain";
 "Asset server: Recovery OS Update" = "एसेट सर्वर: Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "एसेट सर्वर: Recovery OS Update Brain";
@@ -3462,8 +3416,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "%@ से फ़ॉन्ट। किसी एक को डाउनलोड करके चयनित लक्ष्य पर लागू करने के लिए उस पर टैप करें।";
 "Force hide Coming Soon tip" = "«कमिंग सून» टिप को ज़बरदस्ती छिपाएँ";
 "Force show Coming Soon tip" = "«कमिंग सून» टिप को ज़बरदस्ती दिखाएँ";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "सॉफ़्टवेयर अपडेट की «कमिंग सून» टिप को उसके प्रदर्शन मानदंडों की परवाह किए बिना ज़बरदस्ती छिपाता है।";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "सॉफ़्टवेयर अपडेट की «कमिंग सून» टिप को उसकी वास्तविक स्थिति की परवाह किए बिना ज़बरदस्ती दिखाता है।";
 "Handle" = "हैंडल";
 "Hidden Photos app options" = "छिपे हुए फ़ोटो ऐप विकल्प";
 "Hide Labels" = "लेबल छिपाएँ";
@@ -3521,7 +3473,6 @@
 "No legacy modules found." = "कोई लिगेसी मॉड्यूल नहीं मिला।";
 "No sideloaded apps found." = "कोई साइडलोडेड ऐप नहीं मिला।";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "«कमिंग सून» टिप में दिखाए गए SF Symbol इमेज नाम को ओवरराइड करता है (उदाहरण: sparkles)।";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "सॉफ़्टवेयर अपडेट UI स्थिति मान को ओवरराइड करता है। प्रायोगिक; गलत स्थिति दिखा सकता है।";
 "Overrides the URL opened by the tip Learn More link." = "टिप के «और जानें» लिंक द्वारा खोले गए URL को ओवरराइड करता है।";
 "Overrides the message body shown in the Coming Soon tip." = "«कमिंग सून» टिप में दिखाए गए संदेश मुख्य भाग को ओवरराइड करता है।";
 "Overrides the title shown in the Coming Soon tip." = "«कमिंग सून» टिप में दिखाए गए शीर्षक को ओवरराइड करता है।";
@@ -3586,7 +3537,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "UIKit डिबग ओवरले तैयार है। इसे खोलने के लिए स्टेटस बार पर डबल-टैप करें।";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "डिफ़ॉल्ट लाइब्रेरी में मानक फ़ॉन्ट होते हैं। इमोजी बदलने के लिए .ttc फ़ॉन्ट आयात करें।";
 "The font library could not be loaded." = "फ़ॉन्ट लाइब्रेरी लोड नहीं की जा सकी।";
-"The last OS version recorded by the Software Update UI. State value." = "सॉफ़्टवेयर अपडेट UI द्वारा दर्ज अंतिम OS वर्ज़न। स्थिति मान।";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "Samae के पहले ओवरराइट से पहले मूल का बैकअप लिया जाता है, और इसे किसी भी समय पुनर्स्थापित किया जा सकता है।";
 "The replacement could not be verified. The original backup is available." = "प्रतिस्थापन सत्यापित नहीं किया जा सका। मूल बैकअप उपलब्ध है।";
 "The status bar time format was applied." = "स्टेटस बार समय फ़ॉर्मेट लागू कर दिया गया।";

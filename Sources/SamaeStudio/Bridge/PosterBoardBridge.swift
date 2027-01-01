@@ -127,9 +127,6 @@ final class PosterBoardBridge: ObservableObject {
     @Published private(set) var hasContainerAccess: Bool = false
     @Published private(set) var activeAppGroup: String = ""
     @Published private(set) var statusSummary: String = ""
-    @Published var respringNonce: UUID? = nil
-
-    private var respringWatchdogTask: Task<Void, Never>? = nil
     private let fm = FileManager.default
 
     private init() {
@@ -1504,45 +1501,12 @@ final class PosterBoardBridge: ObservableObject {
     }
 
     func triggerRespring() {
-        respringWatchdogTask?.cancel()
-        respringWatchdogTask = nil
-
         Task { @MainActor in
-            // Allow SwiftUI .alert dismissal transition (~0.25s) to finish restoring keyWindow
+            // Allow SwiftUI .alert dismissal transition to finish first,
+            // then use the same Gestalt one-key respring as every other
+            // entry (RootView overlay, kernel session released first).
             try? await Task.sleep(nanoseconds: 260_000_000)
-
-            let scenes = UIApplication.shared.connectedScenes
-                .compactMap { $0 as? UIWindowScene }
-                .filter { $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive }
-
-            for scene in scenes {
-                if let keyWin = scene.windows.first(where: \.isKeyWindow) ?? scene.windows.first,
-                   let rootVC = keyWin.rootViewController {
-                    if let presented = rootVC.presentedViewController, !presented.isBeingDismissed {
-                        rootVC.dismiss(animated: false)
-                    }
-                    for _ in 0..<12 {
-                        if rootVC.presentedViewController == nil &&
-                           rootVC.transitionCoordinator == nil &&
-                           !rootVC.isBeingDismissed {
-                            break
-                        }
-                        try? await Task.sleep(nanoseconds: 40_000_000)
-                    }
-                    keyWin.makeKeyAndVisible()
-                }
-            }
-
-            URLCache.shared.removeAllCachedResponses()
-            let nonce = UUID()
-            self.respringNonce = nonce
-
-            self.respringWatchdogTask = Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 6_500_000_000)
-                guard !Task.isCancelled, self.respringNonce == nonce else { return }
-                self.respringNonce = nil
-                SamaeShare.openPosterBoardApp()
-            }
+            RespringBridge.request()
         }
     }
 

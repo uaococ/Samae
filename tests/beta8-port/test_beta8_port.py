@@ -28,8 +28,6 @@ carrier_rules = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusCarrierAliasRule
 tone_store = text(SRC / "Core/ToneStore.swift")
 tone_audio = text(SRC / "Core/SamaeCallToneAudio.m")
 tone_header = text(SRC / "Core/SamaeCallToneAudio.h")
-mg_tool = text(SRC / "App/MobileGestaltTool.swift")
-mg_core = text(SRC / "Core/MobileGestalt.swift")
 backend = text(SRC / "Access/Terminus/Kernel/terminus_backend.m")
 bridge = text(SRC / "Access/CardFace-Bridging-Header.h")
 
@@ -46,34 +44,6 @@ check("double retryAt;" in duo and "release->retryAt = served ? 0 : RCDuoHeldSec
       and "static double RCDuoHoldAllowed(" in duo
       and "RCDuoHoldAllowed(&release)" in duo,
       "live-session releases retry within the hold limit")
-
-# Cyanide f28ebb7: FastLockX auto-dismiss and the awake/locked gate.
-check("flx_install_native_auto_unlock_engine" in fastlock
-      and "kFastLockXNativeJS" in fastlock
-      and "SamaeFLXJSV1Mgr" in fastlock,
-      "FastLockX carries the native auto-unlock engine under Samae names")
-check("isInScreenOffMode" in fastlock and "isAuthenticated" in fastlock
-      and "flx_dismiss_coversheet_directly" in fastlock,
-      "FastLockX uses the corrected screen-state and authentication gates")
-check("flx_release_remote_object(options)" not in fastlock,
-      "the unlock-options over-release is gone")
-check("Cyanide" not in fastlock and "cyanide" not in fastlock,
-      "FastLockX has no upstream app naming left")
-
-# Cyanide f2e09d5: a carrier name ending in a line break needs an exact raw rule.
-check("carrier_alias_find_loose" in carrier_rules
-      and "carrier_alias_find_loose(rules, ruleCount, rule.carrier)" in carrier_rules,
-      "Carrier Alias matches user rules loosely across line breaks")
-check("carrier_alias_find_loose(user, userCount, raw)" in carrier
-      and "ca_build_rules_retained(&t," in carrier,
-      "Carrier Alias adds the exact raw-name rule for a newline carrier")
-
-# Cyanide f8da330: only an existing RegionInfo key may be changed.
-check("static let regionInfo = \"zHeENZu+wbg7PUprwNwBWg\"" in mg_core
-      and "regionInfoKeys" in mg_core,
-      "MobileGestalt knows both RegionInfo keys")
-check("for key in MobileGestalt.regionInfoKeys where extraSnapshot[key] != nil" in mg_tool,
-      "MobileGestalt edits only RegionInfo keys already present in the cache")
 
 # Cyanide e0e66d6: generate silence matching the device's tone, verify that the
 # written file still decodes silent, and never overwrite a newer original on

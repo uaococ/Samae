@@ -65,8 +65,6 @@
 "Restoring tones…" = "正在还原提示音…";
 "Restoring…" = "正在还原…";
 "Retry" = "重试";
-"Run diagnostics" = "运行诊断";
-"Running diagnostics…" = "正在运行诊断…";
 "Scanning Wallet…" = "正在扫描钱包…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "静音通话录音提示音，一键还原。";
 "Silence the disclosure beeps" = "静音录音提示音";
@@ -155,7 +153,6 @@
 "No entries match this filter." = "没有符合筛选的日志。";
 "Share Log" = "分享日志";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae 以 GNU GPL v3 发布，源码见上方仓库。";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring 刷新是基于 WebKit 的技巧，不是越狱，也不会改动系统二进制。";
 "Silence recording tones" = "静音录音提示音";
 "Original tones backed up" = "已备份原始提示音";
 "Tones silenced" = "已静音";
@@ -675,14 +672,10 @@
 "Clear Imported Tokens" = "清除导入的令牌";
 "Imported tokens cleared." = "已清除导入的令牌。";
 "Activation Helper" = "激活助手";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "粘贴从 blobswap hotd0g 助手复制的沙盒令牌，让 Samae 无需精确的描述文件 应用 ID 即可在任意 Bundle ID 下运行。";
 "Active Token Paths" = "已激活的令牌路径";
-"Sandbox Token (blobswap)" = "沙盒令牌（blobswap）";
 "Clipboard is empty." = "剪贴板为空。";
 "Token imported and activated." = "令牌已导入并激活。";
-"Invalid or expired sandbox token." = "无效或已过期的沙盒令牌。";
 "Sandbox Token" = "沙盒令牌";
-"Run under any Bundle ID with a blobswap token" = "用 blobswap 令牌在任意 Bundle ID 下运行";
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "禁用接近传感器";
@@ -750,7 +743,6 @@
 "Logs" = "日志";
 "Scan Logs" = "扫描日志";
 "Clean Logs" = "清理日志";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "清除 /var/mobile/Library/Logs（崩溃、诊断和系统日志）。可安全移除。";
 "Cleaner" = "清理";
 "Free app caches and logs" = "释放应用缓存和日志";
 "No app caches found. Tap Scan." = "未找到应用缓存。点按扫描。";
@@ -954,7 +946,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "为 WeChat、QQ、X、Weibo、淘宝、RED 重新设计玻璃外观";
 "Checking installed apps…" = "正在检查已安装的应用…";
 "File access isn't set up yet." = "尚未设置文件访问权限。";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "打开“工具”→“设置访问权限”，在“我的 iPhone”下选择任意文件夹，或导入 Sandbox Token。Samae 会先尝试自动查找。";
 "The helper service is unavailable right now." = "辅助服务当前不可用。";
 "Try again" = "重试";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "切换前请完全退出该应用，然后强制重启设备，以免系统写回旧值。";
@@ -1037,12 +1028,8 @@
 "Unlock region restrictions" = "解除地区限制";
 "Sets RegionCode to LL (US), lifting region limits." = "将 RegionCode 设为 LL（美国），解除地区限制。";
 "Reports a different device model identifier. Use with care." = "报告不同的设备型号标识符。请谨慎使用。";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "编辑设备能力缓存（MobileGestalt）。更改需要完全关机再开机，单独刷新 SpringBoard 无效。伪装设备实际不支持的值可能导致异常。";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "已应用。请将设备完全关机再开机以加载更改；单独刷新 SpringBoard 不足以生效。";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "更改未生效。此版本（可能是 iOS 27.3 beta 2 或更高）不再允许编辑 MobileGestalt。";
 "Couldn't apply: " = "无法应用：";
-"MobileGestalt cache not found." = "未找到 MobileGestalt 缓存。";
-"MobileGestalt cache could not be parsed." = "无法解析 MobileGestalt 缓存。";
 "Device capability flags (iOS 26 – 27.3 b1)" = "设备能力标志 (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -1052,13 +1039,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "恢复原始值";
 "No backup yet" = "尚无备份";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "在首次更改前，系统会自动保存原始 MobileGestalt 值的备份。恢复可将其还原。";
 "Restore original values?" = "恢复原始值？";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "这会将每一项 MobileGestalt 更改回退到 Samae 编辑之前的状态。需要完全关机重启。";
 "Restored to the original values. Power your device fully off and on to load the change." = "已恢复为原始值。请将设备完全关机再开机以加载更改。";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "恢复未生效。此版本不再允许编辑 MobileGestalt。";
 "Couldn't restore: " = "无法恢复：";
-"No MobileGestalt backup found." = "未找到 MobileGestalt 备份。";
 "Override network type" = "覆盖网络类型";
 
 /* MG expansion (GestaltX keys) */
@@ -1183,7 +1166,6 @@
 "Reset to default source" = "重置为默认来源";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "你的选择已保存，但系统拒绝了写入。可能是 iOS 27.3 beta 2 或更高版本，不再允许编辑 MobileGestalt。开关仍反映你的选择。";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "你的选择仍已保存，下次点按应用时会再次尝试。";
 
 /* Test Access v2 */
@@ -1253,12 +1235,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = "，但捆绑包 ID 为 ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "。辅助服务拒绝该不匹配（4097）。请使用 应用 ID 与捆绑包 ID（或通配符）匹配的描述文件重新签名。MCM 令牌仅覆盖 MCM 容器路径，例如 MobileGestalt 缓存；Library 工具需要匹配的签名。";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences（所有 应用）";
 "AI device spoof" = "为 AI 伪装设备";
 "Advanced & Testing" = "高级与测试";
 "All apps (global)" = "所有 应用（全局）";
-"Allow Splat software updates" = "允许 Splat 软件更新";
 "Allow updating Splat to the same version as currently installed splat" = "允许将 Splat 更新到与当前已安装相同的版本";
 "Allows device to update to the same build version as currently installed version" = "允许设备更新到与当前已安装版本相同的构建版本";
 "Applied. Restart the affected app (or respring) to load the change." = "已应用。请重新启动受影响的应用（或刷新 SpringBoard）以加载更改。";
@@ -1293,7 +1273,6 @@
 "Diagnostic profile keys & experimental toggles" = "诊断描述文件键与实验性开关";
 "Disabled SU availability alerts" = "停用更新可用性提醒";
 "Disabled Splat rollback" = "停用 Splat 回滚";
-"Disabled automatic downloads of software update assets" = "停用软件更新资源的自动下载";
 "Disabled full replacement fallback if prepare fails with patching error" = "当准备因修补错误失败时停用回退到完整替换";
 "Disables build version number comparison" = "停用构建版本号比较";
 "Disables managed update requests" = "停用受管更新请求";
@@ -1304,7 +1283,6 @@
 "Enables managed update delay period" = "启用受管更新延迟期";
 "Enables/Disabled automatic update client setting" = "启用/停用自动更新客户端设置";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "启用/停用自动更新客户端设置（先前用户指定的设置）。这可能不是你要找的；你可能需要使用 SUAutomaticUpdateV2Enabled。";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "收录了自 iOS 14 起所有已知的 MobileGestalt 能力键。启用时写入值 1；停用时恢复原值或移除该键。它们大多并非简单的开关；伪装设备不具备的能力可能导致系统不稳定。请保留备份，必要时使用“恢复”。";
 "Fake Splat installed" = "伪装 Splat 已安装";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "针对客户端选项和资源属性，强制关闭快速安全响应的自动安装设置";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "针对客户端选项和资源属性，强制开启快速安全响应的自动安装设置";
@@ -1356,7 +1334,6 @@
 "Interval time in seconds between recommended update notifications" = "推荐更新通知之间的间隔（秒）";
 "License" = "许可";
 "Location Logging" = "位置日志记录";
-"MCM token active for MobileGestalt only" = "MCM 令牌仅对 MobileGestalt 有效";
 "Marketing version (e.g. 27.2)" = "市场版本（例如 27.2）";
 "Motion effects enabled" = "已启用动态效果";
 "No backup yet — one will be created automatically on your first Apply." = "尚无备份 — 将在你首次应用时自动创建。";
@@ -1438,7 +1415,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "模拟 MDM 管理员推送所请求的产品市场版本";
 "Simulates unmet installation constraints" = "模拟未满足的安装约束";
 "Siri & Voice Logging" = "Siri 与语音日志记录";
-"Software Updates" = "软件更新";
 "Space & Reserve" = "空间与预留";
 "Splat & Rollback" = "Splat 与回滚";
 "Spoof iOS version" = "伪装 iOS 版本";
@@ -1450,7 +1426,6 @@
 "Telephony Logging" = "电话日志记录";
 "The folder could not be opened." = "无法打开该文件夹。";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "启用 Get-Off 测试流程的采样率（概率）";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "签名的 application-identifier 与此 应用 的捆绑包 ID 不匹配，因此 siriactionsd 拒绝辅助连接（4097）。请使用 应用 ID 与捆绑包 ID 匹配的描述文件重新签名。MCM 令牌仅覆盖 MCM 容器路径，例如 MobileGestalt 缓存；Library 工具需要匹配的签名。";
 "This build's signature uses application-identifier " = "此构建的签名使用的 application-identifier 为 ";
 "Thread Network" = "Thread 网络";
 "To override the ramping portion of the session id" = "用于覆盖会话 ID 的分批发布部分";
@@ -1459,7 +1434,6 @@
 "Version & MDM" = "版本与 MDM";
 "Wallet & Identity" = "钱包与身份";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "写入 DeviceSupportsGenerativeModelSystems 以获得 Apple Intelligence 资格。iOS 仍可能在不受支持的硬件上阻止 AI。";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "将 ProductVersion 和 BuildVersion 写入 MobileGestalt。应用 和系统组件将看到这些值；OTA/更新行为可能中断。留空以保持当前值。";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "将 SBDisableAutomaticMallocStackLogging 写入 .GlobalPreferences。";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "将 SBEnableDynamicJetsamLimits 写入 .GlobalPreferences。";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "将 SBSearchDisabledDomains 写入 .GlobalPreferences。实验性 — 此键可能需要列表值而非标志。";
@@ -1468,15 +1442,12 @@
 "Writing to .GlobalPreferences affects every app." = "写入 .GlobalPreferences 会影响所有应用。";
 "Wrote the values, but couldn’t verify them on disk." = "已写入这些值，但无法在磁盘上验证。";
 "if set to true, scans will be initiated with inboxupdaterd" = "若启用，扫描将由 inboxupdaterd 发起";
-"override the reserve size for software update on the device" = "覆盖设备上软件更新的预留大小";
-"override the system growth estiamtion of the new software update" = "覆盖新软件更新的系统增长估计";
 "softwareupdateservicesd preference keys" = "softwareupdateservicesd 偏好设置键";
 "verification failed: statusBarOverrides" = "验证失败：statusBarOverrides";
 "Hidden Apps" = "隐藏的应用";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Wi-Fi 诊断应用";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "在主屏幕上显示 Apple 内部错误报告 应用（com.apple.TapToRadar）的图标。";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "在主屏幕上显示隐藏的 Wi-Fi 诊断应用（com.apple.wifi.app）图标。";
 "Value: %d" = "值：%d";
 "Disable Spotlight shortcuts" = "停用 Spotlight 快捷方式";
 "Turns off suggested app shortcuts in Spotlight search." = "关闭 Spotlight 搜索中的应用快捷方式建议。";
@@ -1531,7 +1502,6 @@
 "Disable availability alerts" = "停用可用性提醒";
 "Disable build number comparison" = "停用版本号比较";
 "Disable managed request" = "停用受管请求";
-"MDM software update path" = "MDM 软件更新路径";
 "Query customer builds" = "查询客户版本";
 "Requested PMV" = "请求的 PMV";
 "Update required from factory" = "需要出厂更新";
@@ -1843,8 +1813,6 @@
 "Allow Deprecated Web Kit TLS" = "允许已弃用网页套件 TLS";
 "Allow Device Name Modification" = "允许设备名称修改";
 "Allow Device Sleep" = "允许设备睡眠";
-"Allow Diagnostic Submission" = "允许诊断提交";
-"Allow Diagnostic Submission Modification" = "允许诊断提交修改";
 "Allow Dictation" = "允许听写";
 "Allow Driver Do Not Disturb Modifications" = "允许驾驶 Do Not Disturb 修改";
 "Allow ESIM Modification" = "允许ESIM 修改";
@@ -1965,7 +1933,6 @@
 "Allow Siri 3489" = "允许Siri 3489";
 "Allow Siri Server Logging" = "允许Siri 服务器日志记录";
 "Allow Smart Punctuation" = "允许智能标点";
-"Allow Software Updates" = "允许软件更新";
 "Allow Speaker Volume Limit Modification" = "允许扬声器音量限制修改";
 "Allow Spell Check" = "允许拼写检查";
 "Allow Spotlight" = "允许Spotlight";
@@ -2008,7 +1975,6 @@
 "Allow iTunes Social Pages" = "允许iTunes 社交页面";
 "Allowed Game Center Other Player Types" = "允许的 Game Center 其他玩家类型";
 "Cloud Configuration UI Complete" = "云配置界面已完成";
-"Enforced Software Update Delay" = "强制的软件更新延迟";
 "Force Air Drop Unmanaged" = "强制AirDrop 非托管";
 "Force Air Play Outgoing Requests Pairing Password" = "强制AirPlay 去电请求配对密码";
 "Force Air Print Trusted TLS Requirement" = "强制AirPrint 受信任 TLS 要求";
@@ -2020,7 +1986,6 @@
 "Force Classroom Unprompted App And Device Lock" = "强制课堂中无提示地锁定应用和设备";
 "Force Classroom Unprompted Screen Observation" = "强制课堂无提示屏幕观察";
 "Force Conference Room Display" = "强制会议房间显示";
-"Force Delayed Software Updates" = "强制延迟软件更新";
 "Force Encrypted Backup" = "强制加密备份";
 "Force FIPS Verification" = "强制FIPS 验证";
 "Force Grant Supervisor Access In App Lock" = "强制授予监督者在应用锁定模式中的访问权限";
@@ -2394,7 +2359,6 @@
 "Text" = "文本";
 "On / Off" = "开 / 关";
 "On" = "开";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "按确切名称添加任意 MobileGestalt 键并设置值。Samae 会为你将名称转换为其缓存键。对于上面未列出的键—伪装设备没有的功能可能导致不稳定；请保留备份。";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Liquid Glass 键写入全局偏好域。iOS 26 上重启后生效；iOS 27 上系统可能忽略。Disable Liquid Glass 仅适用于 iOS 26；Solarium Fallback 在 iOS 27 上仍可用。应用后请强制重启设备。";
 "System Apps" = "系统应用";
 "System apps" = "系统应用";
@@ -2460,7 +2424,6 @@
 "System Library" = "系统资源库";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "访问方式：Terminus（iOS 27.0–27.2.1）。";
 "Access method: hotd0g / Splork." = "访问方式：hotd0g / Splork。";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus 未能启动，但沙盒令牌涵盖了已检查的位置。";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus 未能启用访问。请查看会话日志，然后重新检查访问。";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "Samae 已通过 Terminus 获得内核访问权限，并读取了所有已检查的系统位置。";
 "Samae has Terminus access but could read only %d of %d system locations." = "Samae 已通过 Terminus 获得访问权限，但只能读取 %2$d 个系统位置中的 %1$d 个。";
@@ -2563,21 +2526,15 @@
 "Choose an image for this key" = "为此按键选择图像";
 "Artwork Zoom" = "图案缩放";
 "Adjust how large the new artwork appears on each key." = "调整新图案在每个按键上显示的大小。";
-"Couldn't read MobileGestalt: " = "无法读取 MobileGestalt：";
 "Applied. Respring to refresh SpringBoard and load the changes." = "已应用。请刷新 SpringBoard 以加载更改。";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "更改未生效。MobileGestalt 缓存拒绝了写入。";
 "Restored to the original values. Respring to refresh SpringBoard." = "已恢复原始值。请刷新 SpringBoard。";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "恢复未生效。MobileGestalt 缓存拒绝了写入。";
 "Custom device name" = "自定义设备名称";
 "Build" = "构建版本";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "在首次更改之前，Samae 会自动备份你的原始值，因此你可以随时点按「恢复」。应用或恢复更改后请执行 刷新 SpringBoard。伪装你的设备实际并不具备的能力可能导致不稳定；若发生这种情况，请使用「恢复」并执行 刷新 SpringBoard。";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "开关显示明确的 MobileGestalt 覆盖。关闭其中一个会移除其覆盖；硬件默认值可能仍会启用该功能。";
 "Device name" = "设备名称";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "伪装 ArtworkTraits 字典中的 ArtworkDeviceSubType，以重新定位灵动岛或更改设备图案。仅限 iPhone。请执行 刷新 SpringBoard 以刷新 SpringBoard。";
 "Restore device identity" = "恢复设备身份";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "自 iOS 14 起每个已知的 MobileGestalt 能力键。启用会写入值 1；停用会移除覆盖。其中大多数并非简单的开/关标志——伪装你的设备不具备的能力可能导致不稳定。请保留备份，并在需要时使用「恢复」。";
 "Respring" = "刷新 SpringBoard";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "这会将所有 MobileGestalt 更改恢复为 Samae 修改前的状态。恢复后可刷新 SpringBoard。";
 "Bring in wallpaper packs from Files or a custom catalogue." = "从「文件」或自定义目录引入墙纸包。";
 "Browse Files" = "浏览文件";
 "Choose Video from Photos" = "从「照片」选择视频";
@@ -2698,7 +2655,6 @@
 "The existing dialer backup is empty." = "现有的拨号盘备份为空。";
 "The original dialer image is empty." = "原始拨号盘图像为空。";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus 尚未开启文件访问。打开「设置」→「测试访问」以重试或检查状态。";
-"Could not access MobileGestalt: " = "无法访问 MobileGestalt：";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "无法识别此设备的 CacheData 布局。未写入 iPadOS 更改。";
 "Enter a valid wallpaper feed URL." = "请输入有效的墙纸订阅源 URL。";
 "Scanning launch snapshots" = "正在扫描启动快照";
@@ -3446,7 +3402,6 @@
 "MobileAsset audience" = "MobileAsset 受众";
 "Allow OS version change" = "允许更改系统版本";
 "Allow same-version full replacement" = "允许同版本完整替换";
-"Asset server: Software Update" = "资源服务器：Software Update";
 "Asset server: Update Brain" = "资源服务器：Update Brain";
 "Asset server: Recovery OS Update" = "资源服务器：Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "资源服务器：Recovery OS Update Brain";
@@ -3554,8 +3509,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "来自 %@ 的字体。点按其中一个即可下载并应用到所选目标。";
 "Force hide Coming Soon tip" = "强制隐藏“即将推出”提示";
 "Force show Coming Soon tip" = "强制显示“即将推出”提示";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "无论显示条件如何，都强制隐藏软件更新的“即将推出”提示。";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "无论实际状态如何，都强制显示软件更新的“即将推出”提示。";
 "Handle" = "句柄";
 "Hidden Photos app options" = "隐藏的“照片”应用选项";
 "Hide Labels" = "隐藏标签";
@@ -3613,7 +3566,6 @@
 "No legacy modules found." = "未找到旧版模块。";
 "No sideloaded apps found." = "未找到旁加载的应用。";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "覆盖“即将推出”提示中显示的 SF Symbol 图像名称（例如：sparkles）。";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "覆盖软件更新界面的状态值。实验性；可能显示不准确的状态。";
 "Overrides the URL opened by the tip Learn More link." = "覆盖提示“了解更多”链接打开的 URL。";
 "Overrides the message body shown in the Coming Soon tip." = "覆盖“即将推出”提示中显示的消息正文。";
 "Overrides the title shown in the Coming Soon tip." = "覆盖“即将推出”提示中显示的标题。";
@@ -3678,7 +3630,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "UIKit 调试叠加层已就绪。双击状态栏将其打开。";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "默认库包含标准字体。导入 .ttc 字体以更改表情符号。";
 "The font library could not be loaded." = "无法加载字体库。";
-"The last OS version recorded by the Software Update UI. State value." = "软件更新界面记录的上次系统版本。状态值。";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "在 Samae 首次覆盖之前会备份原始文件，可随时恢复。";
 "The replacement could not be verified. The original backup is available." = "无法验证替换项。原始备份可用。";
 "The status bar time format was applied." = "已应用状态栏时间格式。";
@@ -3845,8 +3796,6 @@
 "The Terminus SpringBoard session may have been used. Reopen Samae before trying another SpringBoard tool." = "Terminus SpringBoard 会话可能已被使用。请重新打开 Samae，再尝试其他 SpringBoard 工具。";
 "A failed or incomplete session never leaves Samae running a second decrypt in the same process." = "失败或未完成的会话不会让 Samae 在同一进程中再次运行解密。";
 "Terminus Access Required" = "需要 Terminus 访问权限";
-"Saved daemon changes take effect after the next restart. Running services are not stopped immediately." = "保存的守护进程改动会在下次重启后生效。正在运行的服务不会立即停止。";
-"Changing the wrong daemon can break core features" = "修改错误的守护进程可能破坏核心功能";
 "Samae only edits launchd's disabled.plist and never stops a running service. A restart is required. The original list is backed up in Samae's Documents folder before the first save." = "Samae 只编辑 launchd 的 disabled.plist，从不停止正在运行的服务。需要重启。首次保存前，原始列表会备份到 Samae 的 Documents 文件夹。";
 "Review the safety warning" = "查看安全警告";
 "launchd's folder permissions still need to be restored before the next save. Open Settings → Access → Run Terminus, then return here." = "下次保存前仍需恢复 launchd 文件夹权限。请打开“设置”→“文件访问权限”→“运行 Terminus”，然后返回这里。";
@@ -3856,13 +3805,8 @@
 "Advanced groups are hidden by default because they disable services other parts of iOS rely on." = "高级组默认隐藏，因为它们会停用 iOS 其他部分依赖的服务。";
 "Legacy Recovery" = "旧版恢复";
 "These entries were disabled by older builds. They can only be switched back on." = "这些项目由旧版本停用，只能重新开启。";
-"Search daemons or labels" = "搜索守护进程或标签";
-"Daemon Manager" = "守护进程管理器";
-"Saving daemon list…" = "正在保存守护进程列表…";
-"Reading daemon list…" = "正在读取守护进程列表…";
 "Disable this group?" = "要停用此组吗？";
 "Disable" = "停用";
-"Save daemon changes?" = "要保存守护进程更改吗？";
 "Save Changes" = "保存更改";
 "%d change(s) staged" = "已暂存 %d 项更改";
 "Restart required after saving" = "保存后需要重启";
@@ -3887,7 +3831,6 @@
 "Force-enabled by iOS" = "由 iOS 强制启用";
 "Not present on this iOS version" = "此 iOS 版本中不存在";
 "This tool edits system startup" = "此工具会修改系统启动项";
-"Daemon Manager writes to launchd's disabled.plist. Disabling the wrong service can break updates, networking, backups, Siri, Wallet, location services, logging or thermal protection. If the device becomes unstable you may need to restore the list from Samae's Documents folder." = "守护进程管理器会写入 launchd 的 disabled.plist。停用错误的服务可能破坏更新、网络、备份、Siri、Wallet、定位服务、日志或温度保护。如果设备变得不稳定，可能需要从 Samae 的 Documents 文件夹恢复列表。";
 "Changes apply after a restart" = "更改会在重启后生效";
 "Samae never kills or restarts launchd" = "Samae 从不终止或重启 launchd";
 "Only vetted catalog labels can be changed" = "只能更改经过审核的目录标签";
@@ -3896,21 +3839,18 @@
 "Not Now" = "暂时不要";
 "A source has source.json and tweaks/<Name>/package.json plus tweak.js. The source_template folder in the repository is a ready-to-edit starter." = "一个源包含 source.json、tweaks/<Name>/package.json 和 tweak.js。仓库中的 source_template 文件夹是可直接编辑的起始模板。";
 "Source addresses must use HTTPS." = "源地址必须使用 HTTPS。";
-"Installed JavaScript tweaks run through Samae Native Runtime. Start it from Tweaks & Sources, then tap Inject on its Log tab." = "已安装的 JavaScript 调整通过 Samae Native 运行时运行。请从“调整与来源”启动该运行时，然后在“日志”标签中点按“注入”。";
 "JavaScript tweaks have the same SpringBoard access as native hooks. Only add sources you trust. A bad tweak can freeze or restart SpringBoard." = "JavaScript 调整拥有与原生钩子相同的 SpringBoard 访问权限。只添加你信任的源。错误的调整可能冻结或重启 SpringBoard。";
 "How it works" = "工作原理";
 "Open Sources" = "打开源";
 "Sources" = "来源";
 "Samae Native mode is active. Installed scripts start when the native runtime is injected; use its Log tab to inject if needed." = "Samae Native 模式已启用。注入原生运行时后，已安装的脚本会启动；如有需要，请在其日志页进行注入。";
 "Sources can be added without starting the native runtime. Installed scripts run only after you start the native runtime and inject." = "无需启动原生运行时也可以添加源。已安装的脚本只有在启动并注入原生运行时后才会运行。";
-"Tweak Sources" = "调整源";
 "Native hooks are still active" = "原生钩子仍处于活动状态";
 "Close Screen" = "关闭页面";
 "Stay" = "留在此处";
 "The native runtime cannot remove its SpringBoard hook channel without ending this process. Close Samae from the app switcher to return to Samae's own Terminus mode. Keeping Samae running keeps the native tweaks active." = "不结束此进程，原生运行时无法移除其 SpringBoard 钩子通道。请从应用切换器关闭 Samae，以返回 Samae 自己的 Terminus 模式。保持 Samae 运行会使原生调整继续活动。";
 "Native mode is active" = "原生模式已启用";
 "Samae's Terminus engine is released for this run. Atria, MilkyWay, DuoMirror, 2nd, NetHUD and the other native tweaks live in the runtime panel." = "本次运行已释放 Samae 的 Terminus 引擎。Atria、MilkyWay、DuoMirror、2nd、NetHUD 及其他原生调整位于运行时面板中。";
-"Open Samae Native Runtime" = "打开 Samae Native 运行时";
 "Stop Samae from the app switcher to remove the native hooks. Reopening Samae starts in normal mode with Samae's own Terminus route." = "从应用切换器停止 Samae 以移除原生钩子。重新打开 Samae 后，会以普通模式通过 Samae 自己的 Terminus 路径启动。";
 "Start Native Hook Runtime" = "启动原生钩子运行时";
 "Native mode" = "原生模式";
@@ -4094,7 +4034,6 @@
 "NSBar position" = "NSBar 位置";
 "NiceBar Lite (default layout)" = "NiceBar Lite（默认布局）";
 "Clock top left, battery percent top right, and free RAM bottom left." = "左上角显示时钟，右上角显示电量百分比，左下角显示可用 RAM。";
-"Downloaded JavaScript tweaks are managed in Tweak Sources and run through Samae Native Runtime." = "下载的 JavaScript 调整在“调整源”中管理，并通过 Samae Native 运行时运行。";
 "Changes here take effect when you start Live Tweaks. Stop Live Tweaks before changing the selection." = "此处的更改会在启动“实时调整”时生效。更改选择前请先停止“实时调整”。";
 "Samae must stay running in the background." = "Samae 必须保持在后台运行。";
 "Live Tweaks uses a silent audio keep-alive and will use more battery. Turn it off before force-closing Samae. Force-quitting or crashing while it is on can leave SpringBoard frozen until iOS restarts it. Stop Live Tweaks or respring to remove the overlays." = "“实时调整”使用静音音频保活，会更耗电。强制关闭 Samae 前请先将其关闭。开启时强制退出或崩溃可能导致 SpringBoard 冻结，直到 iOS 重启它。请停止“实时调整”或刷新 SpringBoard 以移除浮层。";
@@ -4147,9 +4086,6 @@
 "%@ is already at its default." = "%@ 已是默认值。";
 "%@ is not a dictionary plist" = "%@ 不是字典类型的 plist";
 "%@: %@. Refresh SpringBoard to apply." = "%@: %@。刷新 SpringBoard 以应用。";
-"%d daemon(s) disabled. These changes apply after a restart." = "已停用 %d 个守护进程。这些更改将在重启后生效。";
-"%d daemon(s) will be disabled" = "将停用 %d 个守护进程";
-"%d daemon(s) will be enabled" = "将启用 %d 个守护进程";
 "%d s" = "%d 秒";
 ", " = "、";
 "0.1s" = "0.1 秒";
@@ -4231,7 +4167,6 @@
 "Could not save or validate the saved keypad artwork backup." = "无法保存或验证已保存的键盘图像备份。";
 "Could not verify the written keyboard skin file." = "无法验证写入的键盘皮肤文件。";
 "Could not verify the written keypad artwork." = "无法验证写入的键盘图像。";
-"Could not write MobileGestalt: " = "无法写入 MobileGestalt：";
 "Could not write the Assets.car back" = "无法将 Assets.car 写回";
 "Could not write the keyboard skin file." = "无法写入键盘皮肤文件。";
 "Coverage Details" = "保障详情";
@@ -4296,7 +4231,6 @@
 "Import skin package (.zip)" = "导入皮肤包（.zip）";
 "Imported %d fonts" = "已导入 %d 个字体";
 "Imported font: %@" = "已导入字体：%@";
-"Installed JavaScript tweaks run through Samae Native Runtime. Start it from Tweaks & Sources, then tap Inject on its Log tab. Scripts with an app bundle ID appear in the runtime's Apps tab." = "已安装的 JavaScript 调整会通过 Samae Native 运行时 运行。请从“调整与来源”启动它，然后在“日志”标签中点按“注入”。带有应用程序包 ID 的脚本会显示在运行时的“应用”标签中。";
 "invalid PNG" = "PNG 格式无效";
 "IPAs" = "IPA 文件";
 "JIT could not be enabled." = "无法启用 JIT。";
@@ -4337,7 +4271,6 @@
 "No Chinese glyphs for Chinese target" = "中文目标没有汉字字形";
 "No Chinese glyphs found" = "未找到汉字字形";
 "No Cylinder effects are available in this build." = "此版本没有可用的 Cylinder 效果。";
-"No daemons are disabled." = "没有停用任何守护进程。";
 "No file exists at %@." = "%@ 处不存在文件。";
 "No file in the archive matches a plug-in file." = "压缩包中没有与插件文件匹配的文件。";
 "No font backups found" = "未找到字体备份";
@@ -4406,7 +4339,6 @@
 "Rollback failed for these files. Use Restore original skin." = "这些文件回滚失败。请使用“还原原始皮肤”。";
 "Run One Test Pulse" = "运行一次测试脉冲";
 "Samae Native" = "Samae Native";
-"Samae Native Runtime" = "Samae Native 运行时";
 "Samae's Terminus engine is released for this run. Atria, MilkyWay, DuoMirror, 2nd, NetHUD, RealActionButton, ClipLog, Themes and the other native tweaks live in the runtime panel. Its Apps tab adds Facebook, YouTube, X and TikTok tweaks." = "本次运行已释放 Samae 的 Terminus 引擎。Atria、MilkyWay、DuoMirror、2nd、NetHUD、RealActionButton、ClipLog、Themes 及其他原生调整位于运行时面板中。“应用”标签提供 Facebook、YouTube、X 和 TikTok 调整。";
 "Inject" = "注入";
 "Inject when runtime opens" = "运行时打开时注入";
@@ -4425,12 +4357,10 @@
 "Time for the second press (s)" = "第二次按下的等待时间（秒）";
 "Holding the button does what is set in iOS. For \"App\" enter the bundle identifier (com.google.ios.youtube), for \"Shortcut\" its name." = "按住按钮时会执行 iOS 中为该按钮设置的操作。选择“应用”时请输入应用的 Bundle ID（com.google.ios.youtube）；选择“快捷指令”时请输入快捷指令名称。";
 "Saved themes" = "已保存的主题";
-"Saved. Restart the device to apply the daemon changes." = "已保存。请重启设备以应用守护进程更改。";
 "Saving needs an active Terminus kernel session. Open Settings → Access → Run Terminus, then return here." = "保存需要活动的 Terminus 内核会话。请打开“设置”→“文件访问权限”→“运行 Terminus”，然后返回此处。";
 "Search devices or dimensions" = "搜索设备或尺寸";
 "Search folders" = "搜索文件夹";
 "Search fonts" = "搜索字体";
-"Search MobileGestalt" = "搜索 MobileGestalt";
 "Search options" = "搜索选项";
 "Search system apps" = "搜索系统应用";
 "Search themes" = "搜索主题";
@@ -4491,7 +4421,6 @@
 "The background keep-alive couldn't start, so the decrypt session wasn't opened." = "后台保活无法启动，因此未打开解密会话。";
 "The carrier names could not be applied." = "无法应用运营商名称。";
 "The chosen font (%@) is larger than the original (%@) and cannot be written in place." = "所选字体（%@）大于原字体（%@），无法原位写入。";
-"The daemon list couldn't be read." = "无法读取守护进程列表。";
 "The FastLockX Lite test failed." = "FastLockX Lite 测试失败。";
 "the generated font (\\(ttc.count) B) is larger than the original (\\(file.fileSize) B)" = "生成的字体（\\(ttc.count) B）大于原文件（\\(file.fileSize) B）。";
 "the generated silence did not verify: " = "生成的静音未通过验证：";
@@ -4594,7 +4523,6 @@
 "disabled.plist isn't a regular file." = "disabled.plist 不是普通文件。";
 "disabled.plist exists but couldn't be read. Root file access is required." = "disabled.plist 存在但无法读取。需要 root 文件访问权限。";
 "disabled.plist is too large or isn't a property-list dictionary." = "disabled.plist 过大，或不是属性列表字典。";
-"The daemon list couldn't be written." = "无法写入守护进程列表。";
 "No backed-up native key files are currently present." = "当前没有可用的原生按键文件备份。";
 "A symbolic link was rejected in the keypad path:" = "按键路径中发现符号链接，已拒绝：";
 "Expected a cache directory. Filesystem details:" = "应为缓存目录。文件系统详情：";
@@ -4837,15 +4765,11 @@
 "The launchd folder's permissions could not be restored (wanted %04o). Keep Samae open and save again before restarting the device." = "无法恢复 launchd 文件夹权限（目标值 %04o）。请保持 Samae 打开，并在重启设备前再次保存。";
 "The launchd folder's permissions still need to be restored. Run Test Access in Settings → Access first." = "launchd 文件夹权限仍需恢复。请先打开“设置”→“文件访问权限”→“测试访问”。";
 "Stop Live Tweaks before restoring launchd's folder permissions." = "恢复 launchd 文件夹权限前，请先停止 Live Tweaks。";
-"The daemon list is invalid." = "守护进程列表无效。";
 "Writing launchd's list needs a live Terminus kernel session. Open Settings → Access → Test Access first." = "写入 launchd 列表需要正在运行的 Terminus 内核会话。请先打开“设置”→“文件访问权限”→“测试访问”。";
-"Stop Live Tweaks before changing daemons." = "更改守护进程前，请先停止 Live Tweaks。";
-"The Terminus kernel backend isn't ready. Open Settings → Access → Test Access before changing daemons." = "Terminus 内核后端尚未就绪。更改守护进程前，请先打开“设置”→“文件访问权限”→“测试访问”。";
 "launchd's plist folder isn't available at the expected path." = "无法在预期路径找到 launchd 属性列表文件夹。";
 "disabled.plist isn't a regular file; refusing to replace it." = "disabled.plist 不是普通文件，已拒绝替换。";
 "disabled.plist is locked by the system; it was not changed." = "disabled.plist 已被系统锁定，未作更改。";
 "disabled.plist could not be inspected (errno %d)." = "无法检查 disabled.plist（errno %d）。";
-"The daemon list couldn't be encoded as an XML property list." = "无法将守护进程列表编码为 XML 属性列表。";
 "launchd's plist folder couldn't be made writable for the replacement." = "无法将 launchd 属性列表文件夹设为可写以替换文件。";
 "The original list couldn't be cloned (errno %d). Refusing to write a new inode because its protection class would be lost." = "无法克隆原始列表（errno %d）。由于会丢失其保护类别，已拒绝写入新的 inode。";
 "The cloned list couldn't be made writable for this session." = "无法在当前会话中将克隆的列表设为可写。";
@@ -4859,7 +4783,6 @@
 "The replacement list's owner couldn't be restored to %u:%u." = "无法将替换列表的所有者还原为 %u:%u。";
 "The replacement list's owner or mode didn't verify." = "替换列表的所有者或权限模式校验失败。";
 "The replacement list couldn't be put in place (errno %d)." = "无法应用替换列表（errno %d）。";
-"disabled.plist was replaced but its readback didn't match. Reopen Daemon Manager to check the saved state." = "disabled.plist 已替换，但读回内容不一致。请重新打开“守护进程管理”检查已保存状态。";
 "SpringBoard did not accept the tweak." = "SpringBoard 未接受此调整。";
 "No app was selected." = "未选择应用。";
 "App Decrypt isn't available on this device." = "此设备无法使用 App Decrypt。";
@@ -4883,3 +4806,20 @@
 "OK: Terminus access active" = "正常：Terminus 访问已启用";
 "Terminus failed" = "Terminus 启动失败";
 "Terminus escaped but reported no covered roots" = "Terminus 已运行，但未报告覆盖的根目录";
+"Export the Terminus sandbox tokens" = "导出 Terminus 沙盒令牌";
+"Terminus tokens not issued yet" = "Terminus 令牌尚未签发";
+"Terminus tokens issued" = "Terminus 令牌已签发";
+"Tap Terminus Access in Settings first. This page does not start it for you." = "先在设置里点「Terminus 访问」。这个页面不会替你启动。";
+"Valid for this boot only; they stop working after a restart." = "本次开机有效，重启后失效。";
+"Covered Paths" = "覆盖路径";
+"Token copied." = "令牌已复制。";
+"Copy All Tokens" = "复制全部令牌";
+"All tokens copied." = "全部令牌已复制。";
+"Paste into WQManager or another tool to import. Anyone holding a token can use it, so do not send it to other people." = "粘贴到 WQManager 等工具即可导入。拿到令牌的人能直接使用，不要发给别人。";
+"Not started. Tap Terminus Access in Settings to start it manually." = "未启动。在设置里点「Terminus 访问」手动启动。";
+"Readable and writable via %@" = "可读写，走 %@ 线路";
+"Not readable/writable via Terminus, hotd0g or worse_query" = "Terminus、hotd0g、worse_query 三条线路都不能读写";
+"Access method: hotd0g / Splork / worse_query (Terminus not started)." = "访问方式：hotd0g / Splork / worse_query（Terminus 未启动）。";
+"MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet." = "MobileGestalt 缓存可读写，走 %@ 线路。个别检查位置还读不到。";
+"Samae couldn’t read the system locations it checked. Tap Terminus Access in Settings, then try again." = "检查的系统位置都读不到。先在设置里点「Terminus 访问」，再试一次。";
+"Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable." = "检查的系统位置都能读，MobileGestalt 缓存也可读写。";

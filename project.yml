@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "3.9.3.8"
-    CURRENT_PROJECT_VERSION: "48"
+    MARKETING_VERSION: "3.9.3.9"
+    CURRENT_PROJECT_VERSION: "49"
     "ARCHS[sdk=iphoneos*]": arm64e
     "ARCHS[sdk=iphonesimulator*]": arm64
     TARGETED_DEVICE_FAMILY: "1"
@@ -38,17 +38,10 @@ targets:
           - Resources/VideoCAML
           - Resources/VideoCAML/**
           - Access/Terminus/Engine/Resources/**
-          - Access/SamaeNative/runtime/Tweaks/**
           - "**/README.md"
       - path: Sources/Resources/VideoCAML
         type: folder
       - path: Sources/Access/Terminus/Engine/Resources
-        buildPhase: resources
-      - path: Sources/Access/SamaeNative/runtime/Tweaks
-        buildPhase: sources
-        excludes:
-          - "**/LICENSE"
-      - path: Sources/Access/SamaeNative/runtime/Tweaks/Atria/LICENSE
         buildPhase: resources
     settings:
       base:

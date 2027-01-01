@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  SandboxTokenView.swift
-//  Import sandbox-extension tokens (blobswap hotd0g helper) so the app can
-//  run under any Bundle ID without the exact profile App ID.
+//  Export the Terminus-issued sandbox tokens ("/" and "/private/var") so
+//  they can be pasted into other tools. Tokens are cached per boot and
+//  die at reboot; this page never starts Terminus by itself.
 //
 
 import SwiftUI
@@ -10,50 +11,66 @@ import UIKit
 
 struct SandboxTokenView: View {
     @AppStorage(AppThemeStore.key) private var themeID = "default"
-    @State private var paths: [String] = Hotd0g.activeTokenPaths
+    @State private var tokens: [(path: String, line: String)] = []
     @State private var statusMessage: String?
 
     var body: some View {
         List {
             Section {
-                Button {
-                    pasteFromClipboard()
-                } label: {
-                    Label(L("Paste Token from Clipboard"), systemImage: "doc.on.clipboard")
-                }
-                if !paths.isEmpty {
-                    Button(role: .destructive) {
-                        Hotd0g.clearImportedTokens()
-                        paths = []
-                        statusMessage = L("Imported tokens cleared.")
-                    } label: {
-                        Label(L("Clear Imported Tokens"), systemImage: "trash")
+                HStack(spacing: 12) {
+                    Image(systemName: tokens.isEmpty ? "key.horizontal" : "checkmark.shield.fill")
+                        .font(.title3)
+                        .foregroundStyle(tokens.isEmpty ? Color.secondary : Color.green)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(tokens.isEmpty
+                             ? L("Terminus tokens not issued yet")
+                             : L("Terminus tokens issued"))
+                            .font(.body.weight(.semibold))
+                        Text(tokens.isEmpty
+                             ? L("Tap Terminus Access in Settings first. This page does not start it for you.")
+                             : L("Valid for this boot only; they stop working after a restart."))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                 }
-            } header: {
-                Text(L("Activation Helper"))
-            } footer: {
-                Text(L("Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID."))
+                .padding(.vertical, 4)
             }
             .themedCard()
 
-            if !paths.isEmpty {
-                Section(L("Active Token Paths")) {
-                    ForEach(paths, id: \.self) { p in
-                        Text(p)
-                            .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
-                            .textSelection(.enabled)
+            if !tokens.isEmpty {
+                Section(L("Covered Paths")) {
+                    ForEach(tokens, id: \.path) { token in
+                        HStack {
+                            Text(token.path)
+                                .font(.body.monospaced())
+                            Spacer()
+                            Button(L("Copy")) {
+                                UIPasteboard.general.string = token.line
+                                statusMessage = L("Token copied.")
+                            }
+                        }
                     }
                 }
                 .themedCard()
-            }
 
+                Section {
+                    Button {
+                        UIPasteboard.general.string = tokens.map(\.line).joined(separator: "\n")
+                        statusMessage = L("All tokens copied.")
+                    } label: {
+                        Label(L("Copy All Tokens"), systemImage: "doc.on.doc")
+                    }
+                    .buttonStyle(SamaeActionStyle(prominent: true))
+                } footer: {
+                    Text(L("Paste into WQManager or another tool to import. Anyone holding a token can use it, so do not send it to other people."))
+                }
+                .themedCard()
+            }
         }
-        .navigationTitle(L("Sandbox Token (blobswap)"))
+        .navigationTitle(L("Sandbox Token"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
-        .onAppear { paths = Hotd0g.activeTokenPaths }
+        .onAppear { tokens = Hotd0g.terminusExportTokens }
         .alert(Brand.name, isPresented: Binding(
             get: { statusMessage != nil },
             set: { if !$0 { statusMessage = nil } }
@@ -62,18 +79,5 @@ struct SandboxTokenView: View {
         } message: {
             Text(statusMessage ?? "")
         }
-    }
-
-    private func pasteFromClipboard() {
-        guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !raw.isEmpty else {
-            statusMessage = L("Clipboard is empty.")
-            return
-        }
-        let result = Hotd0g.importTokens(raw)
-        paths = Hotd0g.activeTokenPaths
-        statusMessage = result.consumed > 0
-            ? L("Token imported and activated.")
-            : L("Invalid or expired sandbox token.")
     }
 }

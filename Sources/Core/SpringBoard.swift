@@ -86,7 +86,7 @@ enum SBCatalog {
         "Dynamic Island", "Lock Screen", "Power", "Date & Time",
         "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera", "Demo Mode",
         "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Spotlight", "Alerts", "Hardware Buttons", "Notifications", "Home Screen", "Developer", "Hidden Apps", "Settings", "Phone", "Photos", "Call History", "Glass Debug", "Control Center Debug",
-    ] + [ControlCenterPreferences.visibilityGroup] + SBProfileCatalog.groups + SUCatalog.groups
+    ] + [ControlCenterPreferences.visibilityGroup] + SBProfileCatalog.groups
 
     static let tweaks: [SBTweak] = [
         // Settings (com.apple.Preferences) — keys the Settings app reads from its
@@ -970,7 +970,7 @@ enum SBCatalog {
         SBTweak(key: "PSCoreSpolightSkipInternalManifests", domain: .preferences, group: "Settings",
                 titleKey: "Skip internal Spotlight manifests",
                 detailKey: "Skips internal manifests during Settings Spotlight indexing."),
-    ] + SBProfileCatalog.tweaks + SUCatalog.tweaks + StatusBarPreferenceCatalog.tweaks + ControlCenterPreferences.visibilityTweaks
+    ] + SBProfileCatalog.tweaks + StatusBarPreferenceCatalog.tweaks + ControlCenterPreferences.visibilityTweaks
 
     /// SpringBoard does not pick up its bound-default keys from
     /// `.GlobalPreferences.plist` on iOS 27+, so SB* glass tweaks mirror their
@@ -1029,8 +1029,7 @@ final class SpringBoardModel: ObservableObject {
     @Published var log: [String] = []
     @Published var alertMessage: String?
     @Published var loaded = false
-    @Published var diagnostics = ""
-    /// Set when an apply succeeded, so the view can offer a NeoSpring respring.
+    /// Set when an apply succeeded, so the view can offer a respring.
     @Published var suggestRespring = false
 
     private var baseline: [String: Bool] = [:]
@@ -1350,14 +1349,6 @@ final class SpringBoardModel: ObservableObject {
         }
     }
 
-    func runDiagnostics() async {
-        guard !busy else { return }
-        busy = true
-        busyTitle = L("Running diagnostics…")
-        let text = await Task.detached { PlistStore.shared.diagnostics() }.value
-        diagnostics = text
-        busy = false
-    }
 }
 
 private extension Double {

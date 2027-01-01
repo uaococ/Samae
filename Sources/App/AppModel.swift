@@ -69,9 +69,8 @@ final class AppModel: ObservableObject {
     @Published var log: [String] = []
     @Published var busy = false
     @Published var busyTitle = ""
-    @Published var diagnostics = ""
     @Published var isRespringing = false
-    /// True while Terminus releases its kernel session before NeoSpring starts.
+    /// True while Terminus releases its kernel session before the respring starts.
     @Published private(set) var isPreparingRespring = false
     /// True when no carrier folder has been chosen yet (blobswap route).
     @Published var needsCarrier = false
@@ -82,8 +81,6 @@ final class AppModel: ObservableObject {
     @Published var terminusActive = false
     @Published var terminusStatus = ""
     @Published var isStartingTerminus = false
-    /// True while the opt-in native SpringBoard runtime owns the hooks.
-    @Published private(set) var isSamaeNativeMode = false
     private var isEstablishingAccess = false
     private var isPreparingFallback = false
     /// True once the selected iOS-version route has finished the same full
@@ -91,10 +88,14 @@ final class AppModel: ObservableObject {
     /// system tools use, and open the Terminus backend where applicable.
     @Published private(set) var accessEstablished = false
 
-    /// Present the WebKit-based NeoSpring respring (ported from GestaltX).
+    /// Gestalt one-key respring: black overlay WebKit page, no popup.
+    func confirmRespring(title: String) {
+        Alertinator.shared.alert(title: title, body: "确认后将注销当前设备！", actionLabel: "确认注销", action: { [weak self] in self?.respring() })
+    }
+
     func respring() {
         guard !isRespringing, !isPreparingRespring else { return }
-        SamaeLog.shared.append("[springboard] respring requested (NeoSpring)")
+        SamaeLog.shared.append("[springboard] respring requested")
         // A live session owns SpringBoard's target thread. Stop its loops and
         // clean up the live overlays before releasing the kernel for respring.
         SamaeTerminusLiveMode.shared.stop()
@@ -128,7 +129,7 @@ final class AppModel: ObservableObject {
     /// The effective route. This flips to false after Terminus fails, so the
     /// Settings screen offers the hotd0g fallback instead of another dead end.
     var isTerminusMode: Bool {
-        !isSamaeNativeMode && SamaeTerminusAccess.shouldUseTerminus
+        SamaeTerminusAccess.shouldUseTerminus
     }
     /// Terminus-only tools are shown only while Terminus access is actually
     /// active, not merely because the device is on a Terminus-capable build.
@@ -136,39 +137,8 @@ final class AppModel: ObservableObject {
         isTerminusMode && (terminusActive || SamaeTerminusAccess.isActive)
     }
 
-    /// Releases Samae's Terminus engine before the native runtime's own kernel engine is
-    /// allowed to start. The two SpringBoard exception channels cannot own the
-    /// main thread at the same time.
-    @MainActor
-    func enterSamaeNativeMode() async {
-        guard !isSamaeNativeMode else {
-            SamaeNativeRuntimePrepare()
-            return
-        }
-        isSamaeNativeMode = true
-        SamaeTerminusAccess.setNativeHookMode(true)
-        SamaeTerminusLiveMode.shared.stop()
-        if SamaeTerminusKernelSessionActive() {
-            await Task.detached(priority: .userInitiated) {
-                SamaeTerminusReleaseKernelSession()
-            }.value
-        }
-        SamaeLog.shared.append("[samae-native] Native mode selected; Samae Terminus released")
-        SamaeNativeRuntimePrepare()
-    }
-
-    /// Called when the native screen closes. Once the runtime has installed hooks,
-    /// its exception channel lives until this process exits; in that case
-    /// Samae's Terminus engine stays disabled for the rest of this run.
-    @MainActor
-    func leaveSamaeNativeModeIfIdle() {
-        guard isSamaeNativeMode, !SamaeNativeRuntimeReady() else { return }
-        SamaeTerminusAccess.setNativeHookMode(false)
-        isSamaeNativeMode = false
-        SamaeLog.shared.append("[samae-native] Native runtime closed before injection; Samae Terminus route restored")
-    }
-    /// Whether file access actually works now — Terminus, a carrier, an
-    /// imported token, or an unsandboxed build all count. A failed Terminus run
+    /// Whether file access actually works now — Terminus, a carrier, a
+    /// broad token, or an unsandboxed build all count. A failed Terminus run
     /// uses the same hotd0g/carrier readiness checks as the other versions.
     var accessReady: Bool {
         guard Hotd0g.isManualAccessAuthorized else { return false }
@@ -422,30 +392,23 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Grants a few representative paths and reports each stage. Runs off the
-    /// main thread because the shim blocks on XPC replies.
+    /// Reports current access state without starting anything the user
+    /// did not ask for: Test Access never enables Terminus. Terminus is
+    /// only reported when the user already started it manually in
+    /// Settings. The MobileGestalt cache file is probed in route order
+    /// Terminus (already active only) -> hotd0g/Splork -> worse_query,
+    /// stopping at the first route that can read and write it.
     func testAccess() {
         guard !isTestingAccess else { return }
-        beginManualAccessSession()
         isTestingAccess = true
+        let wasManualAuthorized = Hotd0g.isManualAccessAuthorized
         Task.detached(priority: .userInitiated) {
             func badge(_ ok: Bool) -> String { ok ? "\u{2705}" : "\u{274C}" }
             let terminusBuild = SamaeTerminusAccess.isSupported
-            var terminusOK = false
-            var terminusStatus = ""
-            if terminusBuild {
-                SamaeTerminusAccess.resetUnfinishedAttempts()
-                terminusOK = SamaeTerminusAccess.ensureAccess(retry: true,
-                                                         userInitiated: true)
-                terminusStatus = SamaeTerminusAccess.statusText
-            }
-            // If that failed on 27.0–27.2.1, prepare the hotd0g/Splork
-            // fallback before probing it.
-            if SamaeTerminusAccess.isFallbackActive {
-                _ = Hotd0g.autoDiscoverCarrier()
-                _ = MCMExploit.acquireAutoToken()
-            }
-            let terminusMode = SamaeTerminusAccess.shouldUseTerminus
+            let terminusOK = SamaeTerminusAccess.isActive
+            let terminusStatus = terminusOK
+                ? SamaeTerminusAccess.statusText
+                : L("Not started. Tap Terminus Access in Settings to start it manually.")
             var sections: [String] = []
             var checks: [AccessCheckReport.Check] = []
             func check(_ title: String, _ status: AccessCheckReport.Status, _ detail: String = "") {
@@ -457,26 +420,19 @@ final class AppModel: ObservableObject {
             sections.append("\u{1F527} " + L("Signing"))
             sections.append("   " + signing)
 
-            if terminusMode {
+            if terminusBuild {
                 check(L("Terminus access"), terminusOK ? .works : .unavailable, terminusStatus)
-                // --- Terminus (27.0–27.2.1) ---
                 sections.append("")
                 sections.append("\u{1F9E0} " + L("Terminus (iOS 27.0–27.2.1)"))
                 sections.append("   " + badge(terminusOK) + " " + L("Kernel read/write and sandbox tokens"))
                 if !terminusStatus.isEmpty { sections.append("   " + terminusStatus) }
                 let roots = SamaeTerminusAccess.consumedRoots
-                if !roots.isEmpty {
+                if terminusOK && !roots.isEmpty {
                     sections.append("   " + L("Covered roots: ") + roots.joined(separator: ", "))
                 }
-            } else {
-                if terminusBuild {
-                    check(L("Terminus access"), .unavailable, terminusStatus)
-                    sections.append("")
-                    sections.append("\u{1F9E0} " + L("Terminus (iOS 27.0–27.2.1)"))
-                    sections.append("   " + badge(false) + " " + L("Kernel read/write and sandbox tokens"))
-                    if !terminusStatus.isEmpty { sections.append("   " + terminusStatus) }
-                }
+            }
 
+            if !terminusOK {
                 // --- Carrier (blobswap) ---
                 let carrier = Hotd0g.carrierStatus()
                 let carrierSet = (carrier["set"] as? NSNumber)?.boolValue ?? false
@@ -510,8 +466,9 @@ final class AppModel: ObservableObject {
             sections.append("\u{1F4E6} " + L("App Group"))
             sections.append("   " + badge(groupReadable) + " " + groupID)
 
-            if !terminusMode {
-                // --- XPC connect ---
+            // XPC connect only on the hotd0g route; Hotd0g.connect() would
+            // start Terminus on Terminus builds, which Test Access must not do.
+            if !SamaeTerminusAccess.shouldUseTerminus || SamaeTerminusAccess.isFallbackActive {
                 let connected = Hotd0g.connect()
                 check(L("XPC connection"), connected ? .works : .unavailable)
                 sections.append("")
@@ -519,90 +476,81 @@ final class AppModel: ObservableObject {
                 sections.append("   " + badge(connected) + " " + (connected ? L("Ready") : L("Refused")))
             }
 
-            // --- Representative path grants ---
+            // --- Representative paths (read-only probe, grants nothing) ---
             sections.append("")
             sections.append("\u{1F4C2} " + L("Representative paths"))
             var checkedPaths = 0
             var readablePaths = 0
             let library = (L("System Library"), "/private/var/mobile/Library")
-            let paths = (terminusMode
+            let paths = (terminusOK
                 ? [(L("Applications"), "/Applications"), library]
                 : [library, ("FrontBoard", "/private/var/mobile/Library/FrontBoard")])
                 + [(L("App Data"), "/private/var/mobile/Containers/Data/Application"),
                    (L("Shared App Groups"), ContainerLookup.appGroupRoot)]
             for (short, path) in paths {
                 checkedPaths += 1
-                if terminusMode {
-                    let readable = FileManager.default.isReadableFile(atPath: path)
-                    check(short, readable ? .works : .unavailable, path)
-                    if readable { readablePaths += 1 }
-                    sections.append("   " + badge(readable) + " " + short + "  (" + path + ")")
-                } else {
-                    do {
-                        try Hotd0g.grant(path)
-                        let readable = FileManager.default.isReadableFile(atPath: path)
-                        check(short, readable ? .works : .unavailable, path)
-                        if readable { readablePaths += 1 }
-                        sections.append("   " + badge(readable) + " " + short + "  (" + path + ")")
-                    } catch {
-                        check(short, .unavailable, path + "\n" + error.localizedDescription)
-                        sections.append("   \u{274C} " + short + "  \u{2014}  " + error.localizedDescription)
-                    }
-                }
+                let readable = FileManager.default.isReadableFile(atPath: path)
+                check(short, readable ? .works : .unavailable, path)
+                if readable { readablePaths += 1 }
+                sections.append("   " + badge(readable) + " " + short + "  (" + path + ")")
             }
 
-            // --- MobileGestalt cache read ---
+            // --- MobileGestalt cache read/write, route by route ---
+            // Write is probed with access(W_OK) only; file content is
+            // never modified by the test.
             sections.append("")
             sections.append("\u{1F4BE} " + L("MobileGestalt cache"))
-            let cache = MCMExploit.readMobileGestalt()
-            check(L("MobileGestalt cache"), cache == nil ? .unavailable : .works,
-                  cache.map { String(format: L("Readable (%@)"), String(format: "%.1f KB", Double($0.count) / 1024.0)) } ?? L("Unreadable"))
-            if let data = cache {
-                let kb = String(format: "%.1f KB", Double(data.count) / 1024.0)
-                sections.append("   \u{2705} " + String(format: L("Readable (%@)"), kb))
-            } else {
-                sections.append("   \u{274C} " + L("Unreadable"))
+            let mgPath = MGURL.fsGestaltURL.path
+            func mgReadableWritable() -> Bool {
+                access(mgPath, R_OK) == 0 && access(mgPath, W_OK) == 0
+                    && (try? Data(contentsOf: MGURL.fsGestaltURL)) != nil
             }
+            var mgRoute = ""
+            if terminusOK {
+                if !mgReadableWritable() && wasManualAuthorized {
+                    try? Hotd0g.grant(MGURL.fsGestaltURL.deletingLastPathComponent().path)
+                }
+                if mgReadableWritable() { mgRoute = "Terminus" }
+            }
+            if mgRoute.isEmpty {
+                // hotd0g/Splork, then worse_query. The hotd0g step needs a
+                // manually opened session; open it for this probe only and
+                // close it again afterwards so no later tool can start
+                // Terminus without the user's Settings tap.
+                if !wasManualAuthorized { Hotd0g.beginManualAccessSession() }
+                mgLastAccessRoute = ""
+                _ = mgEnsureCacheWriteAccess()
+                if mgReadableWritable() {
+                    mgRoute = mgLastAccessRoute.isEmpty ? "hotd0g" : mgLastAccessRoute
+                }
+                if !wasManualAuthorized { Hotd0g.requireManualAccess() }
+            }
+            let mgOK = !mgRoute.isEmpty
+            let mgDetail = mgOK
+                ? String(format: L("Readable and writable via %@"), mgRoute)
+                : L("Not readable/writable via Terminus, hotd0g or worse_query")
+            check(L("MobileGestalt cache"), mgOK ? .works : .unavailable, mgDetail)
+            sections.append("   " + badge(mgOK) + " " + mgDetail)
 
             let text = sections.joined(separator: "\n")
             NSLog("[Samae] access-test\n%@", text)
             SamaeLog.shared.append("[access] " + text)
-            let routeSummary = terminusMode
+            let routeSummary = terminusOK
                 ? L("Access method: Terminus (iOS 27.0–27.2.1).")
-                : L("Access method: hotd0g / Splork.")
+                : L("Access method: hotd0g / Splork / worse_query (Terminus not started).")
             let accessSummary: String
-            if terminusMode {
-                if !terminusOK {
-                    if readablePaths == checkedPaths && cache != nil {
-                        accessSummary = L("Terminus did not open, but a sandbox token covers the checked locations.")
-                    } else {
-                        accessSummary = L("Terminus could not open access. Check the details in Session Log and try Test Access again.")
-                    }
-                } else if readablePaths == checkedPaths {
-                    accessSummary = L("Samae has Terminus kernel access and could read all the system locations it checked.")
-                } else if readablePaths > 0 {
-                    accessSummary = String(format: L("Samae has Terminus access but could read only %d of %d system locations."), readablePaths, checkedPaths)
-                } else {
-                    accessSummary = L("Terminus is active but Samae couldn’t read the checked system locations.")
-                }
-            } else if readablePaths == checkedPaths {
-                accessSummary = L("Samae could read all the system locations it checked.")
+            if mgOK && readablePaths == checkedPaths {
+                accessSummary = L("Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable.")
+            } else if mgOK {
+                accessSummary = String(format: L("MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet."), mgRoute)
             } else if readablePaths > 0 {
                 accessSummary = String(format: L("Samae could read %d of %d system locations. Some tools may be limited."), readablePaths, checkedPaths)
             } else {
-                accessSummary = L("Samae couldn’t read the system locations it checked. Check Set Up Access and try again.")
+                accessSummary = L("Samae couldn’t read the system locations it checked. Tap Terminus Access in Settings, then try again.")
             }
-            let carrierAtEnd = terminusMode ? nil : Hotd0g.restoreCarrier()
-            let needsCarrier = !terminusMode && carrierAtEnd == nil
-                && !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken
             await MainActor.run {
                 self.terminusActive = terminusOK
-                self.terminusStatus = terminusStatus
-                self.carrierPath = carrierAtEnd
-                self.needsCarrier = needsCarrier
-                self.accessEstablished = terminusMode
-                    ? (terminusOK && readablePaths > 0)
-                    : (readablePaths > 0 || Hotd0g.isUnsandboxed)
+                self.terminusStatus = terminusOK ? terminusStatus : self.terminusStatus
                 self.accessTestResult = AccessCheckReport(checks: checks, summary: [routeSummary, accessSummary].joined(separator: "\n"), signing: signing)
                 self.isTestingAccess = false
             }
@@ -871,15 +819,5 @@ final class AppModel: ObservableObject {
         backups = CardStore.shared.backups()
     }
 
-    func runDiagnostics() async {
-        guard !busy else { return }
-        busy = true
-        busyTitle = L("Running diagnostics…")
-        let text = await Task.detached(priority: .userInitiated) {
-            CardStore.shared.diagnostics()
-        }.value
-        diagnostics = text
-        busy = false
-    }
 
 }

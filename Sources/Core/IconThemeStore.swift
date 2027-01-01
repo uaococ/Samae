@@ -3,7 +3,7 @@
 //  IconThemeStore.swift
 //  Custom app icons via WebClips (`ApplicationBundleIdentifier`) + automatic
 //  in-place swap in SpringBoard's `IconState.plist` so the original app icon
-//  moves to the App Library automatically on NeoSpring respring.
+//  moves to the App Library automatically on respring.
 //
 
 import Foundation

@@ -65,8 +65,6 @@
 "Restoring tones…" = "알림음 복원 중…";
 "Restoring…" = "복원 중…";
 "Retry" = "다시 시도";
-"Run diagnostics" = "진단 실행";
-"Running diagnostics…" = "진단 실행 중…";
 "Scanning Wallet…" = "Wallet 스캔 중…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "통화 녹음 고지음을 무음으로 만들고, 한 번 탭하여 복원할 수 있습니다.";
 "Silence the disclosure beeps" = "고지 알림음 무음 처리";
@@ -155,7 +153,6 @@
 "No entries match this filter." = "이 필터와 일치하는 항목이 없습니다.";
 "Share Log" = "로그 공유";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae는 GNU GPL v3에 따라 배포됩니다. 소스는 위 저장소에서 확인할 수 있습니다.";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring 리스프링은 WebKit 기반 기법입니다. 탈옥이 아니며 시스템 바이너리를 수정하지 않습니다.";
 "Silence recording tones" = "녹음 알림음 무음 처리";
 "Original tones backed up" = "원본 알림음 백업됨";
 "Tones silenced" = "알림음 무음 처리됨";
@@ -673,14 +670,10 @@
 "Clear Imported Tokens" = "가져온 토큰 지우기";
 "Imported tokens cleared." = "가져온 토큰이 지워졌습니다.";
 "Activation Helper" = "활성화 도우미";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g 도우미에서 복사한 샌드박스 토큰을 붙여넣으면 정확한 프로파일 App ID 없이도 Samae를 어떤 번들 ID로든 실행할 수 있습니다.";
 "Active Token Paths" = "활성 토큰 경로";
-"Sandbox Token (blobswap)" = "샌드박스 토큰 (blobswap)";
 "Clipboard is empty." = "클립보드가 비어 있습니다.";
 "Token imported and activated." = "토큰을 가져와서 활성화했습니다.";
-"Invalid or expired sandbox token." = "유효하지 않거나 만료된 샌드박스 토큰입니다.";
 "Sandbox Token" = "샌드박스 토큰";
-"Run under any Bundle ID with a blobswap token" = "blobswap 토큰으로 어떤 번들 ID로든 실행";
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "근접 센서 비활성화";
@@ -748,7 +741,6 @@
 "Logs" = "로그";
 "Scan Logs" = "로그 스캔";
 "Clean Logs" = "로그 정리";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "/var/mobile/Library/Logs(충돌, 진단, 시스템 로그)를 지웁니다. 제거해도 안전합니다.";
 "Cleaner" = "정리 도구";
 "Free app caches and logs" = "앱 캐시와 로그 확보";
 "No app caches found. Tap Scan." = "앱 캐시를 찾을 수 없습니다. 스캔을 탭하세요.";
@@ -895,7 +887,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "WeChat, QQ, X, Weibo, Taobao, RED용 유리 리디자인";
 "Checking installed apps…" = "설치된 앱 확인 중…";
 "File access isn't set up yet." = "파일 접근이 아직 설정되지 않았습니다.";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "도구 → 접근 설정을 열고 내 iPhone 내의 아무 폴더나 선택하거나 샌드박스 토큰을 가져오세요. Samae는 먼저 자동으로 찾으려고 시도합니다.";
 "The helper service is unavailable right now." = "헬퍼 서비스를 지금 사용할 수 없습니다.";
 "Try again" = "다시 시도";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "전환하기 전에 앱을 완전히 종료한 다음 기기를 강제 재시동하여 시스템이 이전 값을 다시 기록하지 않도록 하세요.";
@@ -1043,12 +1034,8 @@
 "Unlock region restrictions" = "지역 제한 잠금 해제";
 "Sets RegionCode to LL (US), lifting region limits." = "RegionCode를 LL(미국)로 설정하여 지역 제한을 해제합니다.";
 "Reports a different device model identifier. Use with care." = "다른 기기 모델 식별자를 보고합니다. 주의해서 사용하세요.";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "기기 기능 캐시(MobileGestalt)를 편집합니다. 변경 사항은 리스프링이 아닌 완전 전원 종료 후 재시동이 필요합니다. 기기가 실제로 지원하지 않는 값을 위조하면 결함이 발생할 수 있습니다.";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "적용되었습니다. 변경 사항을 로드하려면 기기를 완전히 껐다 켜세요 — 리스프링만으로는 충분하지 않습니다.";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "변경 사항이 적용되지 않았습니다. 이 빌드(아마도 iOS 27.3 베타 2 이상)는 더 이상 MobileGestalt 편집을 허용하지 않습니다.";
 "Couldn't apply: " = "적용할 수 없습니다: ";
-"MobileGestalt cache not found." = "MobileGestalt 캐시를 찾을 수 없습니다.";
-"MobileGestalt cache could not be parsed." = "MobileGestalt 캐시를 파싱할 수 없습니다.";
 "Device capability flags (iOS 26 – 27.3 b1)" = "기기 기능 플래그 (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -1058,13 +1045,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "원본 값 복원";
 "No backup yet" = "아직 백업 없음";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "원본 MobileGestalt 값의 백업이 첫 변경 전에 자동으로 저장됩니다. 복원하면 다시 되돌아옵니다.";
 "Restore original values?" = "원본 값을 복원하시겠습니까?";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "이 작업은 모든 MobileGestalt 변경을 Samae가 편집하기 전의 기기 상태로 되돌립니다. 전원 종료 후 재시동이 필요합니다.";
 "Restored to the original values. Power your device fully off and on to load the change." = "원본 값으로 복원되었습니다. 변경 사항을 로드하려면 기기를 완전히 껐다 켜세요.";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "복원이 적용되지 않았습니다. 이 빌드는 더 이상 MobileGestalt 편집을 허용하지 않습니다.";
 "Couldn't restore: " = "복원할 수 없습니다: ";
-"No MobileGestalt backup found." = "MobileGestalt 백업을 찾을 수 없습니다.";
 "Override network type" = "네트워크 종류 재정의";
 
 /* MG expansion (GestaltX keys) */
@@ -1190,7 +1173,6 @@
 "Reset to default source" = "기본 소스로 재설정";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "선택 사항은 저장되었지만 시스템이 쓰기를 거부했습니다. 아마도 더 이상 MobileGestalt 편집을 허용하지 않는 iOS 27.3 베타 2 이상일 것입니다. 전환은 여전히 선택을 반영합니다.";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "선택 사항은 여전히 저장되어 있으며 다음에 적용을 탭할 때 다시 시도됩니다.";
 
 /* Test Access v2 */
@@ -1260,12 +1242,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = ", 하지만 번들 ID는 ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = ". 도우미 서비스가 이 불일치를 거부합니다(4097). App ID가 번들 ID(또는 와일드카드)와 일치하는 프로비저닝 프로파일로 다시 서명하세요. MCM 토큰은 MobileGestalt 캐시 같은 MCM 컨테이너 경로만 포함합니다. Library 도구에는 일치하는 서명이 필요합니다.";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences (모든 앱)";
 "AI device spoof" = "AI용 기기 스푸핑";
 "Advanced & Testing" = "고급 및 테스트";
 "All apps (global)" = "모든 앱 (전역)";
-"Allow Splat software updates" = "Splat 소프트웨어 업데이트 허용";
 "Allow updating Splat to the same version as currently installed splat" = "현재 설치된 것과 동일한 버전으로 Splat 업데이트 허용";
 "Allows device to update to the same build version as currently installed version" = "기기가 현재 설치된 버전과 동일한 빌드 버전으로 업데이트하도록 허용합니다";
 "Applied. Restart the affected app (or respring) to load the change." = "적용되었습니다. 변경 사항을 불러오려면 해당 앱을 다시 시작(또는 respring)하세요.";
@@ -1300,7 +1280,6 @@
 "Diagnostic profile keys & experimental toggles" = "진단 프로파일 키 및 실험적 토글";
 "Disabled SU availability alerts" = "업데이트 제공 알림을 비활성화합니다";
 "Disabled Splat rollback" = "Splat 롤백을 비활성화합니다";
-"Disabled automatic downloads of software update assets" = "소프트웨어 업데이트 자산의 자동 다운로드를 비활성화합니다";
 "Disabled full replacement fallback if prepare fails with patching error" = "준비가 패치 오류로 실패할 경우 전체 교체 폴백을 비활성화합니다";
 "Disables build version number comparison" = "빌드 버전 번호 비교를 비활성화합니다";
 "Disables managed update requests" = "관리형 업데이트 요청을 비활성화합니다";
@@ -1311,7 +1290,6 @@
 "Enables managed update delay period" = "관리형 업데이트 지연 기간을 활성화합니다";
 "Enables/Disabled automatic update client setting" = "자동 업데이트 클라이언트 설정을 활성화/비활성화합니다";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "자동 업데이트 클라이언트 설정을 활성화/비활성화합니다(이전 사용자 지정 설정). 찾으시는 것이 아닐 수 있습니다. SUAutomaticUpdateV2Enabled를 사용해야 할 것입니다.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 이후의 알려진 모든 MobileGestalt 기능 키. 활성화하면 값 1을 쓰고, 비활성화하면 원래 값을 복원하거나 키를 제거합니다. 이들 대부분은 단순한 켜기/끄기 플래그가 아닙니다 — 기기에 없는 기능을 스푸핑하면 불안정해질 수 있습니다. 백업을 유지하고 필요하면 복원을 사용하세요.";
 "Fake Splat installed" = "Splat 설치됨으로 위장";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "클라이언트 옵션 및 자산 속성에 대해 Rapid Security Response 자동 설치 설정을 강제로 끕니다";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "클라이언트 옵션 및 자산 속성에 대해 Rapid Security Response 자동 설치 설정을 강제로 켭니다";
@@ -1363,7 +1341,6 @@
 "Interval time in seconds between recommended update notifications" = "권장 업데이트 알림 사이의 간격(초)";
 "License" = "라이선스";
 "Location Logging" = "위치 로깅";
-"MCM token active for MobileGestalt only" = "MCM 토큰은 MobileGestalt에만 활성화됨";
 "Marketing version (e.g. 27.2)" = "마케팅 버전 (예: 27.2)";
 "Motion effects enabled" = "모션 효과 활성화";
 "No backup yet — one will be created automatically on your first Apply." = "아직 백업이 없습니다 — 처음 적용할 때 자동으로 생성됩니다.";
@@ -1445,7 +1422,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "MDM 관리자가 요청된 제품 마케팅 버전을 푸시하는 것을 시뮬레이션합니다";
 "Simulates unmet installation constraints" = "충족되지 않은 설치 제약 조건을 시뮬레이션합니다";
 "Siri & Voice Logging" = "Siri 및 음성 로깅";
-"Software Updates" = "소프트웨어 업데이트";
 "Space & Reserve" = "공간 및 예약";
 "Splat & Rollback" = "Splat 및 롤백";
 "Spoof iOS version" = "iOS 버전 스푸핑";
@@ -1457,7 +1433,6 @@
 "Telephony Logging" = "전화 통신 로깅";
 "The folder could not be opened." = "폴더를 열 수 없습니다.";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Get-Off 테스트 흐름을 활성화하는 샘플 비율(확률)";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "서명된 application-identifier가 이 앱의 번들 ID와 일치하지 않아 siriactionsd가 도우미 연결을 거부합니다(4097). App ID가 번들 ID와 일치하는 프로파일로 다시 서명하세요. MCM 토큰은 MobileGestalt 캐시 같은 MCM 컨테이너 경로만 포함합니다. Library 도구에는 일치하는 서명이 필요합니다.";
 "This build's signature uses application-identifier " = "이 빌드의 서명은 다음 application-identifier를 사용합니다 ";
 "Thread Network" = "Thread 네트워크";
 "To override the ramping portion of the session id" = "세션 ID의 단계적 배포 부분을 재정의하려면";
@@ -1466,7 +1441,6 @@
 "Version & MDM" = "버전 및 MDM";
 "Wallet & Identity" = "지갑 및 신원";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Apple Intelligence 자격을 위해 DeviceSupportsGenerativeModelSystems를 씁니다. iOS는 지원되지 않는 하드웨어에서 여전히 AI를 차단할 수 있습니다.";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "ProductVersion과 BuildVersion을 MobileGestalt에 씁니다. 앱과 시스템 구성 요소가 이 값을 보게 되며, OTA/업데이트 동작이 손상될 수 있습니다. 현재 값을 유지하려면 비워 두세요.";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "SBDisableAutomaticMallocStackLogging을 .GlobalPreferences에 씁니다.";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "SBEnableDynamicJetsamLimits를 .GlobalPreferences에 씁니다.";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "SBSearchDisabledDomains를 .GlobalPreferences에 씁니다. 실험적 — 이 키는 플래그가 아닌 목록 값을 기대할 수 있습니다.";
@@ -1475,15 +1449,12 @@
 "Writing to .GlobalPreferences affects every app." = ".GlobalPreferences에 쓰면 모든 앱에 영향을 줍니다.";
 "Wrote the values, but couldn’t verify them on disk." = "값을 썼지만 디스크에서 확인할 수 없습니다.";
 "if set to true, scans will be initiated with inboxupdaterd" = "활성화하면 스캔이 inboxupdaterd로 시작됩니다";
-"override the reserve size for software update on the device" = "기기의 소프트웨어 업데이트 예약 크기를 재정의합니다";
-"override the system growth estiamtion of the new software update" = "새 소프트웨어 업데이트의 시스템 증가 추정치를 재정의합니다";
 "softwareupdateservicesd preference keys" = "softwareupdateservicesd 환경설정 키";
 "verification failed: statusBarOverrides" = "확인 실패: statusBarOverrides";
 "Hidden Apps" = "숨겨진 앱";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Wi-Fi 진단 앱";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Apple 내부 버그 신고 앱(com.apple.TapToRadar) 아이콘을 홈 화면에 표시합니다.";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "숨겨진 Wi-Fi 진단 앱(com.apple.wifi.app) 아이콘을 홈 화면에 표시합니다.";
 "Value: %d" = "값: %d";
 "Disable Spotlight shortcuts" = "Spotlight 단축어 비활성화";
 "Turns off suggested app shortcuts in Spotlight search." = "Spotlight 검색에서 추천 앱 단축어를 끕니다.";
@@ -1538,7 +1509,6 @@
 "Disable availability alerts" = "가용성 알림 비활성화";
 "Disable build number comparison" = "빌드 번호 비교 비활성화";
 "Disable managed request" = "관리 요청 비활성화";
-"MDM software update path" = "MDM 소프트웨어 업데이트 경로";
 "Query customer builds" = "고객 빌드 조회";
 "Requested PMV" = "요청된 PMV";
 "Update required from factory" = "공장 업데이트 필요";
@@ -1850,8 +1820,6 @@
 "Allow Deprecated Web Kit TLS" = "사용 중단 웹 키트 TLS 허용";
 "Allow Device Name Modification" = "기기 이름 수정 허용";
 "Allow Device Sleep" = "기기 잠자기 허용";
-"Allow Diagnostic Submission" = "진단 제출 허용";
-"Allow Diagnostic Submission Modification" = "진단 제출 수정 허용";
 "Allow Dictation" = "받아쓰기 허용";
 "Allow Driver Do Not Disturb Modifications" = "운전자 Do Not Disturb 수정 허용";
 "Allow ESIM Modification" = "ESIM 수정 허용";
@@ -1972,7 +1940,6 @@
 "Allow Siri 3489" = "Siri 3489 허용";
 "Allow Siri Server Logging" = "Siri 서버 로깅 허용";
 "Allow Smart Punctuation" = "스마트 문장 부호 허용";
-"Allow Software Updates" = "소프트웨어 업데이트 허용";
 "Allow Speaker Volume Limit Modification" = "스피커 음량 제한 수정 허용";
 "Allow Spell Check" = "맞춤법 확인 허용";
 "Allow Spotlight" = "Spotlight 허용";
@@ -2015,7 +1982,6 @@
 "Allow iTunes Social Pages" = "iTunes 소셜 페이지 허용";
 "Allowed Game Center Other Player Types" = "허용된 Game Center 다른 플레이어 유형";
 "Cloud Configuration UI Complete" = "클라우드 구성 UI 완료";
-"Enforced Software Update Delay" = "강제된 소프트웨어 업데이트 지연";
 "Force Air Drop Unmanaged" = "AirDrop 관리 안 됨 강제";
 "Force Air Play Outgoing Requests Pairing Password" = "AirPlay 발신 요청 페어링 암호 강제";
 "Force Air Print Trusted TLS Requirement" = "AirPrint 신뢰됨 TLS 요구 사항 강제";
@@ -2027,7 +1993,6 @@
 "Force Classroom Unprompted App And Device Lock" = "클래스룸 확인 없이 App 및 기기 잠금 강제";
 "Force Classroom Unprompted Screen Observation" = "클래스룸 확인 없이 화면 관찰 강제";
 "Force Conference Room Display" = "회의 룸 디스플레이 강제";
-"Force Delayed Software Updates" = "지연 소프트웨어 업데이트 강제";
 "Force Encrypted Backup" = "암호화 백업 강제";
 "Force FIPS Verification" = "FIPS 확인 강제";
 "Force Grant Supervisor Access In App Lock" = "부여 관리자 접근 내 App 잠금 강제";
@@ -2212,7 +2177,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "비공개 데이터를 포함한 상세 Bluetooth 로깅을 활성화합니다.";
 "Enables internal and debug widgets in the widget gallery." = "위젯 갤러리에서 내부 및 디버그 위젯을 활성화합니다.";
 "Enables verbose performance tracing for the audio system." = "오디오 시스템의 상세 성능 추적을 활성화합니다.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 이후의 알려진 모든 MobileGestalt 기능 키. 활성화하면 값 1을 쓰고, 비활성화하면 원래 값을 복원하거나 키를 제거합니다. 대부분은 단순한 켜기/끄기 플래그가 아닙니다 — 기기에 없는 기능을 위장하면 불안정해질 수 있습니다. 백업을 유지하고 필요하면 복원을 사용하세요.";
 "Folder where the GPS binary log is written." = "GPS 바이너리 로그가 기록되는 폴더.";
 "Folder where the GPS vendor log is written." = "GPS 공급업체 로그가 기록되는 폴더.";
 "Full power logging" = "전체 전력 로깅";
@@ -2423,7 +2387,6 @@
 "Text" = "텍스트";
 "On / Off" = "켬 / 끔";
 "On" = "켬";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "MobileGestalt 키를 정확한 이름으로 추가하고 값을 설정하세요. Samae가 이름을 캐시 키로 변환해 줍니다. 위에 없는 키의 경우 — 기기에 없는 기능을 위장하면 불안정해질 수 있으니 백업을 유지하세요.";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Liquid Glass 키는 전역 환경설정 도메인에 기록됩니다. iOS 26에서는 재시동 후 적용되며, iOS 27에서는 시스템이 무시할 수 있습니다. Disable Liquid Glass는 iOS 26 전용이며, Solarium Fallback은 iOS 27에서도 작동합니다. 적용 후 기기를 강제 재시동하세요.";
 "System Apps" = "시스템 앱";
 "System apps" = "시스템 앱";
@@ -2489,7 +2452,6 @@
 "System Library" = "시스템 라이브러리";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "접근 방식: Terminus(iOS 27.0–27.2.1).";
 "Access method: hotd0g / Splork." = "접근 방식: hotd0g / Splork.";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus가 시작되지 않았지만 샌드박스 토큰으로 확인한 위치에 접근할 수 있습니다.";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus로 접근을 활성화하지 못했습니다. 세션 로그를 확인한 후 접근을 다시 확인하세요.";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "Samae가 Terminus를 통해 커널에 접근했고 확인한 모든 시스템 위치를 읽었습니다.";
 "Samae has Terminus access but could read only %d of %d system locations." = "Samae가 Terminus로 접근했지만 시스템 위치 %2$d개 중 %1$d개만 읽었습니다.";
@@ -2592,21 +2554,15 @@
 "Choose an image for this key" = "이 키의 이미지 선택";
 "Artwork Zoom" = "아트워크 확대/축소";
 "Adjust how large the new artwork appears on each key." = "새 아트워크가 각 키에 표시되는 크기를 조정합니다.";
-"Couldn't read MobileGestalt: " = "MobileGestalt를 읽을 수 없음: ";
 "Applied. Respring to refresh SpringBoard and load the changes." = "적용됨. respring을 실행해 SpringBoard를 새로 고치고 변경 사항을 불러오세요.";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "변경 사항이 적용되지 않았습니다. MobileGestalt 캐시가 쓰기를 거부했습니다.";
 "Restored to the original values. Respring to refresh SpringBoard." = "원래 값으로 복원됨. respring을 실행해 SpringBoard를 새로 고치세요.";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "복원이 적용되지 않았습니다. MobileGestalt 캐시가 쓰기를 거부했습니다.";
 "Custom device name" = "사용자 지정 기기 이름";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Samae는 첫 변경 전에 원래 값의 백업을 자동으로 저장하므로 언제든지 복원을 누를 수 있습니다. 변경 사항을 적용하거나 복원한 후에는 respring을 실행하세요. 기기에 실제로 없는 기능을 위장하면 불안정해질 수 있습니다. 그런 경우 복원을 사용하고 respring을 실행하세요.";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "스위치는 명시적인 MobileGestalt 재정의를 표시합니다. 하나를 끄면 해당 재정의가 제거되지만, 하드웨어 기본값으로 인해 해당 기능이 여전히 활성화될 수 있습니다.";
 "Device name" = "기기 이름";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "ArtworkTraits 딕셔너리 내의 ArtworkDeviceSubType을 위장해 다이나믹 아일랜드를 이동하거나 기기 아트워크를 변경합니다. iPhone 전용. respring을 실행해 SpringBoard를 새로 고치세요.";
 "Restore device identity" = "기기 신원 복원";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 이후의 알려진 모든 MobileGestalt 기능 키. 활성화하면 값 1을 쓰고, 비활성화하면 재정의를 제거합니다. 대부분은 단순한 켜기/끄기 플래그가 아닙니다 — 기기에 없는 기능을 위장하면 불안정해질 수 있습니다. 백업을 유지하고 필요하면 복원을 사용하세요.";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "이는 모든 MobileGestalt 변경 사항을 Samae가 편집하기 전의 기기 상태로 되돌립니다. 복원 후 respring을 실행할 수 있습니다.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "파일 또는 사용자 지정 카탈로그에서 배경화면 팩을 가져옵니다.";
 "Browse Files" = "파일 탐색";
 "Choose Video from Photos" = "사진에서 동영상 선택";
@@ -2727,7 +2683,6 @@
 "The existing dialer backup is empty." = "기존 다이얼 백업이 비어 있습니다.";
 "The original dialer image is empty." = "원래 다이얼 이미지가 비어 있습니다.";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus가 파일 접근을 열지 않았습니다. 설정 → 접근 테스트를 열어 다시 시도하거나 상태를 확인하세요.";
-"Could not access MobileGestalt: " = "MobileGestalt에 접근할 수 없음: ";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "이 기기의 CacheData 레이아웃을 인식할 수 없습니다. iPadOS 변경 사항이 기록되지 않았습니다.";
 "Enter a valid wallpaper feed URL." = "유효한 배경화면 피드 URL을 입력하세요.";
 "Scanning launch snapshots" = "실행 스냅샷 검사 중";
@@ -3476,7 +3431,6 @@
 "MobileAsset audience" = "MobileAsset 대상(audience)";
 "Allow OS version change" = "OS 버전 변경 허용";
 "Allow same-version full replacement" = "동일 버전 전체 교체 허용";
-"Asset server: Software Update" = "에셋 서버: Software Update";
 "Asset server: Update Brain" = "에셋 서버: Update Brain";
 "Asset server: Recovery OS Update" = "에셋 서버: Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "에셋 서버: Recovery OS Update Brain";
@@ -3584,8 +3538,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "%@의 글꼴. 하나를 탭하면 다운로드하여 선택한 대상에 적용합니다.";
 "Force hide Coming Soon tip" = "「출시 예정」 팁 강제 숨기기";
 "Force show Coming Soon tip" = "「출시 예정」 팁 강제 표시";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "표시 기준과 관계없이 소프트웨어 업데이트의 「출시 예정」 팁을 강제로 숨깁니다.";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "실제 상태와 관계없이 소프트웨어 업데이트의 「출시 예정」 팁을 강제로 표시합니다.";
 "Handle" = "핸들";
 "Hidden Photos app options" = "숨겨진 사진 앱 옵션";
 "Hide Labels" = "레이블 숨기기";
@@ -3643,7 +3595,6 @@
 "No legacy modules found." = "레거시 모듈을 찾을 수 없습니다.";
 "No sideloaded apps found." = "사이드로드된 앱을 찾을 수 없습니다.";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "「출시 예정」 팁에 표시되는 SF Symbol 이미지 이름을 재정의합니다(예: sparkles).";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "소프트웨어 업데이트 UI 상태 값을 재정의합니다. 실험적이며 부정확한 상태를 표시할 수 있습니다.";
 "Overrides the URL opened by the tip Learn More link." = "팁의 「더 알아보기」 링크가 여는 URL을 재정의합니다.";
 "Overrides the message body shown in the Coming Soon tip." = "「출시 예정」 팁에 표시되는 메시지 본문을 재정의합니다.";
 "Overrides the title shown in the Coming Soon tip." = "「출시 예정」 팁에 표시되는 제목을 재정의합니다.";
@@ -3708,7 +3659,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "UIKit 디버그 오버레이가 준비되었습니다. 상태 표시줄을 두 번 탭하여 엽니다.";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "기본 라이브러리에는 표준 글꼴이 포함되어 있습니다. 이모지를 변경하려면 .ttc 글꼴을 가져오세요.";
 "The font library could not be loaded." = "글꼴 라이브러리를 불러올 수 없습니다.";
-"The last OS version recorded by the Software Update UI. State value." = "소프트웨어 업데이트 UI가 기록한 마지막 OS 버전. 상태 값입니다.";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "원본은 Samae가 처음 덮어쓰기 전에 백업되며 언제든 복원할 수 있습니다.";
 "The replacement could not be verified. The original backup is available." = "교체를 확인할 수 없습니다. 원본 백업을 사용할 수 있습니다.";
 "The status bar time format was applied." = "상태 표시줄 시간 형식을 적용했습니다.";

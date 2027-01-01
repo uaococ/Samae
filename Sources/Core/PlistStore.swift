@@ -327,20 +327,4 @@ final class PlistStore {
         return true
     }
 
-    // MARK: - Diagnostics
-
-    func diagnostics() -> String {
-        var lines: [String] = ["access: \(accessMethod)"]
-        for domain in PlistDomain.allCases {
-            let saved = (try? originals(domain)) ?? [:]
-            let recorded = Set(recordedKeys(domain)).union(saved.keys).sorted()
-            lines.append("\(domain.rawValue): written=\(recorded.count)")
-            var sample: [String] = []
-            for key in recorded.prefix(6) {
-                if let v = value(forKey: key, domain: domain) { sample.append("\(key)=\(v)") }
-            }
-            if !sample.isEmpty { lines.append("   " + sample.joined(separator: ", ")) }
-        }
-        return lines.joined(separator: "\n")
-    }
 }

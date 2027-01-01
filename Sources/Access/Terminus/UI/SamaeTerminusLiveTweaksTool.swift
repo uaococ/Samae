@@ -92,9 +92,6 @@ struct SamaeTerminusLiveTweaksTool: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                Text(L("Downloaded JavaScript tweaks are managed in Tweak Sources and run through Samae Native Runtime."))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             } header: {
                 Text(L("Live Tweaks"))
             } footer: {

@@ -27,7 +27,6 @@ def text(path):
 customizer = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusSBCustomizer.m")
 customizer_h = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusSBCustomizer.h")
 tweaks = text(SRC / "Access/Terminus/SamaeTerminusTweaks.m")
-doc = text(ROOT / "docs/jinsb-review.md")
 
 # Standalone 5 App Dock now uses the same per-scene floating-dock code as the
 # SBCustomizer screen instead of only the classic dockListView.
@@ -53,8 +52,5 @@ check("ab98ffe002422df52f26d3480f6e839ac982f51f" in text(KRW.parents[1] / "PROVE
       "Samae's documented Terminus provenance remains the core baseline")
 check("SamaeTerminusStoreTiming" in text(KRW.parents[1] / "PROVENANCE.txt"),
       "the imported GPL-3.0 store-timing extension has provenance")
-check("did not copy the native runtime" in doc and "MilkyWay" in doc and "Atria" in doc
-      and "SamaeNativeKernel" in doc and "never active at the same time" in doc,
-      "the audit records why the hook runtime was deferred and how it now uses one engine")
 
 raise SystemExit(0 if ok else 1)

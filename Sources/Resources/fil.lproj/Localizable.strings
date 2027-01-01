@@ -65,8 +65,6 @@
 "Restoring tones…" = "Ibinabalik ang mga tono…";
 "Restoring…" = "Ibinabalik…";
 "Retry" = "Subukang muli";
-"Run diagnostics" = "Patakbuhin ang diagnostics";
-"Running diagnostics…" = "Pinapatakbo ang diagnostics…";
 "Scanning Wallet…" = "Sine-scan ang Wallet…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "I-silence ang mga disclosure tone ng call recording, na may one-tap na restore.";
 "Silence the disclosure beeps" = "I-silence ang mga disclosure beep";
@@ -155,7 +153,6 @@
 "No entries match this filter." = "Walang entry na tumutugma sa filter na ito.";
 "Share Log" = "Ibahagi ang Log";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Inilabas ang Samae sa ilalim ng GNU GPL v3. Available ang source sa repository sa itaas.";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "Ang NeoSpring respring ay isang WebKit-based na teknik. Hindi ito jailbreak at hindi nito binabago ang mga system binary.";
 "Silence recording tones" = "I-silence ang mga recording tone";
 "Original tones backed up" = "Naka-backup ang orihinal na mga tono";
 "Tones silenced" = "Na-silence ang mga tono";
@@ -673,14 +670,10 @@
 "Clear Imported Tokens" = "I-clear ang mga Na-import na Token";
 "Imported tokens cleared." = "Na-clear ang mga na-import na token.";
 "Activation Helper" = "Activation Helper";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "I-paste ang sandbox token na kinopya mula sa blobswap hotd0g helper para makapagpatakbo ang Samae gamit ang anumang Bundle ID nang hindi kailangan ang eksaktong profile App ID.";
 "Active Token Paths" = "Mga Active na Token Path";
-"Sandbox Token (blobswap)" = "Sandbox Token (blobswap)";
 "Clipboard is empty." = "Walang laman ang clipboard.";
 "Token imported and activated." = "Na-import at na-activate ang token.";
-"Invalid or expired sandbox token." = "Invalid o expired na sandbox token.";
 "Sandbox Token" = "Sandbox Token";
-"Run under any Bundle ID with a blobswap token" = "Magpatakbo sa ilalim ng anumang Bundle ID gamit ang blobswap token";
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "I-disable ang proximity sensor";
@@ -748,7 +741,6 @@
 "Logs" = "Mga Log";
 "Scan Logs" = "I-scan ang mga Log";
 "Clean Logs" = "Linisin ang mga Log";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Kini-clear ang /var/mobile/Library/Logs (crash, diagnostic at system logs). Ligtas alisin.";
 "Cleaner" = "Cleaner";
 "Free app caches and logs" = "Magbakante ng app caches at logs";
 "No app caches found. Tap Scan." = "Walang nakitang app cache. I-tap ang Scan.";
@@ -895,7 +887,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Glass redesign para sa WeChat, QQ, X, Weibo, Taobao, RED";
 "Checking installed apps…" = "Sinusuri ang mga naka-install na app…";
 "File access isn't set up yet." = "Hindi pa naka-set up ang file access.";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Buksan ang Tools → Set Up Access at pumili ng kahit anong folder sa ilalim ng On My iPhone, o mag-import ng Sandbox Token. Sinusubukan muna ng Samae na makahanap ng isa nang awtomatiko.";
 "The helper service is unavailable right now." = "Hindi available ang helper service sa ngayon.";
 "Try again" = "Subukang muli";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Ganap na isara ang app bago mag-toggle, tapos i-force-restart ang iyong device para hindi isulat muli ng system ang mga lumang value.";
@@ -1043,12 +1034,8 @@
 "Unlock region restrictions" = "I-unlock ang mga paghihigpit sa rehiyon";
 "Sets RegionCode to LL (US), lifting region limits." = "Itinatakda ang RegionCode sa LL (US), inaalis ang mga limitasyon sa rehiyon.";
 "Reports a different device model identifier. Use with care." = "Nag-uulat ng ibang device model identifier. Gamitin nang may ingat.";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "Ine-edit ang device capability cache (MobileGestalt). Kailangan ng ganap na power-off restart ang mga pagbabago, hindi respring. Maaaring magdulot ng glitch ang pag-spoof ng mga value na hindi talaga sinusuportahan ng iyong device.";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "Na-apply. Patayin nang buo at buksan muli ang iyong device para i-load ang pagbabago — hindi sapat ang respring.";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "Hindi natuloy ang pagbabago. Ang build na ito (malamang iOS 27.3 beta 2 o mas bago) ay hindi na pumapayag ng MobileGestalt edits.";
 "Couldn't apply: " = "Hindi mailapat: ";
-"MobileGestalt cache not found." = "Hindi nakita ang MobileGestalt cache.";
-"MobileGestalt cache could not be parsed." = "Hindi ma-parse ang MobileGestalt cache.";
 "Device capability flags (iOS 26 – 27.3 b1)" = "Mga device capability flag (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -1058,13 +1045,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "Ibalik ang orihinal na mga value";
 "No backup yet" = "Wala pang backup";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Awtomatikong nase-save ang backup ng iyong orihinal na mga MobileGestalt value bago ang unang pagbabago. Ibinabalik ito ng Restore.";
 "Restore original values?" = "Ibalik ang orihinal na mga value?";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Ibinabalik nito ang bawat MobileGestalt na pagbabago sa kung paano ang device mo bago ito i-edit ng Samae. Kailangan ng power-off restart.";
 "Restored to the original values. Power your device fully off and on to load the change." = "Naibalik sa orihinal na mga value. Patayin nang buo at buksan muli ang iyong device para i-load ang pagbabago.";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Hindi natuloy ang restore. Ang build na ito ay hindi na pumapayag ng MobileGestalt edits.";
 "Couldn't restore: " = "Hindi maibalik: ";
-"No MobileGestalt backup found." = "Walang nakitang MobileGestalt backup.";
 "Override network type" = "I-override ang uri ng network";
 
 /* MG expansion (GestaltX keys) */
@@ -1190,7 +1173,6 @@
 "Reset to default source" = "I-reset sa default source";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Na-save ang iyong mga pinili, ngunit tinanggihan ng system ang pagsulat. Malamang iOS 27.3 beta 2 o mas bago na hindi na pumapayag ng MobileGestalt edits. Ipinapakita pa rin ng mga toggle ang iyong pinili.";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "Naka-save pa rin ang iyong mga pinili at susubukang muli sa susunod mong pag-tap ng Apply.";
 
 /* Test Access v2 */
@@ -1260,12 +1242,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = ", ngunit ang bundle ID ay ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = ". Tinatanggihan ng helper service ang pagkakaiba na iyon (4097). Mag-re-sign gamit ang provisioning profile na tumutugma ang App ID sa bundle ID (o wildcard). Saklaw lang ng MCM token ang mga path ng MCM container gaya ng MobileGestalt cache; kailangan ng mga Library tool ng tumutugmang pirma.";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences (lahat ng app)";
 "AI device spoof" = "Spoof ng device para sa AI";
 "Advanced & Testing" = "Advanced at pagsubok";
 "All apps (global)" = "Lahat ng app (global)";
-"Allow Splat software updates" = "Payagan ang mga Splat software update";
 "Allow updating Splat to the same version as currently installed splat" = "Payagan ang pag-update ng Splat sa parehong bersyon ng kasalukuyang naka-install na splat";
 "Allows device to update to the same build version as currently installed version" = "Pinapayagan ang device na mag-update sa parehong build version ng kasalukuyang naka-install na bersyon";
 "Applied. Restart the affected app (or respring) to load the change." = "Na-apply na. I-restart ang apektadong app (o mag-respring) para i-load ang pagbabago.";
@@ -1300,7 +1280,6 @@
 "Diagnostic profile keys & experimental toggles" = "Mga key ng diagnostic profile at experimental na toggle";
 "Disabled SU availability alerts" = "Hindi pinapagana ang mga alerto sa availability ng update";
 "Disabled Splat rollback" = "Hindi pinapagana ang Splat rollback";
-"Disabled automatic downloads of software update assets" = "Hindi pinapagana ang awtomatikong pag-download ng mga software update asset";
 "Disabled full replacement fallback if prepare fails with patching error" = "Hindi pinapagana ang full replacement fallback kung mabibigo ang prepare dahil sa patching error";
 "Disables build version number comparison" = "Hindi pinapagana ang paghahambing ng build version number";
 "Disables managed update requests" = "Hindi pinapagana ang mga managed update request";
@@ -1311,7 +1290,6 @@
 "Enables managed update delay period" = "Pinapagana ang managed update delay period";
 "Enables/Disabled automatic update client setting" = "Pinapagana/Hindi pinapagana ang automatic update client setting";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "Pinapagana/Hindi pinapagana ang automatic update client setting (nakaraang setting na tinukoy ng user). Malamang hindi ito ang hinahanap mo; malamang gusto mong gamitin ang SUAutomaticUpdateV2Enabled.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Lahat ng kilalang MobileGestalt capability key mula iOS 14 pataas. Ang pagpapagana ay nagsusulat ng value 1; ang hindi pagpapagana ay ibinabalik ang orihinal na value o tinatanggal ang key. Karamihan dito ay hindi simpleng on/off flag — ang pag-spoof ng mga kakayahang wala sa device mo ay maaaring magdulot ng instability. Itago ang backup at gamitin ang Restore kung kailangan.";
 "Fake Splat installed" = "Pekeng naka-install na Splat";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "Pinipilit na OFF ang auto install Rapid Security Response setting para sa client option at asset attribute";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "Pinipilit na ON ang auto install Rapid Security Response setting para sa client option at asset attribute";
@@ -1363,7 +1341,6 @@
 "Interval time in seconds between recommended update notifications" = "Interval sa segundo sa pagitan ng mga notification ng inirerekomendang update";
 "License" = "Lisensya";
 "Location Logging" = "Location logging";
-"MCM token active for MobileGestalt only" = "Aktibo ang MCM token para sa MobileGestalt lang";
 "Marketing version (e.g. 27.2)" = "Marketing version (hal. 27.2)";
 "Motion effects enabled" = "Naka-enable ang motion effects";
 "No backup yet — one will be created automatically on your first Apply." = "Wala pang backup — awtomatikong gagawa ng isa sa unang Apply mo.";
@@ -1445,7 +1422,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "Ginagaya ang isang MDM administrator na nagpo-push ng hiniling na product marketing version";
 "Simulates unmet installation constraints" = "Ginagaya ang mga hindi natugunang installation constraint";
 "Siri & Voice Logging" = "Siri at Voice logging";
-"Software Updates" = "Mga Software Update";
 "Space & Reserve" = "Espasyo at reserba";
 "Splat & Rollback" = "Splat at rollback";
 "Spoof iOS version" = "I-spoof ang bersyon ng iOS";
@@ -1457,7 +1433,6 @@
 "Telephony Logging" = "Telephony logging";
 "The folder could not be opened." = "Hindi mabuksan ang folder.";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Ang sample rate (probability) ng pagpapagana sa Get-Off testing flow";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "Ang naka-sign na application-identifier ay hindi tumutugma sa bundle ID ng app na ito, kaya tinatanggihan ng siriactionsd ang helper connection (4097). Mag-re-sign gamit ang profile na tumutugma ang App ID sa bundle ID. Saklaw lang ng MCM token ang mga path ng MCM container gaya ng MobileGestalt cache; kailangan ng mga Library tool ng tumutugmang pirma.";
 "This build's signature uses application-identifier " = "Gumagamit ang pirma ng build na ito ng application-identifier ";
 "Thread Network" = "Thread Network";
 "To override the ramping portion of the session id" = "Para i-override ang ramping portion ng session id";
@@ -1466,7 +1441,6 @@
 "Version & MDM" = "Bersyon at MDM";
 "Wallet & Identity" = "Wallet at pagkakakilanlan";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Isinusulat ang DeviceSupportsGenerativeModelSystems para sa pagiging kwalipikado sa Apple Intelligence. Maaari pa ring i-block ng iOS ang AI sa hindi suportadong hardware.";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "Isinusulat ang ProductVersion at BuildVersion sa MobileGestalt. Makikita ng mga app at system component ang mga value na ito; maaaring masira ang OTA/update behavior. Iwanang blangko para panatilihin ang kasalukuyan.";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "Isinusulat ang SBDisableAutomaticMallocStackLogging sa .GlobalPreferences.";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "Isinusulat ang SBEnableDynamicJetsamLimits sa .GlobalPreferences.";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "Isinusulat ang SBSearchDisabledDomains sa .GlobalPreferences. Experimental — maaaring umaasa ang key na ito ng list value sa halip na flag.";
@@ -1475,15 +1449,12 @@
 "Writing to .GlobalPreferences affects every app." = "Ang pagsulat sa .GlobalPreferences ay nakakaapekto sa bawat app.";
 "Wrote the values, but couldn’t verify them on disk." = "Naisulat ang mga value, ngunit hindi ma-verify ang mga ito sa disk.";
 "if set to true, scans will be initiated with inboxupdaterd" = "Kung true, magsisimula ang mga scan gamit ang inboxupdaterd";
-"override the reserve size for software update on the device" = "I-override ang reserve size para sa software update sa device";
-"override the system growth estiamtion of the new software update" = "I-override ang system growth estimation ng bagong software update";
 "softwareupdateservicesd preference keys" = "Mga preference key ng softwareupdateservicesd";
 "verification failed: statusBarOverrides" = "Nabigo ang verification: statusBarOverrides";
 "Hidden Apps" = "Nakatagong Apps";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Wi-Fi Diagnostics app";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Ipakita sa Home Screen ang icon ng internal bug-reporter app ng Apple (com.apple.TapToRadar).";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "Ipakita sa Home Screen ang nakatagong Wi-Fi diagnostics app icon (com.apple.wifi.app).";
 "Value: %d" = "Halaga: %d";
 "Disable Spotlight shortcuts" = "I-disable ang Spotlight shortcuts";
 "Turns off suggested app shortcuts in Spotlight search." = "Ino-off ang mga iminumungkahing app shortcut sa Spotlight search.";
@@ -1538,7 +1509,6 @@
 "Disable availability alerts" = "I-disable ang mga availability alert";
 "Disable build number comparison" = "I-disable ang paghahambing ng build number";
 "Disable managed request" = "I-disable ang managed request";
-"MDM software update path" = "Path ng software update sa MDM";
 "Query customer builds" = "I-query ang mga customer build";
 "Requested PMV" = "Hiniling na PMV";
 "Update required from factory" = "Kailangan ng update mula sa factory";
@@ -1850,8 +1820,6 @@
 "Allow Deprecated Web Kit TLS" = "Payagan ang Deprecated Web Kit TLS";
 "Allow Device Name Modification" = "Payagan ang Device Pangalan Modification";
 "Allow Device Sleep" = "Payagan ang Device Sleep";
-"Allow Diagnostic Submission" = "Payagan ang Diagnostic Pagsusumite";
-"Allow Diagnostic Submission Modification" = "Payagan ang Diagnostic Pagsusumite Modification";
 "Allow Dictation" = "Payagan ang Diktasyon";
 "Allow Driver Do Not Disturb Modifications" = "Payagan ang Driver Do Not Disturb Modifications";
 "Allow ESIM Modification" = "Payagan ang ESIM Modification";
@@ -1972,7 +1940,6 @@
 "Allow Siri 3489" = "Payagan ang Siri 3489";
 "Allow Siri Server Logging" = "Payagan ang Siri Server Logging";
 "Allow Smart Punctuation" = "Payagan ang Smart Punctuation";
-"Allow Software Updates" = "Payagan ang Software Mga Update";
 "Allow Speaker Volume Limit Modification" = "Payagan ang Speaker Volume Limitahan Modification";
 "Allow Spell Check" = "Payagan ang Spell Check";
 "Allow Spotlight" = "Payagan ang Spotlight";
@@ -2015,7 +1982,6 @@
 "Allow iTunes Social Pages" = "Payagan ang iTunes Social Pages";
 "Allowed Game Center Other Player Types" = "Mga pinapayagang uri ng ibang manlalaro sa Game Center";
 "Cloud Configuration UI Complete" = "Kumpleto na ang Cloud Configuration UI";
-"Enforced Software Update Delay" = "Sapilitang pagkaantala ng update ng software";
 "Force Air Drop Unmanaged" = "Piliting AirDrop Unmanaged";
 "Force Air Play Outgoing Requests Pairing Password" = "Piliting AirPlay Palabas Mga Kahilingan Pagpares Password";
 "Force Air Print Trusted TLS Requirement" = "Piliting AirPrint Pinagkakatiwalaan TLS Kinakailangan";
@@ -2027,7 +1993,6 @@
 "Force Classroom Unprompted App And Device Lock" = "Piliting Classroom Unprompted App at Device Lock";
 "Force Classroom Unprompted Screen Observation" = "Piliting Classroom Unprompted Screen Obserbasyon";
 "Force Conference Room Display" = "Piliting Kumperensya Silid Display";
-"Force Delayed Software Updates" = "Piliting Delayed Software Mga Update";
 "Force Encrypted Backup" = "Piliting Encrypted Backup";
 "Force FIPS Verification" = "Piliting FIPS Pagpapatunay";
 "Force Grant Supervisor Access In App Lock" = "Piliting Grant Superbisor Access sa App Lock";
@@ -2212,7 +2177,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "binubuksan ang detalyadong Bluetooth logging na may kasamang pribadong data.";
 "Enables internal and debug widgets in the widget gallery." = "binubuksan ang internal at debug widgets sa widget gallery.";
 "Enables verbose performance tracing for the audio system." = "binubuksan ang verbose performance tracing para sa audio system.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Bawat kilalang MobileGestalt capability key mula iOS 14 pataas. Ang pag-enable ay nagsusulat ng value na 1; ang pag-disable ay ibinabalik ang orihinal na value o inaalis ang key. Karamihan ay hindi simpleng on/off na flag — ang pag-spoof ng capabilities na wala sa device mo ay maaaring magdulot ng instability. Itago ang backup at gamitin ang Restore kung kinakailangan.";
 "Folder where the GPS binary log is written." = "folder kung saan isinusulat ang GPS binary log.";
 "Folder where the GPS vendor log is written." = "folder kung saan isinusulat ang GPS vendor log.";
 "Full power logging" = "full power logging";
@@ -2423,7 +2387,6 @@
 "Text" = "Teksto";
 "On / Off" = "On / Off";
 "On" = "On";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "Magdagdag ng anumang MobileGestalt key sa pamamagitan ng eksaktong pangalan nito at magtakda ng value. Kino-convert ng Samae ang pangalan sa cache key nito para sa iyo. Para sa mga key na wala sa itaas — ang pagpapanggap ng mga kakayahang wala sa device mo ay maaaring magdulot ng instability; itago ang backup.";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Isinusulat ang mga Liquid Glass key sa global preferences domain. Sa iOS 26 ay gumagana ang mga ito pagkatapos mag-restart; sa iOS 27 maaaring balewalain ng system ang mga ito. Ang Disable Liquid Glass ay para sa iOS 26 lang; gumagana pa rin ang Solarium Fallback sa iOS 27. I-force-restart ang iyong device pagkatapos i-apply.";
 "System Apps" = "Mga system app";
 "System apps" = "Mga system app";
@@ -2489,7 +2452,6 @@
 "System Library" = "Library ng system";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "Paraan ng pag-access: Terminus (iOS 27.0–27.2.1).";
 "Access method: hotd0g / Splork." = "Paraan ng pag-access: hotd0g / Splork.";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Hindi nagsimula ang Terminus, pero sakop ng token ng sandbox ang mga sinuring lokasyon.";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Hindi nakapagbigay ng access ang Terminus. Tingnan ang log ng sesyon at suriin ulit ang access.";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "May access ang Samae sa kernel sa pamamagitan ng Terminus at nabasa nito ang lahat ng sinuring lokasyon ng system.";
 "Samae has Terminus access but could read only %d of %d system locations." = "May access ang Samae sa pamamagitan ng Terminus, pero %d lang sa %d lokasyon ng system ang nabasa nito.";
@@ -2592,21 +2554,15 @@
 "Choose an image for this key" = "Pumili ng larawan para sa key na ito";
 "Artwork Zoom" = "Zoom ng Artwork";
 "Adjust how large the new artwork appears on each key." = "Isaayos kung gaano kalaki lumalabas ang bagong artwork sa bawat key.";
-"Couldn't read MobileGestalt: " = "Hindi mabasa ang MobileGestalt: ";
 "Applied. Respring to refresh SpringBoard and load the changes." = "Nailapat. Mag-respring para i-refresh ang SpringBoard at i-load ang mga pagbabago.";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "Hindi tumagal ang pagbabago. Tinanggihan ng MobileGestalt cache ang pagsulat.";
 "Restored to the original values. Respring to refresh SpringBoard." = "Na-restore sa mga orihinal na halaga. Mag-respring para i-refresh ang SpringBoard.";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "Hindi tumagal ang pag-restore. Tinanggihan ng MobileGestalt cache ang pagsulat.";
 "Custom device name" = "Custom na pangalan ng device";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Awtomatikong nagse-save ang Samae ng backup ng iyong mga orihinal na halaga bago ang pinakaunang pagbabago, kaya puwede mong i-tap ang Restore anumang oras. Mag-respring pagkatapos maglapat o mag-restore ng mga pagbabago. Ang pag-spoof ng mga kakayahang wala talaga sa iyong device ay maaaring magdulot ng kawalang-katatagan; kung mangyari iyon, gamitin ang Restore at mag-respring.";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "Ipinapakita ng mga switch ang tahasang mga MobileGestalt override. Ang pag-off ng isa ay nag-aalis ng override nito; maaaring i-enable pa rin ng mga hardware default ang feature.";
 "Device name" = "Pangalan ng device";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "Sini-spoof ang ArtworkDeviceSubType sa loob ng ArtworkTraits dictionary para ilipat ang Dynamic Island o baguhin ang artwork ng device. iPhone lang. Mag-respring para i-refresh ang SpringBoard.";
 "Restore device identity" = "I-restore ang pagkakakilanlan ng device";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Bawat kilalang MobileGestalt capability key mula iOS 14 pataas. Ang pag-enable ay nagsusulat ng halagang 1; ang pag-disable ay nag-aalis ng override. Karamihan sa mga ito ay hindi simpleng on/off flag — ang pag-spoof ng mga kakayahang wala sa iyong device ay maaaring magdulot ng kawalang-katatagan. Itabi ang backup at gamitin ang Restore kung kailangan.";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "Ibinabalik nito ang bawat pagbabago sa MobileGestalt sa kung paano ang iyong device bago ito i-edit ng Samae. Puwede kang mag-respring pagkatapos mag-restore.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Magdala ng mga wallpaper pack mula sa Files o isang custom na catalog.";
 "Browse Files" = "Mag-browse sa Files";
 "Choose Video from Photos" = "Pumili ng Video mula sa Photos";
@@ -2727,7 +2683,6 @@
 "The existing dialer backup is empty." = "Walang laman ang umiiral na dialer backup.";
 "The original dialer image is empty." = "Walang laman ang orihinal na dialer image.";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Hindi pa binuksan ng Terminus ang file access. Buksan ang Settings → Test Access para subukang muli o suriin ang status.";
-"Could not access MobileGestalt: " = "Hindi ma-access ang MobileGestalt: ";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "Hindi nakikilala ang CacheData layout ng device na ito. Hindi naisulat ang pagbabago sa iPadOS.";
 "Enter a valid wallpaper feed URL." = "Maglagay ng valid na wallpaper feed URL.";
 "Scanning launch snapshots" = "Sini-scan ang mga launch snapshot";
@@ -3476,7 +3431,6 @@
 "MobileAsset audience" = "Audience ng MobileAsset";
 "Allow OS version change" = "Payagan ang pagbabago ng bersyon ng OS";
 "Allow same-version full replacement" = "Payagan ang buong pagpapalit ng parehong bersyon";
-"Asset server: Software Update" = "Asset server: Software Update";
 "Asset server: Update Brain" = "Asset server: Update Brain";
 "Asset server: Recovery OS Update" = "Asset server: Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "Asset server: Recovery OS Update Brain";
@@ -3584,8 +3538,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "Mga font mula sa %@. Mag-tap ng isa para i-download ito at ilapat sa napiling target.";
 "Force hide Coming Soon tip" = "Puwersahang itago ang Coming Soon tip";
 "Force show Coming Soon tip" = "Puwersahang ipakita ang Coming Soon tip";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "Puwersahang itinatago ang Coming Soon tip ng Software Update anuman ang display criteria nito.";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "Puwersahang ipinapakita ang Coming Soon tip ng Software Update anuman ang aktwal na status nito.";
 "Handle" = "Handle";
 "Hidden Photos app options" = "Mga opsyon ng nakatagong Photos app";
 "Hide Labels" = "Itago ang mga Label";
@@ -3643,7 +3595,6 @@
 "No legacy modules found." = "Walang nakitang legacy modules.";
 "No sideloaded apps found." = "Walang nakitang sideloaded na app.";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "Ino-override ang SF Symbol image name na ipinapakita sa Coming Soon tip (halimbawa: sparkles).";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "Ino-override ang UI state value ng Software Update. Experimental; maaaring magpakita ng hindi tumpak na state.";
 "Overrides the URL opened by the tip Learn More link." = "Ino-override ang URL na binubuksan ng Learn More link ng tip.";
 "Overrides the message body shown in the Coming Soon tip." = "Ino-override ang message body na ipinapakita sa Coming Soon tip.";
 "Overrides the title shown in the Coming Soon tip." = "Ino-override ang pamagat na ipinapakita sa Coming Soon tip.";
@@ -3708,7 +3659,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "Handa na ang UIKit Debug Overlay. I-double tap ang status bar para buksan ito.";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "Naglalaman ang default library ng mga standard na font. Mag-import ng .ttc font para baguhin ang Emoji.";
 "The font library could not be loaded." = "Hindi ma-load ang font library.";
-"The last OS version recorded by the Software Update UI. State value." = "Ang huling bersyon ng OS na naitala ng Software Update UI. State value.";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "Bina-back up ang orihinal bago ang unang overwrite ng Samae, at maibabalik anumang oras.";
 "The replacement could not be verified. The original backup is available." = "Hindi ma-verify ang pamalit. Available ang orihinal na backup.";
 "The status bar time format was applied." = "Nailapat na ang time format ng status bar.";

@@ -20,7 +20,6 @@ def text(path):
 
 
 tools_swift = text(SRC / "App/ToolsView.swift")
-about_swift = text(SRC / "App/AboutView.swift")
 settings_swift = text(SRC / "App/SettingsView.swift")
 
 # The row identity must not be the icon alone: Real App Icon and 3 App Bypass
@@ -87,12 +86,11 @@ check(len({f"{icon}|{title}|{detail}" for title, icon, detail in app_tweaks}) ==
 
 # The app's in-app Credits & Licenses view is intentionally removed; project
 # license and attribution files remain in the repository.
-check("struct CreditsView" not in about_swift
-      and "CreditsView" not in settings_swift
+check("CreditsView" not in settings_swift
       and "Credits & Licenses" not in settings_swift,
       "the in-app Credits & Licenses view and Settings entry are removed")
-check("struct DiagnosticsView" in about_swift and "DiagnosticsView()" in settings_swift,
-      "Diagnostics remains available from Settings")
+check("DiagnosticsView" not in settings_swift,
+      "Diagnostics entry is removed from Settings")
 check('LabeledContent(L("Version"), value: "\\(Brand.version) (\\(Brand.build))")' in settings_swift,
       "Settings retains the app version and build number")
 

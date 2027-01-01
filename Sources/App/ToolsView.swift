@@ -65,6 +65,9 @@ struct ToolsView: View {
                         destination: AnyView(SystemAppsTool())),
             ]),
             ToolGroup(title: L("System Tweaks"), tools: [
+                ToolDef(icon: "arrow.down.circle.dotted", tint: .orange,
+                        title: L("OTA Update"), detail: L("Block or restore iOS software updates"),
+                        destination: AnyView(OTATool())),
                 ToolDef(icon: "switch.2", tint: .indigo,
                         title: L("System Tweaks"), detail: L("Hidden preference toggles"),
                         destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI, .tapToRadar, .wifiApp, .chronod], titleKey: "System Tweaks", hiddenGroups: SBProfileCatalog.experimentalGroups.union(["Liquid Glass", "Glass Debug", "Status Bar", "Phone", "Home Screen", "Apple TV Profile"]).union(ControlCenterPreferences.groups)))),
@@ -73,21 +76,13 @@ struct ToolsView: View {
                         destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .mobileBluetoothDebug, .coreCaptureBT, .apsd, .persistentConnection, .assistantLogging, .voiceTrigger, .voiceServicesLogging, .commcenter, .ccPerformanceTrace, .coreAudioCAReporting, .tailspin, .powerlogd, .locationd, .gpsd, .homed], titleKey: "Experimental", onlyGroups: SBProfileCatalog.experimentalGroups))),
                 ToolDef(icon: "cpu", tint: .mint,
                         title: L("MobileGestalt"), detail: L("Device capability flags"),
-                        destination: AnyView(MobileGestaltTool())),
+                        destination: AnyView(GestaltView())),
                 ToolDef(icon: "app.badge", tint: .purple,
                         title: L("Shortcut Options"), detail: L("Shortcut banners and App Clip flags"),
                         destination: AnyView(ShortcutOptionsTool())),
                 ToolDef(icon: "camera.aperture", tint: .teal,
                         title: L("Camera"), detail: L("Hidden camera switches"),
                         destination: AnyView(SpringBoardTool(domains: [.camera], titleKey: "Camera", flatGroups: true))),
-            ]),
-            ToolGroup(title: L("Software Updates"), tools: [
-                ToolDef(icon: "arrow.triangle.2.circlepath.circle", tint: .green,
-                        title: L("Software Updates"), detail: L("Software update and beta controls"),
-                        destination: AnyView(SpringBoardTool(domains: [.softwareUpdateServices, .softwareUpdateSettings, .softwareUpdateServicesUIiOS, .mobileAsset, .seeding, .feedbackAssistant, .globalPreferences], titleKey: "Software Updates", onlyGroups: Set(SUCatalog.groups)))),
-                ToolDef(icon: "arrow.down.circle.dotted", tint: .orange,
-                        title: L("OTA Update"), detail: L("Block or restore iOS software updates"),
-                        destination: AnyView(OTATool())),
             ]),
             ToolGroup(title: L("Maintenance"), tools: [
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
@@ -108,26 +103,6 @@ struct ToolsView: View {
                         destination: AnyView(SystemCachesView())),
             ]),
         ]
-        // Tweak Sources and Samae Native Runtime both run through the
-        // Terminus/native engine, which is available only on iOS 27.0 through
-        // 27.2.1. Do not advertise either entry on any other iOS version.
-        if SamaeTerminusAccess.isSupported {
-            let nativeGroup = ToolGroup(title: L("Tweaks & Sources"), tools: [
-                ToolDef(icon: "tray.and.arrow.down.fill", tint: .indigo,
-                        title: L("Tweak Sources"),
-                        detail: L("Native JavaScript sources in the Samae source format"),
-                        destination: AnyView(SamaeNativeSourcesTool())),
-                ToolDef(icon: "bolt.fill", tint: .pink,
-                        title: L("Samae Native Runtime"),
-                        detail: L("Opt-in native hooks: SpringBoard and app tweaks"),
-                        destination: AnyView(SamaeNativeTool())),
-            ])
-            if let index = all.firstIndex(where: { $0.title == "Software Updates" }) {
-                all.insert(nativeGroup, at: index)
-            } else {
-                all.append(nativeGroup)
-            }
-        }
         if model.isTerminusUser {
             let terminusGroups = [
                 ToolGroup(title: L("SpringBoard Tweaks"), tools: [
@@ -162,12 +137,6 @@ struct ToolsView: View {
                             title: L("Hidden SpringBoard Settings"),
                             detail: L("SpringBoard plists and hidden switches"),
                             destination: AnyView(SamaeTerminusHiddenSpringBoardTool())),
-                ]),
-                ToolGroup(title: L("Terminus Maintenance"), tools: [
-                    ToolDef(icon: "gearshape.2.fill", tint: .indigo,
-                            title: L("Daemon Manager"),
-                            detail: L("Choose which launchd services start after a restart"),
-                            destination: AnyView(SamaeDaemonManagerTool())),
                 ]),
                 ToolGroup(title: L("App Tweaks"), tools: [
                     ToolDef(icon: "lock.open.display", tint: .blue,

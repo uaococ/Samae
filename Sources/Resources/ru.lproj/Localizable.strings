@@ -66,8 +66,6 @@
 "Restoring tones…" = "Восстановление тонов…";
 "Restoring…" = "Восстановление…";
 "Retry" = "Повторить";
-"Run diagnostics" = "Запустить диагностику";
-"Running diagnostics…" = "Выполнение диагностики…";
 "Scanning Wallet…" = "Сканирование Wallet…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "Отключите предупреждающие тоны записи звонков, с восстановлением в одно касание.";
 "Silence the disclosure beeps" = "Отключить предупреждающие сигналы";
@@ -154,7 +152,6 @@
 "No entries match this filter." = "Нет записей, соответствующих этому фильтру.";
 "Share Log" = "Поделиться журналом";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae распространяется на условиях GNU GPL v3. Исходный код доступен в репозитории выше.";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "Respring через NeoSpring — это техника на основе WebKit. Это не джейлбрейк и не изменяет системные бинарные файлы.";
 "Silence recording tones" = "Отключить тоны записи";
 "Original tones backed up" = "Исходные тоны сохранены";
 "Tones silenced" = "Тоны отключены";
@@ -604,14 +601,10 @@
 "Clear Imported Tokens" = "Очистить импортированные токены";
 "Imported tokens cleared." = "Импортированные токены очищены.";
 "Activation Helper" = "Помощник активации";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "Вставьте токен песочницы, скопированный из помощника blobswap hotd0g, чтобы Samae работал с любым Bundle ID без точного App ID профиля.";
 "Active Token Paths" = "Активные пути токенов";
-"Sandbox Token (blobswap)" = "Токен песочницы (blobswap)";
 "Clipboard is empty." = "Буфер обмена пуст.";
 "Token imported and activated." = "Токен импортирован и активирован.";
-"Invalid or expired sandbox token." = "Недействительный или просроченный токен песочницы.";
 "Sandbox Token" = "Токен песочницы";
-"Run under any Bundle ID with a blobswap token" = "Запуск с любым Bundle ID по токену blobswap";
 "Disable proximity sensor" = "Отключить датчик приближения";
 "Screen Time" = "Экранное время";
 "Neutralize Screen Time Agent" = "Нейтрализовать агент Экранного времени";
@@ -663,7 +656,6 @@
 "Logs" = "Журналы";
 "Scan Logs" = "Сканировать журналы";
 "Clean Logs" = "Очистить журналы";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Очищает /var/mobile/Library/Logs (журналы сбоев, диагностики и системы). Безопасно удалять.";
 "Cleaner" = "Очистка";
 "Free app caches and logs" = "Освободить кэш приложений и журналы";
 "No app caches found. Tap Scan." = "Кэш приложений не найден. Нажмите «Сканировать».";
@@ -838,7 +830,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Стеклянный редизайн для WeChat, QQ, X, Weibo, Taobao, RED";
 "Checking installed apps…" = "Проверка установленных приложений…";
 "File access isn't set up yet." = "Доступ к файлам ещё не настроен.";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Откройте «Инструменты» → «Настроить доступ» и выберите любую папку в «На моём iPhone» или импортируйте Sandbox Token. Samae сначала пытается найти его автоматически.";
 "The helper service is unavailable right now." = "Вспомогательная служба сейчас недоступна.";
 "Try again" = "Повторить";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Полностью закройте приложение перед переключением, затем выполните принудительную перезагрузку, чтобы система не вернула старые значения.";
@@ -921,12 +912,8 @@
 "Unlock region restrictions" = "Снять региональные ограничения";
 "Sets RegionCode to LL (US), lifting region limits." = "Устанавливает RegionCode в LL (США), снимая региональные ограничения.";
 "Reports a different device model identifier. Use with care." = "Сообщает другой идентификатор модели. Используйте с осторожностью.";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "Редактирует кэш возможностей устройства (MobileGestalt). Для изменений нужна полная перезагрузка (выкл./вкл.), а не respring. Подмена неподдерживаемых значений может вызвать сбои.";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "Применено. Полностью выключите и включите устройство, чтобы загрузить изменение — respring недостаточно.";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "Изменение не сохранилось. Эта сборка (вероятно, iOS 27.3 beta 2 или новее) больше не допускает правки MobileGestalt.";
 "Couldn't apply: " = "Не удалось применить: ";
-"MobileGestalt cache not found." = "Кэш MobileGestalt не найден.";
-"MobileGestalt cache could not be parsed." = "Не удалось разобрать кэш MobileGestalt.";
 "Device capability flags (iOS 26 – 27.3 b1)" = "Флаги возможностей устройства (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -936,13 +923,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "Восстановить исходные значения";
 "No backup yet" = "Резервной копии пока нет";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Перед первым изменением автоматически создаётся резервная копия исходных значений MobileGestalt. Восстановление возвращает их.";
 "Restore original values?" = "Восстановить исходные значения?";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Это откатывает все изменения MobileGestalt к состоянию до редактирования Samae. Требуется полная перезагрузка (выкл./вкл.).";
 "Restored to the original values. Power your device fully off and on to load the change." = "Восстановлено до исходных значений. Полностью выключите и включите устройство, чтобы загрузить изменение.";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Восстановление не сохранилось. Эта сборка больше не допускает правки MobileGestalt.";
 "Couldn't restore: " = "Не удалось восстановить: ";
-"No MobileGestalt backup found." = "Резервная копия MobileGestalt не найдена.";
 "Override network type" = "Переопределить тип сети";
 
 /* MG expansion (GestaltX keys) */
@@ -1068,7 +1051,6 @@
 "Reset to default source" = "Сбросить к источнику по умолчанию";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Ваш выбор сохранён, но система отклонила запись. Вероятно, iOS 27.3 beta 2 или новее, где правки MobileGestalt уже не разрешены. Переключатели по-прежнему отражают ваш выбор.";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "Ваш выбор сохранён и будет применён снова при следующем нажатии Применить.";
 
 /* Test Access v2 */
@@ -1138,12 +1120,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = ", но идентификатор пакета — ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = ". Вспомогательная служба отклоняет это несоответствие (4097). Переподпишите профилем обеспечения, App ID которого совпадает с идентификатором пакета (или с подстановочным знаком). Токен MCM охватывает только пути контейнеров MCM, например кэш MobileGestalt; инструментам Library нужна совпадающая подпись.";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences (все приложения)";
 "AI device spoof" = "Подмена устройства для ИИ";
 "Advanced & Testing" = "Расширенное и тесты";
 "All apps (global)" = "Все приложения (глобально)";
-"Allow Splat software updates" = "Разрешить обновления Splat";
 "Allow updating Splat to the same version as currently installed splat" = "Разрешить обновление Splat до той же версии, что уже установлена";
 "Allows device to update to the same build version as currently installed version" = "Разрешает устройству обновиться до той же версии сборки, что уже установлена";
 "Applied. Restart the affected app (or respring) to load the change." = "Применено. Перезапустите нужное приложение (или сделайте respring), чтобы загрузить изменение.";
@@ -1178,7 +1158,6 @@
 "Diagnostic profile keys & experimental toggles" = "Ключи диагностических профилей и экспериментальные переключатели";
 "Disabled SU availability alerts" = "Отключает оповещения о доступности обновления";
 "Disabled Splat rollback" = "Отключает откат Splat";
-"Disabled automatic downloads of software update assets" = "Отключает автоматическую загрузку файлов обновления ПО";
 "Disabled full replacement fallback if prepare fails with patching error" = "Отключает откат к полной замене, если подготовка завершается ошибкой патча";
 "Disables build version number comparison" = "Отключает сравнение номера версии сборки";
 "Disables managed update requests" = "Отключает управляемые запросы на обновление";
@@ -1189,7 +1168,6 @@
 "Enables managed update delay period" = "Включает период задержки управляемого обновления";
 "Enables/Disabled automatic update client setting" = "Включает/отключает клиентскую настройку автообновления";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "Включает/отключает клиентскую настройку автообновления (предыдущая пользовательская настройка). Вероятно, это не то, что нужно; скорее всего, вам нужен SUAutomaticUpdateV2Enabled.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Все известные ключи возможностей MobileGestalt начиная с iOS 14. Включение записывает значение 1; отключение восстанавливает исходное значение или удаляет ключ. Большинство из них — не простые переключатели: подмена возможностей, которых нет у устройства, может вызвать нестабильность. Сохраняйте резервную копию и при необходимости используйте восстановление.";
 "Fake Splat installed" = "Имитация установленного Splat";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "Принудительно ВЫКЛ. настройку автоустановки Rapid Security Response для клиентской опции и атрибута ресурса";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "Принудительно ВКЛ. настройку автоустановки Rapid Security Response для клиентской опции и атрибута ресурса";
@@ -1241,7 +1219,6 @@
 "Interval time in seconds between recommended update notifications" = "Интервал в секундах между уведомлениями о рекомендуемом обновлении";
 "License" = "Лицензия";
 "Location Logging" = "Журналирование геопозиции";
-"MCM token active for MobileGestalt only" = "Токен MCM активен только для MobileGestalt";
 "Marketing version (e.g. 27.2)" = "Маркетинговая версия (напр. 27.2)";
 "Motion effects enabled" = "Эффекты движения включены";
 "No backup yet — one will be created automatically on your first Apply." = "Резервной копии ещё нет — она будет создана автоматически при первом применении.";
@@ -1323,7 +1300,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "Имитирует администратора MDM, отправляющего запрошенную маркетинговую версию продукта";
 "Simulates unmet installation constraints" = "Имитирует невыполненные ограничения установки";
 "Siri & Voice Logging" = "Журналирование Siri и голоса";
-"Software Updates" = "Обновления ПО";
 "Space & Reserve" = "Место и резерв";
 "Splat & Rollback" = "Splat и откат";
 "Spoof iOS version" = "Подмена версии iOS";
@@ -1335,7 +1311,6 @@
 "Telephony Logging" = "Журналирование телефонии";
 "The folder could not be opened." = "Не удалось открыть папку.";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Частота выборки (вероятность) включения тестового потока Get-Off";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "Подписанный application-identifier не совпадает с идентификатором пакета этого приложения, поэтому siriactionsd отклоняет подключение вспомогательной службы (4097). Переподпишите профилем, App ID которого совпадает с идентификатором пакета. Токен MCM охватывает только пути контейнеров MCM, например кэш MobileGestalt; инструментам Library нужна совпадающая подпись.";
 "This build's signature uses application-identifier " = "Подпись этой сборки использует application-identifier ";
 "Thread Network" = "Сеть Thread";
 "To override the ramping portion of the session id" = "Для переопределения доли раскатки идентификатора сессии";
@@ -1344,7 +1319,6 @@
 "Version & MDM" = "Версия и MDM";
 "Wallet & Identity" = "Wallet и идентификация";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Записывает DeviceSupportsGenerativeModelSystems для права на Apple Intelligence. iOS всё равно может блокировать ИИ на неподдерживаемом оборудовании.";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "Записывает ProductVersion и BuildVersion в MobileGestalt. Приложения и системные компоненты увидят эти значения; поведение OTA-обновлений может нарушиться. Оставьте пустым, чтобы сохранить текущее.";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "Записывает SBDisableAutomaticMallocStackLogging в .GlobalPreferences.";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "Записывает SBEnableDynamicJetsamLimits в .GlobalPreferences.";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "Записывает SBSearchDisabledDomains в .GlobalPreferences. Экспериментально — этот ключ может ожидать значение-список, а не переключатель.";
@@ -1353,15 +1327,12 @@
 "Writing to .GlobalPreferences affects every app." = "Запись в .GlobalPreferences затрагивает все приложения.";
 "Wrote the values, but couldn’t verify them on disk." = "Значения записаны, но не удалось проверить их на диске.";
 "if set to true, scans will be initiated with inboxupdaterd" = "Если включено, сканирования инициируются через inboxupdaterd";
-"override the reserve size for software update on the device" = "Переопределяет размер резерва для обновления ПО на устройстве";
-"override the system growth estiamtion of the new software update" = "Переопределяет оценку роста системы для нового обновления ПО";
 "softwareupdateservicesd preference keys" = "Ключи настроек softwareupdateservicesd";
 "verification failed: statusBarOverrides" = "Проверка не пройдена: statusBarOverrides";
 "Hidden Apps" = "Скрытые приложения";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Приложение диагностики Wi-Fi";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Показать на экране «Домой» значок внутреннего приложения Apple для отчётов об ошибках (com.apple.TapToRadar).";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "Показать на экране «Домой» скрытый значок приложения диагностики Wi-Fi (com.apple.wifi.app).";
 "Value: %d" = "Значение: %d";
 "Disable Spotlight shortcuts" = "Отключить ярлыки Spotlight";
 "Turns off suggested app shortcuts in Spotlight search." = "Отключает предлагаемые ярлыки приложений в поиске Spotlight.";
@@ -1416,7 +1387,6 @@
 "Disable availability alerts" = "Отключить оповещения о доступности";
 "Disable build number comparison" = "Отключить сравнение номера сборки";
 "Disable managed request" = "Отключить управляемый запрос";
-"MDM software update path" = "Путь обновления через MDM";
 "Query customer builds" = "Запросить клиентские сборки";
 "Requested PMV" = "Запрошенный PMV";
 "Update required from factory" = "Обновление требуется с завода";
@@ -1728,8 +1698,6 @@
 "Allow Deprecated Web Kit TLS" = "Разрешить Устаревший Веб Набор TLS";
 "Allow Device Name Modification" = "Разрешить Устройство Имя Изменение";
 "Allow Device Sleep" = "Разрешить Устройство Сон";
-"Allow Diagnostic Submission" = "Разрешить Диагностика Отправка";
-"Allow Diagnostic Submission Modification" = "Разрешить Диагностика Отправка Изменение";
 "Allow Dictation" = "Разрешить Диктовка";
 "Allow Driver Do Not Disturb Modifications" = "Разрешить Водитель Do Not Disturb Изменения";
 "Allow ESIM Modification" = "Разрешить ESIM Изменение";
@@ -1850,7 +1818,6 @@
 "Allow Siri 3489" = "Разрешить Siri 3489";
 "Allow Siri Server Logging" = "Разрешить Siri Сервер Журналирование";
 "Allow Smart Punctuation" = "Разрешить Умный Пунктуация";
-"Allow Software Updates" = "Разрешить Программное обеспечение Обновления";
 "Allow Speaker Volume Limit Modification" = "Разрешить Динамик Громкость Ограничение Изменение";
 "Allow Spell Check" = "Разрешить Орфография Проверка";
 "Allow Spotlight" = "Разрешить Spotlight";
@@ -1893,7 +1860,6 @@
 "Allow iTunes Social Pages" = "Разрешить iTunes Социальный Страницы";
 "Allowed Game Center Other Player Types" = "Разрешённые типы других игроков Game Center";
 "Cloud Configuration UI Complete" = "Интерфейс настройки облака завершён";
-"Enforced Software Update Delay" = "Принудительная задержка обновлений ПО";
 "Force Air Drop Unmanaged" = "Принудительно AirDrop Неуправляемый";
 "Force Air Play Outgoing Requests Pairing Password" = "Принудительно AirPlay Исходящий Запросы Сопряжение Пароль";
 "Force Air Print Trusted TLS Requirement" = "Принудительно AirPrint Доверенный TLS Требование";
@@ -1905,7 +1871,6 @@
 "Force Classroom Unprompted App And Device Lock" = "Принудительно Classroom Без запроса App и Устройство Блокировка";
 "Force Classroom Unprompted Screen Observation" = "Принудительно Classroom Без запроса Экран Наблюдение";
 "Force Conference Room Display" = "Принудительно Конференция Комната Дисплей";
-"Force Delayed Software Updates" = "Принудительно Отложенный Программное обеспечение Обновления";
 "Force Encrypted Backup" = "Принудительно Зашифрованный Резервная копия";
 "Force FIPS Verification" = "Принудительно FIPS Проверка";
 "Force Grant Supervisor Access In App Lock" = "Принудительно Предоставление Супервайзер Доступ в App Блокировка";
@@ -2090,7 +2055,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "включает подробное журналирование Bluetooth, включающее приватные данные.";
 "Enables internal and debug widgets in the widget gallery." = "включает внутренние и отладочные виджеты в галерее виджетов.";
 "Enables verbose performance tracing for the audio system." = "включает подробную трассировку производительности аудиосистемы.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Все известные ключи возможностей MobileGestalt начиная с iOS 14. Включение записывает значение 1; выключение восстанавливает исходное значение или удаляет ключ. Большинство из них — не простые переключатели вкл/выкл: подмена возможностей, которых нет у вашего устройства, может вызвать нестабильность. Сохраняйте резервную копию и при необходимости используйте восстановление.";
 "Folder where the GPS binary log is written." = "папка, в которую записывается двоичный журнал GPS.";
 "Folder where the GPS vendor log is written." = "папка, в которую записывается журнал поставщика GPS.";
 "Full power logging" = "полное журналирование питания";
@@ -2301,7 +2265,6 @@
 "Text" = "Текст";
 "On / Off" = "Вкл. / Выкл.";
 "On" = "Вкл.";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "Добавьте любой ключ MobileGestalt по его точному имени и задайте значение. Samae сам преобразует имя в ключ кэша. Для ключей, не указанных выше, — подмена возможностей, которых нет у устройства, может вызвать нестабильность; сохраните резервную копию.";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Ключи Liquid Glass записываются в домен глобальных настроек. В iOS 26 они вступают в силу после перезапуска; в iOS 27 система может их игнорировать. Disable Liquid Glass — только для iOS 26; Solarium Fallback по-прежнему работает в iOS 27. После применения принудительно перезапустите устройство.";
 "System Apps" = "Системные приложения";
 "System apps" = "Системные приложения";
@@ -2367,7 +2330,6 @@
 "System Library" = "Системная библиотека";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "Способ доступа: Terminus (iOS 27.0–27.2.1).";
 "Access method: hotd0g / Splork." = "Способ доступа: hotd0g / Splork.";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus не запустился, но токен песочницы даёт доступ к проверенным расположениям.";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus не смог открыть доступ. Посмотрите журнал сеанса и повторите проверку.";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "У Samae есть доступ к ядру через Terminus. Все проверенные системные расположения доступны для чтения.";
 "Samae has Terminus access but could read only %d of %d system locations." = "У Samae есть доступ через Terminus, но для чтения доступны только %d из %d системных расположений.";
@@ -2470,21 +2432,15 @@
 "Choose an image for this key" = "Выберите изображение для этой клавиши";
 "Artwork Zoom" = "Масштаб оформления";
 "Adjust how large the new artwork appears on each key." = "Настройте, насколько крупно новое оформление отображается на каждой клавише.";
-"Couldn't read MobileGestalt: " = "Не удалось прочитать MobileGestalt: ";
 "Applied. Respring to refresh SpringBoard and load the changes." = "Применено. Выполните respring, чтобы обновить SpringBoard и загрузить изменения.";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "Изменение не закрепилось. Кэш MobileGestalt отклонил запись.";
 "Restored to the original values. Respring to refresh SpringBoard." = "Восстановлено к исходным значениям. Выполните respring, чтобы обновить SpringBoard.";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "Восстановление не закрепилось. Кэш MobileGestalt отклонил запись.";
 "Custom device name" = "Пользовательское имя устройства";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Samae автоматически создаёт резервную копию ваших исходных значений перед самым первым изменением, поэтому вы можете коснуться «Восстановить» в любой момент. Выполните respring после применения или восстановления изменений. Подделка возможностей, которых у вашего устройства на самом деле нет, может вызвать нестабильность; если это произойдёт, используйте «Восстановить» и выполните respring.";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "Переключатели показывают явные переопределения MobileGestalt. Отключение одного удаляет его переопределение; стандартные настройки оборудования могут по-прежнему включать функцию.";
 "Device name" = "Имя устройства";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "Подделывает ArtworkDeviceSubType в словаре ArtworkTraits, чтобы переместить Dynamic Island или изменить оформление устройства. Только для iPhone. Выполните respring, чтобы обновить SpringBoard.";
 "Restore device identity" = "Восстановить идентичность устройства";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Каждый известный ключ возможностей MobileGestalt начиная с iOS 14. Включение записывает значение 1; отключение удаляет переопределение. Большинство из них — не простые переключатели вкл/выкл: подделка возможностей, которых у устройства нет, может вызвать нестабильность. Сохраняйте резервную копию и используйте «Восстановить» при необходимости.";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "Это возвращает все изменения MobileGestalt к состоянию устройства до того, как Samae его отредактировал. После восстановления можно выполнить respring.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Добавляйте наборы обоев из «Файлов» или пользовательского каталога.";
 "Browse Files" = "Обзор файлов";
 "Choose Video from Photos" = "Выбрать видео из «Фото»";
@@ -2605,7 +2561,6 @@
 "The existing dialer backup is empty." = "Текущая резервная копия номеронабирателя пуста.";
 "The original dialer image is empty." = "Исходное изображение номеронабирателя пусто.";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus не открыл доступ к файлам. Откройте «Настройки» → «Проверить доступ», чтобы повторить или проверить состояние.";
-"Could not access MobileGestalt: " = "Не удалось получить доступ к MobileGestalt: ";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "Структура CacheData этого устройства не распознана. Изменение iPadOS не было записано.";
 "Enter a valid wallpaper feed URL." = "Введите действительный URL ленты обоев.";
 "Scanning launch snapshots" = "Сканирование снимков запуска";
@@ -3354,7 +3309,6 @@
 "MobileAsset audience" = "Аудитория MobileAsset";
 "Allow OS version change" = "Разрешить смену версии ОС";
 "Allow same-version full replacement" = "Разрешить полную замену той же версии";
-"Asset server: Software Update" = "Сервер ресурсов: Software Update";
 "Asset server: Update Brain" = "Сервер ресурсов: Update Brain";
 "Asset server: Recovery OS Update" = "Сервер ресурсов: Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "Сервер ресурсов: Recovery OS Update Brain";
@@ -3462,8 +3416,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "Шрифты из %@. Нажмите на один, чтобы загрузить его и применить к выбранной цели.";
 "Force hide Coming Soon tip" = "Принудительно скрыть подсказку «Скоро»";
 "Force show Coming Soon tip" = "Принудительно показать подсказку «Скоро»";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "Принудительно скрывает подсказку «Скоро» в обновлении ПО, независимо от критериев её показа.";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "Принудительно показывает подсказку «Скоро» в обновлении ПО, независимо от её фактического статуса.";
 "Handle" = "Хэндл";
 "Hidden Photos app options" = "Параметры скрытого приложения «Фото»";
 "Hide Labels" = "Скрыть подписи";
@@ -3521,7 +3473,6 @@
 "No legacy modules found." = "Устаревшие модули не найдены.";
 "No sideloaded apps found." = "Приложения, загруженные сторонним способом, не найдены.";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "Переопределяет имя изображения SF Symbol, показываемого в подсказке «Скоро» (например: sparkles).";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "Переопределяет значение состояния интерфейса обновления ПО. Экспериментально; может показывать неточное состояние.";
 "Overrides the URL opened by the tip Learn More link." = "Переопределяет URL, который открывает ссылка «Подробнее» в подсказке.";
 "Overrides the message body shown in the Coming Soon tip." = "Переопределяет текст сообщения, показываемый в подсказке «Скоро».";
 "Overrides the title shown in the Coming Soon tip." = "Переопределяет заголовок, показываемый в подсказке «Скоро».";
@@ -3586,7 +3537,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "Отладочное наложение UIKit готово. Дважды коснитесь строки состояния, чтобы открыть его.";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "Стандартная библиотека содержит обычные шрифты. Импортируйте шрифт .ttc, чтобы изменить эмодзи.";
 "The font library could not be loaded." = "Не удалось загрузить библиотеку шрифтов.";
-"The last OS version recorded by the Software Update UI. State value." = "Последняя версия ОС, записанная интерфейсом обновления ПО. Значение состояния.";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "Оригинал резервируется перед первой перезаписью Samae и может быть восстановлен в любой момент.";
 "The replacement could not be verified. The original backup is available." = "Не удалось проверить замену. Исходная резервная копия доступна.";
 "The status bar time format was applied." = "Формат времени строки состояния применён.";

@@ -31,19 +31,6 @@ esac
 
 echo "Building Samae $VERSION (Swift: $COMPILATION_MODE)"
 
-# The built-in JavaScript source is authored in source/ and generated into
-# the app's resource. Keep both in sync before packaging.
-if command -v python3 >/dev/null 2>&1 && [ -f tools/make_source.py ] && [ -d source ]; then
-  python3 tools/make_source.py source --inline \
-    Sources/Access/SamaeNative/runtime/default_source.json >/dev/null
-fi
-
-# The per-app native engines are generated copies of the runtime sources. Keep
-# their prefixed symbols in sync before compiling them into the app.
-if command -v python3 >/dev/null 2>&1 && [ -f tools/make_app_engine.py ]; then
-  python3 tools/make_app_engine.py >/dev/null
-fi
-
 xcodebuild -project Samae.xcodeproj -scheme Samae \
   -configuration Release -sdk iphoneos ARCHS=arm64e \
   -destination 'generic/platform=iOS' \

@@ -57,9 +57,6 @@ enum Hotd0g {
         manualAccessLock.lock()
         manualAccessAuthorized = true
         manualAccessLock.unlock()
-        // Saved sandbox-extension tokens are access too; consume them only
-        // after the user's explicit Settings action.
-        _ = consumeSavedTokens()
     }
 
     static func requireManualAccess() {
@@ -108,46 +105,39 @@ enum Hotd0g {
         }
     }
 
-    // MARK: - Sandbox tokens (blobswap helper)
+    // MARK: - Sandbox tokens
 
-    /// Persisted sandbox-extension token strings copied from the blobswap
-    /// hotd0g helper. Consuming one gives this process direct file access to
-    /// the paths it covers, so the app runs under any Bundle ID without the
-    /// exact profile App ID — and, where a token covers the path, file I/O
-    /// skips the XPC grant dance entirely (the fast path below).
-    private static let tokenDefaultsKey = "Samae.sandboxTokens.v1"
+    /// In-process roots minted by Terminus/Splork tokens (not persisted).
+    /// Consuming one gives this process direct file access to the paths it
+    /// covers, so file I/O skips the XPC grant dance entirely.
     private static let tokenLock = NSLock()
-    /// Broad roots covered by imported blobswap tokens (persisted).
-    private static var consumedRoots: Set<String> = []
-    /// In-process roots minted by the splork token (not persisted).
     private static var adoptedRoots: Set<String> = []
 
-    /// Absolute roots currently covered by any consumed token.
-    static var activeTokenPaths: [String] {
-        tokenLock.lock(); defer { tokenLock.unlock() }
-        return consumedRoots.union(adoptedRoots).sorted()
-    }
-
     /// True when a broad token covers system paths, as opposed to a narrow
-    /// MobileGestalt token that only covers its own target. Terminus roots are
-    /// adopted as in-process roots and count as broad.
+    /// MobileGestalt token that only covers its own target. Terminus roots
+    /// are adopted as in-process roots and count as broad.
     static var hasBroadToken: Bool {
         tokenLock.lock(); defer { tokenLock.unlock() }
-        return !consumedRoots.isEmpty ||
-            adoptedRoots.contains("/") ||
+        return adoptedRoots.contains("/") ||
             adoptedRoots.contains("/private/var")
     }
 
-    static var savedTokenStrings: [String] {
-        UserDefaults.standard.stringArray(forKey: tokenDefaultsKey) ?? []
+    #if !WIDGET_EXTENSION
+    /// Terminus-issued root tokens cached for this boot, as export lines
+    /// ("token;path", one per path) for pasting into other tools. Empty
+    /// until the user has manually started Terminus in Settings; reading
+    /// this never starts it. Tokens die at reboot.
+    static var terminusExportTokens: [(path: String, line: String)] {
+        guard SamaeTerminusAccess.isActive,
+              let cache = UserDefaults.standard.dictionary(forKey: "TerminusRootFileTokens"),
+              let tokens = cache["tokens"] as? [String: String] else { return [] }
+        return ["/", "/private/var"].compactMap { path in
+            guard let token = tokens[path], !token.isEmpty else { return nil }
+            let line = token.hasSuffix(";" + path) ? token : token + ";" + path
+            return (path, line)
+        }
     }
-
-    /// A blobswap token ends with the absolute path it covers, after `;`.
-    private static func extractPath(from token: String) -> String? {
-        guard let last = token.split(separator: ";").last else { return nil }
-        let path = last.trimmingCharacters(in: .whitespacesAndNewlines)
-        return path.hasPrefix("/") ? path : nil
-    }
+    #endif
 
     private static func normalizePath(_ path: String) -> String {
         var p = path
@@ -166,7 +156,7 @@ enum Hotd0g {
         if let ag = appGroupRoot, target == ag || target.hasPrefix(ag + "/") {
             return true
         }
-        tokenLock.lock(); let roots = consumedRoots.union(adoptedRoots); tokenLock.unlock()
+        tokenLock.lock(); let roots = adoptedRoots; tokenLock.unlock()
         for root in roots {
             // A token for "/" is a prefix of every absolute path; comparing
             // root + "/" literally would produce "//" and never match.
@@ -207,54 +197,6 @@ enum Hotd0g {
     #else
     private static func ensureTerminus(for path: String, writable: Bool = false) throws {}
     #endif
-
-    /// Consumes previously saved tokens after the user opens access in Settings.
-    /// Returns the live roots.
-    @discardableResult
-    static func consumeSavedTokens() -> [String] {
-        let saved = savedTokenStrings
-        guard !saved.isEmpty else { return [] }
-        var okRoots: Set<String> = []
-        for raw in saved where hd_consume_token(raw) >= 0 {
-            if let p = extractPath(from: raw) { okRoots.insert(normalizePath(p)) }
-        }
-        tokenLock.lock()
-        consumedRoots.formUnion(okRoots)
-        let all = consumedRoots.sorted()
-        tokenLock.unlock()
-        return all
-    }
-
-    /// Parses newline-separated tokens, consumes them now, and persists the
-    /// valid ones. Returns how many were consumed and the paths they added.
-    @discardableResult
-    static func importTokens(_ raw: String) -> (consumed: Int, paths: [String]) {
-        guard isManualAccessAuthorized else { return (0, []) }
-        let candidates = raw.components(separatedBy: .newlines)
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-        var validTokens = savedTokenStrings
-        var consumedCount = 0
-        var addedPaths: [String] = []
-        for tok in candidates where hd_consume_token(tok) >= 0 {
-            consumedCount += 1
-            if let p = extractPath(from: tok) {
-                let norm = normalizePath(p)
-                tokenLock.lock(); consumedRoots.insert(norm); tokenLock.unlock()
-                addedPaths.append(norm)
-            }
-            if !validTokens.contains(tok) { validTokens.append(tok) }
-        }
-        if consumedCount > 0 {
-            UserDefaults.standard.set(validTokens, forKey: tokenDefaultsKey)
-        }
-        return (consumedCount, addedPaths)
-    }
-
-    static func clearImportedTokens() {
-        UserDefaults.standard.removeObject(forKey: tokenDefaultsKey)
-        tokenLock.lock(); consumedRoots.removeAll(); tokenLock.unlock()
-    }
 
     /// Registers an in-process token (for example the splork extension)
     /// so the direct-I/O fast path covers `path`. Not persisted: these tokens

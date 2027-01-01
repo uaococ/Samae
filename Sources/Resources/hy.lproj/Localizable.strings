@@ -65,8 +65,6 @@
 "Restoring tones…" = "Ազդանշանների վերականգնում…";
 "Restoring…" = "Վերականգնում…";
 "Retry" = "Կրկնել";
-"Run diagnostics" = "Գործարկել ախտորոշումը";
-"Running diagnostics…" = "Ախտորոշման գործարկում…";
 "Scanning Wallet…" = "Wallet-ի սկանավորում…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "Լռեցրեք զանգի ձայնագրման ազդարարման ազդանշանները՝ մեկ հպումով վերականգնումով։";
 "Silence the disclosure beeps" = "Լռեցնել ազդարարման ազդանշանները";
@@ -155,7 +153,6 @@
 "No entries match this filter." = "Այս զտիչին համապատասխան գրառումներ չկան։";
 "Share Log" = "Կիսվել մատյանով";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae-ն թողարկվում է GNU GPL v3-ի ներքո։ Ելակետային կոդը հասանելի է վերևի պահոցում։";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring respring-ը WebKit-ի վրա հիմնված տեխնիկա է։ Այն jailbreak չէ և չի փոփոխում համակարգային երկուական ֆայլերը։";
 "Silence recording tones" = "Լռեցնել ձայնագրման ազդանշանները";
 "Original tones backed up" = "Բնօրինակ ազդանշանները պահուստավորվեցին";
 "Tones silenced" = "Ազդանշանները լռեցվեցին";
@@ -673,14 +670,10 @@
 "Clear Imported Tokens" = "Մաքրել ներմուծված թոքենները";
 "Imported tokens cleared." = "Ներմուծված թոքենները մաքրվեցին։";
 "Activation Helper" = "Ակտիվացման օգնական";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "Տեղադրեք blobswap hotd0g օգնականից պատճենված sandbox թոքեն, որպեսզի Samae-ն կարողանա աշխատել ցանկացած Bundle ID-ով՝ առանց ճշգրիտ պրոֆիլի App ID-ի անհրաժեշտության։";
 "Active Token Paths" = "Ակտիվ թոքենների ուղիներ";
-"Sandbox Token (blobswap)" = "Sandbox թոքեն (blobswap)";
 "Clipboard is empty." = "Սեղմատախտակը դատարկ է։";
 "Token imported and activated." = "Թոքենը ներմուծվեց և ակտիվացվեց։";
-"Invalid or expired sandbox token." = "Անվավեր կամ ժամկետանց sandbox թոքեն։";
 "Sandbox Token" = "Sandbox թոքեն";
-"Run under any Bundle ID with a blobswap token" = "Աշխատել ցանկացած Bundle ID-ով՝ blobswap թոքենով";
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "Անջատել մոտիկության տվիչը";
@@ -748,7 +741,6 @@
 "Logs" = "Մատյաններ";
 "Scan Logs" = "Սկանավորել մատյանները";
 "Clean Logs" = "Մաքրել մատյանները";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Մաքրում է /var/mobile/Library/Logs (վթարի, ախտորոշման և համակարգային մատյաններ)։ Հեռացնելն անվտանգ է։";
 "Cleaner" = "Մաքրիչ";
 "Free app caches and logs" = "Ազատել հավելվածների քեշերը և մատյանները";
 "No app caches found. Tap Scan." = "Հավելվածների քեշեր չգտնվեցին։ Հպեք «Սկանավորել»։";
@@ -895,7 +887,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Ապակե վերաձևավորում WeChat-ի, QQ-ի, X-ի, Weibo-ի, Taobao-ի, RED-ի համար";
 "Checking installed apps…" = "Տեղադրված հավելվածների ստուգում…";
 "File access isn't set up yet." = "Ֆայլերի մուտքը դեռ կարգավորված չէ։";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Բացեք Գործիքներ → Կարգավորել մուտքը և ընտրեք ցանկացած պանակ «On My iPhone»-ի ներքո, կամ ներմուծեք Sandbox թոքեն։ Samae-ն նախ փորձում է ավտոմատ գտնել մեկը։";
 "The helper service is unavailable right now." = "Օժանդակ ծառայությունն այս պահին հասանելի չէ։";
 "Try again" = "Կրկին փորձել";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Ամբողջությամբ փակեք հավելվածը փոխարկելուց առաջ, ապա բռնի վերագործարկեք ձեր սարքը, որպեսզի համակարգը հետ չգրառի հին արժեքները։";
@@ -1043,12 +1034,8 @@
 "Unlock region restrictions" = "Բացել տարածաշրջանային սահմանափակումները";
 "Sets RegionCode to LL (US), lifting region limits." = "Սահմանում է RegionCode-ը LL (ԱՄՆ), վերացնելով տարածաշրջանային սահմանները։";
 "Reports a different device model identifier. Use with care." = "Հաղորդում է սարքի այլ մոդելի նույնացուցիչ։ Օգտագործեք զգուշությամբ։";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "Խմբագրում է սարքի հնարավորությունների քեշը (MobileGestalt)։ Փոփոխությունները պահանջում են ամբողջական անջատում-վերագործարկում, ոչ թե respring։ Ձեր սարքի իրականում չաջակցվող արժեքների կեղծումը կարող է խափանումներ առաջացնել։";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "Կիրառվեց։ Ամբողջությամբ անջատեք և միացրեք ձեր սարքը՝ փոփոխությունը բեռնելու համար — respring-ը բավարար չէ։";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "Փոփոխությունը չպահպանվեց։ Այս կառուցումը (հավանաբար iOS 27.3 beta 2 կամ ավելի ուշ) այլևս թույլ չի տալիս MobileGestalt խմբագրումներ։";
 "Couldn't apply: " = "Չհաջողվեց կիրառել՝ ";
-"MobileGestalt cache not found." = "MobileGestalt-ի քեշ չգտնվեց։";
-"MobileGestalt cache could not be parsed." = "MobileGestalt-ի քեշը չհաջողվեց վերլուծել։";
 "Device capability flags (iOS 26 – 27.3 b1)" = "Սարքի հնարավորությունների դրոշներ (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -1058,13 +1045,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "Վերականգնել բնօրինակ արժեքները";
 "No backup yet" = "Դեռ պահուստ չկա";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Ձեր բնօրինակ MobileGestalt արժեքների պահուստը ավտոմատ պահվում է առաջին փոփոխությունից առաջ։ «Վերականգնել»-ը դրանք հետ է բերում։";
 "Restore original values?" = "Վերականգնե՞լ բնօրինակ արժեքները։";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Սա հետ է շրջում յուրաքանչյուր MobileGestalt փոփոխություն՝ ինչպիսին ձեր սարքն էր, մինչ Samae-ն խմբագրեց այն։ Պահանջվում է անջատում-վերագործարկում։";
 "Restored to the original values. Power your device fully off and on to load the change." = "Վերականգնվեց բնօրինակ արժեքներին։ Ամբողջությամբ անջատեք և միացրեք ձեր սարքը՝ փոփոխությունը բեռնելու համար։";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Վերականգնումը չպահպանվեց։ Այս կառուցումն այլևս թույլ չի տալիս MobileGestalt խմբագրումներ։";
 "Couldn't restore: " = "Չհաջողվեց վերականգնել՝ ";
-"No MobileGestalt backup found." = "MobileGestalt-ի պահուստ չգտնվեց։";
 "Override network type" = "Վերասահմանել ցանցի տեսակը";
 
 /* MG expansion (GestaltX keys) */
@@ -1190,7 +1173,6 @@
 "Reset to default source" = "Վերակայել լռելյայն աղբյուրին";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Ձեր ընտրությունները պահված են, բայց համակարգը մերժեց գրառումը։ Հավանաբար iOS 27.3 beta 2 կամ ավելի ուշ, որն այլևս թույլ չի տալիս MobileGestalt խմբագրումներ։ Անջատիչները դեռ արտացոլում են ձեր ընտրությունը։";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "Ձեր ընտրությունները դեռ պահված են և կրկին կփորձվեն հաջորդ անգամ, երբ հպեք «Կիրառել»։";
 
 /* Test Access v2 */
@@ -1260,12 +1242,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = "՝ բայց bundle ID-ն է ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "։ Օժանդակ ծառայությունը մերժում է այդ անհամապատասխանությունը (4097)։ Վերստորագրեք provisioning պրոֆիլով, որի App ID-ն համապատասխանում է bundle ID-ին (կամ wildcard-ով)։ MCM թոքենը ծածկում է միայն MCM տարայի ուղիները, օրինակ՝ MobileGestalt-ի քեշը. Library գործիքները պահանջում են համապատասխան ստորագրություն։";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences (բոլոր հավելվածները)";
 "AI device spoof" = "AI սարքի կեղծում";
 "Advanced & Testing" = "Ընդլայնված և փորձարկում";
 "All apps (global)" = "Բոլոր հավելվածները (գլոբալ)";
-"Allow Splat software updates" = "Թույլ տալ Splat ծրագրային թարմացումներ";
 "Allow updating Splat to the same version as currently installed splat" = "Թույլ տալ Splat-ի թարմացումը նույն տարբերակին, ինչ ներկայումս տեղադրված splat-ը";
 "Allows device to update to the same build version as currently installed version" = "Թույլ է տալիս սարքին թարմացվել նույն կառուցման տարբերակին, ինչ ներկայումս տեղադրված տարբերակը";
 "Applied. Restart the affected app (or respring) to load the change." = "Կիրառվեց։ Վերագործարկեք համապատասխան հավելվածը (կամ արեք respring)՝ փոփոխությունը բեռնելու համար։";
@@ -1300,7 +1280,6 @@
 "Diagnostic profile keys & experimental toggles" = "Ախտորոշիչ պրոֆիլի բանալիներ և փորձարարական անջատիչներ";
 "Disabled SU availability alerts" = "Անջատված SU հասանելիության ծանուցումներ";
 "Disabled Splat rollback" = "Անջատված Splat հետգլորում";
-"Disabled automatic downloads of software update assets" = "Անջատված ծրագրային թարմացման ակտիվների ավտոմատ ներբեռնումներ";
 "Disabled full replacement fallback if prepare fails with patching error" = "Անջատված լրիվ փոխարինման այլընտրանք, եթե նախապատրաստումը ձախողվի patching սխալով";
 "Disables build version number comparison" = "Անջատում է կառուցման տարբերակի համարի համեմատությունը";
 "Disables managed update requests" = "Անջատում է կառավարվող թարմացման հարցումները";
@@ -1311,7 +1290,6 @@
 "Enables managed update delay period" = "Միացնում է կառավարվող թարմացման հետաձգման ժամանակահատվածը";
 "Enables/Disabled automatic update client setting" = "Միացնում/Անջատում է ավտոմատ թարմացման հաճախորդի կարգավորումը";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "Միացնում/Անջատում է ավտոմատ թարմացման հաճախորդի կարգավորումը (նախկին օգտատիրոջ նշած կարգավորում)։ Հավանաբար սա այն չէ, ինչ փնտրում եք։ Հավանաբար ցանկանում եք օգտագործել SUAutomaticUpdateV2Enabled";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14-ից ի վեր բոլոր հայտնի MobileGestalt հնարավորությունների բանալիները։ Միացնելը գրառում է 1 արժեքը. անջատելը վերականգնում է բնօրինակ արժեքը կամ հեռացնում բանալին։ Դրանցից շատերը պարզ միացնել/անջատել դրոշներ չեն — ձեր սարքի չունեցած հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել։ Պահեք պահուստը և անհրաժեշտության դեպքում օգտագործեք «Վերականգնել»։";
 "Fake Splat installed" = "Կեղծ Splat տեղադրված";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "Պարտադրում է Rapid Security Response-ի ավտոմատ տեղադրման կարգավորումը ԱՆՋԱՏ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "Պարտադրում է Rapid Security Response-ի ավտոմատ տեղադրման կարգավորումը ՄԻԱՑ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
@@ -1363,7 +1341,6 @@
 "Interval time in seconds between recommended update notifications" = "Ընդմիջման ժամանակը վայրկյաններով առաջարկվող թարմացման ծանուցումների միջև";
 "License" = "Լիցենզիա";
 "Location Logging" = "Տեղորոշման մատյանագրում";
-"MCM token active for MobileGestalt only" = "MCM թոքենը ակտիվ է միայն MobileGestalt-ի համար";
 "Marketing version (e.g. 27.2)" = "Շուկայական տարբերակ (օրինակ՝ 27.2)";
 "Motion effects enabled" = "Շարժման էֆեկտները միացված են";
 "No backup yet — one will be created automatically on your first Apply." = "Դեռ պահուստ չկա — այն ավտոմատ կստեղծվի ձեր առաջին «Կիրառել»-ի ժամանակ։";
@@ -1445,7 +1422,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "Նմանակում է MDM ադմինիստրատորի կողմից պահանջված արտադրանքի շուկայական տարբերակի մղումը";
 "Simulates unmet installation constraints" = "Նմանակում է չբավարարված տեղադրման սահմանափակումներ";
 "Siri & Voice Logging" = "Siri և ձայնի մատյանագրում";
-"Software Updates" = "Ծրագրային թարմացումներ";
 "Space & Reserve" = "Տարածք և պահուստ";
 "Splat & Rollback" = "Splat և հետգլորում";
 "Spoof iOS version" = "Կեղծել iOS-ի տարբերակը";
@@ -1457,7 +1433,6 @@
 "Telephony Logging" = "Հեռախոսակապի մատյանագրում";
 "The folder could not be opened." = "Պանակը չհաջողվեց բացել։";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Get-Off փորձարկման հոսքը միացնելու ընտրանքի հաճախությունը (հավանականությունը)";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "Ստորագրված application-identifier-ը չի համապատասխանում այս հավելվածի bundle ID-ին, ուստի siriactionsd-ն մերժում է օժանդակ կապը (4097)։ Վերստորագրեք պրոֆիլով, որի App ID-ն համապատասխանում է bundle ID-ին։ MCM թոքենը ծածկում է միայն MCM տարայի ուղիները, օրինակ՝ MobileGestalt-ի քեշը. Library գործիքները պահանջում են համապատասխան ստորագրություն։";
 "This build's signature uses application-identifier " = "Այս կառուցման ստորագրությունն օգտագործում է application-identifier ";
 "Thread Network" = "Thread ցանց";
 "To override the ramping portion of the session id" = "Session id-ի ramping հատվածը վերասահմանելու համար";
@@ -1466,7 +1441,6 @@
 "Version & MDM" = "Տարբերակ և MDM";
 "Wallet & Identity" = "Wallet և ինքնություն";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Գրառել DeviceSupportsGenerativeModelSystems՝ Apple Intelligence-ի իրավասության համար։ iOS-ը դեռ կարող է արգելափակել AI-ն չաջակցվող սարքավորման վրա։";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "Գրառում է ProductVersion-ը և BuildVersion-ը MobileGestalt-ում։ Հավելվածներն ու համակարգի բաղադրիչները կտեսնեն այս արժեքները. OTA/թարմացման վարքը կարող է խախտվել։ Դատարկ թողեք՝ ընթացիկը պահելու համար։";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "Գրառում է SBDisableAutomaticMallocStackLogging-ը .GlobalPreferences-ում։";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "Գրառում է SBEnableDynamicJetsamLimits-ը .GlobalPreferences-ում։";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "Գրառում է SBSearchDisabledDomains-ը .GlobalPreferences-ում։ Փորձարարական — այս բանալին կարող է ակնկալել ցուցակի արժեք, ոչ թե դրոշ։";
@@ -1475,15 +1449,12 @@
 "Writing to .GlobalPreferences affects every app." = ".GlobalPreferences-ում գրառելը ազդում է յուրաքանչյուր հավելվածի վրա։";
 "Wrote the values, but couldn’t verify them on disk." = "Արժեքները գրառվեցին, բայց չհաջողվեց ստուգել դրանք սկավառակի վրա։";
 "if set to true, scans will be initiated with inboxupdaterd" = "եթե սահմանված է true, սկանավորումները կնախաձեռնվեն inboxupdaterd-ով";
-"override the reserve size for software update on the device" = "վերասահմանել պահուստային չափը սարքի ծրագրային թարմացման համար";
-"override the system growth estiamtion of the new software update" = "վերասահմանել նոր ծրագրային թարմացման համակարգային աճի գնահատումը";
 "softwareupdateservicesd preference keys" = "softwareupdateservicesd կարգավորումների բանալիներ";
 "verification failed: statusBarOverrides" = "ստուգումը ձախողվեց՝ statusBarOverrides";
 "Hidden Apps" = "Թաքնված հավելվածներ";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Wi-Fi ախտորոշման հավելված";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Բացահայտել Apple-ի ներքին սխալ-հաղորդիչ հավելվածի պատկերակը (com.apple.TapToRadar) գլխավոր էկրանին։";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "Բացահայտել թաքնված Wi-Fi ախտորոշման հավելվածի պատկերակը (com.apple.wifi.app) գլխավոր էկրանին։";
 "Value: %d" = "Արժեք՝ %d";
 "Disable Spotlight shortcuts" = "Անջատել Spotlight-ի դյուրանցումները";
 "Turns off suggested app shortcuts in Spotlight search." = "Անջատում է առաջարկվող հավելվածների դյուրանցումները Spotlight որոնման մեջ։";
@@ -1538,7 +1509,6 @@
 "Disable availability alerts" = "Անջատել հասանելիության ծանուցումները";
 "Disable build number comparison" = "Անջատել կառուցման համարի համեմատությունը";
 "Disable managed request" = "Անջատել կառավարվող հարցումը";
-"MDM software update path" = "MDM ծրագրային թարմացման ուղի";
 "Query customer builds" = "Հարցում հաճախորդի կառուցումների";
 "Requested PMV" = "Պահանջված PMV";
 "Update required from factory" = "Թարմացում պահանջվում է գործարանից";
@@ -1850,8 +1820,6 @@
 "Allow Deprecated Web Kit TLS" = "Թույլատրել Հնացած Վեբ Հավաքածու TLS";
 "Allow Device Name Modification" = "Թույլատրել Սարք Անուն Փոփոխում";
 "Allow Device Sleep" = "Թույլատրել Սարք Քուն";
-"Allow Diagnostic Submission" = "Թույլատրել Ախտորոշում Ներկայացում";
-"Allow Diagnostic Submission Modification" = "Թույլատրել Ախտորոշում Ներկայացում Փոփոխում";
 "Allow Dictation" = "Թույլատրել Թելադրություն";
 "Allow Driver Do Not Disturb Modifications" = "Թույլատրել Վարորդ Do Not Disturb Փոփոխումներ";
 "Allow ESIM Modification" = "Թույլատրել ESIM Փոփոխում";
@@ -1972,7 +1940,6 @@
 "Allow Siri 3489" = "Թույլատրել Siri 3489";
 "Allow Siri Server Logging" = "Թույլատրել Siri Սերվեր Գրանցում";
 "Allow Smart Punctuation" = "Թույլատրել Խելացի Կետադրություն";
-"Allow Software Updates" = "Թույլատրել Ծրագրային Թարմացումներ";
 "Allow Speaker Volume Limit Modification" = "Թույլատրել Բարձրախոս Ձայնի ուժգնություն Սահմանափակել Փոփոխում";
 "Allow Spell Check" = "Թույլատրել Ուղղագրություն Ստուգում";
 "Allow Spotlight" = "Թույլատրել Spotlight";
@@ -2015,7 +1982,6 @@
 "Allow iTunes Social Pages" = "Թույլատրել iTunes Սոցիալական Էջեր";
 "Allowed Game Center Other Player Types" = "Game Center-ի թույլատրված այլ խաղացողների տեսակներ";
 "Cloud Configuration UI Complete" = "Ամպի կարգավորման UI-ն ավարտված է";
-"Enforced Software Update Delay" = "Ծրագրի թարմացման պարտադրված հետաձգում";
 "Force Air Drop Unmanaged" = "Պարտադրել AirDrop Չկառավարվող";
 "Force Air Play Outgoing Requests Pairing Password" = "Պարտադրել AirPlay Ելքային Հարցումներ Զուգակցում Գաղտնաբառ";
 "Force Air Print Trusted TLS Requirement" = "Պարտադրել AirPrint Վստահելի TLS Պահանջ";
@@ -2027,7 +1993,6 @@
 "Force Classroom Unprompted App And Device Lock" = "Պարտադրել Classroom Առանց հուշման App և Սարք Կողպել";
 "Force Classroom Unprompted Screen Observation" = "Պարտադրել Classroom Առանց հուշման Էկրան Դիտարկում";
 "Force Conference Room Display" = "Պարտադրել Կոնֆերանս Սենյակ Ցուցադրում";
-"Force Delayed Software Updates" = "Պարտադրել Հետաձգված Ծրագրային Թարմացումներ";
 "Force Encrypted Backup" = "Պարտադրել Գաղտնագրված Պահուստ";
 "Force FIPS Verification" = "Պարտադրել FIPS Ստուգում";
 "Force Grant Supervisor Access In App Lock" = "Պարտադրել Շնորհել Վերահսկիչ Հասանելիություն մեջ App Կողպել";
@@ -2212,7 +2177,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "միացնում է մանրամասն Bluetooth գրառում, որ ներառում է մասնավոր տվյալներ։";
 "Enables internal and debug widgets in the widget gallery." = "միացնում է ներքին և կարգաբերման վիջեթները վիջեթների պատկերասրահում։";
 "Enables verbose performance tracing for the audio system." = "միացնում է ձայնային համակարգի մանրամասն կատարողականության հետագծումը։";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14-ից ի վեր բոլոր հայտնի MobileGestalt հնարավորությունների բանալիները։ Միացումը գրում է 1 արժեքը; անջատումը վերականգնում է սկզբնական արժեքը կամ հեռացնում բանալին։ Դրանց մեծ մասը պարզ միացնել/անջատել դրոշներ չեն — ձեր սարքի չունեցած հնարավորությունները կեղծելը կարող է անկայունություն առաջացնել։ Պահեք կրկնօրինակը և անհրաժեշտության դեպքում օգտագործեք Վերականգնումը։";
 "Folder where the GPS binary log is written." = "թղթապանակ, որտեղ գրվում է GPS-ի երկուական գրառումը։";
 "Folder where the GPS vendor log is written." = "թղթապանակ, որտեղ գրվում է GPS-ի մատակարարի գրառումը։";
 "Full power logging" = "լրիվ էներգիայի գրառում";
@@ -2423,7 +2387,6 @@
 "Text" = "Տեքստ";
 "On / Off" = "Միաց. / Անջ.";
 "On" = "Միացված";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "Ավելացրեք ցանկացած MobileGestalt բանալի՝ ըստ ճշգրիտ անվան, և սահմանեք արժեք: Samae-ն անունը ձեզ համար փոխարկում է իր քեշի բանալու: Վերևում չնշված բանալիների համար — ձեր սարքում բացակայող հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել. պահեք կրկնօրինակը:";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Liquid Glass-ի բանալիները գրվում են գլոբալ նախապատվությունների դոմենում։ iOS 26-ում դրանք գործում են վերագործարկումից հետո; iOS 27-ում համակարգը կարող է անտեսել դրանք։ Disable Liquid Glass-ը միայն iOS 26-ի համար է. Solarium Fallback-ը դեռ աշխատում է iOS 27-ում։ Կիրառելուց հետո ստիպողաբար վերագործարկեք սարքը։";
 "System Apps" = "Համակարգային հավելվածներ";
 "System apps" = "Համակարգային հավելվածներ";
@@ -2489,7 +2452,6 @@
 "System Library" = "Համակարգային գրադարան";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "Հասանելիության եղանակ՝ Terminus (iOS 27.0–27.2.1)։";
 "Access method: hotd0g / Splork." = "Հասանելիության եղանակ՝ hotd0g / Splork։";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus-ը չգործարկվեց, սակայն մեկուսացված միջավայրի տոկենը ներառում է ստուգված տեղադրությունները։";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus-ը չկարողացավ տրամադրել հասանելիություն։ Տե՛ս աշխատաշրջանի մատյանը և կրկին ստուգիր հասանելիությունը։";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "Samae-ն Terminus-ի միջոցով հասանելիություն ունի միջուկին և կարողացավ կարդալ բոլոր ստուգված համակարգային տեղադրությունները։";
 "Samae has Terminus access but could read only %d of %d system locations." = "Samae-ն Terminus-ի միջոցով հասանելիություն ունի, սակայն կարողացավ կարդալ համակարգային %2$d տեղադրությունից միայն %1$d-ը։";
@@ -2592,21 +2554,15 @@
 "Choose an image for this key" = "Ընտրեք պատկեր այս ստեղնի համար";
 "Artwork Zoom" = "Պատկերի խոշորացում";
 "Adjust how large the new artwork appears on each key." = "Կարգավորեք, թե որքան մեծ է երևում նոր պատկերը յուրաքանչյուր ստեղնի վրա։";
-"Couldn't read MobileGestalt: " = "Չհաջողվեց կարդալ MobileGestalt-ը՝ ";
 "Applied. Respring to refresh SpringBoard and load the changes." = "Կիրառվեց։ Կատարեք respring՝ SpringBoard-ը թարմացնելու և փոփոխությունները բեռնելու համար։";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "Փոփոխությունը չամրապնդվեց։ MobileGestalt-ի քեշը մերժեց գրառումը։";
 "Restored to the original values. Respring to refresh SpringBoard." = "Վերականգնվեց բնօրինակ արժեքներին։ Կատարեք respring՝ SpringBoard-ը թարմացնելու համար։";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "Վերականգնումը չամրապնդվեց։ MobileGestalt-ի քեշը մերժեց գրառումը։";
 "Custom device name" = "Հատուկ սարքի անուն";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Samae-ն ինքնաշխատ պահուստավորում է ձեր բնօրինակ արժեքները նախքան ամենաառաջին փոփոխությունը, այնպես որ կարող եք ցանկացած պահի հպել Restore։ Փոփոխությունները կիրառելուց կամ վերականգնելուց հետո կատարեք respring։ Ձեր սարքի իրականում չունեցած հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել. եթե դա տեղի ունենա, օգտագործեք Restore և կատարեք respring։";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "Անջատիչները ցույց են տալիս MobileGestalt-ի բացահայտ վերասահմանումները։ Մեկն անջատելը հեռացնում է դրա վերասահմանումը. սարքակազմի կանխադրվածքները կարող են դեռ միացնել հատկությունը։";
 "Device name" = "Սարքի անուն";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "Կեղծում է ArtworkDeviceSubType-ը ArtworkTraits բառարանում՝ Dynamic Island-ը տեղափոխելու կամ սարքի պատկերը փոխելու համար։ Միայն iPhone։ Կատարեք respring՝ SpringBoard-ը թարմացնելու համար։";
 "Restore device identity" = "Վերականգնել սարքի ինքնությունը";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14-ից սկսած յուրաքանչյուր հայտնի MobileGestalt հնարավորության բանալի։ Միացնելը գրում է արժեք 1. անջատելը հեռացնում է վերասահմանումը։ Դրանց մեծ մասը պարզ միացնել/անջատել դրոշակներ չեն — ձեր սարքի չունեցած հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել։ Պահեք պահուստը և անհրաժեշտության դեպքում օգտագործեք Restore։";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "Սա վերադարձնում է MobileGestalt-ի յուրաքանչյուր փոփոխություն այն վիճակին, որում ձեր սարքն էր նախքան Samae-ն այն խմբագրելը։ Վերականգնումից հետո կարող եք կատարել respring։";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Բերեք պաստառների փաթեթներ Files-ից կամ հատուկ կատալոգից։";
 "Browse Files" = "Թերթել Files-ը";
 "Choose Video from Photos" = "Ընտրել տեսանյութ Photos-ից";
@@ -2727,7 +2683,6 @@
 "The existing dialer backup is empty." = "Համարհավաքի առկա պահուստը դատարկ է։";
 "The original dialer image is empty." = "Համարհավաքի բնօրինակ պատկերը դատարկ է։";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus-ը չի բացել ֆայլերի հասանելիությունը։ Բացեք Կարգավորումներ → Test Access՝ կրկնելու կամ կարգավիճակը ստուգելու համար։";
-"Could not access MobileGestalt: " = "Չհաջողվեց հասանելիություն ստանալ MobileGestalt-ին՝ ";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "Այս սարքի CacheData դասավորությունը չի ճանաչվում։ iPadOS-ի փոփոխությունը չգրվեց։";
 "Enter a valid wallpaper feed URL." = "Մուտքագրեք վավեր պաստառի հոսքի URL։";
 "Scanning launch snapshots" = "Գործարկման պատկերները սկանավորվում են";
@@ -3476,7 +3431,6 @@
 "MobileAsset audience" = "MobileAsset-ի audience";
 "Allow OS version change" = "Թույլատրել OS տարբերակի փոփոխությունը";
 "Allow same-version full replacement" = "Թույլատրել նույն տարբերակի լրիվ փոխարինումը";
-"Asset server: Software Update" = "Asset սերվեր՝ Software Update";
 "Asset server: Update Brain" = "Asset սերվեր՝ Update Brain";
 "Asset server: Recovery OS Update" = "Asset սերվեր՝ Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "Asset սերվեր՝ Recovery OS Update Brain";
@@ -3584,8 +3538,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "Տառատեսակներ %@-ից։ Հպեք մեկին՝ այն ներբեռնելու և ընտրված թիրախի վրա կիրառելու համար։";
 "Force hide Coming Soon tip" = "Հարկադրաբար թաքցնել «Շուտով» հուշումը";
 "Force show Coming Soon tip" = "Հարկադրաբար ցուցադրել «Շուտով» հուշումը";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "Հարկադրաբար թաքցնում է Ծրագրային թարմացման «Շուտով» հուշումը՝ անկախ դրա ցուցադրման չափանիշներից։";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "Հարկադրաբար ցուցադրում է Ծրագրային թարմացման «Շուտով» հուշումը՝ անկախ դրա իրական կարգավիճակից։";
 "Handle" = "Handle";
 "Hidden Photos app options" = "Թաքնված Լուսանկարներ հավելվածի ընտրանքներ";
 "Hide Labels" = "Թաքցնել պիտակները";
@@ -3643,7 +3595,6 @@
 "No legacy modules found." = "Հին մոդուլներ չգտնվեցին։";
 "No sideloaded apps found." = "Sideload արված հավելվածներ չգտնվեցին։";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "Վերասահմանում է «Շուտով» հուշման մեջ ցուցադրվող SF Symbol պատկերի անունը (օրինակ՝ sparkles)։";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "Վերասահմանում է Ծրագրային թարմացման UI-ի կարգավիճակի արժեքը։ Փորձնական է; կարող է ցույց տալ ոչ ճշգրիտ կարգավիճակ։";
 "Overrides the URL opened by the tip Learn More link." = "Վերասահմանում է այն URL-ը, որը բացում է հուշման «Իմանալ ավելին» հղումը։";
 "Overrides the message body shown in the Coming Soon tip." = "Վերասահմանում է «Շուտով» հուշման մեջ ցուցադրվող հաղորդագրության տեքստը։";
 "Overrides the title shown in the Coming Soon tip." = "Վերասահմանում է «Շուտով» հուշման մեջ ցուցադրվող վերնագիրը։";
@@ -3708,7 +3659,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "UIKit-ի վրիպազերծման overlay-ը պատրաստ է։ Կրկնակի հպեք կարգավիճակի գոտուն՝ այն բացելու համար։";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "Լռելյայն գրադարանը պարունակում է ստանդարտ տառատեսակներ։ Ներմուծեք .ttc տառատեսակ՝ Էմոջին փոխելու համար։";
 "The font library could not be loaded." = "Տառատեսակների գրադարանը չհաջողվեց բեռնել։";
-"The last OS version recorded by the Software Update UI. State value." = "Ծրագրային թարմացման UI-ի գրանցած վերջին OS տարբերակը։ Կարգավիճակի արժեք։";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "Բնօրինակը պահուստավորվում է Samae-ի առաջին վերագրումից առաջ և կարող է վերականգնվել ցանկացած պահի։";
 "The replacement could not be verified. The original backup is available." = "Փոխարինումը չհաջողվեց ստուգել։ Սկզբնական պահուստը հասանելի է։";
 "The status bar time format was applied." = "Կարգավիճակի գոտու ժամի ձևաչափը կիրառվեց։";

@@ -66,8 +66,6 @@
 "Restoring tones…" = "Töne werden wiederhergestellt…";
 "Restoring…" = "Wird wiederhergestellt…";
 "Retry" = "Erneut versuchen";
-"Run diagnostics" = "Diagnose ausführen";
-"Running diagnostics…" = "Diagnose läuft…";
 "Scanning Wallet…" = "Wallet wird gescannt…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "Schalten Sie die Warntöne der Anrufaufzeichnung stumm, mit Wiederherstellung per Fingertipp.";
 "Silence the disclosure beeps" = "Warntöne stummschalten";
@@ -154,7 +152,6 @@
 "No entries match this filter." = "Keine Einträge entsprechen diesem Filter.";
 "Share Log" = "Protokoll teilen";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae wird unter der GNU GPL v3 veröffentlicht. Der Quellcode ist im obigen Repository verfügbar.";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "Der NeoSpring-Respring ist eine WebKit-basierte Technik. Es ist kein Jailbreak und verändert keine System-Binärdateien.";
 "Silence recording tones" = "Aufzeichnungstöne stummschalten";
 "Original tones backed up" = "Originaltöne gesichert";
 "Tones silenced" = "Töne stummgeschaltet";
@@ -604,14 +601,10 @@
 "Clear Imported Tokens" = "Importierte Token löschen";
 "Imported tokens cleared." = "Importierte Token gelöscht.";
 "Activation Helper" = "Aktivierungshelfer";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "Fügen Sie ein aus dem blobswap-hotd0g-Helfer kopiertes Sandbox-Token ein, damit Samae mit jeder Bundle ID ohne die exakte Profil-App-ID laufen kann.";
 "Active Token Paths" = "Aktive Token-Pfade";
-"Sandbox Token (blobswap)" = "Sandbox-Token (blobswap)";
 "Clipboard is empty." = "Die Zwischenablage ist leer.";
 "Token imported and activated." = "Token importiert und aktiviert.";
-"Invalid or expired sandbox token." = "Ungültiges oder abgelaufenes Sandbox-Token.";
 "Sandbox Token" = "Sandbox-Token";
-"Run under any Bundle ID with a blobswap token" = "Mit jeder Bundle ID über ein blobswap-Token ausführen";
 "Disable proximity sensor" = "Näherungssensor deaktivieren";
 "Screen Time" = "Bildschirmzeit";
 "Neutralize Screen Time Agent" = "Bildschirmzeit-Agent neutralisieren";
@@ -663,7 +656,6 @@
 "Logs" = "Protokolle";
 "Scan Logs" = "Protokolle scannen";
 "Clean Logs" = "Protokolle bereinigen";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Leert /var/mobile/Library/Logs (Absturz-, Diagnose- und Systemprotokolle). Gefahrlos zu entfernen.";
 "Cleaner" = "Bereinigung";
 "Free app caches and logs" = "App-Caches und Protokolle freigeben";
 "No app caches found. Tap Scan." = "Keine App-Caches gefunden. Tippen Sie auf Scannen.";
@@ -838,7 +830,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Glas-Redesign für WeChat, QQ, X, Weibo, Taobao, RED";
 "Checking installed apps…" = "Installierte Apps werden geprüft…";
 "File access isn't set up yet." = "Dateizugriff ist noch nicht eingerichtet.";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Öffne Tools → Zugriff einrichten und wähle einen beliebigen Ordner unter „Auf meinem iPhone“, oder importiere einen Sandbox-Token. Samae versucht zuerst, automatisch einen zu finden.";
 "The helper service is unavailable right now." = "Der Hilfsdienst ist derzeit nicht verfügbar.";
 "Try again" = "Erneut versuchen";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Beende die App vollständig, bevor du umschaltest, und starte dann das Gerät neu (erzwungen), damit das System die alten Werte nicht zurückschreibt.";
@@ -921,12 +912,8 @@
 "Unlock region restrictions" = "Regionsbeschränkungen aufheben";
 "Sets RegionCode to LL (US), lifting region limits." = "Setzt RegionCode auf LL (USA) und hebt Regionsgrenzen auf.";
 "Reports a different device model identifier. Use with care." = "Meldet eine andere Modellkennung. Mit Vorsicht verwenden.";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "Bearbeitet den Gerätefähigkeits-Cache (MobileGestalt). Änderungen erfordern einen vollständigen Neustart (Aus/Ein), keinen Respring. Das Vortäuschen nicht unterstützter Werte kann zu Fehlern führen.";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "Angewendet. Schalte dein Gerät vollständig aus und wieder ein, um die Änderung zu laden — ein Respring reicht nicht.";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "Die Änderung blieb nicht erhalten. Dieser Build (wahrscheinlich iOS 27.3 Beta 2 oder neuer) erlaubt keine MobileGestalt-Änderungen mehr.";
 "Couldn't apply: " = "Konnte nicht angewendet werden: ";
-"MobileGestalt cache not found." = "MobileGestalt-Cache nicht gefunden.";
-"MobileGestalt cache could not be parsed." = "MobileGestalt-Cache konnte nicht gelesen werden.";
 "Device capability flags (iOS 26 – 27.3 b1)" = "Gerätefähigkeits-Flags (iOS 26 – 27.3 b1)";
 
 /* MobileGestalt iPadOS */
@@ -936,13 +923,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "Originalwerte wiederherstellen";
 "No backup yet" = "Noch keine Sicherung";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Eine Sicherung deiner ursprünglichen MobileGestalt-Werte wird automatisch vor der ersten Änderung gespeichert. «Wiederherstellen» stellt sie zurück.";
 "Restore original values?" = "Originalwerte wiederherstellen?";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Setzt jede MobileGestalt-Änderung auf den Zustand vor Samaes Bearbeitung zurück. Ein vollständiger Neustart (Aus/Ein) ist erforderlich.";
 "Restored to the original values. Power your device fully off and on to load the change." = "Auf die Originalwerte zurückgesetzt. Schalte dein Gerät vollständig aus und wieder ein, um die Änderung zu laden.";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Wiederherstellung blieb nicht erhalten. Dieser Build erlaubt keine MobileGestalt-Änderungen mehr.";
 "Couldn't restore: " = "Konnte nicht wiederhergestellt werden: ";
-"No MobileGestalt backup found." = "Keine MobileGestalt-Sicherung gefunden.";
 "Override network type" = "Netzwerktyp überschreiben";
 
 /* MG expansion (GestaltX keys) */
@@ -1068,7 +1051,6 @@
 "Reset to default source" = "Auf Standardquelle zurücksetzen";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Deine Auswahl ist gespeichert, aber das System hat den Schreibvorgang abgelehnt. Wahrscheinlich iOS 27.3 Beta 2 oder neuer, das keine MobileGestalt-Aenderungen mehr erlaubt. Die Schalter spiegeln weiterhin deine Auswahl wider.";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "Deine Auswahl ist weiterhin gespeichert und wird beim naechsten Anwenden erneut versucht.";
 
 /* Test Access v2 */
@@ -1138,12 +1120,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = ", aber die Bundle-ID ist ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = ". Der Hilfsdienst verweigert diese Abweichung (4097). Signiere mit einem Bereitstellungsprofil neu, dessen App-ID zur Bundle-ID passt (oder einem Platzhalter). Das MCM-Token deckt nur MCM-Containerpfade wie den MobileGestalt-Cache ab; Library-Werkzeuge benötigen die passende Signatur.";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences (alle Apps)";
 "AI device spoof" = "Gerät für KI vortäuschen";
 "Advanced & Testing" = "Erweitert & Test";
 "All apps (global)" = "Alle Apps (global)";
-"Allow Splat software updates" = "Splat-Softwareupdates zulassen";
 "Allow updating Splat to the same version as currently installed splat" = "Splat-Update auf dieselbe Version wie die installierte zulassen";
 "Allows device to update to the same build version as currently installed version" = "Erlaubt dem Gerät das Update auf dieselbe Build-Version wie die installierte";
 "Applied. Restart the affected app (or respring) to load the change." = "Angewendet. Starte die betroffene App neu (oder respring), um die Änderung zu laden.";
@@ -1178,7 +1158,6 @@
 "Diagnostic profile keys & experimental toggles" = "Diagnoseprofil-Schlüssel & experimentelle Schalter";
 "Disabled SU availability alerts" = "Deaktiviert Hinweise zur Update-Verfügbarkeit";
 "Disabled Splat rollback" = "Deaktiviert Splat-Rollback";
-"Disabled automatic downloads of software update assets" = "Deaktiviert automatische Downloads von Softwareupdate-Dateien";
 "Disabled full replacement fallback if prepare fails with patching error" = "Deaktiviert den Rückgriff auf vollständigen Ersatz, wenn die Vorbereitung mit einem Patch-Fehler scheitert";
 "Disables build version number comparison" = "Deaktiviert den Vergleich der Build-Versionsnummer";
 "Disables managed update requests" = "Deaktiviert verwaltete Update-Anfragen";
@@ -1189,7 +1168,6 @@
 "Enables managed update delay period" = "Aktiviert den Verzögerungszeitraum für verwaltete Updates";
 "Enables/Disabled automatic update client setting" = "Aktiviert/deaktiviert die Client-Einstellung für automatische Updates";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "Aktiviert/deaktiviert die Client-Einstellung für automatische Updates (vorherige Benutzereinstellung). Wahrscheinlich nicht das Gesuchte; du willst vermutlich SUAutomaticUpdateV2Enabled.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Alle bekannten MobileGestalt-Fähigkeitsschlüssel ab iOS 14. Aktivieren schreibt den Wert 1; Deaktivieren stellt den Originalwert wieder her oder entfernt den Schlüssel. Die meisten sind keine einfachen Ein/Aus-Schalter — Fähigkeiten vorzutäuschen, die dein Gerät nicht hat, kann zu Instabilität führen. Behalte die Sicherung und nutze bei Bedarf Wiederherstellen.";
 "Fake Splat installed" = "Splat als installiert vortäuschen";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "Erzwingt AUS für die Einstellung zur automatischen Installation der Rapid Security Response für Client-Option und Asset-Attribut";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "Erzwingt EIN für die Einstellung zur automatischen Installation der Rapid Security Response für Client-Option und Asset-Attribut";
@@ -1241,7 +1219,6 @@
 "Interval time in seconds between recommended update notifications" = "Intervall in Sekunden zwischen Benachrichtigungen zu empfohlenen Updates";
 "License" = "Lizenz";
 "Location Logging" = "Standortprotokollierung";
-"MCM token active for MobileGestalt only" = "MCM-Token nur für MobileGestalt aktiv";
 "Marketing version (e.g. 27.2)" = "Marketing-Version (z. B. 27.2)";
 "Motion effects enabled" = "Bewegungseffekte aktiviert";
 "No backup yet — one will be created automatically on your first Apply." = "Noch keine Sicherung — beim ersten Anwenden wird automatisch eine erstellt.";
@@ -1323,7 +1300,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "Simuliert einen MDM-Administrator, der eine angeforderte Produkt-Marketing-Version pusht";
 "Simulates unmet installation constraints" = "Simuliert nicht erfüllte Installations-Constraints";
 "Siri & Voice Logging" = "Siri- & Sprachprotokollierung";
-"Software Updates" = "Softwareupdates";
 "Space & Reserve" = "Speicher & Reserve";
 "Splat & Rollback" = "Splat & Rollback";
 "Spoof iOS version" = "iOS-Version vortäuschen";
@@ -1335,7 +1311,6 @@
 "Telephony Logging" = "Telefonie-Protokollierung";
 "The folder could not be opened." = "Der Ordner konnte nicht geöffnet werden.";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Die Stichprobenrate (Wahrscheinlichkeit) für die Aktivierung des Get-Off-Testablaufs";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "Der signierte application-identifier stimmt nicht mit der Bundle-ID dieser App überein, daher verweigert siriactionsd die Hilfsdienst-Verbindung (4097). Signiere mit einem Profil neu, dessen App-ID zur Bundle-ID passt. Das MCM-Token deckt nur MCM-Containerpfade wie den MobileGestalt-Cache ab; Library-Werkzeuge benötigen die passende Signatur.";
 "This build's signature uses application-identifier " = "Die Signatur dieses Builds verwendet den application-identifier ";
 "Thread Network" = "Thread-Netzwerk";
 "To override the ramping portion of the session id" = "Zum Überschreiben des Ausroll-Anteils der Session-ID";
@@ -1344,7 +1319,6 @@
 "Version & MDM" = "Version & MDM";
 "Wallet & Identity" = "Wallet & Identität";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Schreibt DeviceSupportsGenerativeModelSystems für die Apple-Intelligence-Berechtigung. iOS kann die KI auf nicht unterstützter Hardware dennoch blockieren.";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "Schreibt ProductVersion und BuildVersion in MobileGestalt. Apps und Systemkomponenten sehen diese Werte; das OTA-/Update-Verhalten kann beeinträchtigt werden. Leer lassen, um den aktuellen Wert zu behalten.";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "Schreibt SBDisableAutomaticMallocStackLogging in .GlobalPreferences.";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "Schreibt SBEnableDynamicJetsamLimits in .GlobalPreferences.";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "Schreibt SBSearchDisabledDomains in .GlobalPreferences. Experimentell — dieser Schlüssel erwartet möglicherweise einen Listenwert statt eines Schalters.";
@@ -1353,15 +1327,12 @@
 "Writing to .GlobalPreferences affects every app." = "Das Schreiben in .GlobalPreferences betrifft jede App.";
 "Wrote the values, but couldn’t verify them on disk." = "Werte geschrieben, konnten aber auf dem Datenträger nicht überprüft werden.";
 "if set to true, scans will be initiated with inboxupdaterd" = "Wenn aktiviert, werden Scans mit inboxupdaterd initiiert";
-"override the reserve size for software update on the device" = "Überschreibt die reservierte Größe für das Softwareupdate auf dem Gerät";
-"override the system growth estiamtion of the new software update" = "Überschreibt die Schätzung des Systemwachstums des neuen Softwareupdates";
 "softwareupdateservicesd preference keys" = "Einstellungsschlüssel von softwareupdateservicesd";
 "verification failed: statusBarOverrides" = "Überprüfung fehlgeschlagen: statusBarOverrides";
 "Hidden Apps" = "Versteckte Apps";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "WLAN-Diagnose-App";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Zeigt das Symbol von Apples interner Fehlerberichts-App (com.apple.TapToRadar) auf dem Home-Bildschirm an.";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "Zeigt das versteckte Symbol der WLAN-Diagnose-App (com.apple.wifi.app) auf dem Home-Bildschirm an.";
 "Value: %d" = "Wert: %d";
 "Disable Spotlight shortcuts" = "Spotlight-Kurzbefehle deaktivieren";
 "Turns off suggested app shortcuts in Spotlight search." = "Deaktiviert vorgeschlagene App-Kurzbefehle in der Spotlight-Suche.";
@@ -1416,7 +1387,6 @@
 "Disable availability alerts" = "Verfügbarkeitshinweise deaktivieren";
 "Disable build number comparison" = "Build-Nummernvergleich deaktivieren";
 "Disable managed request" = "Verwaltete Anfrage deaktivieren";
-"MDM software update path" = "Softwareupdate-Pfad über MDM";
 "Query customer builds" = "Kunden-Builds abfragen";
 "Requested PMV" = "Angefordertes PMV";
 "Update required from factory" = "Update ab Werk erforderlich";
@@ -1728,8 +1698,6 @@
 "Allow Deprecated Web Kit TLS" = "Veraltet Web Kit TLS zulassen";
 "Allow Device Name Modification" = "Gerät Name Änderung zulassen";
 "Allow Device Sleep" = "Gerät Ruhezustand zulassen";
-"Allow Diagnostic Submission" = "Diagnose Übermittlung zulassen";
-"Allow Diagnostic Submission Modification" = "Diagnose Übermittlung Änderung zulassen";
 "Allow Dictation" = "Diktat zulassen";
 "Allow Driver Do Not Disturb Modifications" = "Fahrer Do Not Disturb Änderungen zulassen";
 "Allow ESIM Modification" = "ESIM Änderung zulassen";
@@ -1850,7 +1818,6 @@
 "Allow Siri 3489" = "Siri 3489 zulassen";
 "Allow Siri Server Logging" = "Siri Server Protokollierung zulassen";
 "Allow Smart Punctuation" = "Smart Zeichensetzung zulassen";
-"Allow Software Updates" = "Software Updates zulassen";
 "Allow Speaker Volume Limit Modification" = "Lautsprecher Lautstärke Begrenzung Änderung zulassen";
 "Allow Spell Check" = "Rechtschreib Prüfung zulassen";
 "Allow Spotlight" = "Spotlight zulassen";
@@ -1893,7 +1860,6 @@
 "Allow iTunes Social Pages" = "iTunes Sozial Pages zulassen";
 "Allowed Game Center Other Player Types" = "Zugelassene Game Center-Spielertypen";
 "Cloud Configuration UI Complete" = "Cloud-Konfigurations-UI abgeschlossen";
-"Enforced Software Update Delay" = "Erzwungene Verzögerung von Softwareupdates";
 "Force Air Drop Unmanaged" = "AirDrop Nicht verwaltet erzwingen";
 "Force Air Play Outgoing Requests Pairing Password" = "AirPlay Ausgehend Anfragen Kopplung Passwort erzwingen";
 "Force Air Print Trusted TLS Requirement" = "AirPrint Vertrauenswürdig TLS Anforderung erzwingen";
@@ -1905,7 +1871,6 @@
 "Force Classroom Unprompted App And Device Lock" = "Classroom Unaufgefordert App und Gerät Sperre erzwingen";
 "Force Classroom Unprompted Screen Observation" = "Classroom Unaufgefordert Bildschirm Beobachtung erzwingen";
 "Force Conference Room Display" = "Konferenz Raum Anzeige erzwingen";
-"Force Delayed Software Updates" = "Verzögert Software Updates erzwingen";
 "Force Encrypted Backup" = "Verschlüsselt Backup erzwingen";
 "Force FIPS Verification" = "FIPS Verifizierung erzwingen";
 "Force Grant Supervisor Access In App Lock" = "Gewähren Supervisor Zugriff in App Sperre erzwingen";
@@ -2090,7 +2055,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "Aktiviert eine detaillierte Bluetooth-Protokollierung, die private Daten enthält.";
 "Enables internal and debug widgets in the widget gallery." = "Aktiviert interne und Debug-Widgets in der Widget-Galerie.";
 "Enables verbose performance tracing for the audio system." = "Aktiviert eine ausführliche Leistungs-Ablaufverfolgung für das Audiosystem.";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Jeder bekannte MobileGestalt-Fähigkeitsschlüssel ab iOS 14. Aktivieren schreibt den Wert 1; Deaktivieren stellt den ursprünglichen Wert wieder her oder entfernt den Schlüssel. Die meisten sind keine einfachen Ein/Aus-Flags – das Vortäuschen von Fähigkeiten, die dein Gerät nicht hat, kann zu Instabilität führen. Bewahre das Backup auf und nutze bei Bedarf die Wiederherstellung.";
 "Folder where the GPS binary log is written." = "Ordner, in den das binäre GPS-Protokoll geschrieben wird.";
 "Folder where the GPS vendor log is written." = "Ordner, in den das GPS-Anbieterprotokoll geschrieben wird.";
 "Full power logging" = "Vollständige Energieprotokollierung";
@@ -2301,7 +2265,6 @@
 "Text" = "Text";
 "On / Off" = "Ein / Aus";
 "On" = "Ein";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "Füge einen beliebigen MobileGestalt-Schlüssel über seinen genauen Namen hinzu und lege einen Wert fest. Samae wandelt den Namen für dich in seinen Cache-Schlüssel um. Für oben nicht aufgeführte Schlüssel — das Vortäuschen von Funktionen, die dein Gerät nicht hat, kann zu Instabilität führen; behalte das Backup.";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Liquid-Glass-Schlüssel werden in die Domäne der globalen Einstellungen geschrieben. Unter iOS 26 wirken sie nach einem Neustart; unter iOS 27 ignoriert das System sie möglicherweise. Disable Liquid Glass ist nur für iOS 26; Solarium Fallback funktioniert weiterhin unter iOS 27. Starten Sie Ihr Gerät nach dem Anwenden zwangsweise neu.";
 "System Apps" = "Systemapps";
 "System apps" = "Systemapps";
@@ -2367,7 +2330,6 @@
 "System Library" = "Systembibliothek";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "Zugriffsmethode: Terminus (iOS 27.0–27.2.1).";
 "Access method: hotd0g / Splork." = "Zugriffsmethode: hotd0g / Splork.";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus konnte nicht gestartet werden, aber ein Sandbox-Token deckt die geprüften Orte ab.";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus konnte keinen Zugriff herstellen. Prüfe das Sitzungsprotokoll und wiederhole die Zugriffsprüfung.";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "Samae hat über Terminus Kernelzugriff und konnte alle geprüften Systemorte lesen.";
 "Samae has Terminus access but could read only %d of %d system locations." = "Samae hat Zugriff über Terminus, konnte aber nur %d von %d Systemorten lesen.";
@@ -2470,21 +2432,15 @@
 "Choose an image for this key" = "Ein Bild für diese Taste wählen";
 "Artwork Zoom" = "Grafik-Zoom";
 "Adjust how large the new artwork appears on each key." = "Passe an, wie groß die neue Grafik auf jeder Taste erscheint.";
-"Couldn't read MobileGestalt: " = "MobileGestalt konnte nicht gelesen werden: ";
 "Applied. Respring to refresh SpringBoard and load the changes." = "Angewendet. Führe einen Respring durch, um SpringBoard zu aktualisieren und die Änderungen zu laden.";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "Die Änderung hat nicht gegriffen. Der MobileGestalt-Cache hat den Schreibvorgang abgelehnt.";
 "Restored to the original values. Respring to refresh SpringBoard." = "Auf die ursprünglichen Werte zurückgesetzt. Führe einen Respring durch, um SpringBoard zu aktualisieren.";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "Die Wiederherstellung hat nicht gegriffen. Der MobileGestalt-Cache hat den Schreibvorgang abgelehnt.";
 "Custom device name" = "Eigener Gerätename";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Samae erstellt vor der allerersten Änderung automatisch ein Backup deiner ursprünglichen Werte, sodass du jederzeit auf „Wiederherstellen“ tippen kannst. Führe nach dem Anwenden oder Wiederherstellen einen Respring durch. Das Vortäuschen von Funktionen, die dein Gerät nicht wirklich hat, kann zu Instabilität führen; falls das passiert, nutze „Wiederherstellen“ und führe einen Respring durch.";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "Schalter zeigen explizite MobileGestalt-Überschreibungen. Einen auszuschalten entfernt seine Überschreibung; Hardware-Standards können die Funktion weiterhin aktivieren.";
 "Device name" = "Gerätename";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "Täuscht ArtworkDeviceSubType im ArtworkTraits-Dictionary vor, um die Dynamic Island zu verschieben oder die Gerätegrafik zu ändern. Nur für iPhone. Führe einen Respring durch, um SpringBoard zu aktualisieren.";
 "Restore device identity" = "Geräteidentität wiederherstellen";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "Jeder bekannte MobileGestalt-Funktionsschlüssel ab iOS 14. Aktivieren schreibt den Wert 1; Deaktivieren entfernt die Überschreibung. Die meisten davon sind keine einfachen Ein/Aus-Schalter — das Vortäuschen von Funktionen, die dein Gerät nicht hat, kann zu Instabilität führen. Behalte das Backup und nutze bei Bedarf „Wiederherstellen“.";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "Dies setzt jede MobileGestalt-Änderung auf den Zustand zurück, in dem dein Gerät war, bevor Samae es bearbeitet hat. Nach der Wiederherstellung kannst du einen Respring durchführen.";
 "Bring in wallpaper packs from Files or a custom catalogue." = "Hintergrund-Pakete aus Dateien oder einem eigenen Katalog holen.";
 "Browse Files" = "Dateien durchsuchen";
 "Choose Video from Photos" = "Video aus Fotos wählen";
@@ -2605,7 +2561,6 @@
 "The existing dialer backup is empty." = "Das vorhandene Wähltastatur-Backup ist leer.";
 "The original dialer image is empty." = "Das ursprüngliche Wähltastatur-Bild ist leer.";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus hat den Dateizugriff nicht geöffnet. Öffne Einstellungen → Zugriff testen, um es erneut zu versuchen oder den Status zu prüfen.";
-"Could not access MobileGestalt: " = "Kein Zugriff auf MobileGestalt: ";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "Das CacheData-Layout dieses Geräts wird nicht erkannt. Die iPadOS-Änderung wurde nicht geschrieben.";
 "Enter a valid wallpaper feed URL." = "Gib eine gültige Hintergrund-Feed-URL ein.";
 "Scanning launch snapshots" = "Start-Snapshots werden gescannt";
@@ -3354,7 +3309,6 @@
 "MobileAsset audience" = "MobileAsset-Audience";
 "Allow OS version change" = "OS-Versionswechsel erlauben";
 "Allow same-version full replacement" = "Vollständigen Austausch derselben Version erlauben";
-"Asset server: Software Update" = "Asset-Server: Software-Update";
 "Asset server: Update Brain" = "Asset-Server: Update Brain";
 "Asset server: Recovery OS Update" = "Asset-Server: Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "Asset-Server: Recovery OS Update Brain";
@@ -3462,8 +3416,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "Schriften von %@. Tippe auf eine, um sie zu laden und auf das ausgewählte Ziel anzuwenden.";
 "Force hide Coming Soon tip" = "„Demnächst“-Hinweis zwangsweise ausblenden";
 "Force show Coming Soon tip" = "„Demnächst“-Hinweis zwangsweise anzeigen";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "Blendet den „Demnächst“-Hinweis des Software-Updates zwangsweise aus, unabhängig von seinen Anzeigekriterien.";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "Zeigt den „Demnächst“-Hinweis des Software-Updates zwangsweise an, unabhängig vom tatsächlichen Status.";
 "Handle" = "Handle";
 "Hidden Photos app options" = "Optionen der ausgeblendeten Fotos-App";
 "Hide Labels" = "Beschriftungen ausblenden";
@@ -3521,7 +3473,6 @@
 "No legacy modules found." = "Keine Legacy-Module gefunden.";
 "No sideloaded apps found." = "Keine quergeladenen Apps gefunden.";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "Überschreibt den SF-Symbol-Bildnamen im „Demnächst“-Hinweis (zum Beispiel: sparkles).";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "Überschreibt den UI-Statuswert des Software-Updates. Experimentell; zeigt möglicherweise einen ungenauen Status.";
 "Overrides the URL opened by the tip Learn More link." = "Überschreibt die URL, die vom „Mehr erfahren“-Link des Hinweises geöffnet wird.";
 "Overrides the message body shown in the Coming Soon tip." = "Überschreibt den Meldungstext im „Demnächst“-Hinweis.";
 "Overrides the title shown in the Coming Soon tip." = "Überschreibt den Titel im „Demnächst“-Hinweis.";
@@ -3586,7 +3537,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "Das UIKit-Debug-Overlay ist bereit. Tippe doppelt auf die Statusleiste, um es zu öffnen.";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "Die Standardbibliothek enthält Standardschriften. Importiere eine .ttc-Schrift, um Emoji zu ändern.";
 "The font library could not be loaded." = "Die Schriftbibliothek konnte nicht geladen werden.";
-"The last OS version recorded by the Software Update UI. State value." = "Die letzte vom Software-Update-UI aufgezeichnete OS-Version. Statuswert.";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "Das Original wird vor Samaes erstem Überschreiben gesichert und kann jederzeit wiederhergestellt werden.";
 "The replacement could not be verified. The original backup is available." = "Der Ersatz konnte nicht überprüft werden. Das Original-Backup ist verfügbar.";
 "The status bar time format was applied." = "Das Statusleisten-Zeitformat wurde angewendet.";

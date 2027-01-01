@@ -12,7 +12,6 @@ SRC = ROOT / "Sources"
 layout = (SRC / "Access/Terminus/Engine/sources/kaslr/kernel_layout.c").read_text(errors="ignore")
 krw = (SRC / "Access/Terminus/Engine/sources/krw/krw.m").read_text(errors="ignore")
 provenance = (SRC / "Access/Terminus/Engine/PROVENANCE.txt").read_text(errors="ignore")
-doc = (ROOT / "docs/jinsb-review.md").read_text(errors="ignore")
 notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(errors="ignore")
 ok = True
 
@@ -48,9 +47,6 @@ check("JinSB 1.0.13" in provenance and "kernel_layout.c" in provenance
       "provenance records the 1.0.13 Terminus beta fixes")
 check("JinSB Terminus extensions" in notices and "1.0.13" in notices,
       "third-party notices cover the beta fixes as GPL-3.0")
-check("1.0.13" in doc and "SamaeNativeKernel" in doc
-      and "one Terminus" in doc and "native hook" in doc and "runtime" in doc,
-      "the audit records the 1.0.13 review and the single-engine native runtime")
 check(not (SRC / "Access/Terminus/Inject.m").exists()
       and not (SRC / "Access/Terminus/Hook.m").exists()
       and not (SRC / "Access/Terminus/Pump.m").exists(),

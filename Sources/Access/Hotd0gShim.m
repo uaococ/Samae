@@ -724,20 +724,6 @@ static int64_t ConsumeScope(NSData *scope) {
     return sandbox_extension_consume((const char *)token.bytes);
 }
 
-/// Public: consume a sandbox-extension token string copied from the blobswap
-/// hotd0g helper. Returns the extension handle (>= 0) or a negative value.
-int64_t hd_consume_token(NSString *token) {
-    if (!token.length) return -1;
-    const char *utf8 = token.UTF8String;
-    if (!utf8 || utf8[0] == '\0') return -1;
-    int64_t handle = sandbox_extension_consume(utf8);
-    if (handle >= 0) {
-        L(@"consume_token: ok (handle %lld)", handle);
-    } else {
-        L(@"consume_token: failed (errno=%d)", errno);
-    }
-    return handle;
-}
 
 #pragma mark - blobswap grant
 

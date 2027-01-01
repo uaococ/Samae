@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  SettingsView.swift
-//  Settings tab: access, diagnostics and app data.
+//  Settings tab: access and app data.
 //
 
 import SwiftUI
@@ -10,7 +10,6 @@ import UniformTypeIdentifiers
 
 private enum SamaeTerminusRunIntent {
     case run
-    case testAccess
 }
 
 private struct AccessCheckView: View {
@@ -205,7 +204,7 @@ struct SettingsView: View {
                     }
                     .ignoresSafeArea()
                 }
-                if !model.isSamaeNativeMode && SamaeTerminusAccess.isSupported &&
+                if SamaeTerminusAccess.isSupported &&
                     (!SamaeTerminusAccess.isActive ||
                      (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive)) {
                     Button {
@@ -223,12 +222,7 @@ struct SettingsView: View {
                     .disabled(model.isStartingTerminus || model.isTestingAccess)
                 }
                 Button {
-                    if SamaeTerminusAccess.isSupported, !kernelSessionActive,
-                       SamaeTerminusAccess.requiresManualStart {
-                        pendingTerminusIntent = .testAccess
-                    } else {
-                        model.testAccess()
-                    }
+                    model.testAccess()
                 } label: {
                     ToolRow(icon: "stethoscope", tint: .blue,
                             title: L("Test Access"),
@@ -250,7 +244,6 @@ struct SettingsView: View {
                                 detail: L("Try this device's provisional Terminus profile"))
                     }
                     .tint(.orange)
-                    .disabled(model.isSamaeNativeMode)
                     if experimentalEnabled, !SamaeTerminusAccess.experimentalIdentifier.isEmpty {
                         LabeledContent(L("Profile"), value: SamaeTerminusAccess.experimentalIdentifier)
                     }
@@ -261,16 +254,12 @@ struct SettingsView: View {
                 } label: {
                     ToolRow(icon: "key.horizontal.fill", tint: .teal,
                             title: L("Sandbox Token"),
-                            detail: L("Run under any Bundle ID with a blobswap token"))
+                            detail: L("Export the Terminus sandbox tokens"))
                 }
             } header: {
                 Text(L("Access"))
             } footer: {
-                if model.isSamaeNativeMode {
-                    Text(L("Samae Native mode owns this run. Samae's Terminus engine is off; terminate Samae to return to the normal Terminus route."))
-                        .font(.footnote)
-                        .foregroundStyle(.orange)
-                } else if SamaeTerminusAccess.isSupported && SamaeTerminusAccess.requiresManualStart &&
+                if SamaeTerminusAccess.isSupported && SamaeTerminusAccess.requiresManualStart &&
                     (!SamaeTerminusAccess.isActive || !kernelSessionActive) {
                     Text(L("A18/M4 requires a manual Terminus start because a fresh run can restart the iPhone. Save your work, then use Run Terminus."))
                         .font(.footnote)
@@ -292,19 +281,6 @@ struct SettingsView: View {
             .themedCard()
 
 
-            Section(L("Diagnostics")) {
-                NavigationLink {
-                    DiagnosticsView()
-                } label: {
-                    HStack(spacing: 14) { SamaeIconBadge(icon: "stethoscope", tint: .teal); Text(L("Diagnostics")).foregroundStyle(.primary) }
-                }
-                NavigationLink { LogView() } label: {
-                    ToolRow(icon: "text.alignleft", tint: .gray, title: L("Session Log"),
-                            detail: L("View diagnostics and manage logs"))
-                }
-            }
-            .themedCard()
-
             Section(L("App Data")) {
                 NavigationLink { BackupsView() } label: {
                     ToolRow(icon: "clock.arrow.circlepath", tint: .purple, title: L("Backups"),
@@ -313,6 +289,10 @@ struct SettingsView: View {
                 NavigationLink { SettingsTransfer() } label: {
                     ToolRow(icon: "arrow.left.arrow.right", tint: .teal, title: L("Transfer settings"),
                             detail: L("Import or export settings and presets"))
+                }
+                NavigationLink { LogView() } label: {
+                    ToolRow(icon: "text.alignleft", tint: .gray, title: L("Session Log"),
+                            detail: L("View diagnostics and manage logs"))
                 }
                 Button(role: .destructive) {
                     showResetOptions = true
@@ -382,8 +362,6 @@ struct SettingsView: View {
                 switch intent {
                 case .run:
                     model.startTerminus(retry: true, userInitiated: true)
-                case .testAccess:
-                    model.testAccess()
                 case .none:
                     break
                 }
@@ -395,9 +373,7 @@ struct SettingsView: View {
     }
 
     private var terminusRunMessage: String {
-        let prefix = pendingTerminusIntent == .testAccess
-            ? L("Test Access will first try to start Terminus.")
-            : L("This starts a fresh Terminus kernel/ANE session.")
+        let prefix = L("This starts a fresh Terminus kernel/ANE session.")
         var parts = [prefix]
         if SamaeTerminusAccess.requiresManualStart {
             parts.append(L("On A18/M4 devices a fresh run can restart the iPhone. Save any important work before continuing."))

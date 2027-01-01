@@ -20,7 +20,6 @@ struct SpringBoardTool: View {
     @State private var expanded: Set<String> = []
     @State private var query = ""
 
-    private var softwareUpdatesLayout: Bool { domains.contains(.softwareUpdateServices) }
 
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -49,7 +48,7 @@ struct SpringBoardTool: View {
 
     var body: some View {
         List {
-            if term.isEmpty, !softwareUpdatesLayout, onlyGroups != ControlCenterPreferences.groups {
+            if term.isEmpty, onlyGroups != ControlCenterPreferences.groups {
                 Section {
                     Text(L("Not every key here is guaranteed to work \u{2014} many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet."))
                         .font(.caption).foregroundStyle(.secondary)
@@ -59,14 +58,7 @@ struct SpringBoardTool: View {
             let matches = results
             ForEach(matches, id: \.group) { entry in
                 Section {
-                    if softwareUpdatesLayout && term.isEmpty {
-                        DisclosureGroup(isExpanded: expandedBinding(for: entry.group)) {
-                            groupBody(entry.group, tweaks: entry.tweaks)
-                        } label: {
-                            ToolRow(icon: icon(for: entry.group), tint: .green, title: L(entry.group),
-                                    detail: String(format: L("%d options"), entry.tweaks.count))
-                        }
-                    } else if flatGroups || !term.isEmpty {
+                    if flatGroups || !term.isEmpty {
                         Label(L(entry.group), systemImage: icon(for: entry.group))
                             .font(.headline)
                         groupBody(entry.group, tweaks: entry.tweaks)
@@ -100,7 +92,7 @@ struct SpringBoardTool: View {
         }
         .samaeSearch(text: $query, prompt: L("Search options"))
         .navigationTitle(L(titleKey))
-        .navigationBarTitleDisplayMode(softwareUpdatesLayout ? .automatic : .inline)
+        .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -135,7 +127,7 @@ struct SpringBoardTool: View {
                                 if tweak.textField {
                                     VStack(alignment: .leading, spacing: 6) {
                                         Text(L(tweak.titleKey))
-                                            .font(softwareUpdatesLayout ? .headline : .body)
+                                            .font(.body)
                                         Text(L(tweak.detailKey))
                                             .font(.caption).foregroundStyle(.secondary)
                                         if let options = tweak.stringOptions {
@@ -144,19 +136,7 @@ struct SpringBoardTool: View {
                                                     Text(L(opt.capitalized)).tag(opt)
                                                 }
                                             }
-                                            if softwareUpdatesLayout {
-                                                picker.pickerStyle(.menu)
-                                            } else {
-                                                picker.samaeAdaptivePicker().labelsHidden()
-                                            }
-                                        } else if softwareUpdatesLayout {
-                                            TextField(L(tweak.placeholderKey ?? "Value"), text: textBinding(for: tweak.key))
-                                                .textFieldStyle(.plain)
-                                                .padding(12)
-                                                .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
-                                                .autocorrectionDisabled()
-                                                .textInputAutocapitalization(.never)
-                                                .accessibilityLabel(L(tweak.titleKey))
+                                            picker.samaeAdaptivePicker().labelsHidden()
                                         } else {
                                             TextField(L(tweak.placeholderKey ?? "Value"), text: textBinding(for: tweak.key))
                                                 .textFieldStyle(.roundedBorder)
@@ -172,7 +152,7 @@ struct SpringBoardTool: View {
                                                 .font(.caption).foregroundStyle(.secondary)
                                         }
                                         Spacer(minLength: 0)
-                                        if softwareUpdatesLayout || onlyGroups == ControlCenterPreferences.groups {
+                                        if onlyGroups == ControlCenterPreferences.groups {
                                             Picker(L(tweak.titleKey), selection: Binding(
                                                 get: { model.explicitState[tweak.key] ?? "unset" },
                                                 set: { model.explicitState[tweak.key] = $0 }
@@ -204,7 +184,7 @@ struct SpringBoardTool: View {
                                 Toggle(isOn: binding(for: tweak.key)) {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(L(tweak.titleKey))
-                                            .font(softwareUpdatesLayout ? .headline : .body)
+                                            .font(.body)
                                         Text(L(tweak.detailKey))
                                             .font(.caption).foregroundStyle(.secondary)
                                         if tweak.internalOnly {

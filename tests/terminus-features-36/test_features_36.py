@@ -84,8 +84,8 @@ check("SamaeTerminusLiveTweaks" in facade and "SamaeTerminusStartLiveTweaks" in 
 live_tool = text(SRC / "Access/Terminus/UI/SamaeTerminusLiveTweaksTool.swift")
 check("Start Live Tweaks" in live_tool
       and "Run downloaded JavaScript tweaks" not in live_tool
-      and "Samae Native Runtime" in live_tool,
-      "Live Tweaks keeps built-in overlays and points downloaded JS at the native runtime")
+      and "Samae Native Runtime" not in live_tool,
+      "Live Tweaks keeps built-in overlays only")
 check("force-quitting" in live_tool.lower() or "Force-quitting" in live_tool,
       "Live Tweaks UI warns about force-quitting")
 
@@ -116,37 +116,10 @@ check("SamaeTerminusApplyCylinder" in cyl_tool and "Combine effects" in cyl_tool
       and "Apply Cylinder Effect" in cyl_tool,
       "Cylinder UI supports single and combined effects")
 
-# Sources now use the native source manager and JavaScript runtime.
-native_runtime = SRC / "Access/SamaeNative/runtime"
-native_sources = text(native_runtime / "Sources.m")
-native_script = text(native_runtime / "Script.m")
-native_sources_h = text(native_runtime / "Sources.h")
-check("NSString *sources_add(" in native_sources_h
-      and "void sources_install(" in native_sources_h
-      and "sources_available_package" in native_sources_h
-      and "void sources_refresh(" in native_sources_h,
-      "the native source manager adds, refreshes and installs packages")
-check("script_start_all" in native_script and "script_start(" in native_script
-      and "rl_hook_generic" in native_script and "rl_hook_orig" in native_script,
-      "installed JavaScript uses the native hook bridge")
-check((SRC / "Access/Terminus/Tweaks/SamaeTerminusRepoTweaks.m").exists() is False
-      and (SRC / "Access/Terminus/UI/SamaeTerminusTweakSourcesTool.swift").exists() is False,
-      "the old Samae RepoTweaks source engine is removed")
-check((ROOT / "source_template/source.json").is_file()
-      and (ROOT / "source_template/tweaks/Hello/package.json").is_file()
-      and (ROOT / "source_template/tweaks/Hello/tweak.js").is_file()
-      and (ROOT / "source/source.json").is_file()
-      and (ROOT / "tools/make_source.py").is_file(),
-      "Samae ships source_template, its built-in source and the source builder")
-sources_tool = text(SRC / "App/SamaeNativeSourcesTool.swift")
-check("SamaeNativeRuntimeCreateSourcesViewController" in sources_tool
-      and "Open Sources" in sources_tool and "source_template" in sources_tool,
-      "Tweak Sources opens the native source manager")
-
 # Tools are registered.
 tools = text(SRC / "App/ToolsView.swift")
 for name in ("SamaeTerminusDeviceTweaksTool", "SamaeTerminusLiveTweaksTool",
-             "SamaeTerminusCylinderTool", "SamaeNativeSourcesTool"):
+             "SamaeTerminusCylinderTool"):
     check(name + "()" in tools, f"Tools tab lists {name}")
 
 # Carrier Alias matching rules, compiled and run on the host.
@@ -171,8 +144,7 @@ with tempfile.TemporaryDirectory() as td:
 brand = re.compile(r"\b(Cyanide|DarkSword|Facet)\b", re.I)
 ui_files = [SRC / "Access/Terminus/UI/SamaeTerminusDeviceTweaksTool.swift",
             SRC / "Access/Terminus/UI/SamaeTerminusLiveTweaksTool.swift",
-            SRC / "Access/Terminus/UI/SamaeTerminusCylinderTool.swift",
-            SRC / "App/SamaeNativeSourcesTool.swift"]
+            SRC / "Access/Terminus/UI/SamaeTerminusCylinderTool.swift"]
 hits = [p.name for p in ui_files if brand.search(text(p))]
 check(not hits, "new UI files carry no legacy vendor branding" + (f" ({', '.join(hits)})" if hits else ""))
 

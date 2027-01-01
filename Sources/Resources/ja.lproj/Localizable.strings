@@ -66,8 +66,6 @@
 "Restoring tones…" = "トーンを復元中…";
 "Restoring…" = "復元中…";
 "Retry" = "再試行";
-"Run diagnostics" = "診断を実行";
-"Running diagnostics…" = "診断を実行中…";
 "Scanning Wallet…" = "Wallet をスキャン中…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "通話録音の告知トーンを消音します。ワンタップで復元できます。";
 "Silence the disclosure beeps" = "通知音を消す";
@@ -154,7 +152,6 @@
 "No entries match this filter." = "このフィルターに一致する項目はありません。";
 "Share Log" = "ログを共有";
 "Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae は GNU GPL v3 のもとで公開されています。ソースは上記のリポジトリで入手できます。";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring リスプリングは WebKit ベースの手法です。脱獄ではなく、システムバイナリを変更しません。";
 "Silence recording tones" = "録音トーンを消音";
 "Original tones backed up" = "元のトーンをバックアップしました";
 "Tones silenced" = "トーンを消音しました";
@@ -604,14 +601,10 @@
 "Clear Imported Tokens" = "インポートしたトークンを消去";
 "Imported tokens cleared." = "インポートしたトークンを消去しました。";
 "Activation Helper" = "アクティベーション補助";
-"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g ヘルパーからコピーしたサンドボックストークンを貼り付けると、正確なプロファイル App ID がなくても任意の Bundle ID で Samae を実行できます。";
 "Active Token Paths" = "有効なトークンのパス";
-"Sandbox Token (blobswap)" = "サンドボックストークン（blobswap）";
 "Clipboard is empty." = "クリップボードが空です。";
 "Token imported and activated." = "トークンをインポートして有効化しました。";
-"Invalid or expired sandbox token." = "無効または期限切れのサンドボックストークンです。";
 "Sandbox Token" = "サンドボックストークン";
-"Run under any Bundle ID with a blobswap token" = "blobswap トークンで任意の Bundle ID で実行";
 "Disable proximity sensor" = "近接センサーを無効化";
 "Screen Time" = "スクリーンタイム";
 "Neutralize Screen Time Agent" = "スクリーンタイムエージェントを無効化";
@@ -663,7 +656,6 @@
 "Logs" = "ログ";
 "Scan Logs" = "ログをスキャン";
 "Clean Logs" = "ログを消去";
-"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "/var/mobile/Library/Logs（クラッシュ・診断・システムログ）を消去します。削除しても安全です。";
 "Cleaner" = "クリーナー";
 "Free app caches and logs" = "アプリのキャッシュとログを解放";
 "No app caches found. Tap Scan." = "アプリキャッシュが見つかりません。スキャンをタップ。";
@@ -838,7 +830,6 @@
 "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "WeChat、QQ、X、Weibo、Taobao、RED のガラスデザイン";
 "Checking installed apps…" = "インストール済みアプリを確認中…";
 "File access isn't set up yet." = "ファイルアクセスはまだ設定されていません。";
-"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "ツール → アクセスを設定 を開き、「このiPhone内」内の任意のフォルダを選ぶか、Sandbox Token をインポートしてください。Samae はまず自動で探します。";
 "The helper service is unavailable right now." = "ヘルパーサービスは現在利用できません。";
 "Try again" = "再試行";
 "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "切り替える前にアプリを完全に終了し、その後デバイスを強制再起動して、システムが古い値を書き戻さないようにしてください。";
@@ -921,12 +912,8 @@
 "Unlock region restrictions" = "地域制限を解除";
 "Sets RegionCode to LL (US), lifting region limits." = "RegionCode を LL（米国）に設定し、地域制限を解除します。";
 "Reports a different device model identifier. Use with care." = "別のデバイスモデル識別子を報告します。慎重に使用してください。";
-"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "デバイス機能キャッシュ（MobileGestalt）を編集します。変更には再スプリングではなく、完全な電源オフ再起動が必要です。実際に対応していない値を偽装すると不具合が起きる場合があります。";
 "Applied. Power your device fully off and on to load the change — a respring is not enough." = "適用しました。変更を読み込むにはデバイスを完全に電源オフして再度オンにしてください。再スプリングでは不十分です。";
-"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "変更が保持されませんでした。このビルド（おそらく iOS 27.3 beta 2 以降）では MobileGestalt の編集ができません。";
 "Couldn't apply: " = "適用できませんでした: ";
-"MobileGestalt cache not found." = "MobileGestalt キャッシュが見つかりません。";
-"MobileGestalt cache could not be parsed." = "MobileGestalt キャッシュを解析できませんでした。";
 "Device capability flags (iOS 26 – 27.3 b1)" = "デバイス機能フラグ（iOS 26 – 27.3 b1）";
 
 /* MobileGestalt iPadOS */
@@ -936,13 +923,9 @@
 /* MG backup/restore + status bar v2 */
 "Restore original values" = "元の値を復元";
 "No backup yet" = "まだバックアップがありません";
-"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "最初の変更前に、元の MobileGestalt の値のバックアップが自動的に保存されます。「復元」で戻せます。";
 "Restore original values?" = "元の値を復元しますか？";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "MobileGestalt の変更をすべて、Samae が編集する前の状態に戻します。完全な電源オフ再起動が必要です。";
 "Restored to the original values. Power your device fully off and on to load the change." = "元の値に復元しました。変更を読み込むにはデバイスを完全に電源オフして再度オンにしてください。";
-"Restore didn't stick. This build no longer allows MobileGestalt edits." = "復元が保持されませんでした。このビルドでは MobileGestalt の編集ができません。";
 "Couldn't restore: " = "復元できませんでした: ";
-"No MobileGestalt backup found." = "MobileGestalt のバックアップが見つかりません。";
 "Override network type" = "ネットワーク種別を上書き";
 
 /* MG expansion (GestaltX keys) */
@@ -1068,7 +1051,6 @@
 "Reset to default source" = "デフォルトのソースにリセット";
 
 /* MG persistent intent */
-"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "選択内容は保存されましたが、システムが書き込みを拒否しました。おそらく iOS 27.3 beta 2 以降で、MobileGestalt の編集ができなくなっています。トグルは引き続き選択内容を反映します。";
 "Your choices are still saved and will be re-attempted next time you tap Apply." = "選択内容は保存されており、次回「適用」をタップしたときに再試行されます。";
 
 /* Test Access v2 */
@@ -1138,12 +1120,10 @@
 
 /* Session additions */
 ", but the bundle ID is " = "、ただしバンドルIDは ";
-". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "。ヘルパーサービスはこの不一致を拒否します（4097）。App ID がバンドルID（またはワイルドカード）と一致するプロビジョニングプロファイルで再署名してください。MCM トークンは MobileGestalt キャッシュなどの MCM コンテナパスのみを対象とします。Library ツールには一致する署名が必要です。";
 ".GlobalPreferences (all apps)" = ".GlobalPreferences（すべてのApp）";
 "AI device spoof" = "AI用デバイス偽装";
 "Advanced & Testing" = "詳細とテスト";
 "All apps (global)" = "すべてのApp（グローバル）";
-"Allow Splat software updates" = "Splat ソフトウェアアップデートを許可";
 "Allow updating Splat to the same version as currently installed splat" = "現在インストール済みと同じバージョンへの Splat アップデートを許可";
 "Allows device to update to the same build version as currently installed version" = "現在インストール済みと同じビルドバージョンへのアップデートを許可します";
 "Applied. Restart the affected app (or respring) to load the change." = "適用しました。変更を反映するには対象のAppを再起動（または respring）してください。";
@@ -1178,7 +1158,6 @@
 "Diagnostic profile keys & experimental toggles" = "診断プロファイルのキーと実験的な切り替え";
 "Disabled SU availability alerts" = "アップデート提供のお知らせを無効にします";
 "Disabled Splat rollback" = "Splat のロールバックを無効にします";
-"Disabled automatic downloads of software update assets" = "ソフトウェアアップデート素材の自動ダウンロードを無効にします";
 "Disabled full replacement fallback if prepare fails with patching error" = "準備がパッチエラーで失敗した場合に完全置換へのフォールバックを無効にします";
 "Disables build version number comparison" = "ビルドバージョン番号の比較を無効にします";
 "Disables managed update requests" = "管理対象のアップデート要求を無効にします";
@@ -1189,7 +1168,6 @@
 "Enables managed update delay period" = "管理対象アップデートの遅延期間を有効にします";
 "Enables/Disabled automatic update client setting" = "自動アップデートのクライアント設定を有効／無効にします";
 "Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "自動アップデートのクライアント設定を有効／無効にします（以前のユーザー指定設定）。おそらく目的のものではありません。SUAutomaticUpdateV2Enabled を使うべきでしょう。";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 以降の既知の MobileGestalt 機能キーすべて。有効にすると値 1 を書き込み、無効にすると元の値を復元するかキーを削除します。これらの多くは単純なオン／オフのフラグではありません。デバイスにない機能を偽装すると不安定になることがあります。バックアップを保持し、必要に応じて復元を使用してください。";
 "Fake Splat installed" = "Splat インストール済みを偽装";
 "Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "クライアントオプションと素材属性について、Rapid Security Response の自動インストール設定を強制的にオフにします";
 "Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "クライアントオプションと素材属性について、Rapid Security Response の自動インストール設定を強制的にオンにします";
@@ -1241,7 +1219,6 @@
 "Interval time in seconds between recommended update notifications" = "推奨アップデート通知の間隔（秒）";
 "License" = "ライセンス";
 "Location Logging" = "位置情報ログ記録";
-"MCM token active for MobileGestalt only" = "MCM トークンは MobileGestalt のみで有効";
 "Marketing version (e.g. 27.2)" = "マーケティングバージョン（例: 27.2）";
 "Motion effects enabled" = "視差効果を有効化";
 "No backup yet — one will be created automatically on your first Apply." = "まだバックアップがありません — 最初の適用時に自動的に作成されます。";
@@ -1323,7 +1300,6 @@
 "Simulates an MDM administrator pushing a requested product marketing version" = "MDM 管理者が要求された製品マーケティングバージョンを配信する動作をシミュレートします";
 "Simulates unmet installation constraints" = "満たされていないインストール制約をシミュレートします";
 "Siri & Voice Logging" = "Siri と音声のログ記録";
-"Software Updates" = "ソフトウェアアップデート";
 "Space & Reserve" = "容量と予約";
 "Splat & Rollback" = "Splat とロールバック";
 "Spoof iOS version" = "iOS バージョンを偽装";
@@ -1335,7 +1311,6 @@
 "Telephony Logging" = "テレフォニーのログ記録";
 "The folder could not be opened." = "フォルダを開けませんでした。";
 "The sample rate (probability) of enabling the Get-Off testing flow" = "Get-Off テストフローを有効にするサンプルレート（確率）";
-"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "署名された application-identifier がこのAppのバンドルIDと一致しないため、siriactionsd はヘルパー接続を拒否します（4097）。App ID がバンドルIDと一致するプロファイルで再署名してください。MCM トークンは MobileGestalt キャッシュなどの MCM コンテナパスのみを対象とします。Library ツールには一致する署名が必要です。";
 "This build's signature uses application-identifier " = "このビルドの署名は次の application-identifier を使用しています ";
 "Thread Network" = "Thread ネットワーク";
 "To override the ramping portion of the session id" = "セッションIDの段階配信部分を上書きするため";
@@ -1344,7 +1319,6 @@
 "Version & MDM" = "バージョンと MDM";
 "Wallet & Identity" = "ウォレットと ID";
 "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Apple Intelligence の対象条件のために DeviceSupportsGenerativeModelSystems を書き込みます。iOS は非対応ハードウェアで AI を引き続きブロックする場合があります。";
-"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "ProductVersion と BuildVersion を MobileGestalt に書き込みます。Appやシステムコンポーネントはこれらの値を参照します。OTA/アップデートの動作が壊れる場合があります。現在の値を保持するには空のままにします。";
 "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "SBDisableAutomaticMallocStackLogging を .GlobalPreferences に書き込みます。";
 "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "SBEnableDynamicJetsamLimits を .GlobalPreferences に書き込みます。";
 "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "SBSearchDisabledDomains を .GlobalPreferences に書き込みます。実験的 — このキーはフラグではなくリスト値を期待する場合があります。";
@@ -1353,15 +1327,12 @@
 "Writing to .GlobalPreferences affects every app." = ".GlobalPreferences への書き込みはすべてのAppに影響します。";
 "Wrote the values, but couldn’t verify them on disk." = "値を書き込みましたが、ディスク上で確認できませんでした。";
 "if set to true, scans will be initiated with inboxupdaterd" = "有効にすると、スキャンは inboxupdaterd で開始されます";
-"override the reserve size for software update on the device" = "デバイス上のソフトウェアアップデート用予約サイズを上書きします";
-"override the system growth estiamtion of the new software update" = "新しいソフトウェアアップデートのシステム増加見積もりを上書きします";
 "softwareupdateservicesd preference keys" = "softwareupdateservicesd の環境設定キー";
 "verification failed: statusBarOverrides" = "検証に失敗しました: statusBarOverrides";
 "Hidden Apps" = "非表示のApp";
 "TapToRadar" = "TapToRadar";
 "Wi-Fi Diagnostics app" = "Wi-Fi診断App";
 "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Appleの内部バグ報告App（com.apple.TapToRadar）のアイコンをホーム画面に表示します。";
-"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "非表示のWi-Fi診断App（com.apple.wifi.app）のアイコンをホーム画面に表示します。";
 "Value: %d" = "値: %d";
 "Disable Spotlight shortcuts" = "Spotlightショートカットを無効化";
 "Turns off suggested app shortcuts in Spotlight search." = "Spotlight検索で提案されるAppショートカットをオフにします。";
@@ -1416,7 +1387,6 @@
 "Disable availability alerts" = "提供状況アラートを無効化";
 "Disable build number comparison" = "ビルド番号比較を無効化";
 "Disable managed request" = "管理対象リクエストを無効化";
-"MDM software update path" = "MDMソフトウェアアップデートのパス";
 "Query customer builds" = "顧客ビルドを照会";
 "Requested PMV" = "要求されたPMV";
 "Update required from factory" = "工場出荷アップデートが必須";
@@ -1728,8 +1698,6 @@
 "Allow Deprecated Web Kit TLS" = "非推奨ウェブキット TLSを許可";
 "Allow Device Name Modification" = "デバイス名前変更を許可";
 "Allow Device Sleep" = "デバイススリープを許可";
-"Allow Diagnostic Submission" = "診断送信を許可";
-"Allow Diagnostic Submission Modification" = "診断送信変更を許可";
 "Allow Dictation" = "音声入力を許可";
 "Allow Driver Do Not Disturb Modifications" = "ドライバ Do Not Disturb 変更を許可";
 "Allow ESIM Modification" = "ESIM 変更を許可";
@@ -1850,7 +1818,6 @@
 "Allow Siri 3489" = "Siri 3489を許可";
 "Allow Siri Server Logging" = "Siri サーバログ記録を許可";
 "Allow Smart Punctuation" = "スマート句読点を許可";
-"Allow Software Updates" = "ソフトウェアアップデートを許可";
 "Allow Speaker Volume Limit Modification" = "スピーカー音量制限変更を許可";
 "Allow Spell Check" = "スペルチェックを許可";
 "Allow Spotlight" = "Spotlightを許可";
@@ -1893,7 +1860,6 @@
 "Allow iTunes Social Pages" = "iTunes ソーシャルページを許可";
 "Allowed Game Center Other Player Types" = "許可されたGame Centerの他のプレイヤータイプ";
 "Cloud Configuration UI Complete" = "クラウド構成UI完了";
-"Enforced Software Update Delay" = "強制されたソフトウェアアップデートの遅延";
 "Force Air Drop Unmanaged" = "AirDrop 非管理対象を強制";
 "Force Air Play Outgoing Requests Pairing Password" = "AirPlay 発信リクエストペアリングパスワードを強制";
 "Force Air Print Trusted TLS Requirement" = "AirPrint 信頼済み TLS 要件を強制";
@@ -1905,7 +1871,6 @@
 "Force Classroom Unprompted App And Device Lock" = "クラスルーム確認なし App とデバイスロックを強制";
 "Force Classroom Unprompted Screen Observation" = "クラスルーム確認なし画面観察を強制";
 "Force Conference Room Display" = "会議ルームディスプレイを強制";
-"Force Delayed Software Updates" = "遅延ソフトウェアアップデートを強制";
 "Force Encrypted Backup" = "暗号化バックアップを強制";
 "Force FIPS Verification" = "FIPS 検証を強制";
 "Force Grant Supervisor Access In App Lock" = "許可管理者アクセス内 App ロックを強制";
@@ -2090,7 +2055,6 @@
 "Enables detailed Bluetooth logging that includes private data." = "プライベートデータを含む詳細なBluetoothログ記録を有効にします。";
 "Enables internal and debug widgets in the widget gallery." = "ウィジェットギャラリーで内部ウィジェットとデバッグウィジェットを有効にします。";
 "Enables verbose performance tracing for the audio system." = "オーディオシステムの詳細なパフォーマンストレースを有効にします。";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 以降の既知の MobileGestalt 機能キーすべて。有効にすると値 1 を書き込み、無効にすると元の値を復元するかキーを削除します。これらの多くは単純なオン/オフフラグではありません。端末にない機能を偽装すると不安定になることがあります。バックアップを保持し、必要に応じて復元を使用してください。";
 "Folder where the GPS binary log is written." = "GPSのバイナリログが書き込まれるフォルダ。";
 "Folder where the GPS vendor log is written." = "GPSのベンダーログが書き込まれるフォルダ。";
 "Full power logging" = "フル電力ログ記録";
@@ -2301,7 +2265,6 @@
 "Text" = "テキスト";
 "On / Off" = "オン / オフ";
 "On" = "オン";
-"Add any MobileGestalt key by its exact name and set a value. Samae hashes the name to its cache key for you. For keys not covered above — spoofing capabilities your device doesn’t have can cause instability; keep the backup." = "MobileGestalt のキーを正確な名前で追加し、値を設定できます。Samae が名前をキャッシュキーに変換します。上に載っていないキーについて — デバイスにない機能を偽装すると不安定になることがあります。バックアップを残しておいてください。";
 "Liquid Glass keys are written to the global preferences domain. On iOS 26 they take effect after a restart; on iOS 27 the system may ignore them. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "Liquid Glass のキーはグローバル環境設定ドメインに書き込まれます。iOS 26 では再起動後に反映されます。iOS 27 ではシステムが無視する場合があります。Disable Liquid Glass は iOS 26 専用です。Solarium Fallback は iOS 27 でも動作します。適用後にデバイスを強制再起動してください。";
 "System Apps" = "システムアプリ";
 "System apps" = "システムアプリ";
@@ -2367,7 +2330,6 @@
 "System Library" = "システムライブラリ";
 "Access method: Terminus (iOS 27.0–27.2.1)." = "アクセス方式：Terminus（iOS 27.0–27.2.1）";
 "Access method: hotd0g / Splork." = "アクセス方式：hotd0g / Splork";
-"Terminus did not open, but a sandbox token covers the checked locations." = "Terminus は起動しませんでしたが、確認した場所にはサンドボックストークンでアクセスできます。";
 "Terminus could not open access. Check the details in Session Log and try Test Access again." = "Terminus でアクセスを有効にできませんでした。セッションログを確認して、もう一度アクセスを確認してください。";
 "Samae has Terminus kernel access and could read all the system locations it checked." = "Samae は Terminus 経由でカーネルにアクセスし、確認したすべてのシステム領域を読み取れました。";
 "Samae has Terminus access but could read only %d of %d system locations." = "Samae は Terminus 経由でアクセスできますが、%2$d 件中 %1$d 件のシステム領域のみ読み取れました。";
@@ -2470,21 +2432,15 @@
 "Choose an image for this key" = "このキーの画像を選択";
 "Artwork Zoom" = "アートワークのズーム";
 "Adjust how large the new artwork appears on each key." = "各キーに新しいアートワークが表示される大きさを調整します。";
-"Couldn't read MobileGestalt: " = "MobileGestalt を読み取れませんでした：";
 "Applied. Respring to refresh SpringBoard and load the changes." = "適用しました。respring を実行して SpringBoard を更新し、変更を読み込んでください。";
-"The change didn't stick. The MobileGestalt cache rejected the write." = "変更が反映されませんでした。MobileGestalt キャッシュが書き込みを拒否しました。";
 "Restored to the original values. Respring to refresh SpringBoard." = "元の値に復元しました。respring を実行して SpringBoard を更新してください。";
-"Restore didn't stick. The MobileGestalt cache rejected the write." = "復元が反映されませんでした。MobileGestalt キャッシュが書き込みを拒否しました。";
 "Custom device name" = "カスタムデバイス名";
 "Build" = "Build";
 "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. Respring after applying or restoring changes. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and respring." = "Samae は最初の変更の前に元の値のバックアップを自動的に保存するため、いつでも「復元」をタップできます。変更の適用または復元の後に respring を実行してください。デバイスが実際には持っていない機能を偽装すると不安定になる場合があります。その場合は「復元」を使って respring を実行してください。";
-"Switches show explicit MobileGestalt overrides. Turning one off removes its override; hardware defaults may still enable the feature." = "スイッチは明示的な MobileGestalt の上書きを示します。オフにするとその上書きが削除されますが、ハードウェアのデフォルトによって機能が有効なままになる場合があります。";
 "Device name" = "デバイス名";
 "Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. Respring to refresh SpringBoard." = "ArtworkTraits 辞書内の ArtworkDeviceSubType を偽装して、Dynamic Island を移動したりデバイスのアートワークを変更したりします。iPhone のみ。respring を実行して SpringBoard を更新してください。";
 "Restore device identity" = "デバイスの識別情報を復元";
-"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling removes the override. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14 以降の既知の MobileGestalt 機能キーすべて。有効にすると値 1 を書き込み、無効にすると上書きを削除します。これらの多くは単純なオン/オフフラグではありません——デバイスが持っていない機能を偽装すると不安定になる場合があります。バックアップを保持し、必要に応じて「復元」を使ってください。";
 "Respring" = "Respring";
-"This reverts every MobileGestalt change back to how your device was before Samae edited it. You can respring after restoring." = "これは、Samae が編集する前のデバイスの状態に、すべての MobileGestalt の変更を戻します。復元の後に respring を実行できます。";
 "Bring in wallpaper packs from Files or a custom catalogue." = "「ファイル」またはカスタムカタログから壁紙パックを取り込みます。";
 "Browse Files" = "ファイルを閲覧";
 "Choose Video from Photos" = "「写真」から動画を選択";
@@ -2605,7 +2561,6 @@
 "The existing dialer backup is empty." = "既存のダイヤルパッドバックアップは空です。";
 "The original dialer image is empty." = "元のダイヤルパッド画像は空です。";
 "Terminus hasn't opened file access. Open Settings → Test Access to retry or inspect the status." = "Terminus はファイルアクセスを開いていません。設定 →「アクセスをテスト」を開いて再試行するか、状態を確認してください。";
-"Could not access MobileGestalt: " = "MobileGestalt にアクセスできませんでした：";
 "This device's CacheData layout is not recognized. The iPadOS change was not written." = "このデバイスの CacheData レイアウトは認識されません。iPadOS の変更は書き込まれませんでした。";
 "Enter a valid wallpaper feed URL." = "有効な壁紙フィードの URL を入力してください。";
 "Scanning launch snapshots" = "起動スナップショットをスキャン中";
@@ -3354,7 +3309,6 @@
 "MobileAsset audience" = "MobileAsset のオーディエンス";
 "Allow OS version change" = "OS バージョン変更を許可";
 "Allow same-version full replacement" = "同一バージョンの完全置換を許可";
-"Asset server: Software Update" = "アセットサーバー：Software Update";
 "Asset server: Update Brain" = "アセットサーバー：Update Brain";
 "Asset server: Recovery OS Update" = "アセットサーバー：Recovery OS Update";
 "Asset server: Recovery OS Update Brain" = "アセットサーバー：Recovery OS Update Brain";
@@ -3462,8 +3416,6 @@
 "Fonts from %@. Tap one to download it and apply it to the selected target." = "%@ のフォント。タップするとダウンロードして、選択したターゲットに適用します。";
 "Force hide Coming Soon tip" = "「近日公開」ヒントを強制的に非表示";
 "Force show Coming Soon tip" = "「近日公開」ヒントを強制的に表示";
-"Forcibly hides the Software Update Coming Soon tip regardless of its display criteria." = "表示条件に関係なく、ソフトウェアアップデートの「近日公開」ヒントを強制的に非表示にします。";
-"Forcibly shows the Software Update Coming Soon tip regardless of its actual status." = "実際の状態に関係なく、ソフトウェアアップデートの「近日公開」ヒントを強制的に表示します。";
 "Handle" = "ハンドル";
 "Hidden Photos app options" = "非表示の写真アプリのオプション";
 "Hide Labels" = "ラベルを非表示";
@@ -3521,7 +3473,6 @@
 "No legacy modules found." = "レガシーモジュールが見つかりません。";
 "No sideloaded apps found." = "サイドロードされたアプリが見つかりません。";
 "Overrides the SF Symbol image name shown in the Coming Soon tip (for example: sparkles)." = "「近日公開」ヒントに表示される SF Symbol の画像名を上書きします（例：sparkles）。";
-"Overrides the Software Update UI state value. Experimental; may show an inaccurate state." = "ソフトウェアアップデートの UI 状態値を上書きします。実験的であり、不正確な状態を表示する場合があります。";
 "Overrides the URL opened by the tip Learn More link." = "ヒントの「詳しく見る」リンクが開く URL を上書きします。";
 "Overrides the message body shown in the Coming Soon tip." = "「近日公開」ヒントに表示されるメッセージ本文を上書きします。";
 "Overrides the title shown in the Coming Soon tip." = "「近日公開」ヒントに表示されるタイトルを上書きします。";
@@ -3586,7 +3537,6 @@
 "The UIKit Debug Overlay is ready. Double-tap the status bar to open it." = "UIKit デバッグオーバーレイの準備ができました。ステータスバーをダブルタップして開きます。";
 "The default library contains standard fonts. Import a .ttc font to change Emoji." = "既定のライブラリには標準フォントが含まれます。絵文字を変更するには .ttc フォントを読み込んでください。";
 "The font library could not be loaded." = "フォントライブラリを読み込めませんでした。";
-"The last OS version recorded by the Software Update UI. State value." = "ソフトウェアアップデート UI が記録した最後の OS バージョン。状態値です。";
 "The original is backed up before Samae's first overwrite, and can be restored at any time." = "元のファイルは Samae が最初に上書きする前にバックアップされ、いつでも復元できます。";
 "The replacement could not be verified. The original backup is available." = "置き換えを検証できませんでした。元のバックアップが利用できます。";
 "The status bar time format was applied." = "ステータスバーの時刻形式を適用しました。";

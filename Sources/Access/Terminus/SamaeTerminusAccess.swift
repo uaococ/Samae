@@ -23,7 +23,6 @@ enum SamaeTerminusAccess {
     private static var active = false
     private static var attempted = false
     private static var hasFailed = false
-    private static var nativeHookMode = false
     private static var status = ""
     private static var roots: [String] = []
 
@@ -57,7 +56,7 @@ enum SamaeTerminusAccess {
 
     static var isActive: Bool {
         condition.lock(); defer { condition.unlock() }
-        return active && !nativeHookMode
+        return active
     }
 
     /// True while the Terminus kernel/ANE socket carrier or its SpringBoard
@@ -77,22 +76,7 @@ enum SamaeTerminusAccess {
     static var shouldUseTerminus: Bool {
         guard isSupported else { return false }
         condition.lock(); defer { condition.unlock() }
-        return !nativeHookMode && !hasFailed
-    }
-
-    /// True while the opt-in JinSB native SpringBoard runtime owns this run.
-    /// Samae's own Terminus engine must not start or open a SpringBoard session
-    /// at the same time.
-    static var isNativeHookMode: Bool {
-        condition.lock(); defer { condition.unlock() }
-        return nativeHookMode
-    }
-
-    static func setNativeHookMode(_ enabled: Bool) {
-        condition.lock()
-        nativeHookMode = enabled
-        condition.broadcast()
-        condition.unlock()
+        return !hasFailed
     }
 
     static var statusText: String {
@@ -123,10 +107,6 @@ enum SamaeTerminusAccess {
         guard isSupported else { return false }
 
         condition.lock()
-        if nativeHookMode {
-            condition.unlock()
-            return false
-        }
         while true {
             if active {
                 // Cached tokens keep file access working after a background

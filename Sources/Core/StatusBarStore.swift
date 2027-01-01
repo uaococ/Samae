@@ -464,8 +464,7 @@ final class StatusBarModel: ObservableObject {
     @Published var busyTitle = ""
     @Published var log: [String] = []
     @Published var alertMessage: String?
-    @Published var diagnostics = ""
-    /// Controls whether the alert offers NeoSpring respring. It stays false
+    /// Controls whether the alert offers respring. It stays false
     /// when the live override domain could not be refreshed, because a
     /// respring would then restore systemstatusd's cached override again.
     @Published var offerRespring = false
@@ -647,10 +646,4 @@ final class StatusBarModel: ObservableObject {
         }
     }
 
-    func runDiagnostics() async {
-        guard !busy else { return }
-        busy = true; busyTitle = L("Running diagnostics…")
-        diagnostics = await Task.detached { StatusBarStore.shared.diagnostics() }.value
-        busy = false
-    }
 }
