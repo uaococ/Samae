@@ -69,6 +69,7 @@ final class AppModel: ObservableObject {
     @Published var log: [String] = []
     @Published var busy = false
     @Published var busyTitle = ""
+    @Published var diagnostics = ""
     @Published var isRespringing = false
     /// True while Terminus releases its kernel session before the respring starts.
     @Published private(set) var isPreparingRespring = false
@@ -478,7 +479,7 @@ final class AppModel: ObservableObject {
                 (L("Applications"), "/Applications",
                  probeTarget(root: "/Applications",
                              candidates: ["/Applications/Preferences.app",
-                                          "/Applications/MobileSafari.app"]), false),
+                                          "/Applications/MobileSafari.app"])),
                 (L("System Library"), "/private/var/mobile/Library",
                  probeTarget(root: "/private/var/mobile/Library",
                              candidates: ["/private/var/mobile/Library/Preferences",

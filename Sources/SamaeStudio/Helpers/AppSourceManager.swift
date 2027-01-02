@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  AppSourceManager.swift
-//  Shared repository URL and optional GitHub authentication for Cloud Gallery.
+//  Samae
+//
+//  Manages the Samae signing-tool repository link (Feather / SideStore / AltStore /
+//  ESign / TrollApps) and in-app OTA release update checking. GitHub direct only.
 //
 
 import Foundation
@@ -67,6 +70,49 @@ final class AppSourceManager: ObservableObject {
     static let shared = AppSourceManager()
 
     nonisolated static let defaultRepoSlug = "Mikasa-san/Samae"
+
+    @Published var repoSlug: String {
+        didSet {
+            let previous = Self.currentEffectiveRepoSlug()
+            let trimmed = repoSlug.trimmingCharacters(in: .whitespacesAndNewlines)
+            UserDefaults.standard.set(trimmed.isEmpty ? Self.defaultRepoSlug : trimmed, forKey: "samae_source_repo_slug")
+            if previous != normalizedSlug {
+                latestRelease = nil
+                hasNewerUpdate = false
+                lastCheckStatus = ""
+            }
+        }
+    }
+
+    @Published var githubToken: String {
+        didSet {
+            UserDefaults.standard.set(githubToken.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "samae_source_github_token")
+        }
+    }
+
+    @Published private(set) var isCheckingUpdate: Bool = false
+    @Published private(set) var latestRelease: RemoteVersionInfo?
+    @Published private(set) var hasNewerUpdate: Bool = false
+    @Published private(set) var lastCheckStatus: String = ""
+    @Published private var dismissedUpdate = UserDefaults.standard.string(forKey: "Samae.update.dismissedSourceVersion")
+
+    var bannerVersion: String? {
+        guard hasNewerUpdate, let latestRelease, dismissedUpdate != updateID(latestRelease) else { return nil }
+        return latestRelease.version
+    }
+
+    func dismissUpdateBanner() {
+        guard let latestRelease else { return }
+        let identifier = updateID(latestRelease)
+        UserDefaults.standard.set(identifier, forKey: "Samae.update.dismissedSourceVersion")
+        dismissedUpdate = identifier
+    }
+
+    private func updateID(_ release: RemoteVersionInfo) -> String {
+        "\(normalizedSlug)|\(release.version)|\(release.buildVersion ?? "")"
+    }
+
+    /// Samae ships GitHub-direct only; CN mirrors were removed.
     nonisolated static var prefersCNMirror: Bool { false }
 
     nonisolated static var currentGitHubToken: String {
@@ -82,7 +128,7 @@ final class AppSourceManager: ObservableObject {
         return cleaned.contains("/") ? cleaned : defaultRepoSlug
     }
 
-    /// Adds an optional token only for GitHub hosts and the configured repository.
+    /// Attaches an optional private test token only for the Samae repo on GitHub hosts.
     nonisolated static func applyGitHubAuthIfNeeded(to request: inout URLRequest) {
         let token = currentGitHubToken
         guard !token.isEmpty,
@@ -97,9 +143,24 @@ final class AppSourceManager: ObservableObject {
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
     }
 
-    private init() {}
+    private init() {
+        let savedSlug = UserDefaults.standard.string(forKey: "samae_source_repo_slug") ?? Self.defaultRepoSlug
+        self.repoSlug = savedSlug.isEmpty ? Self.defaultRepoSlug : savedSlug
+        self.githubToken = UserDefaults.standard.string(forKey: "samae_source_github_token") ?? ""
+    }
 
-    private var normalizedSlug: String { Self.currentEffectiveRepoSlug() }
+    private var normalizedSlug: String {
+        let cleaned = repoSlug.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "https://github.com/", with: "")
+            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return cleaned.contains("/") ? cleaned : Self.defaultRepoSlug
+    }
+
+    private var rawBase: String { "https://raw.githubusercontent.com/\(normalizedSlug)/main" }
+
+    var activeAltStoreRepoURL: String { "\(rawBase)/repo/apps.json" }
+    var activeESignRepoURL: String { "\(rawBase)/repo/esign.json" }
+    var effectiveRepoSlug: String { normalizedSlug }
 
     func candidateRawURLs(for relativeRepoPath: String) -> [URL] {
         CloudGalleryManager.buildRepoURLs(pathOrURL: relativeRepoPath, repoSlug: normalizedSlug, branch: "main")
