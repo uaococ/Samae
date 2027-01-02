@@ -22,6 +22,13 @@ enum IconThemeError: LocalizedError {
     }
 }
 
+/// One icon from a theme repo or folder, ready to apply as a real icon.
+struct IconImport: Identifiable {
+    let id: String
+    var title: String
+    let png: Data
+}
+
 struct HomeScreenApp: Identifiable, Hashable {
     let bundleID: String
     let displayName: String
