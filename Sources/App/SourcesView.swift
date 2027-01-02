@@ -114,7 +114,7 @@ struct SourcesView: View {
             }
             .themedCard()
         }
-        .navigationTitle(L("Theme and Font Sources"))
+        .navigationTitle(L("Source Management"))
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .task {
