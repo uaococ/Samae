@@ -383,10 +383,12 @@ struct StatusBarTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply() } }
-                    .samaeApplyCapsule()
-                    .disabled(isBusy || !model.canApply)
+            if model.canApply {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L("Apply")) { Task { await model.apply() } }
+                        .samaeApplyCapsule()
+                        .disabled(isBusy)
+                }
             }
         }
         .task { await preferences.load() }

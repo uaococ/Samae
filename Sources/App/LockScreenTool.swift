@@ -80,6 +80,7 @@ struct LockScreenTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
+            if canApply {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     confirmKeypadApply = true
@@ -87,7 +88,7 @@ struct LockScreenTool: View {
                     Text(L("Apply"))
                 }
                 .samaeApplyCapsule()
-                .disabled(busy || loadingKeyImage || themeImport.isBusy || !canApply)
+                .disabled(busy || loadingKeyImage || themeImport.isBusy)
                 .accessibilityIdentifier("keypad-apply-button")
                 .confirmationDialog(L("Apply this passcode theme?"), isPresented: $confirmKeypadApply) {
                     Button {
@@ -102,6 +103,7 @@ struct LockScreenTool: View {
                 } message: {
                     Text(L("Samae will save the existing key artwork, replace it with the imported images, and read the files back to verify the write."))
                 }
+            }
             }
         }
         .overlay { if busy { busyOverlay } }

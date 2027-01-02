@@ -173,16 +173,18 @@ struct DialerThemeTool: View {
                     .accessibilityLabel(L("Theme options"))
                     .disabled(busy || loading || loadingKeyImage)
             }
+            if hasChanges {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { confirmApply = true }
                     .samaeApplyCapsule()
-                    .disabled(busy || loading || loadingKeyImage || loadError != nil || !hasChanges)
+                    .disabled(busy || loading || loadingKeyImage || loadError != nil)
                     .confirmationDialog(L("Apply this dialer theme?"), isPresented: $confirmApply) {
                         Button(L("Apply")) { apply() }
                         Button(L("Cancel"), role: .cancel) {}
                     } message: {
                         Text(L("Samae will back up the existing dialer key images before replacing the selected keys."))
                     }
+            }
             }
         }
         .overlay {

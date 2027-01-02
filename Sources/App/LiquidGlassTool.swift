@@ -143,9 +143,11 @@ struct LiquidGlassSections: View {
             // The system glass switches keep their own Apply (the host page's
             // toolbar Apply writes the UIKit keys): same domains, keys and
             // dirty check as when this was a page of its own.
-            Button(L("Apply")) { Task { await sb.apply(domains: glassDomains, keys: glassKeys) } }
-                .fontWeight(.semibold)
-                .disabled(sb.busy || !sb.isDirty(for: glassDomains, keys: glassKeys))
+            if sb.isDirty(for: glassDomains, keys: glassKeys) {
+                Button(L("Apply")) { Task { await sb.apply(domains: glassDomains, keys: glassKeys) } }
+                    .samaeApplyCapsule()
+                    .disabled(sb.busy)
+            }
         } header: {
             Text(L("System glass"))
         } footer: {

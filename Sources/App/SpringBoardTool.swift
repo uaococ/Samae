@@ -94,10 +94,12 @@ struct SpringBoardTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply(domains: domains, keys: preferenceKeys) } }
-                    .samaeApplyCapsule()
-                    .disabled(model.busy || !model.isDirty(for: domains, keys: preferenceKeys))
+            if model.isDirty(for: domains, keys: preferenceKeys) {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L("Apply")) { Task { await model.apply(domains: domains, keys: preferenceKeys) } }
+                        .samaeApplyCapsule()
+                        .disabled(model.busy)
+                }
             }
         }
         .task { await model.load() }

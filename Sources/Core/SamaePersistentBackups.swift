@@ -54,7 +54,6 @@ enum SamaePersistentBackups {
         Item(base: .documents, relativePath: "Samae/IconTheme/records.json", isDirectory: false),
         Item(base: .documents, relativePath: "Samae/PosterBoardBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/ControlCenterBackups", isDirectory: true),
-        Item(base: .documents, relativePath: "Samae/DaemonBackups", isDirectory: true),
         Item(base: .documents, relativePath: "CardFace/Backups", isDirectory: true),
         Item(base: .documents, relativePath: "CardFace/applied.json", isDirectory: false),
         Item(base: .documents, relativePath: "mobilegestalt-backup.plist", isDirectory: false),

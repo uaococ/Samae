@@ -107,9 +107,11 @@ private struct ControlCenterEditor: View {
                 if file == .layout, pages.indices.contains(selectedPage), pages[selectedPage].controls.count > 1 {
                     EditButton().buttonStyle(.plain)
                 }
-                Button(L("Apply")) { Task { await run(.apply) } }
-                    .samaeApplyCapsule()
-                    .disabled(busy || baseline == nil || !hasChanges)
+                if hasChanges {
+                    Button(L("Apply")) { Task { await run(.apply) } }
+                        .samaeApplyCapsule()
+                        .disabled(busy || baseline == nil)
+                }
             }
         }
         .overlay {

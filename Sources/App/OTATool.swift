@@ -20,6 +20,8 @@ final class OTAModel: ObservableObject {
     @Published var busy = false
     @Published var alert: String?
 
+    var hasChanges: Bool { wantBlock != prefsBlocked || wantTVProfile != tvProfileBlocked }
+
     func load() async {
         let p = await Task.detached { OTAStore.isPrefsBlocked }.value
         prefsBlocked = p
@@ -131,10 +133,12 @@ struct OTATool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply() } }
-                    .samaeApplyCapsule()
-                    .disabled(model.busy)
+            if model.hasChanges {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L("Apply")) { Task { await model.apply() } }
+                        .samaeApplyCapsule()
+                        .disabled(model.busy)
+                }
             }
         }
         .overlay { if model.busy { BusyOverlay(title: L("Applying…"), log: []) } }

@@ -509,10 +509,12 @@ struct HomeScreenOptionsTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await sb.apply(domains: homeDomains, keys: homeKeys) } }
-                    .samaeApplyCapsule()
-                    .disabled(sb.busy || !sb.isDirty(for: homeDomains, keys: homeKeys))
+            if sb.isDirty(for: homeDomains, keys: homeKeys) {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L("Apply")) { Task { await sb.apply(domains: homeDomains, keys: homeKeys) } }
+                        .samaeApplyCapsule()
+                        .disabled(sb.busy)
+                }
             }
         }
         .task { await sb.load() }

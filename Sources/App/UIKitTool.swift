@@ -353,6 +353,8 @@ final class UIKitDefaultsModel: ObservableObject {
     private var loadedInts: [String: Int] = [:]
     private var loadedDoubles: [String: Double] = [:]
 
+    var hasChanges: Bool { enabled != loaded || ints != loadedInts || doubles != loadedDoubles }
+
     func loadApps() {
         apps = AppCatalog.entries()
             .filter { !$0.bundleID.isEmpty && $0.bundleID.contains(".") }
@@ -560,10 +562,12 @@ struct UIKitTool: View {
         .navigationTitle(L("UIKit"))
         .samaeScreen()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply() } }
-                    .samaeApplyCapsule()
-                    .disabled(model.busy)
+            if model.hasChanges {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L("Apply")) { Task { await model.apply() } }
+                        .samaeApplyCapsule()
+                        .disabled(model.busy)
+                }
             }
         }
         .task {
