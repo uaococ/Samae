@@ -6,6 +6,61 @@
 
 import Foundation
 import Combine
+import UIKit
+
+enum SigningClientTarget: String, CaseIterable, Identifiable {
+    case feather
+    case sidestore
+    case altstore
+    case esign
+    case trollapps
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .feather: return "Feather"
+        case .sidestore: return "SideStore"
+        case .altstore: return "AltStore"
+        case .esign: return "ESign"
+        case .trollapps: return "TrollApps"
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .feather: return "leaf.fill"
+        case .sidestore: return "shippingbox.fill"
+        case .altstore: return "arrow.down.app.fill"
+        case .esign: return "signature"
+        case .trollapps: return "sparkles.rectangle.stack.fill"
+        }
+    }
+
+    var usesESignFormat: Bool { self == .esign }
+
+    func deepLinkURL(for sourceURL: String) -> URL? {
+        var allowed = CharacterSet.urlQueryAllowed
+        allowed.remove(charactersIn: "&+=?")
+        let encoded = sourceURL.addingPercentEncoding(withAllowedCharacters: allowed) ?? sourceURL
+        switch self {
+        case .feather:    return URL(string: "feather://source/\(sourceURL)")
+        case .sidestore:  return URL(string: "sidestore://source?url=\(encoded)")
+        case .altstore:   return URL(string: "altstore://source?url=\(encoded)")
+        case .esign:      return URL(string: "esign://addsource?url=\(encoded)")
+        case .trollapps:  return URL(string: "trollapps://add?url=\(encoded)")
+        }
+    }
+}
+
+struct RemoteVersionInfo: Equatable, Sendable {
+    let version: String
+    let buildVersion: String?
+    let dateString: String
+    let changelog: String
+    let downloadURL: String
+    let sizeBytes: Int64
+}
 
 @MainActor
 final class AppSourceManager: ObservableObject {
