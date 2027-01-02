@@ -20,18 +20,15 @@ struct RootView: View {
                 NavigationStack { ToolsView() }
                     .tabItem { Label(L("Tools"), systemImage: "slider.horizontal.3") }
                     .tag(0)
-                NavigationStack { AppsView() }
-                    .tabItem { Label(L("Apps"), systemImage: "square.grid.2x2.fill") }
+                NavigationStack { SystemView() }
+                    .tabItem { Label(L("System"), systemImage: "gearshape.2.fill") }
                     .tag(1)
-                NavigationStack { WallpapersHome() }
-                    .tabItem { Label(L("Wallpapers"), systemImage: "photo.stack.fill") }
-                    .tag(2)
                 NavigationStack { ThemesView() }
                     .tabItem { Label(L("Themes"), systemImage: "paintpalette.fill") }
-                    .tag(3)
+                    .tag(2)
                 NavigationStack { SettingsView() }
                     .tabItem { Label(L("Settings"), systemImage: "gearshape.fill") }
-                    .tag(4)
+                    .tag(3)
             }
             .tint(SamaeStyle.accent)
             .accentColor(SamaeStyle.accent)

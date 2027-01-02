@@ -12,7 +12,6 @@ struct WallpapersHome: View {
 
     var body: some View {
         List {
-            SamaeHomePageHeader(title: L("Wallpapers"))
 
             Section {
                 NavigationLink { StudioHomeView().toolbar(.visible, for: .navigationBar) } label: {
@@ -43,7 +42,8 @@ struct WallpapersHome: View {
             } header: { Text(L("Manage Wallpapers")) }
             .themedCard()
         }
-        .samaeHomeScreen()
+        .navigationTitle(L("Wallpapers"))
+        .samaeScreen()
     }
 
     @ViewBuilder private func row(_ icon: String, _ tint: Color, _ title: String, _ detail: String) -> some View {

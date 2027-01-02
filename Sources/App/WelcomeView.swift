@@ -36,14 +36,10 @@ struct WelcomeView: View {
                                L("Glass switches for the system and X"))
                     featureRow("app.badge.checkmark", .pink, L("Icon Themes"),
                                L("Theme your app icons & auto-hide originals"))
-                    featureRow("app.badge", .red, L("App Badges"),
-                               L("Customize or clear Home Screen red badges"))
                     featureRow("cellularbars", .blue, L("Status Bar"),
                                L("Carrier, battery and bars (dual-SIM)"))
                     featureRow("photo.on.rectangle.angled", .cyan, L("Wallpapers"),
                                L("Apply PosterBoard .tendies packs"))
-                    featureRow("rectangle.ratio.3.to.4", .indigo, L("Change Resolution"),
-                               L("Set a custom render resolution"))
                     featureRow("photo.on.rectangle", .pink, L("App Launch Images"),
                                L("Replace per-app launch artwork"))
                     featureRow("speaker.wave.2", .teal, L("App Sound Files"),

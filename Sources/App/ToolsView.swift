@@ -13,8 +13,7 @@ struct ToolsView: View {
 
     /// A single navigable tool row, held as data with a consistent appearance.
     private struct ToolDef: Identifiable {
-        // Several tools intentionally share a symbol ("Real App Icon" and
-        // "3 App Bypass" both use app.badge.checkmark). The icon alone is not
+        // The icon alone is not
         // a row identity: SwiftUI then reuses one row for both and can hide
         // the other. Use the complete visible content instead.
         var id: String { "\(icon)|\(title)|\(detail)" }
@@ -35,58 +34,29 @@ struct ToolsView: View {
     // MARK: Catalog
 
     private var groups: [ToolGroup] {
-        var all: [ToolGroup] = [
+        [
             ToolGroup(title: L("App Tweaks"), tools: [
                 ToolDef(icon: "lock.open.display", tint: .blue,
                         title: L("App Decrypt"),
                         detail: L("Make an unsigned decrypted IPA of an installed app"),
                         destination: AnyView(SamaeAppDecryptTool())),
-                ToolDef(icon: "app.badge.checkmark", tint: .pink,
-                        title: L("Real App Icon"), detail: L("Replace an app's actual Home Screen icon"),
-                        destination: AnyView(SamaeTerminusAppIconTool())),
                 ToolDef(icon: "app.badge.checkmark", tint: .green,
                         title: L("3 App Bypass"), detail: L("Remove the free-profile 3 app limit marker"),
                         destination: AnyView(ThreeAppBypassTool())),
-            ]),
-            ToolGroup(title: L("Display & Interface"), tools: [
-                ToolDef(icon: "rectangle.ratio.3.to.4", tint: .indigo,
-                        title: L("Change Resolution"), detail: L("Set a custom render resolution"),
-                        destination: AnyView(ResolutionTool())),
-                ToolDef(icon: "switch.2", tint: .teal,
-                        title: L("Control Center"), detail: L("Arrange controls, use presets, and adjust module options"),
-                        destination: AnyView(ControlCenterTool())),
-                ToolDef(icon: "textformat", tint: .purple,
-                        title: L("Fonts"),
-                        detail: L("Store, system fonts, packs, clock and keyboard options"),
-                        destination: AnyView(FontsHubView())),
-                ToolDef(icon: "cellularbars", tint: .blue,
-                        title: L("Status Bar"), detail: L("Carrier, battery and bars (dual-SIM)"),
-                        destination: AnyView(StatusBarTool())),
-                ToolDef(icon: "square.on.square.dashed", tint: .blue,
-                        title: L("UIKit"), detail: L("Interface options for all apps or one app"),
-                        destination: AnyView(UIKitTool())),
-            ]),
-            ToolGroup(title: L("Home Screen"), tools: [
-                ToolDef(icon: "square.grid.3x3.fill", tint: .indigo,
-                        title: L("Layout & Sorting"), detail: L("Sort Home Screen pages with a preview"),
-                        destination: AnyView(HomeScreenLayoutTool())),
-                ToolDef(icon: "square.grid.2x2", tint: .blue,
-                        title: L("Home Screen Options"), detail: L("Large icons, Live Icons, dimming, dock App Library"),
-                        destination: AnyView(HomeScreenOptionsTool())),
                 ToolDef(icon: "square.grid.2x2.fill", tint: .purple,
                         title: L("System Apps"), detail: L("Open hidden apps or add them to the Home Screen"),
                         destination: AnyView(SystemAppsTool())),
+                ToolDef(icon: "photo.on.rectangle", tint: .pink,
+                        title: L("App Launch Images"), detail: L("Replace per-app launch artwork"),
+                        destination: AnyView(LaunchImagesView())),
+                ToolDef(icon: "speaker.wave.2", tint: .teal,
+                        title: L("App Sound Files"), detail: L("Replace per-app bundled sounds"),
+                        destination: AnyView(AppSoundsView())),
+                ToolDef(icon: "creditcard.fill", tint: .green,
+                        title: L("Wallet Card Face"), detail: L("Replace Wallet pass artwork"),
+                        destination: AnyView(WalletCardTool())),
             ]),
             ToolGroup(title: L("System Tweaks"), tools: [
-                ToolDef(icon: "arrow.down.circle.dotted", tint: .orange,
-                        title: L("OTA Update"), detail: L("Block or restore iOS software updates"),
-                        destination: AnyView(OTATool())),
-                ToolDef(icon: "switch.2", tint: .indigo,
-                        title: L("System Tweaks"), detail: L("Hidden preference toggles"),
-                        destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .camera, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI, .tapToRadar, .wifiApp, .chronod], titleKey: "System Tweaks", hiddenGroups: SBProfileCatalog.experimentalGroups.union(["Liquid Glass", "Glass Debug", "Status Bar", "Phone", "Home Screen", "Apple TV Profile"]).union(ControlCenterPreferences.groups)))),
-                ToolDef(icon: "flask", tint: .orange,
-                        title: L("Experimental"), detail: L("Diagnostic profile keys & experimental toggles"),
-                        destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .mobileBluetoothDebug, .coreCaptureBT, .apsd, .persistentConnection, .assistantLogging, .voiceTrigger, .voiceServicesLogging, .commcenter, .ccPerformanceTrace, .coreAudioCAReporting, .tailspin, .powerlogd, .locationd, .gpsd, .homed], titleKey: "Experimental", onlyGroups: SBProfileCatalog.experimentalGroups))),
                 ToolDef(icon: "cpu", tint: .mint,
                         title: L("MobileGestalt"), detail: L("Device capability flags"),
                         destination: AnyView(GestaltView())),
@@ -95,52 +65,18 @@ struct ToolsView: View {
                         destination: AnyView(ShortcutOptionsTool())),
             ]),
             ToolGroup(title: L("Maintenance"), tools: [
-                ToolDef(icon: "phone.badge.waveform", tint: .orange,
-                        title: L("Call Recording Tones"), detail: L("Silence the disclosure beeps"),
-                        destination: AnyView(CallToneTool())),
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
                         title: L("Process Viewer"),
                         detail: L("Userspace process list and live telemetry"),
                         destination: AnyView(SamaeProcessViewerTool())),
-                ToolDef(icon: "wrench.and.screwdriver.fill", tint: .brown,
-                        title: L("System Actions"), detail: L("Screen Time & watchOS compatibility"),
-                        destination: AnyView(SystemActionsView())),
                 ToolDef(icon: "trash", tint: .gray,
                         title: L("System Caches"), detail: L("Free space from system cache folders"),
                         destination: AnyView(SystemCachesView())),
+                ToolDef(icon: "tray.full.fill", tint: .teal,
+                        title: L("App Caches"), detail: L("Scan and clear cached files by app"),
+                        destination: AnyView(AppCachesView())),
             ]),
         ]
-        do {
-            let terminusGroups = [
-                ToolGroup(title: L("SpringBoard Tweaks"), tools: [
-                    ToolDef(icon: "rectangle.bottomthird.inset.filled", tint: .blue,
-                            title: L("5 App Dock"), detail: L("Put five icons in the Dock"),
-                            destination: AnyView(SamaeTerminusSpringBoardTweakTool(kind: .fiveAppDock))),
-                    ToolDef(icon: "eye.slash", tint: .pink,
-                            title: L("Hide Labels"), detail: L("Hide the labels under Home Screen icons"),
-                            destination: AnyView(SamaeTerminusSpringBoardTweakTool(kind: .hideLabels))),
-                    ToolDef(icon: "wrench.and.screwdriver.fill", tint: .indigo,
-                            title: L("Terminus Remote Tweaks"), detail: L("Clock format, grid, rotation and HUD"),
-                            destination: AnyView(SamaeTerminusRemoteTweaksTool())),
-                    ToolDef(icon: "square.stack.3d.up.fill", tint: .teal,
-                            title: L("Terminus Extras"), detail: L("SBCustomizer and more"),
-                            destination: AnyView(SamaeTerminusExtrasTool())),
-                    ToolDef(icon: "antenna.radiowaves.left.and.right", tint: .green,
-                            title: L("Device Tweaks"),
-                            detail: L("CarPlay, Powercuff, Carrier Alias and FastLockX Lite"),
-                            destination: AnyView(SamaeTerminusDeviceTweaksTool())),
-                    ToolDef(icon: "cube.transparent", tint: .purple,
-                            title: L("Cylinder"),
-                            detail: L("3D Home Screen page effects"),
-                            destination: AnyView(SamaeTerminusCylinderTool())),
-                    ToolDef(icon: "wand.and.stars", tint: .orange,
-                            title: L("One-Shot Tweaks"), detail: L("App Library, dots, wake, layout and animation speed"),
-                            destination: AnyView(SamaeTerminusOneShotTool())),
-                ]),
-            ]
-            all.append(contentsOf: terminusGroups)
-        }
-        return all
     }
 
     // MARK: Rows

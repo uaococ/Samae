@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "3.9.3.17"
-    CURRENT_PROJECT_VERSION: "56"
+    MARKETING_VERSION: "3.9.3.18"
+    CURRENT_PROJECT_VERSION: "57"
     "ARCHS[sdk=iphoneos*]": arm64e
     "ARCHS[sdk=iphonesimulator*]": arm64
     TARGETED_DEVICE_FAMILY: "1"
@@ -86,7 +86,7 @@ targets:
       - path: Sources/Widgets/SamaeWidgets.swift
       - path: Sources/Core/SamaeAccessCore.swift
       - path: Sources/Core/BadgeStore.swift
-      - path: Sources/App/BadgeIntents.swift
+      - path: Sources/App/RespringIntents.swift
       - path: Sources/Widgets/Resources
       - path: Sources/Resources/zh-Hans.lproj/AppShortcuts.strings
         buildPhase: resources
