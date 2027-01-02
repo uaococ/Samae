@@ -246,7 +246,7 @@ struct SettingsView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
-                .padding(.top, 8)
+                .padding(.top, -6)
                 .padding(.bottom, 20)
                 .listRowInsets(EdgeInsets())
                 .listRowSeparator(.hidden)

@@ -89,8 +89,7 @@ struct LogView: View {
 
     var body: some View {
         List {
-            SystemLogControls()
-            Section(L("Session Log")) {
+            Section {
                 if log.lines.isEmpty {
                     Text(L("No activity yet.")).foregroundStyle(.secondary)
                 }

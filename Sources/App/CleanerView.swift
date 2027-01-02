@@ -10,22 +10,27 @@ private func formatBytes(_ bytes: Int64) -> String {
     ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
 }
 
-struct SystemLogControls: View {
+struct SystemLogsView: View {
     @StateObject private var model = CleanerModel()
     @State private var confirmClean = false
 
     var body: some View {
-        Section(L("System Logs")) {
-            LabeledContent(L("Space used"), value: model.logsSizeText)
-                .monospacedDigit()
-            if model.busy {
-                ProgressView(model.busyText)
-            } else {
-                Button(L("Scan Logs"), systemImage: "arrow.clockwise") { model.scanLogs() }
-                Button(L("Clean Logs"), systemImage: "trash", role: .destructive) { confirmClean = true }
+        List {
+            Section {
+                LabeledContent(L("Space used"), value: model.logsSizeText)
+                    .monospacedDigit()
+                if model.busy {
+                    ProgressView(model.busyText)
+                } else {
+                    Button(L("Scan Logs"), systemImage: "arrow.clockwise") { model.scanLogs() }
+                    Button(L("Clean Logs"), systemImage: "trash", role: .destructive) { confirmClean = true }
+                }
             }
+            .themedCard()
         }
-        .themedCard()
+        .navigationTitle(L("System Logs"))
+        .navigationBarTitleDisplayMode(.inline)
+        .samaeScreen()
         .alert(L("Clean System Logs?"), isPresented: $confirmClean) {
             Button(L("Clean Logs"), role: .destructive) { model.cleanLogs() }
             Button(L("Cancel"), role: .cancel) {}
