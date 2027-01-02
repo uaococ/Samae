@@ -147,9 +147,9 @@ struct SamaeFontStoreView: View {
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
             NavigationLink {
-                SourcesView()
+                SamaeFontPacksTool()
             } label: {
-                Label(L("Manage Sources"), systemImage: "link")
+                Label(L("Import Font Pack"), systemImage: "archivebox.fill")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(SamaeActionStyle(prominent: true))
@@ -160,11 +160,6 @@ struct SamaeFontStoreView: View {
 
     private var menu: some View {
         Menu {
-            NavigationLink {
-                SourcesView()
-            } label: {
-                Label(L("Manage Sources"), systemImage: "link")
-            }
             Button {
                 SamaeFontStore.clearCache()
                 cacheBytes = 0

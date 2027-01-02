@@ -21,7 +21,7 @@ struct RootView: View {
                     .tabItem { Label(L("Tools"), systemImage: "slider.horizontal.3") }
                     .tag(0)
                 NavigationStack { SystemView() }
-                    .tabItem { Label(L("System"), systemImage: "gearshape.2.fill") }
+                    .tabItem { Label(L("System"), systemImage: "square.grid.2x2.fill") }
                     .tag(1)
                 NavigationStack { ThemesView() }
                     .tabItem { Label(L("Themes"), systemImage: "paintpalette.fill") }

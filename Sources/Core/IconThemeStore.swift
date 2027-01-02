@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  IconThemeStore.swift
-//  Custom app icons via WebClips (`ApplicationBundleIdentifier`) + automatic
-//  in-place swap in SpringBoard's `IconState.plist` so the original app icon
-//  moves to the App Library automatically on respring.
+//  Icon themes replace real app icons through Terminus. WebClip records
+//  written by older versions are only restored/removed here; new WebClips
+//  are never created.
 //
 
 import Foundation
@@ -78,17 +78,7 @@ final class IconThemeStore {
         baseDir.appendingPathComponent("records.json")
     }
 
-    private var iconStateBackupURL: URL {
-        backupsDir.appendingPathComponent("IconState.plist")
-    }
 
-    private var desiredIconStateBackupURL: URL {
-        backupsDir.appendingPathComponent("DesiredIconState.plist")
-    }
-
-    var hasLayoutBackup: Bool {
-        fm.fileExists(atPath: iconStateBackupURL.path)
-    }
 
     // MARK: - Records & Thumbnails
 
@@ -165,33 +155,8 @@ final class IconThemeStore {
 
     // MARK: - Apply Custom Icon
 
-    /// UserDefaults key for the "hide themed icon labels" option.
-    static let hideLabelsDefaultsKey = "Samae.icon.hideLabels"
-
-    /// Terminus can replace the real app icon through its kernel file access.
-    /// Off only when the user explicitly opts back into the WebClips helper
-    /// route, or when the signed app can already open WebClips directly.
-    static let terminusRealIconDefaultsKey = "Samae.icon.terminusRealAppIcons"
-
-    /// True when a WebClips-limited build may choose the Terminus-native icon
-    /// engine. A signed WebClips entitlement makes the normal route preferable.
-    static var terminusRealIconOptionAvailable: Bool {
-        #if WIDGET_EXTENSION
-        return false
-        #else
-        return SamaeTerminusAccess.shouldUseTerminus && !SamaeAccessCore.canUseWebClipsDirectly
-        #endif
-    }
-
-    static var prefersTerminusRealIcons: Bool {
-        guard terminusRealIconOptionAvailable else { return false }
-        let defaults = UserDefaults.standard
-        guard defaults.object(forKey: terminusRealIconDefaultsKey) != nil else { return true }
-        return defaults.bool(forKey: terminusRealIconDefaultsKey)
-    }
-
     func apply(bundleID: String, title: String, iconPNG: Data, hideOriginal: Bool,
-               hideLabel: Bool = false, log: (String) -> Void) throws -> ThemedIconRecord {
+               log: (String) -> Void) throws -> ThemedIconRecord {
         let cleanID = bundleID.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanID.isEmpty, cleanID.contains(".") else {
@@ -200,119 +165,15 @@ final class IconThemeStore {
         guard !cleanTitle.isEmpty else {
             throw IconThemeError.invalidInput(L("Enter a display name for the icon."))
         }
-
-        if Self.prefersTerminusRealIcons {
-            if !SamaeTerminusAccess.isActive {
-                _ = SamaeTerminusAccess.ensureAccess()
-            }
-            if SamaeTerminusAccess.isActive {
-                return try applyTerminusRealIcon(
-                    bundleID: cleanID, title: cleanTitle, iconPNG: iconPNG,
-                    hideOriginal: hideOriginal, log: log)
-            }
-            log("Terminus did not open access; falling back to the WebClips route")
+        if !SamaeTerminusAccess.isActive {
+            _ = SamaeTerminusAccess.ensureAccess()
         }
-
-        try SamaeAccessCore.grant(libraryRoot)
-        try backupIconStateIfNeeded(log)
-
-        // Reuse existing webclip if this bundleID was already themed.
-        var records = try readRecords()
-        let existingIndex = records.firstIndex { $0.bundleID == cleanID }
-        let webclipID = existingIndex.map { records[$0].webclipID }
-            ?? UUID().uuidString.replacingOccurrences(of: "-", with: "")
-
-        // 1. Grant /private/var/mobile/Library/WebClips directly (if it exists) before mkdir
-        try ensureDirectory(webClipsDir)
-        do {
-            try SamaeAccessCore.grant(webClipsDir)
-            log("WebClips access requested")
-        } catch {
-            log("direct WebClips grant failed (\(error.localizedDescription)), using Library lease")
+        guard SamaeTerminusAccess.isActive else {
+            throw IconThemeError.io(L("Terminus is not active."))
         }
-        let clipDir = "\(webClipsDir)/\(webclipID).webclip"
-        let existed = fm.fileExists(atPath: clipDir)
-        let iconPath = "\(clipDir)/icon.png"
-        let infoPath = "\(clipDir)/Info.plist"
-        let originalIcon = try StoredFile.readIfPresent(URL(fileURLWithPath: iconPath))
-        let originalInfo = try StoredFile.readIfPresent(URL(fileURLWithPath: infoPath))
-        do {
-            try createWebClipDirectory(clipDir, log: log)
-        } catch {
-            var st = stat()
-            if stat(webClipsDir, &st) == 0 {
-                log(String(format: "WebClips stat: uid=%d gid=%d mode=%o flags=0x%x",
-                           st.st_uid, st.st_gid, st.st_mode & 0o7777, st.st_flags))
-            }
-            throw error
-        }
-
-        // Each batch item commits independently. If a later step fails, undo
-        // this item's assets without removing a previously installed theme.
-        var committed = false
-        defer {
-            if !committed {
-                do {
-                    if existed {
-                        for (path, original) in [(iconPath, originalIcon), (infoPath, originalInfo)] {
-                            if let original {
-                                try writeRawFile(path, data: original)
-                            } else if fm.fileExists(atPath: path) {
-                                try fm.removeItem(atPath: path)
-                            }
-                        }
-                    } else {
-                        try removeWebClipDirectory(clipDir)
-                    }
-                } catch {
-                    log("WebClip rollback failed: \(error.localizedDescription)")
-                }
-            }
-        }
-
-        try writeRawFile(iconPath, data: iconPNG)
-        log("wrote \(webclipID).webclip/icon.png (\(iconPNG.count)B)")
-
-        // 3. Write Info.plist the CowabungaLite way: ApplicationBundleIdentifier
-        //    launches the app directly, and omitting the URL key entirely (not an
-        //    empty string) is what stops iOS from opening a web link/redirect.
-        //    A blank Title hides the icon label.
-        let info: [String: Any] = [
-            "ApplicationBundleIdentifier": cleanID,
-            "IsAppClip": false,
-            "FullScreen": true,
-            "ContentMode": "UIWebClipContentModeRecommended",
-            "Title": hideLabel ? "" : cleanTitle,
-            "IconIsPrecomposed": true,
-            "RemovalDisallowed": false,
-        ]
-        guard let infoData = try? PropertyListSerialization.data(fromPropertyList: info, format: .binary, options: 0) else {
-            throw IconThemeError.io("could not encode WebClip Info.plist")
-        }
-        try writeRawFile(infoPath, data: infoData)
-        log("wrote \(webclipID).webclip/Info.plist → \(cleanID)")
-
-        let previous = existingIndex.map { records[$0] }
-        var record = ThemedIconRecord(
-            id: previous?.id ?? UUID(),
-            bundleID: cleanID,
-            webclipID: webclipID,
-            title: cleanTitle,
-            hideOriginal: hideOriginal,
-            createdAt: Date()
-        )
-        try updateLayouts(bundle: cleanID, clip: webclipID, previous: previous, hide: hideOriginal) { replaced in
-            record.replacedLayouts = replaced
-            if let idx = existingIndex {
-                records[idx] = record
-            } else {
-                records.insert(record, at: 0)
-            }
-            try saveRecords(records)
-        }
-        committed = true
-        saveThumbnail(iconPNG, webclipID: webclipID)
-        return record
+        return try applyTerminusRealIcon(
+            bundleID: cleanID, title: cleanTitle, iconPNG: iconPNG,
+            hideOriginal: hideOriginal, log: log)
     }
 
     // MARK: - Terminus-native app icon
@@ -406,159 +267,12 @@ final class IconThemeStore {
     }
 
     func restoreAll(log: (String) -> Void) throws {
-        let records = try readRecords()
-        let webClipRecords = records.filter { !$0.usesTerminusRealIcon }
-        let realIconRecords = records.filter { $0.usesTerminusRealIcon }
-
-        // Terminus app-icon records do not touch IconState. A WebClip record
-        // still owns its layout changes, so keep the original validation.
-        let primary = try StoredFile.readIfPresent(iconStateBackupURL)
-        if primary == nil && !webClipRecords.isEmpty {
-            throw CocoaError(.fileReadNoSuchFile)
+        for record in try readRecords() {
+            try restore(record, log: log)
         }
-        if primary != nil || !webClipRecords.isEmpty {
-            try SamaeAccessCore.grant(libraryRoot)
-        }
-        if let primary {
-            _ = try StoredFile.dictionary(primary, at: iconStateBackupURL)
-            let desired = try StoredFile.readIfPresent(desiredIconStateBackupURL)
-            if let desired {
-                _ = try StoredFile.dictionary(desired, at: desiredIconStateBackupURL)
-            }
-            try writeRawFile(iconStatePath, data: primary)
-            log("restored original IconState.plist")
-            if let desired {
-                try writeRawFile(desiredIconStatePath, data: desired)
-                log("restored original DesiredIconState.plist")
-            }
-        }
-
-        for rec in webClipRecords {
-            try removeWebClipDirectory("\(webClipsDir)/\(rec.webclipID).webclip")
-            removeThumbnail(webclipID: rec.webclipID)
-        }
-        if !webClipRecords.isEmpty {
-            log("removed \(webClipRecords.count) WebClip(s)")
-        }
-        for rec in realIconRecords {
-            let feedback = SamaeTerminusAppIconApply.restore(bundleID: rec.bundleID)
-            guard feedback.kind == .success else {
-                throw IconThemeError.io(Self.feedbackMessage(feedback))
-            }
-            removeThumbnail(webclipID: rec.webclipID)
-        }
-        if !realIconRecords.isEmpty {
-            log("restored \(realIconRecords.count) real app icon(s) through Terminus")
-        }
-        try saveRecords([])
-    }
-
-    /// Writes the backed-up IconState.plist (and DesiredIconState.plist) straight
-    /// back to disk, independent of the themed-icon records. Use this to recover
-    /// when the normal restore leaves the Home Screen in a bad state.
-    func forceRestoreIconState(log: (String) -> Void) throws {
-        try SamaeAccessCore.grant(libraryRoot)
-        guard let primary = try StoredFile.readIfPresent(iconStateBackupURL) else {
-            throw IconThemeError.io(L("No IconState backup to restore."))
-        }
-        _ = try StoredFile.dictionary(primary, at: iconStateBackupURL)
-        try writeRawFile(iconStatePath, data: primary)
-        log("force-restored IconState.plist")
-        if let desired = try StoredFile.readIfPresent(desiredIconStateBackupURL) {
-            _ = try StoredFile.dictionary(desired, at: desiredIconStateBackupURL)
-            try writeRawFile(desiredIconStatePath, data: desired)
-            log("force-restored DesiredIconState.plist")
-        }
-    }
-
-    // MARK: - Home Screen Presets
-
-    private var presetsDir: URL { baseDir.appendingPathComponent("Presets", isDirectory: true) }
-
-    struct HomePreset: Identifiable, Hashable {
-        let name: String
-        let date: Date
-        var id: String { name }
-    }
-
-    func listPresets() -> [HomePreset] {
-        let dirs = (try? fm.contentsOfDirectory(
-            at: presetsDir, includingPropertiesForKeys: [.contentModificationDateKey, .isDirectoryKey],
-            options: [.skipsHiddenFiles])) ?? []
-        return dirs.compactMap { url -> HomePreset? in
-            guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { return nil }
-            let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
-            return HomePreset(name: url.lastPathComponent, date: date)
-        }.sorted { $0.date > $1.date }
-    }
-
-    /// Snapshots the current IconState.plist + DesiredIconState.plist (and the
-    /// themed-icon records) under a name, so the whole Home Screen — including
-    /// whichever theme is applied — can be restored later.
-    @discardableResult
-    func savePreset(name: String, log: (String) -> Void = { _ in }) throws -> HomePreset {
-        try SamaeAccessCore.grant(libraryRoot)
-        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !clean.isEmpty else { throw IconThemeError.invalidInput(L("Enter a name for this Home Screen.")) }
-        let safe = clean.replacingOccurrences(of: "/", with: "-")
-        let dir = presetsDir.appendingPathComponent(safe, isDirectory: true)
-        try? fm.removeItem(at: dir)
-        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
-        var saved = 0
-        for (path, file) in [(iconStatePath, "IconState.plist"), (desiredIconStatePath, "DesiredIconState.plist")] {
-            if let data = fm.contents(atPath: path) {
-                try data.write(to: dir.appendingPathComponent(file), options: .atomic)
-                saved += 1
-            }
-        }
-        guard saved > 0 else { throw IconThemeError.io(L("Could not read the current Home Screen state.")) }
-        if let recs = try? Data(contentsOf: recordsURL) {
-            try? recs.write(to: dir.appendingPathComponent("records.json"), options: .atomic)
-        }
-        log("saved Home Screen preset \(safe) (\(saved) layout file(s))")
-        return HomePreset(name: safe, date: Date())
-    }
-
-    /// Writes a saved preset's IconState back to the device via Terminus.
-    func restorePreset(name: String, log: (String) -> Void = { _ in }) throws {
-        try SamaeAccessCore.grant(libraryRoot)
-        let dir = presetsDir.appendingPathComponent(name, isDirectory: true)
-        guard fm.fileExists(atPath: dir.path) else { throw IconThemeError.io(L("That Home Screen backup is missing.")) }
-        var wrote = 0
-        for (path, file) in [(iconStatePath, "IconState.plist"), (desiredIconStatePath, "DesiredIconState.plist")] {
-            let src = dir.appendingPathComponent(file)
-            guard let data = try? Data(contentsOf: src) else { continue }
-            _ = try PropertyListSerialization.propertyList(from: data, options: [], format: nil)
-            try writeRawFile(path, data: data)
-            wrote += 1
-            log("restored \(file)")
-        }
-        guard wrote > 0 else { throw IconThemeError.io(L("That Home Screen backup is empty.")) }
-        let recSrc = dir.appendingPathComponent("records.json")
-        if let recs = try? Data(contentsOf: recSrc) {
-            try? fm.createDirectory(at: baseDir, withIntermediateDirectories: true)
-            try? recs.write(to: recordsURL, options: .atomic)
-        }
-    }
-
-    func deletePreset(name: String) {
-        try? fm.removeItem(at: presetsDir.appendingPathComponent(name, isDirectory: true))
     }
 
     // MARK: - IconState.plist Helpers
-
-    private func backupIconStateIfNeeded(_ log: (String) -> Void) throws {
-        try fm.createDirectory(at: backupsDir, withIntermediateDirectories: true)
-        for (path, data, _) in try layouts() {
-            let url = path == iconStatePath ? iconStateBackupURL : desiredIconStateBackupURL
-            if let saved = try StoredFile.readIfPresent(url) {
-                _ = try StoredFile.dictionary(saved, at: url)
-                continue
-            }
-            try data.write(to: url, options: .atomic)
-            log("backed up \(url.lastPathComponent) (\(data.count)B)")
-        }
-    }
 
     /// Only the secondary layout may be absent. Decode both before any edits.
     private func layouts() throws -> [(String, Data, [String: Any])] {
@@ -624,51 +338,6 @@ final class IconThemeStore {
     }
 
     // MARK: - Low-level File Helpers
-
-    private func ensureDirectory(_ path: String) throws {
-        let code = makeDirectory(path)
-        if code != 0 {
-            throw IconThemeError.io("mkdir \(path): \(String(cString: strerror(code)))")
-        }
-    }
-
-    /// Returns errno, or 0 when the directory was created or already exists.
-    private func makeDirectory(_ path: String) -> Int32 {
-        var isDir: ObjCBool = false
-        if fm.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue { return 0 }
-        if mkdir(path, 0o755) == 0 { return 0 }
-        let code = errno
-        if code == EEXIST, fm.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue {
-            return 0
-        }
-        return code
-    }
-
-    /// Creates a clip directory, renewing the WebClips grant once if the
-    /// mkdir is denied.
-    private func createWebClipDirectory(_ clipDir: String, log: (String) -> Void) throws {
-        var code = makeDirectory(clipDir)
-        if code == 0 { return }
-        guard code == EPERM || code == EACCES else {
-            throw IconThemeError.io("mkdir \(clipDir): \(String(cString: strerror(code)))")
-        }
-        log("WebClip mkdir denied (errno \(code)); requesting the WebClips storage-class grant")
-        do {
-            try SamaeAccessCore.grant(webClipsDir)
-            let route = "Terminus"
-            log("WebClips storage-class grant: \(route)")
-        } catch {
-            log("WebClips storage-class grant failed: \(error.localizedDescription)")
-            throw error
-        }
-        code = makeDirectory(clipDir)
-        if code == 0 {
-            log("WebClip directory created after the storage-class grant")
-            return
-        }
-        log("WebClip mkdir still denied after the grant (errno \(code))")
-        throw IconThemeError.io("mkdir \(clipDir): \(String(cString: strerror(code)))")
-    }
 
     private func writeRawFile(_ path: String, data: Data) throws {
         var fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
@@ -893,13 +562,6 @@ final class IconThemeModel: ObservableObject {
     @Published var log: [String] = []
     @Published var alertMessage: String?
     @Published var offerRespring = false
-    @Published var presets: [IconThemeStore.HomePreset] = []
-
-    var hasLayoutBackup: Bool { IconThemeStore.shared.hasLayoutBackup }
-    var usesTerminusRealIcons: Bool { IconThemeStore.prefersTerminusRealIcons }
-    var terminusRealIconOptionAvailable: Bool {
-        IconThemeStore.terminusRealIconOptionAvailable
-    }
 
     init() {
         records = IconThemeStore.shared.loadRecords()
@@ -911,49 +573,6 @@ final class IconThemeModel: ObservableObject {
         }.value
         homeApps = apps
         records = IconThemeStore.shared.loadRecords()
-        presets = IconThemeStore.shared.listPresets()
-    }
-
-    func refreshPresets() { presets = IconThemeStore.shared.listPresets() }
-
-    func savePreset(name: String) async {
-        guard !busy else { return }
-        busy = true; busyTitle = L("Saving Home Screen…"); log = []; offerRespring = false
-        let collector = LineCollector(tag: "preset")
-        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-            do { try IconThemeStore.shared.savePreset(name: name, log: { collector.add($0) }); return .success(()) }
-            catch { return .failure(error) }
-        }.value
-        presets = IconThemeStore.shared.listPresets()
-        busy = false; log = collector.snapshot
-        switch result {
-        case .success: alertMessage = L("Home Screen saved.")
-        case .failure(let e): alertMessage = L("Couldn\u{2019}t save: ") + e.localizedDescription
-        }
-    }
-
-    func restorePreset(_ preset: IconThemeStore.HomePreset) async {
-        guard !busy else { return }
-        busy = true; busyTitle = L("Restoring Home Screen…"); log = []; offerRespring = false
-        let collector = LineCollector(tag: "preset")
-        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-            do { try IconThemeStore.shared.restorePreset(name: preset.name, log: { collector.add($0) }); return .success(()) }
-            catch { return .failure(error) }
-        }.value
-        await refreshApps()
-        busy = false; log = collector.snapshot
-        switch result {
-        case .success:
-            offerRespring = true
-            alertMessage = L("Home Screen restored. Refresh SpringBoard to see it.")
-        case .failure(let e):
-            alertMessage = L("Couldn\u{2019}t restore: ") + e.localizedDescription
-        }
-    }
-
-    func deletePreset(_ preset: IconThemeStore.HomePreset) {
-        IconThemeStore.shared.deletePreset(name: preset.name)
-        presets = IconThemeStore.shared.listPresets()
     }
 
     func apply(bundleID: String, title: String, iconPNG: Data, hideOriginal: Bool) async {
@@ -971,7 +590,7 @@ final class IconThemeModel: ObservableObject {
         let collector = LineCollector(tag: "icons")
 
         // Only theme apps that are actually installed, so a large theme does not
-        // create WebClips for apps the user does not own. If the install list is
+        // theme apps the user does not own. If the install list is
         // unavailable, fall open and apply everything.
         let installed = await Task.detached(priority: .userInitiated) {
             IconThemeStore.installedBundleIDs()
@@ -986,7 +605,7 @@ final class IconThemeModel: ObservableObject {
             if skipped > 0 { collector.add("skipped \(skipped) icon(s) for apps not installed") }
         }
         // Apps the user chose to leave untouched (Clock/Calendar update their
-        // icons live, so a themed WebClip would freeze them).
+        // icons live, so theming would freeze them).
         let excluded = IconThemeStore.themeSkippedBundleIDs
         if !excluded.isEmpty {
             let before = targets.count
@@ -1004,19 +623,16 @@ final class IconThemeModel: ObservableObject {
             return
         }
 
-        let realIcons = IconThemeStore.prefersTerminusRealIcons
         var completed = 0
         var failures: [String] = []
         for (index, icon) in targets.enumerated() {
-            busyTitle = (realIcons ? L("Replacing app icon through Terminus…")
-                                   : L("Applying custom icon…"))
+            busyTitle = L("Replacing app icon through Terminus…")
                 + " \(index + 1)/\(targets.count)"
             do {
-                let hideLabel = UserDefaults.standard.bool(forKey: IconThemeStore.hideLabelsDefaultsKey)
                 _ = try await Task.detached(priority: .userInitiated) {
                     try IconThemeStore.shared.apply(
                         bundleID: icon.id, title: icon.title, iconPNG: icon.png,
-                        hideOriginal: hideOriginal, hideLabel: hideLabel, log: { collector.add($0) }
+                        hideOriginal: hideOriginal, log: { collector.add($0) }
                     )
                 }.value
                 completed += 1
@@ -1032,9 +648,8 @@ final class IconThemeModel: ObservableObject {
         if failures.isEmpty {
             offerRespring = true
             let note = skipped > 0 ? String(format: L("Applied %d icon(s); skipped %d not installed. "), completed, skipped) : ""
-            alertMessage = note + (realIcons
-                ? L("App icon replaced through Terminus. Refresh SpringBoard to see it on your Home Screen.")
-                : L("Custom icon applied. Refresh SpringBoard to see it on your Home Screen."))
+            alertMessage = note
+                + L("App icon replaced through Terminus. Refresh SpringBoard to see it on your Home Screen.")
         } else {
             offerRespring = completed > 0
             alertMessage = "\(completed)/\(targets.count) · " + failures.joined(separator: "\n")
@@ -1069,30 +684,7 @@ final class IconThemeModel: ObservableObject {
         }
     }
 
-    func forceRestoreIconState() async {
-        guard !busy else { return }
-        busy = true
-        busyTitle = L("Restoring…")
-        log = []
-        let collector = LineCollector(tag: "icons")
-        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
-            do { try IconThemeStore.shared.forceRestoreIconState(log: { collector.add($0) }); return .success(()) }
-            catch { collector.add("❌ \(error.localizedDescription)"); return .failure(error) }
-        }.value
-        busy = false
-        log = collector.snapshot
-        records = IconThemeStore.shared.loadRecords()
-        switch result {
-        case .success:
-            offerRespring = true
-            alertMessage = L("Icon layout restored from backup. Refresh SpringBoard or reboot to apply.")
-        case .failure(let error):
-            offerRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
-        }
-    }
-
-    func restoreAll(originalLayout: Bool) async {
+    func restoreAll() async {
         guard !busy else { return }
         busy = true
         busyTitle = L("Restoring…")
@@ -1100,14 +692,7 @@ final class IconThemeModel: ObservableObject {
         let collector = LineCollector(tag: "icons")
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
             do {
-                let store = IconThemeStore.shared
-                if originalLayout {
-                    try store.restoreAll(log: { collector.add($0) })
-                } else {
-                    for record in try store.readRecords() {
-                        try store.restore(record, log: { collector.add($0) })
-                    }
-                }
+                try IconThemeStore.shared.restoreAll(log: { collector.add($0) })
                 return .success(())
             } catch {
                 collector.add("❌ \(error.localizedDescription)")
@@ -1120,11 +705,7 @@ final class IconThemeModel: ObservableObject {
         switch result {
         case .success:
             offerRespring = true
-            if originalLayout {
-                alertMessage = L("All custom icons removed and original layout restored. Refresh SpringBoard to apply.")
-            } else {
-                alertMessage = L("Custom icons removed. Refresh SpringBoard to apply.")
-            }
+            alertMessage = L("Custom icons removed. Refresh SpringBoard to apply.")
         case .failure(let error):
             offerRespring = false
             alertMessage = L("Failed: ") + error.localizedDescription

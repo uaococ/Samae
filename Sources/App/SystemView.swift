@@ -29,6 +29,12 @@ struct SystemView: View {
                 SamaeToolEntry(icon: "phone.badge.waveform", tint: .orange,
                     title: L("Call Recording Tones"), detail: L("Silence the disclosure beeps"),
                     destination: AnyView(CallToneTool())),
+                SamaeToolEntry(icon: "cpu", tint: .mint,
+                    title: L("MobileGestalt"), detail: L("Device capability flags"),
+                    destination: AnyView(GestaltView())),
+                SamaeToolEntry(icon: "app.badge", tint: .purple,
+                    title: L("Shortcut Options"), detail: L("Shortcut banners and App Clip flags"),
+                    destination: AnyView(ShortcutOptionsTool())),
             ])
     }
 }

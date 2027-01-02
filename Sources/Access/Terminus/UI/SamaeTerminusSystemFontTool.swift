@@ -604,7 +604,7 @@ struct SamaeTerminusSystemFontTool: View {
                 } header: {
                     Text(L("Target Font"))
                 } footer: {
-                    Text(L("Replacement fonts cannot exceed the original file size. A Regular font also regenerates the status-bar battery and Lock Screen clock fonts, unless you use the separate Lock Screen Clock tool afterward. Changes revert after reboot."))
+                    Text(L("Replacement fonts cannot exceed the original file size. A Regular font also regenerates the status-bar battery and Lock Screen clock fonts. Changes revert after reboot."))
                 }
                 .themedCard()
 
@@ -755,6 +755,18 @@ struct SamaeTerminusSystemFontTool: View {
                     }
                     .themedCard()
                 }
+
+                Section {
+                    NavigationLink {
+                        SamaeTerminusLockScreenClockTool()
+                    } label: {
+                        Label(L("Lock Screen Clock Font"), systemImage: "clock.fill")
+                    }
+                    .disabled(isBusy)
+                } footer: {
+                    Text(L("Replace the Lock Screen clock digits with an imported font"))
+                }
+                .themedCard()
 
                 Section {
                     Button(role: .destructive) {

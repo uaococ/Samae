@@ -506,7 +506,6 @@
 "Browse icon themes" = "浏览图标主题";
 "Online themes and your saved ones, in one place" = "在线主题与已保存主题，集中一处";
 "Import theme from a folder" = "从文件夹导入主题";
-"Set one app’s icon" = "为单个应用设置图标。";
 "Advanced: pick PNG files" = "高级：选择 PNG 文件";
 "Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "点按主题即可应用。仅为已安装的应用换装，并会先备份你的布局。";
 
@@ -2197,9 +2196,7 @@
 "Themes" = "主题";
 "Explore online themes and saved copies" = "探索在线主题和已保存的副本";
 "Use a folder of app icons from Files" = "使用来自「文件」的应用图标文件夹";
-"Custom Icons" = "自定义图标";
 "Choose an app and crop a photo for its icon" = "选择一个应用并裁剪照片作为其图标";
-"Import PNG icons" = "导入 PNG 图标";
 "Review and apply multiple icon files" = "查看并应用多个图标文件";
 "Add images to all 10 keys before applying a theme." = "在应用主题之前，请为全部 10 个按键添加图像。";
 "Key %@" = "按键 %@";
@@ -3055,7 +3052,6 @@
 "A backup is saved automatically the first time you apply, so you can always restore your original layout." = "首次应用时会自动保存备份，这样你随时可以恢复原始布局。";
 "Home Screen Layout" = "主屏幕布局";
 "No layout backup to restore." = "没有可恢复的布局备份。";
-"Layout & Sorting" = "布局与排序";
 "Sort Home Screen pages with a preview" = "通过预览排序主屏幕页面";
 "Home Screen Options" = "主屏幕选项";
 "Large icons, Live Icons, dimming, dock App Library" = "大图标、实况图标、调暗图标、程序坞中的应用资源库";
@@ -3118,20 +3114,17 @@
 "e.g. 26.1" = "例如 26.1";
 "0 or 1" = "0 或 1";
 "3 App Bypass" = "绕过 3 应用限制";
-"5 App Dock" = "程序坞显示 5 个应用";
 "Additional SpringBoard runtime changes from Terminus" = "通过 Terminus 对 SpringBoard 的额外运行时更改";
 "Adjust icons and module visibility." = "调整图标和模块可见性。";
 "After enabling the overlay, double-tap the status bar to open it." = "启用叠加层后，双击状态栏将其打开。";
 "All sideloaded apps are already bypassed." = "所有旁加载的应用都已绕过。";
 "App or General" = "应用或通用";
 "Appearance, module visibility, and diagnostics" = "外观、模块可见性和诊断";
-"Apply 5 App Dock" = "应用“程序坞显示 5 个应用”";
 "Apply Home Screen Grid" = "应用主屏幕网格";
 "Apply Performance HUD" = "应用 Performance HUD";
 "Apply Preferences" = "应用偏好设置";
 "Apply Status Bar Format" = "应用状态栏格式";
 "Apply to Home Screen" = "应用到主屏幕";
-"Applying the 5 App Dock…" = "正在应用“程序坞显示 5 个应用”…";
 "Arrange controls and customize how they appear." = "排列控件并自定义其外观。";
 "Arrange controls, use presets, and adjust module options" = "排列控件、使用预设并调整模块选项";
 "Backup restored. Refresh SpringBoard to apply." = "已恢复备份。刷新 SpringBoard 以应用。";
@@ -3194,7 +3187,6 @@
 "Force show Coming Soon tip" = "强制显示“即将推出”提示";
 "Handle" = "句柄";
 "Hidden Photos app options" = "隐藏的“照片”应用选项";
-"Hide Labels" = "隐藏标签";
 "Hide labels" = "隐藏标签";
 "Hide the labels under Home Screen icons" = "隐藏主屏幕图标下方的标签";
 "Hides the AM/PM suffix in the iPad status bar of UIKit apps." = "在 UIKit 应用的 iPad 状态栏中隐藏 AM/PM 后缀。";
@@ -3528,8 +3520,6 @@
 "Sources" = "来源";
 "Theme and Font Sources" = "主题与字体源";
 "Add Source" = "添加源";
-"Browse Themes" = "浏览主题";
-"Browse Fonts" = "浏览字体";
 "Samae Native mode is active. Installed scripts start when the native runtime is injected; use its Log tab to inject if needed." = "Samae Native 模式已启用。注入原生运行时后，已安装的脚本会启动；如有需要，请在其日志页进行注入。";
 "Sources can be added without starting the native runtime. Installed scripts run only after you start the native runtime and inject." = "无需启动原生运行时也可以添加源。已安装的脚本只有在启动并注入原生运行时后才会运行。";
 "Native hooks are still active" = "原生钩子仍处于活动状态";
@@ -3652,7 +3642,6 @@
 "Make an unsigned decrypted IPA of an installed app" = "制作已安装应用的未签名解密 IPA";
 "Real App Icon" = "替换应用图标";
 "Replace an app's actual Home Screen icon" = "替换应用的实际主屏图标";
-"Keyboard Skin" = "键盘皮肤";
 "Recolor the WeType keyboard, replace keys and import skin packs" = "为 WeType 键盘重新着色、替换按键并导入皮肤包";
 "Replace system fonts, including Chinese, with imported fonts" = "用导入的字体替换系统字体，包括中文字体";
 "Lock Screen Clock Font" = "锁屏时钟字体";
@@ -3731,7 +3720,6 @@
 "Drag to fit. If the clock looks too wide on the Lock Screen, lower Size or Spacing." = "拖动以适配。如果锁屏时钟看起来太宽，请降低大小或间距。";
 "Import a font to preview" = "导入字体以预览";
 "Disable App Library" = "停用应用资源库";
-"Disable Icon Fly-In" = "停用图标飞入动画";
 "Hide New App Dots" = "隐藏新应用圆点";
 "Hide Dock Background" = "隐藏程序坞背景";
 "Hide Page Dots" = "隐藏页面圆点";
@@ -4422,7 +4410,6 @@
 "SpringBoard tweaks are not available on iOS 27 beta builds. Terminus still provides file access." = "iOS 27 beta 版本不支持 SpringBoard 调整；Terminus 仍可用于文件访问。";
 "Terminus could not open a SpringBoard RemoteCall session (%s)." = "无法打开 SpringBoard RemoteCall 会话（%s）。";
 "Reopen Samae to run another SpringBoard tweak. Terminus releases its SpringBoard session after each action." = "要再次运行 SpringBoard 调整，请重新打开 Samae。Terminus 每次操作后都会释放 SpringBoard 会话。";
-"SpringBoard did not accept the Hide Labels change." = "SpringBoard 未接受“隐藏标签”更改。";
 "SpringBoard did not accept the Dock icon count change." = "SpringBoard 未接受程序坞图标数量更改。";
 "SpringBoard did not accept the change (%d)." = "SpringBoard 未接受更改（%d）。";
 "A date format is required." = "必须提供日期格式。";
@@ -4558,7 +4545,6 @@
 "Packs use the same folder layout as the system Fonts folder, for example Core/SFUI.ttf and CoreUI/Keycaps.ttc. Every file is matched to an existing system font before anything is written." = "字体包使用与系统 Fonts 文件夹相同的目录结构，例如 Core/SFUI.ttf 和 CoreUI/Keycaps.ttc。写入前每个文件都会与现有系统字体匹配。";
 "Respring after applying" = "应用后注销";
 "A pack normally applies and resprings in one step. System font packs also generate the status-bar battery font (with its light and bold weights) and the Lock Screen clock font unless the pack supplies those files." = "字体包通常一步应用并注销。系统字体包还会生成状态栏电量字体（细体和粗体）和锁屏时钟字体，除非包内已提供这些文件。";
-"System Font Packs" = "系统字体包";
 "Apply ZIP Font Pack" = "应用 ZIP 字体包";
 "The pack is verified and each font is backed up before its first write. Fonts larger than their system target are converted to WOFF2 automatically." = "字体包会先校验，每个字体首次写入前都会备份。比系统目标大的字体会自动转成 WOFF2。";
 "Import System Font Files (.ttf / .ttc / .otf / .woff2)" = "导入系统字体文件（.ttf / .ttc / .otf / .woff2）";
@@ -4767,3 +4753,15 @@
 "Broke / Money" = "没钱 / 金钱";
 "Clean / Minimal" = "干净 / 极简";
 "Colourful / Gradient" = "彩色 / 渐变";
+
+"Readable via %@ (read-only system volume)" = "通过 %@ 可读（系统卷只读）";
+
+"write probe failed" = "写入探针失败";
+
+"Download and apply fonts and manage sources" = "下载应用字体并管理源";
+
+"Replace system fonts" = "替换系统字体";
+
+"Replace real app icons" = "替换真实应用图标";
+
+"Import Font Pack" = "导入字体包";

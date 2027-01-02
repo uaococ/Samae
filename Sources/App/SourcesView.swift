@@ -80,7 +80,6 @@ struct SourcesView: View {
     @ObservedObject private var sileo = SileoRepoStore.shared
     @StateObject private var model = SourcesModel()
     @State private var showingAdd = false
-    @State private var browseSileoKind: SileoPackageKind?
 
     private var builtInSileoURL: String {
         SileoPackageIndex.normalizeRepositoryURL(SileoPackageIndex.defaultRepository)?.absoluteString
@@ -125,22 +124,15 @@ struct SourcesView: View {
         .sheet(isPresented: $showingAdd) {
             SourceAddSheet(model: model, sileo: sileo)
         }
-        .sheet(item: $browseSileoKind) { kind in
-            SileoRepoBrowser(kind: kind)
-        }
     }
 
     @ViewBuilder
     private func builtInRow(_ source: BuiltInSource) -> some View {
         switch source.kind {
         case "sileo":
-            HStack(spacing: 8) {
-                sourceInfo(icon: source.symbol, tint: tint(source.tint),
-                           title: source.name, purpose: builtInPurpose(source),
-                           detail: source.description, url: source.url)
-                Spacer(minLength: 4)
-                sileoMenu(defaultURL: true, repositoryID: nil)
-            }
+            sourceInfo(icon: source.symbol, tint: tint(source.tint),
+                       title: source.name, purpose: builtInPurpose(source),
+                       detail: source.description, url: source.url)
         case "fontStore":
             NavigationLink {
                 SamaeFontStoreView()
@@ -162,7 +154,7 @@ struct SourcesView: View {
                        detail: repository.error ?? String(format: L("%d packages"), repository.packages.count),
                        url: repository.url.absoluteString)
             Spacer(minLength: 4)
-            sileoMenu(defaultURL: false, repositoryID: repository.id)
+            removeSileoMenu(repositoryID: repository.id)
         }
     }
 
@@ -193,25 +185,12 @@ struct SourcesView: View {
         }
     }
 
-    private func sileoMenu(defaultURL: Bool, repositoryID: String?) -> some View {
+    private func removeSileoMenu(repositoryID: String) -> some View {
         Menu {
-            Button {
-                browseSileoKind = .theme
+            Button(role: .destructive) {
+                sileo.removeRepository(repositoryID)
             } label: {
-                Label(L("Browse Themes"), systemImage: "paintpalette")
-            }
-            Button {
-                browseSileoKind = .font
-            } label: {
-                Label(L("Browse Fonts"), systemImage: "textformat")
-            }
-            if !defaultURL, let repositoryID {
-                Divider()
-                Button(role: .destructive) {
-                    sileo.removeRepository(repositoryID)
-                } label: {
-                    Label(L("Remove Repository"), systemImage: "trash")
-                }
+                Label(L("Remove Repository"), systemImage: "trash")
             }
         } label: {
             Image(systemName: "ellipsis.circle")

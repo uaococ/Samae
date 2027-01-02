@@ -506,7 +506,6 @@
 "Browse icon themes" = "Browse icon themes";
 "Online themes and your saved ones, in one place" = "Online themes and your saved ones, in one place";
 "Import theme from a folder" = "Import theme from a folder";
-"Set one app’s icon" = "Set one app’s icon";
 "Advanced: pick PNG files" = "Advanced: pick PNG files";
 "Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first.";
 
@@ -1921,7 +1920,6 @@
 "Save the whole Home Screen — including the current theme — then switch back anytime." = "Save the whole Home Screen — including the current theme — then switch back anytime.";
 "Saved traces max size" = "Saved traces max size";
 "Scale the themed image inside each key (0.1×–10×)." = "Scale the themed image inside each key (0.1×–10×).";
-"Set one app’s icon" = "Set one app’s icon";
 "Sets AppleICUTimeFormatStrings so system time displays seconds. Refresh SpringBoard after applying." = "Sets AppleICUTimeFormatStrings so system time displays seconds. Refresh SpringBoard after applying.";
 "Sets the Hey Siri voice-trigger console output to verbose." = "Sets the Hey Siri voice-trigger console output to verbose.";
 "Sets the Hey Siri voice-trigger file logging to verbose." = "Sets the Hey Siri voice-trigger file logging to verbose.";
@@ -2225,9 +2223,7 @@
 "Themes" = "Themes";
 "Explore online themes and saved copies" = "Explore online themes and saved copies";
 "Use a folder of app icons from Files" = "Use a folder of app icons from Files";
-"Custom Icons" = "Custom Icons";
 "Choose an app and crop a photo for its icon" = "Choose an app and crop a photo for its icon";
-"Import PNG icons" = "Import PNG icons";
 "Review and apply multiple icon files" = "Review and apply multiple icon files";
 "Add images to all 10 keys before applying a theme." = "Add images to all 10 keys before applying a theme.";
 "Key %@" = "Key %@";
@@ -3083,7 +3079,6 @@
 "A backup is saved automatically the first time you apply, so you can always restore your original layout." = "A backup is saved automatically the first time you apply, so you can always restore your original layout.";
 "Home Screen Layout" = "Home Screen Layout";
 "No layout backup to restore." = "No layout backup to restore.";
-"Layout & Sorting" = "Layout & Sorting";
 "Sort Home Screen pages with a preview" = "Sort Home Screen pages with a preview";
 "Home Screen Options" = "Home Screen Options";
 "Large icons, Live Icons, dimming, dock App Library" = "Large icons, Live Icons, dimming, dock App Library";
@@ -3146,20 +3141,17 @@
 "e.g. 26.1" = "e.g. 26.1";
 "0 or 1" = "0 or 1";
 "3 App Bypass" = "3 App Bypass";
-"5 App Dock" = "5 App Dock";
 "Additional SpringBoard runtime changes from Terminus" = "Additional SpringBoard runtime changes from Terminus";
 "Adjust icons and module visibility." = "Adjust icons and module visibility.";
 "After enabling the overlay, double-tap the status bar to open it." = "After enabling the overlay, double-tap the status bar to open it.";
 "All sideloaded apps are already bypassed." = "All sideloaded apps are already bypassed.";
 "App or General" = "App or General";
 "Appearance, module visibility, and diagnostics" = "Appearance, module visibility, and diagnostics";
-"Apply 5 App Dock" = "Apply 5 App Dock";
 "Apply Home Screen Grid" = "Apply Home Screen Grid";
 "Apply Performance HUD" = "Apply Performance HUD";
 "Apply Preferences" = "Apply Preferences";
 "Apply Status Bar Format" = "Apply Status Bar Format";
 "Apply to Home Screen" = "Apply to Home Screen";
-"Applying the 5 App Dock…" = "Applying the 5 App Dock…";
 "Arrange controls and customize how they appear." = "Arrange controls and customize how they appear.";
 "Arrange controls, use presets, and adjust module options" = "Arrange controls, use presets, and adjust module options";
 "Backup restored. Refresh SpringBoard to apply." = "Backup restored. Refresh SpringBoard to apply.";
@@ -3222,7 +3214,6 @@
 "Force show Coming Soon tip" = "Force show Coming Soon tip";
 "Handle" = "Handle";
 "Hidden Photos app options" = "Hidden Photos app options";
-"Hide Labels" = "Hide Labels";
 "Hide labels" = "Hide labels";
 "Hide the labels under Home Screen icons" = "Hide the labels under Home Screen icons";
 "Hides the AM/PM suffix in the iPad status bar of UIKit apps." = "Hides the AM/PM suffix in the iPad status bar of UIKit apps.";

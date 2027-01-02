@@ -56,14 +56,6 @@ struct ToolsView: View {
                         title: L("Wallet Card Face"), detail: L("Replace Wallet pass artwork"),
                         destination: AnyView(WalletCardTool())),
             ]),
-            ToolGroup(title: L("System Tweaks"), tools: [
-                ToolDef(icon: "cpu", tint: .mint,
-                        title: L("MobileGestalt"), detail: L("Device capability flags"),
-                        destination: AnyView(GestaltView())),
-                ToolDef(icon: "app.badge", tint: .purple,
-                        title: L("Shortcut Options"), detail: L("Shortcut banners and App Clip flags"),
-                        destination: AnyView(ShortcutOptionsTool())),
-            ]),
             ToolGroup(title: L("Maintenance"), tools: [
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
                         title: L("Process Viewer"),

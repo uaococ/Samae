@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  ResultBubble.swift
-//  Unified bottom bubble for result-only notices (success / applied /
-//  copied / failure with nothing to choose). Replaces single-OK alerts:
-//  the bubble slides up from the bottom, vibrates once, shows a short
-//  one/two-line summary (never the old alert's long text verbatim: the
-//  first sentence / key reason is kept, the rest is dropped), and
-//  dismisses itself. Tapping it dismisses
+//  Unified bottom bubble for result-only notices, styled after
+//  WQManager's toast: a white capsule centred above the tab bar, black
+//  14pt centred text only (no icon, no punctuation), fading/sliding in
+//  over 0.25s, holding 1.4s, fading out over 0.3s. Vibrates once.
+//  Tapping it dismisses
 //  it early. Anything that needs a choice (confirm / cancel / delete /
 //  refresh SpringBoard …) stays a real alert and never comes here.
 //
@@ -20,8 +19,7 @@ enum ResultBubbleKind {
     case info
 
     /// Best-effort classification for callers that only have a message
-    /// string (the old `alertMessage` pattern). Only drives the icon and
-    /// the haptic; the text itself is shown verbatim either way.
+    /// string (the old `alertMessage` pattern). Only drives the haptic.
     static func inferred(from text: String) -> ResultBubbleKind {
         let lower = text.lowercased()
         let failureHints = [
@@ -35,21 +33,6 @@ enum ResultBubbleKind {
         return .success
     }
 
-    var systemImage: String {
-        switch self {
-        case .success: return "checkmark.circle.fill"
-        case .failure: return "exclamationmark.circle.fill"
-        case .info: return "info.circle.fill"
-        }
-    }
-
-    var iconColor: Color {
-        switch self {
-        case .success: return .green
-        case .failure: return .red
-        case .info: return .blue
-        }
-    }
 
     var feedbackType: UINotificationFeedbackGenerator.FeedbackType {
         switch self {
@@ -66,7 +49,6 @@ final class ResultBubbleCenter: ObservableObject {
 
     struct Item: Identifiable, Equatable {
         let id = UUID()
-        let title: String?
         let message: String
         let kind: ResultBubbleKind
     }
@@ -87,56 +69,52 @@ final class ResultBubbleCenter: ObservableObject {
         let resolvedKind = kind ?? ResultBubbleKind.inferred(
             from: [rawTitle ?? "", rawMessage].joined(separator: " "))
         let short = Self.shortened(title: rawTitle, message: rawMessage)
+        guard !short.isEmpty else { return }
         Task { @MainActor in
-            self.enqueue(Item(title: short.title,
-                              message: short.message,
-                              kind: resolvedKind))
+            self.enqueue(Item(message: short, kind: resolvedKind))
         }
     }
 
-    /// Bubble copy is a short phrase that fits one or two lines:
-    /// success stays a brief "done" line, failure keeps its key reason
-    /// (first line / first sentence, capped) instead of the whole
-    /// multi-paragraph alert text.
+    /// Bubble copy: one short phrase, no sentence punctuation.
+    /// The message wins; the title is only a fallback when there is
+    /// no message. Long text keeps its first clause.
     nonisolated static func shortened(title: String?,
-                                      message: String) -> (title: String?, message: String) {
-        let cleanTitle = (title?.isEmpty == false) ? firstClause(title!, cap: 40) : nil
-        if let cleanTitle {
-            // Title already names the result; keep only a short reason.
-            if message.isEmpty || message == title {
-                return (nil, cleanTitle)
-            }
-            let reason = firstClause(message, cap: max(16, 72 - cleanTitle.count))
-            return (cleanTitle, reason)
-        }
-        return (nil, firstClause(message, cap: 68))
+                                      message: String) -> String {
+        let source = message.isEmpty ? (title ?? "") : message
+        return stripPunctuation(firstClause(source, cap: 36))
     }
 
-    /// First line, then first sentence/clause, capped with an ellipsis.
+    nonisolated static func stripPunctuation(_ text: String) -> String {
+        let marks = CharacterSet(charactersIn: "。.!！?？;；:：,，、…·•\"'“”‘’()（）[]【】《》<>«»")
+        let cleaned = text.unicodeScalars
+            .filter { !marks.contains($0) }
+            .map { Character($0) }
+        return String(cleaned)
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
+            .trimmingCharacters(in: .whitespaces)
+    }
+
+    /// First line, then first sentence/clause, capped.
     nonisolated static func firstClause(_ text: String, cap: Int) -> String {
         var candidate = text
             .components(separatedBy: .newlines)
             .first(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty })?
             .trimmingCharacters(in: .whitespaces) ?? text
         if candidate.count > cap {
-            // Prefer ending at a sentence/clause boundary inside the cap.
             let separators: [String] = ["。", ". ", "！", "! ", "？", "? ", "；", "; ", "，", ", "]
             var best: String?
             for separator in separators {
                 if let range = candidate.range(of: separator) {
                     let head = String(candidate[..<range.lowerBound])
                         .trimmingCharacters(in: .whitespaces)
-                    if head.count >= 8, head.count <= cap,
+                    if head.count >= 6, head.count <= cap,
                        best == nil || head.count > best!.count {
                         best = head
                     }
                 }
             }
-            if let best {
-                candidate = best
-            } else {
-                candidate = String(candidate.prefix(cap - 1)) + "…"
-            }
+            candidate = best ?? String(candidate.prefix(cap))
         }
         return candidate
     }
@@ -144,7 +122,15 @@ final class ResultBubbleCenter: ObservableObject {
     func dismissCurrent() {
         dismissTask?.cancel()
         dismissTask = nil
-        advance()
+        withAnimation(.easeIn(duration: 0.3)) { current = nil }
+        if !queue.isEmpty {
+            let next = queue.removeFirst()
+            dismissTask = Task { @MainActor [weak self] in
+                try? await Task.sleep(nanoseconds: 300_000_000)
+                guard !Task.isCancelled else { return }
+                self?.present(next)
+            }
+        }
     }
 
     private func enqueue(_ item: Item) {
@@ -162,16 +148,16 @@ final class ResultBubbleCenter: ObservableObject {
         let generator = UINotificationFeedbackGenerator()
         generator.prepare()
         generator.notificationOccurred(item.kind.feedbackType)
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+        withAnimation(.easeOut(duration: 0.25)) {
             current = item
         }
-        // Copy is already shortened to a line or two; keep it up just
-        // long enough to read. Tap dismisses early.
-        let length = item.message.count + (item.title?.count ?? 0)
-        let seconds = min(6.0, max(2.4, 2.0 + Double(length) / 30.0))
+        // WQManager timing: 0.25s in, 1.4s hold, 0.3s fade out.
         dismissTask?.cancel()
         dismissTask = Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            try? await Task.sleep(nanoseconds: 1_650_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeIn(duration: 0.3)) { self?.current = nil }
+            try? await Task.sleep(nanoseconds: 300_000_000)
             guard !Task.isCancelled else { return }
             self?.advance()
         }
@@ -179,7 +165,7 @@ final class ResultBubbleCenter: ObservableObject {
 
     private func advance() {
         if queue.isEmpty {
-            withAnimation(.easeIn(duration: 0.2)) { current = nil }
+            current = nil
         } else {
             present(queue.removeFirst())
         }
@@ -195,41 +181,30 @@ struct ResultBubbleOverlay: View {
     var body: some View {
         Group {
             if let item = center.current {
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: item.kind.systemImage)
-                        .font(.title3)
-                        .foregroundStyle(item.kind.iconColor)
-                    VStack(alignment: .leading, spacing: 2) {
-                        if let title = item.title {
-                            Text(title)
-                                .font(.subheadline.weight(.semibold))
-                                .lineLimit(1)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        if !item.message.isEmpty {
-                            Text(item.message)
-                                .font(.subheadline)
-                                .lineLimit(2)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .background(Color.black.opacity(0.82),
-                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
-                .padding(.horizontal, 16)
-                // Sit above the tab bar.
-                .padding(.bottom, 86)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-                .onTapGesture { center.dismissCurrent() }
-                .accessibilityElement(children: .combine)
-                .accessibilityAddTraits(.isStaticText)
+                Text(item.message)
+                    .font(.system(size: 14))
+                    .foregroundStyle(.black)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 9)
+                    .background(Color.white,
+                                in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .stroke(Color.black.opacity(0.12), lineWidth: 0.5))
+                    .shadow(color: .black.opacity(0.14), radius: 10, y: 3)
+                    .padding(.horizontal, 24)
+                    // Above the tab bar, centred (WQManager: bottom -84).
+                    .padding(.bottom, 84)
+                    .transition(.offset(y: 12).combined(with: .opacity))
+                    .onTapGesture { center.dismissCurrent() }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isStaticText)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 }
 

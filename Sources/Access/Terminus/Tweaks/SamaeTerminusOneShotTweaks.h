@@ -9,7 +9,6 @@
 #import <stdint.h>
 
 bool SamaeTerminusTweakDisableAppLibraryInSession(void);
-bool SamaeTerminusTweakDisableIconFlyInInSession(void);
 bool SamaeTerminusTweakZeroWakeAnimationInSession(void);
 bool SamaeTerminusTweakZeroBacklightFadeInSession(void);
 bool SamaeTerminusTweakDoubleTapToLockInSession(void);
@@ -58,7 +57,6 @@ long long SamaeTerminusTweakReadLockscreenDurationInSession(void);
 // Fade share one) is put back only when the last of them is undone.
 typedef enum {
     SamaeTerminusTweakAppLibrary = 0,
-    SamaeTerminusTweakIconFlyIn,
     SamaeTerminusTweakNewAppDots,
     SamaeTerminusTweakWakeAnimation,
     SamaeTerminusTweakBacklightFade,
@@ -84,7 +82,6 @@ bool SamaeTerminusTweakUndoPending(SamaeTerminusTweak tweak);
 bool SamaeTerminusTweakUndoInSession(SamaeTerminusTweak tweak);
 
 bool SamaeTerminusOneShotTweaksApplyInSession(bool disableAppLibrary,
-                                       bool disableIconFlyIn,
                                        bool zeroWakeAnimation,
                                        bool zeroBacklightFade,
                                        bool doubleTapToLock);

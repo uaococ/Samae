@@ -227,14 +227,6 @@ struct SettingsView: View {
             .themedCard()
 
 
-            Section {
-                NavigationLink { SourcesView() } label: {
-                    ToolRow(icon: "shippingbox.fill", tint: .blue, title: L("Theme and Font Sources"),
-                            detail: "")
-                }
-            }
-            .themedCard()
-
             Section(L("App Data")) {
                 NavigationLink { BackupsView() } label: {
                     ToolRow(icon: "clock.arrow.circlepath", tint: .purple, title: L("Backups"),

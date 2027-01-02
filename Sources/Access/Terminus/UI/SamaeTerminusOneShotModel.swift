@@ -37,7 +37,6 @@ struct SamaeIconLayoutDocument: FileDocument {
 enum SamaeOneShotSelection {
     enum Key {
         static let disableAppLibrary = "Samae.oneShot.disableAppLibrary"
-        static let disableIconFlyIn = "Samae.oneShot.disableIconFlyIn"
         static let hideNewAppDots = "Samae.oneShot.hideNewAppDots"
         static let zeroWakeAnimation = "Samae.oneShot.zeroWakeAnimation"
         static let zeroBacklightFade = "Samae.oneShot.zeroBacklightFade"
@@ -70,7 +69,6 @@ enum SamaeOneShotSelection {
     }
 
     static var disableAppLibrary: Bool { bool(Key.disableAppLibrary) }
-    static var disableIconFlyIn: Bool { bool(Key.disableIconFlyIn) }
     static var hideNewAppDots: Bool { bool(Key.hideNewAppDots) }
     static var zeroWakeAnimation: Bool { bool(Key.zeroWakeAnimation) }
     static var zeroBacklightFade: Bool { bool(Key.zeroBacklightFade) }
@@ -161,7 +159,6 @@ final class SamaeTerminusOneShotModel: ObservableObject {
     /// header for why one page must not send only its own switches.
     func applyOneShot() async -> Bool {
         let disableAppLibrary = SamaeOneShotSelection.disableAppLibrary
-        let disableIconFlyIn = SamaeOneShotSelection.disableIconFlyIn
         let hideNewAppDots = SamaeOneShotSelection.hideNewAppDots
         let zeroWakeAnimation = SamaeOneShotSelection.zeroWakeAnimation
         let zeroBacklightFade = SamaeOneShotSelection.zeroBacklightFade
@@ -185,7 +182,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
             if let errorText = self.ensureTerminus() { return (false, errorText) }
             var error: NSString?
             let ok = SamaeTerminusApplyOneShotTweaks(
-                disableAppLibrary, disableIconFlyIn, hideNewAppDots,
+                disableAppLibrary, hideNewAppDots,
                 zeroWakeAnimation, zeroBacklightFade, doubleTapToLock,
                 hideDockBackground, dockColorEnabled,
                 dockColorRed, dockColorGreen, dockColorBlue, dockColorAlpha,

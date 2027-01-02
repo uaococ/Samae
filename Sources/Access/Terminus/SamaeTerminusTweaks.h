@@ -16,15 +16,6 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// Applies a dock icon count (5 for the 5 App Dock tool) through SpringBoard
-/// RemoteCall. Returns NO and fills `error` on failure.
-FOUNDATION_EXPORT BOOL SamaeTerminusSetDockIcons(NSInteger count,
-                                                 NSString * _Nullable * _Nullable error);
-
-/// Hides Home Screen icon labels through SpringBoard RemoteCall.
-FOUNDATION_EXPORT BOOL SamaeTerminusHideIconLabels(
-    NSString * _Nullable * _Nullable error);
-
 /// Replaces a read-only system file through its vnode-backed mapping. Used by
 /// Font Overwrite; the target file must exist and be at least as large as
 /// `data`. Returns NO and fills `error` on failure.
@@ -76,11 +67,6 @@ FOUNDATION_EXPORT BOOL SamaeTerminusSetPerformanceHUD(
 
 /// Terminus SpringBoard tweaks driven through a per-action Terminus SpringBoard
 /// session (Duo on current targets, legacy RemoteCall on A13).
-FOUNDATION_EXPORT BOOL SamaeTerminusApplySBCustomizer(
-    NSInteger dockIcons, NSInteger columns, NSInteger rows, BOOL hideLabels,
-    BOOL arrangePages, NSInteger firstPageIcons, NSInteger otherPageIcons,
-    BOOL autoDockApp, NSString * _Nullable dockAppBundleID,
-    NSString * _Nullable * _Nullable error);
 FOUNDATION_EXPORT BOOL SamaeTerminusApplyAppSwitcherGrid(
     BOOL enable, NSString * _Nullable * _Nullable error);
 FOUNDATION_EXPORT BOOL SamaeTerminusApplyFloatingDock(
@@ -201,7 +187,7 @@ FOUNDATION_EXPORT void SamaeTerminusStopLiveTweaks(void);
 /// Tweak selections that are off are put back when they still hold a journal
 /// entry, so the toggles behave like a selection rather than an accumulation.
 FOUNDATION_EXPORT BOOL SamaeTerminusApplyOneShotTweaks(
-    BOOL disableAppLibrary, BOOL disableIconFlyIn, BOOL hideNewAppDots,
+    BOOL disableAppLibrary, BOOL hideNewAppDots,
     BOOL zeroWakeAnimation, BOOL zeroBacklightFade, BOOL doubleTapToLock,
     BOOL hideDockBackground, BOOL dockColorEnabled,
     double dockColorRed, double dockColorGreen, double dockColorBlue,

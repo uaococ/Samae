@@ -10,9 +10,6 @@
 #import <Foundation/Foundation.h>
 #import "SamaeTerminusRemoteCallShim.h"
 
-int SamaeTerminusSpringBoardHideIconLabels(RemoteCall *proc);
-int SamaeTerminusSpringBoardSetDockIconCount(RemoteCall *proc, int count);
-int SamaeTerminusSpringBoardFiveIconDock(RemoteCall *proc);
 
 bool SamaeTerminusSpringBoardStatusBarTimeFormat(RemoteCall *proc, const char *dateFormat,
                                                  bool liveSeconds);

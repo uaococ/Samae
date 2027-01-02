@@ -46,7 +46,7 @@ static bool ds_use_applib_a13_fastpath(void)
 // Numbers are hex strings: signed IMPs don't fit a plist integer.
 static NSString *const kSamaeTerminusJournalKey = @"SamaeTerminusJournal";
 static NSString *const kSamaeTerminusTweakNames[SamaeTerminusTweakCount] = {
-    @"applib", @"flyin", @"dots", @"wake", @"backlight", @"doubletap", @"drag", @"dockbg", @"pagedots", @"todayview",
+    @"applib", @"dots", @"wake", @"backlight", @"doubletap", @"drag", @"dockbg", @"pagedots", @"todayview", @"spotlightreturn",
 };
 static int g_ds_journal_tweak = -1;
 
@@ -837,63 +837,6 @@ bool SamaeTerminusTweakDisableAppLibraryInSession(void)
     if (ok) ds_refresh_root_folder_after_app_library_change(rootFC, rootView);
 
     printf("[DST:APPLIB] result=%d\n", ok);
-    return ok;
-}
-
-bool SamaeTerminusTweakDisableIconFlyInInSession(void)
-{
-    SamaeTerminusJournalBegin(SamaeTerminusTweakIconFlyIn);
-    printf("[DST:FLYIN] disabling icon fly-in animation\n");
-
-    uint64_t cls = r_class("SBCoverSheetPresentationManager");
-    uint64_t mgr = 0;
-    // iOS 27 no longer implements +sharedInstance on this class; the manager
-    // is per window scene and the stock binary exposes these two accessors.
-    // Sending the old selector throws an uncaught NSInvalidArgumentException
-    // on the target thread and aborts SpringBoard, so guard every send.
-    if (r_responds(cls, "sharedInstanceForMainDisplayIfExists")) {
-        mgr = r_msg2(cls, "sharedInstanceForMainDisplayIfExists", 0, 0, 0, 0);
-    }
-    if (!r_is_objc_ptr(mgr) && r_responds(cls, "sharedInstanceForMainDisplay")) {
-        mgr = r_msg2(cls, "sharedInstanceForMainDisplay", 0, 0, 0, 0);
-    }
-    if (!r_is_objc_ptr(mgr) && r_responds(cls, "sharedInstance")) {
-        mgr = r_msg2(cls, "sharedInstance", 0, 0, 0, 0);
-    }
-    if (!r_is_objc_ptr(mgr)) {
-        printf("[DST:FLYIN] presentation manager missing\n");
-        return false;
-    }
-
-    bool ok = false;
-    // Stock iOS 27 has a dedicated setter; use it instead of relying on the
-    // private animation ivars that are the iOS 17 approach.
-    if (r_responds(mgr, "disableIconFlyInAnimation:")) {
-        r_msg2(mgr, "disableIconFlyInAnimation:", 1, 0, 0, 0);
-        ok = true;
-        printf("[DST:FLYIN] via disableIconFlyInAnimation:\n");
-    }
-    if (!ok) {
-        uint64_t mgrCls = ds_object_class(mgr);
-        ok = true;
-        ok &= ds_poke_double_ivar(mgr, mgrCls, "_iconFlyInTension", 1.0e6);
-        ok &= ds_poke_double_ivar(mgr, mgrCls, "_iconFlyInFriction", 1.0e6);
-        ok &= ds_poke_double_ivar(mgr, mgrCls, "_iconFlyInInteractiveResponseMin", 0.0001);
-        ok &= ds_poke_double_ivar(mgr, mgrCls, "_iconFlyInInteractiveResponseMax", 0.0001);
-        ok &= ds_poke_double_ivar(mgr, mgrCls, "_iconFlyInInteractiveDampingRatioMin", 1.0);
-        ok &= ds_poke_double_ivar(mgr, mgrCls, "_iconFlyInInteractiveDampingRatioMax", 1.0);
-        printf("[DST:FLYIN] via ivar pokes\n");
-    }
-    // iOS 27 has a dedicated cover-sheet icon fly-in animator. The manager's
-    // flag alone does not suppress the animator on 27.0.1, so make its
-    // prepare method a no-op as well; this is what actually stops the home
-    // screen icons from flying in when the cover sheet is dismissed.
-    if (ds_force_method_zero("SBCoverSheetIconFlyInAnimator",
-                             "prepareWithVelocity:forFlyIn:")) {
-        ok = true;
-        printf("[DST:FLYIN] SBCoverSheetIconFlyInAnimator prepare disabled\n");
-    }
-    printf("[DST:FLYIN] result=%d\n", ok);
     return ok;
 }
 
@@ -2814,13 +2757,12 @@ long long SamaeTerminusTweakReadLockscreenDurationInSession(void)
 }
 
 bool SamaeTerminusOneShotTweaksApplyInSession(bool disableAppLibrary,
-                                       bool disableIconFlyIn,
                                        bool zeroWakeAnimation,
                                        bool zeroBacklightFade,
                                        bool doubleTapToLock)
 {
-    printf("[DST] apply appLib=%d flyIn=%d wake=%d backlight=%d dblTap=%d\n",
-           disableAppLibrary, disableIconFlyIn, zeroWakeAnimation,
+    printf("[DST] apply appLib=%d wake=%d backlight=%d dblTap=%d\n",
+           disableAppLibrary, zeroWakeAnimation,
            zeroBacklightFade, doubleTapToLock);
 
     bool any = false;
@@ -2828,10 +2770,6 @@ bool SamaeTerminusOneShotTweaksApplyInSession(bool disableAppLibrary,
     if (disableAppLibrary) {
         any = true;
         ok &= SamaeTerminusTweakDisableAppLibraryInSession();
-    }
-    if (disableIconFlyIn) {
-        any = true;
-        ok &= SamaeTerminusTweakDisableIconFlyInInSession();
     }
     if (zeroWakeAnimation) {
         any = true;

@@ -167,7 +167,6 @@ struct HomeScreenOptionsTool: View {
     @StateObject private var model = SamaeTerminusOneShotModel()
 
     @AppStorage(SamaeOneShotSelection.Key.disableAppLibrary) private var disableAppLibrary = false
-    @AppStorage(SamaeOneShotSelection.Key.disableIconFlyIn) private var disableIconFlyIn = false
     @AppStorage(SamaeOneShotSelection.Key.hideNewAppDots) private var hideNewAppDots = false
     @AppStorage(SamaeOneShotSelection.Key.hideDockBackground) private var hideDockBackground = false
     @AppStorage(SamaeOneShotSelection.Key.dockColorEnabled) private var dockColorEnabled = false
@@ -297,7 +296,6 @@ struct HomeScreenOptionsTool: View {
 
             Section {
                 Toggle(L("Disable App Library"), isOn: $disableAppLibrary)
-                Toggle(L("Disable Icon Fly-In"), isOn: $disableIconFlyIn)
                 Toggle(L("Hide New App Dots"), isOn: $hideNewAppDots)
                 Toggle(L("Hide Dock Background"), isOn: $hideDockBackground)
                 if hideDockBackground {

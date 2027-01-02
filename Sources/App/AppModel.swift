@@ -556,26 +556,38 @@ final class AppModel: ObservableObject {
                 }
                 return candidates.first ?? root
             }
-            let paths: [(String, String, String)] = [
+            // /Applications sits on the read-only system volume: no
+            // directory inside it can take a write probe, so that row is
+            // verified by reading/listing through the consumed Terminus
+            // tokens. The /var rows get a real write probe inside the
+            // concrete child directory, never at the container root.
+            let paths: [(String, String, String, Bool)] = [
                 (L("Applications"), "/Applications",
                  probeTarget(root: "/Applications",
                              candidates: ["/Applications/Preferences.app",
-                                          "/Applications/MobileSafari.app"])),
+                                          "/Applications/MobileSafari.app"]), false),
                 (L("System Library"), "/private/var/mobile/Library",
                  probeTarget(root: "/private/var/mobile/Library",
                              candidates: ["/private/var/mobile/Library/Preferences",
-                                          "/private/var/mobile/Library/Caches"])),
+                                          "/private/var/mobile/Library/Caches"]), true),
                 (L("App Data"), ContainerLookup.dataRoot,
-                 probeTarget(root: ContainerLookup.dataRoot, candidates: [])),
+                 probeTarget(root: ContainerLookup.dataRoot, candidates: []), true),
                 (L("Shared App Groups"), ContainerLookup.appGroupRoot,
-                 probeTarget(root: ContainerLookup.appGroupRoot, candidates: [])),
+                 probeTarget(root: ContainerLookup.appGroupRoot, candidates: []), true),
             ]
-            for (short, path, target) in paths {
+            for (short, path, target, writeProbeRequired) in paths {
                 checkedPaths += 1
+                var probeErrno: Int32 = 0
                 func readableWritable() -> Bool {
-                    access(target, R_OK) == 0
-                        && (try? FileManager.default.contentsOfDirectory(atPath: target)) != nil
-                        && Self.writeProbe(directory: path)
+                    errno = 0
+                    guard access(target, R_OK) == 0 else { probeErrno = errno; return false }
+                    guard (try? FileManager.default.contentsOfDirectory(atPath: target)) != nil else {
+                        probeErrno = errno; return false
+                    }
+                    guard writeProbeRequired else { return true }
+                    if Self.writeProbe(directory: target) { return true }
+                    probeErrno = errno
+                    return false
                 }
                 var route = ""
                 var tried: [String] = []
@@ -587,11 +599,13 @@ final class AppModel: ObservableObject {
                 if ok { readableWritablePaths += 1 }
                 let detail: String
                 if ok {
-                    detail = path + " · " + String(format: L("Readable and writable via %@"), route)
+                    detail = path + " · " + (writeProbeRequired
+                        ? String(format: L("Readable and writable via %@"), route)
+                        : String(format: L("Readable via %@ (read-only system volume)"), route))
                 } else {
-                    errno = 0
-                    _ = access(target, R_OK)
-                    let reason = String(cString: strerror(errno))
+                    let reason = probeErrno != 0
+                        ? String(cString: strerror(probeErrno))
+                        : L("write probe failed")
                     detail = path + " · " + String(
                         format: L("Not readable/writable via %@. Probe %@ failed: %@"),
                         tried.joined(separator: "/"), target, reason)

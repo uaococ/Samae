@@ -22,7 +22,6 @@
 #import "TaskRop/VM.h"
 #import "Tweaks/SamaeTerminusRemoteCallShim.h"
 #import "Tweaks/SamaeTerminusSpringBoardActions.h"
-#import "Tweaks/SamaeTerminusSBCustomizer.h"
 #import "Tweaks/SamaeTerminusAppSwitcherGrid.h"
 #import "Tweaks/SamaeTerminusIPadDock.h"
 #import "Tweaks/SamaeTerminusDockRecents.h"
@@ -229,51 +228,6 @@ void SamaeTerminusReleaseKernelSession(void) {
         kutils_reset_self_cache();
     }
     [TweakLock() unlock];
-}
-
-static BOOL RunSpringBoardAction(BOOL hideLabels, NSInteger count,
-                                 NSString **error) {
-    if (!SessionSlotAvailable(error)) return NO;
-    if (TerminusDuoRemoteCallSupported() && TerminusDuoSessionUsedUp()) {
-        SetError(error, @"The SpringBoard worker has exited, so reopen Samae before another SpringBoard tweak.");
-        return NO;
-    }
-    if (!BeginSession(error)) return NO;
-
-    RemoteCall *proc = OpenSpringBoardCall(error);
-    if (!proc) {
-        EndSession();
-        return NO;
-    }
-
-    // The 5 App Dock entry point used only the classic dock list. Route the
-    // 4-7 icon cases through the SBCustomizer dock patch, which also reaches
-    // the iPhone Duo's per-scene floating Dock, without touching the grid.
-    int result = hideLabels ? SamaeTerminusSpringBoardHideIconLabels(proc)
-                            : ((count >= 4 && count <= 7)
-                               ? (SamaeTerminusSBCustomizerSetDockIconsInSession((int)count) ? 0 : -1)
-                               : SamaeTerminusSpringBoardSetDockIconCount(proc, (int)count));
-    (void)[proc destroyRemoteCall];
-    EndSession();
-
-    if (hideLabels) {
-        if (result > 0) return YES;
-        SetError(error, @"SpringBoard did not accept the Hide Labels change.");
-        return NO;
-    }
-    if (result == 0) return YES;
-    SetError(error, @"SpringBoard did not accept the Dock icon count change.");
-    return NO;
-}
-
-BOOL SamaeTerminusSetDockIcons(NSInteger count, NSString **error) {
-    if (count < 1) count = 1;
-    if (count > 50) count = 50;
-    return RunSpringBoardAction(NO, count, error);
-}
-
-BOOL SamaeTerminusHideIconLabels(NSString **error) {
-    return RunSpringBoardAction(YES, 0, error);
 }
 
 static BOOL RunSpringBoardHandler(int (^handler)(RemoteCall *proc),
@@ -883,18 +837,6 @@ BOOL SamaeTerminusStopCylinder(NSString **error) {
     return ok;
 }
 
-BOOL SamaeTerminusApplySBCustomizer(
-    NSInteger dockIcons, NSInteger columns, NSInteger rows, BOOL hideLabels,
-    BOOL arrangePages, NSInteger firstPageIcons, NSInteger otherPageIcons,
-    BOOL autoDockApp, NSString *dockAppBundleID, NSString **error) {
-    NSString *bundleID = [dockAppBundleID copy];
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusSBCustomizerApplyInSession((int)dockIcons, (int)columns,
-            (int)rows, 0, 0, hideLabels, arrangePages, (int)firstPageIcons,
-            (int)otherPageIcons, autoDockApp, bundleID.UTF8String);
-    }, error);
-}
-
 BOOL SamaeTerminusApplyAppSwitcherGrid(BOOL enable, NSString **error) {
     return RunSpringBoardSession(^BOOL {
         return enable ? SamaeTerminusAppSwitcherGridApplyInSession()
@@ -1295,7 +1237,7 @@ SamaeTerminusCleanedCarrierAliasRules(NSArray<NSDictionary<NSString *, NSString 
 typedef bool (*SamaeTerminusTweakApplyFunction)(void);
 
 BOOL SamaeTerminusApplyOneShotTweaks(
-    BOOL disableAppLibrary, BOOL disableIconFlyIn, BOOL hideNewAppDots,
+    BOOL disableAppLibrary, BOOL hideNewAppDots,
     BOOL zeroWakeAnimation, BOOL zeroBacklightFade, BOOL doubleTapToLock,
     BOOL hideDockBackground, BOOL dockColorEnabled,
     double dockColorRed, double dockColorGreen, double dockColorBlue,
@@ -1317,7 +1259,6 @@ BOOL SamaeTerminusApplyOneShotTweaks(
         SamaeTerminusTweakApplyFunction apply;
     } tweaks[] = {
         { SamaeTerminusTweakAppLibrary,    SamaeTerminusTweakDisableAppLibraryInSession },
-        { SamaeTerminusTweakIconFlyIn,     SamaeTerminusTweakDisableIconFlyInInSession },
         { SamaeTerminusTweakNewAppDots,    SamaeTerminusTweakHideNewAppDotsInSession },
         { SamaeTerminusTweakWakeAnimation, SamaeTerminusTweakZeroWakeAnimationInSession },
         { SamaeTerminusTweakBacklightFade, SamaeTerminusTweakZeroBacklightFadeInSession },
@@ -1329,14 +1270,13 @@ BOOL SamaeTerminusApplyOneShotTweaks(
     // Blocks cannot capture C arrays, so keep the selection in a scalar mask.
     uint32_t selectionMask =
         (disableAppLibrary ? (1u << 0) : 0u) |
-        (disableIconFlyIn ? (1u << 1) : 0u) |
-        (hideNewAppDots ? (1u << 2) : 0u) |
-        (zeroWakeAnimation ? (1u << 3) : 0u) |
-        (zeroBacklightFade ? (1u << 4) : 0u) |
-        (doubleTapToLock ? (1u << 5) : 0u) |
-        (hideDockBackground ? (1u << 6) : 0u) |
-        (disableTodayView ? (1u << 7) : 0u) |
-        (spotlightDismiss ? (1u << 8) : 0u);
+        (hideNewAppDots ? (1u << 1) : 0u) |
+        (zeroWakeAnimation ? (1u << 2) : 0u) |
+        (zeroBacklightFade ? (1u << 3) : 0u) |
+        (doubleTapToLock ? (1u << 4) : 0u) |
+        (hideDockBackground ? (1u << 5) : 0u) |
+        (disableTodayView ? (1u << 6) : 0u) |
+        (spotlightDismiss ? (1u << 7) : 0u);
     return RunSpringBoardSession(^BOOL {
         BOOL ok = YES;
         for (NSUInteger i = 0; i < sizeof(tweaks) / sizeof(tweaks[0]); i++) {

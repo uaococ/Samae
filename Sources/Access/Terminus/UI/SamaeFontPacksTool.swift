@@ -45,7 +45,7 @@ struct SamaeFontPacksTool: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {
-                Text(L("System Font Packs"))
+                Text(L("Import Font Pack"))
             }
             .themedCard()
 
@@ -222,7 +222,7 @@ struct SamaeFontPacksTool: View {
             .themedCard()
         }
         .samaeScreen()
-        .navigationTitle(L("System Font Packs"))
+        .navigationTitle(L("Import Font Pack"))
         .navigationBarTitleDisplayMode(.inline)
         .disabled(busy)
         .overlay {
