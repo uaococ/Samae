@@ -192,7 +192,7 @@ struct GestaltView: View {
                             showApplyConfirmation()
                         }
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
-                        .foregroundStyle(Color.blue)
+                        .samaeApplyCapsule()
                     }
                 }
             }

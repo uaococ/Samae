@@ -87,8 +87,7 @@ struct LockScreenTool: View {
                 } label: {
                     Text(L("Apply"))
                 }
-                .buttonStyle(.plain)
-                .fontWeight(.semibold)
+                .samaeApplyCapsule()
                 .disabled(busy || loadingKeyImage || themeImport.isBusy || !canApply)
                 .accessibilityIdentifier("keypad-apply-button")
                 .confirmationDialog(L("Apply this passcode theme?"), isPresented: $confirmKeypadApply) {

@@ -372,8 +372,7 @@ struct HomeScreenOptionsTool: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await sb.apply(domains: homeDomains, keys: homeKeys) } }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
+                    .samaeApplyCapsule()
                     .disabled(sb.busy || !sb.isDirty(for: homeDomains, keys: homeKeys))
             }
         }

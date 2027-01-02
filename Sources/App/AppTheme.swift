@@ -258,6 +258,14 @@ extension View {
 
     func themedCard() -> some View { modifier(ThemedCard()) }
 
+    /// Unified top-trailing Apply button: large blue capsule, same size everywhere.
+    func samaeApplyCapsule() -> some View {
+        buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .tint(Color.blue)
+            .fontWeight(.semibold)
+    }
+
     func samaeScreen() -> some View {
         themedScreenBackground(AppThemeStore.fixedThemeID)
     }

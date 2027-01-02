@@ -176,8 +176,7 @@ struct DialerThemeTool: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { confirmApply = true }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
+                    .samaeApplyCapsule()
                     .disabled(busy || loading || loadingKeyImage || loadError != nil || !hasChanges)
                     .confirmationDialog(L("Apply this dialer theme?"), isPresented: $confirmApply) {
                         Button(L("Apply")) { apply() }

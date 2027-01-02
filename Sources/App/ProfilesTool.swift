@@ -136,8 +136,7 @@ private struct ProfileEditor: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { apply() }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
+                    .samaeApplyCapsule()
                     .disabled(busy || changes.isEmpty)
             }
         }
@@ -332,8 +331,7 @@ private struct FootnoteEditor: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { apply() }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
+                    .samaeApplyCapsule()
                     .disabled(busy || loading || text == original)
             }
         }

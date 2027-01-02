@@ -108,8 +108,7 @@ private struct ControlCenterEditor: View {
                     EditButton().buttonStyle(.plain)
                 }
                 Button(L("Apply")) { Task { await run(.apply) } }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
+                    .samaeApplyCapsule()
                     .disabled(busy || baseline == nil || !hasChanges)
             }
         }

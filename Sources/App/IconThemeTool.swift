@@ -520,8 +520,7 @@ private struct IconThemeEditorSheet: View {
                             }
                         }
                     }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
+                    .samaeApplyCapsule()
                     .disabled(!canApply)
                 }
             }
