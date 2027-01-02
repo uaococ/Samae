@@ -202,13 +202,6 @@ struct SettingsView: View {
                             title: L("Sandbox Token"),
                             detail: L("Export the Terminus sandbox tokens"))
                 }
-            } header: {
-                Text(L("Access"))
-            }
-            .themedCard()
-
-
-            Section(L("App Data")) {
                 NavigationLink { BackupsView() } label: {
                     ToolRow(icon: "clock.arrow.circlepath", tint: .purple, title: L("Backups"),
                             detail: L("Snapshot and restore your settings"))
