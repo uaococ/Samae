@@ -15,7 +15,6 @@ struct SamaeApp: App {
     @StateObject private var statusBar = StatusBarModel()
     @StateObject private var tones = ToneModel()
     @StateObject private var iconTheme = IconThemeModel()
-    @StateObject private var badges = BadgeModel()
     @StateObject private var localization = LocalizationManager.shared
 
     init() {
@@ -35,7 +34,6 @@ struct SamaeApp: App {
                 .environmentObject(statusBar)
                 .environmentObject(tones)
                 .environmentObject(iconTheme)
-                .environmentObject(badges)
                 .environment(\.locale, localization.code.isEmpty
                              ? Locale.autoupdatingCurrent
                              : Locale(identifier: localization.code))
