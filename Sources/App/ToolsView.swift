@@ -255,3 +255,46 @@ struct SamaeIconBadge: View {
         .frame(width: badgeSize, height: badgeSize)
     }
 }
+
+struct SamaeTabHero: View {
+    let icon: String
+    let tint: Color
+    let title: String
+    let detail: String
+    var showsBrandMark = false
+
+    var body: some View {
+        HStack(spacing: 14) {
+            SamaeIconBadge(icon: icon, tint: tint, size: 54)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+            ZStack {
+                shape.fill(Color.white)
+                shape.fill(LinearGradient(
+                    colors: [tint.opacity(0.09), tint.opacity(0.18)],
+                    startPoint: .topLeading, endPoint: .bottomTrailing))
+                shape.strokeBorder(tint.opacity(0.28), lineWidth: 1)
+            }
+        }
+    }
+}
+
+private struct SamaeBannerRow: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+    }
+}
+
+extension View {
+    func samaeBannerRow() -> some View { modifier(SamaeBannerRow()) }
+}
