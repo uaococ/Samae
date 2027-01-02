@@ -7,6 +7,7 @@ import PhotosUI
 @MainActor
 struct LockScreenTool: View {
     @State private var design = LockScreenDesign()
+    @State private var entryDesign = LockScreenDesign()
     @StateObject private var themeImport = KeypadThemeImportSession(log: { message in
         SamaeLog.shared.append("[KeypadImport] \(message)")
     })
@@ -62,6 +63,10 @@ struct LockScreenTool: View {
             && !isCheckingSystemKeypad && systemKeypadCheckError == nil
     }
 
+    private var hasChanges: Bool {
+        canApply && (design != entryDesign || iconZoom != appliedZoom)
+    }
+
     var body: some View {
         List {
             previewSection
@@ -80,7 +85,7 @@ struct LockScreenTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
-            if canApply {
+            if hasChanges {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     confirmKeypadApply = true
@@ -588,6 +593,7 @@ struct LockScreenTool: View {
             do {
                 let report = try await Task.detached { try store.apply(digits: digits, zoom: z) }.value
                 appliedZoom = iconZoom
+                entryDesign = design
                 systemKeypadMessage = String(format: L("Applied and verified %d key images."), report.fileCount)
                 await refreshSystemKeypadAfterOperation()
                 offerOptionalRefresh()
@@ -775,6 +781,7 @@ struct LockScreenTool: View {
         guard let loaded = try? await Task.detached(operation: { try store.load(item) }).value,
               keyImages.isEmpty, design.digits.isEmpty, savedSelectionID == id.uuidString else { return }
         design = loaded
+        entryDesign = loaded
         seedKeys()
         name = item.name
         artworkName = item.name

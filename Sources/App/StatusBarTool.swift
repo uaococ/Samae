@@ -383,7 +383,7 @@ struct StatusBarTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .toolbar {
-            if model.canApply {
+            if model.hasChanges {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(L("Apply")) { Task { await model.apply() } }
                         .samaeApplyCapsule()

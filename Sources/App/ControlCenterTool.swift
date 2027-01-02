@@ -84,7 +84,7 @@ private struct ControlCenterEditor: View {
 
             if hasChanges || hasBackup {
                 Section(L("Backup")) {
-                    if hasChanges {
+                    if baseline != nil && hasChanges {
                         Button(L("Discard Changes"), systemImage: "arrow.counterclockwise") {
                             Task { await run(.load) }
                         }

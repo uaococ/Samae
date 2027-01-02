@@ -535,6 +535,8 @@ final class StatusBarModel: ObservableObject {
         config != applied || (usesArchive && config.hasCarrierName)
     }
 
+    var hasChanges: Bool { config != applied }
+
     init() {
         do {
             if let data = try StoredFile.readIfPresent(presetsURL) {
