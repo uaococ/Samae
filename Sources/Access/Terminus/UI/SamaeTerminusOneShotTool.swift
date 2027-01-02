@@ -14,6 +14,23 @@
 //
 
 import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
+
+/// The saved icon layout as a plist file, for Export/Import on the
+/// Home Screen options page.
+struct SamaeIconLayoutDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.propertyList] }
+    var data: Data
+
+    init(data: Data = Data()) { self.data = data }
+    init(configuration: ReadConfiguration) throws {
+        data = configuration.file.regularFileContents ?? Data()
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
+}
 
 /// AppStorage keys and stored values for every one-shot selection, shared
 /// by this page and HomeScreenOptionsTool.
@@ -26,11 +43,24 @@ enum SamaeOneShotSelection {
         static let zeroBacklightFade = "Samae.oneShot.zeroBacklightFade"
         static let doubleTapToLock = "Samae.oneShot.doubleTapToLock"
         static let hideDockBackground = "Samae.oneShot.hideDockBackground"
+        static let dockColorEnabled = "Samae.oneShot.dockColorEnabled"
+        static let dockColorRed = "Samae.oneShot.dockColorRed"
+        static let dockColorGreen = "Samae.oneShot.dockColorGreen"
+        static let dockColorBlue = "Samae.oneShot.dockColorBlue"
+        static let dockColorAlpha = "Samae.oneShot.dockColorAlpha"
         static let hidePageDots = "Samae.oneShot.hidePageDots"
         static let hidePageDotsEmpty = "Samae.oneShot.hidePageDotsEmpty"
         static let disableTodayView = "Samae.oneShot.disableTodayView"
+        static let spotlightDismiss = "Samae.oneShot.spotlightDismiss"
         static let circleIconsEnabled = "Samae.oneShot.circleIconsEnabled"
         static let circleIconsRoundness = "Samae.oneShot.circleIconsRoundness"
+        static let circleIconsHome = "Samae.oneShot.circleIconsHome"
+        static let circleIconsDock = "Samae.oneShot.circleIconsDock"
+        static let circleIconsFolders = "Samae.oneShot.circleIconsFolders"
+        static let circleIconsLibrary = "Samae.oneShot.circleIconsLibrary"
+        static let badgesMatchIcons = "Samae.oneShot.badgesMatchIcons"
+        static let homeBadgeScalePercent = "Samae.oneShot.homeBadgeScalePercent"
+        static let dockBadgeScalePercent = "Samae.oneShot.dockBadgeScalePercent"
         static let dragEnabled = "Samae.oneShot.dragEnabled"
         static let dragCoefficient = "Samae.oneShot.dragCoefficient"
     }
@@ -46,14 +76,46 @@ enum SamaeOneShotSelection {
     static var zeroBacklightFade: Bool { bool(Key.zeroBacklightFade) }
     static var doubleTapToLock: Bool { bool(Key.doubleTapToLock) }
     static var hideDockBackground: Bool { bool(Key.hideDockBackground) }
+    static var dockColorEnabled: Bool { bool(Key.dockColorEnabled) }
+    private static func double(_ key: String, _ fallback: Double) -> Double {
+        let defaults = UserDefaults.standard
+        return defaults.object(forKey: key) == nil ? fallback : defaults.double(forKey: key)
+    }
+    static var dockColorRed: Double { double(Key.dockColorRed, 0.12) }
+    static var dockColorGreen: Double { double(Key.dockColorGreen, 0.32) }
+    static var dockColorBlue: Double { double(Key.dockColorBlue, 0.55) }
+    static var dockColorAlpha: Double { double(Key.dockColorAlpha, 0.85) }
     static var hidePageDots: Bool { bool(Key.hidePageDots) }
     static var hidePageDotsEmpty: Bool { bool(Key.hidePageDotsEmpty) }
     static var disableTodayView: Bool { bool(Key.disableTodayView) }
+    static var spotlightDismiss: Bool { bool(Key.spotlightDismiss) }
     static var circleIconsEnabled: Bool { bool(Key.circleIconsEnabled) }
     static var circleIconsRoundness: Int {
         let defaults = UserDefaults.standard
         return defaults.object(forKey: Key.circleIconsRoundness) == nil
             ? 100 : defaults.integer(forKey: Key.circleIconsRoundness)
+    }
+    private static func boolDefaultTrue(_ key: String) -> Bool {
+        let defaults = UserDefaults.standard
+        return defaults.object(forKey: key) == nil ? true : defaults.bool(forKey: key)
+    }
+    /// Circle Icons place mask: home, Dock, open folders, App Library.
+    static var circleIconsPlaces: UInt32 {
+        (boolDefaultTrue(Key.circleIconsHome) ? (1 << 0) : 0) |
+        (boolDefaultTrue(Key.circleIconsDock) ? (1 << 1) : 0) |
+        (boolDefaultTrue(Key.circleIconsFolders) ? (1 << 2) : 0) |
+        (boolDefaultTrue(Key.circleIconsLibrary) ? (1 << 3) : 0)
+    }
+    static var badgesMatchIcons: Bool { boolDefaultTrue(Key.badgesMatchIcons) }
+    static var homeBadgeScalePercent: Int {
+        let defaults = UserDefaults.standard
+        return defaults.object(forKey: Key.homeBadgeScalePercent) == nil
+            ? 100 : defaults.integer(forKey: Key.homeBadgeScalePercent)
+    }
+    static var dockBadgeScalePercent: Int {
+        let defaults = UserDefaults.standard
+        return defaults.object(forKey: Key.dockBadgeScalePercent) == nil
+            ? 100 : defaults.integer(forKey: Key.dockBadgeScalePercent)
     }
     static var dragEnabled: Bool { bool(Key.dragEnabled) }
     static var dragCoefficient: Double {
@@ -105,11 +167,18 @@ final class SamaeTerminusOneShotModel: ObservableObject {
         let zeroBacklightFade = SamaeOneShotSelection.zeroBacklightFade
         let doubleTapToLock = SamaeOneShotSelection.doubleTapToLock
         let hideDockBackground = SamaeOneShotSelection.hideDockBackground
+        let dockColorEnabled = SamaeOneShotSelection.dockColorEnabled
+        let dockColorRed = SamaeOneShotSelection.dockColorRed
+        let dockColorGreen = SamaeOneShotSelection.dockColorGreen
+        let dockColorBlue = SamaeOneShotSelection.dockColorBlue
+        let dockColorAlpha = SamaeOneShotSelection.dockColorAlpha
         let hidePageDots = SamaeOneShotSelection.hidePageDots
         let hidePageDotsEmpty = SamaeOneShotSelection.hidePageDotsEmpty
         let disableTodayView = SamaeOneShotSelection.disableTodayView
+        let spotlightDismiss = SamaeOneShotSelection.spotlightDismiss
         let circleIconsEnabled = SamaeOneShotSelection.circleIconsEnabled
         let circleIconsRoundness = SamaeOneShotSelection.circleIconsRoundness
+        let circleIconsPlaces = SamaeOneShotSelection.circleIconsPlaces
         let dragEnabled = SamaeOneShotSelection.dragEnabled
         let dragCoefficient = SamaeOneShotSelection.dragCoefficient
         return await run {
@@ -118,8 +187,11 @@ final class SamaeTerminusOneShotModel: ObservableObject {
             let ok = SamaeTerminusApplyOneShotTweaks(
                 disableAppLibrary, disableIconFlyIn, hideNewAppDots,
                 zeroWakeAnimation, zeroBacklightFade, doubleTapToLock,
-                hideDockBackground, hidePageDots, hidePageDotsEmpty,
-                disableTodayView, circleIconsEnabled, circleIconsRoundness,
+                hideDockBackground, dockColorEnabled,
+                dockColorRed, dockColorGreen, dockColorBlue, dockColorAlpha,
+                hidePageDots, hidePageDotsEmpty,
+                disableTodayView, spotlightDismiss,
+                circleIconsEnabled, circleIconsRoundness, circleIconsPlaces,
                 dragEnabled, dragCoefficient, &error)
             return ok
                 ? (true, L("One-shot tweaks applied."))

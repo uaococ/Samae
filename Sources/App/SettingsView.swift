@@ -10,6 +10,7 @@ import UniformTypeIdentifiers
 
 private enum SamaeTerminusRunIntent {
     case run
+    case stop
 }
 
 private struct AccessCheckView: View {
@@ -155,7 +156,8 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
                 if SamaeTerminusAccess.isSupported &&
                     (!SamaeTerminusAccess.isActive ||
-                     (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive)) {
+                     (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive) ||
+                     (model.isTerminusStopped && !kernelSessionActive)) {
                     Button {
                         pendingTerminusIntent = .run
                     } label: {
@@ -168,7 +170,22 @@ struct SettingsView: View {
                                         : L("Start a fresh Terminus kernel/ANE session.")))
                     }
                     .buttonStyle(.plain)
-                    .disabled(model.isStartingTerminus || model.isTestingAccess)
+                    .disabled(model.isStartingTerminus || model.isTestingAccess ||
+                              model.isStoppingTerminus)
+                }
+                if model.isTerminusMode && kernelSessionActive {
+                    Button {
+                        pendingTerminusIntent = .stop
+                    } label: {
+                        ToolRow(icon: "stop.circle.fill", tint: .red,
+                                title: L("Stop Terminus"),
+                                detail: model.isStoppingTerminus
+                                    ? L("Releasing the kernel/ANE session…")
+                                    : L("Release kernel access now so quitting Samae is safe"))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(model.isStoppingTerminus || model.isStartingTerminus ||
+                              model.isTestingAccess)
                 }
                 NavigationLink {
                     AccessCheckView()
@@ -179,6 +196,7 @@ struct SettingsView: View {
                                 ? L("Checking which locations Samae can read…")
                                 : L("See which system locations Samae can read"))
                 }
+                .disabled(model.isStoppingTerminus)
                 if experimentalAvailable {
                     Toggle(isOn: Binding(
                         get: { experimentalEnabled },
@@ -277,16 +295,18 @@ struct SettingsView: View {
         } message: {
             Text(L("This clears Samae’s local settings, saved artwork, and imports when you reopen the app. Changes already applied to iOS remain in effect."))
         }
-        .alert(L("Run Terminus?"), isPresented: Binding(
+        .alert(terminusIntentTitle, isPresented: Binding(
             get: { pendingTerminusIntent != nil },
             set: { if !$0 { pendingTerminusIntent = nil } }
         )) {
-            Button(L("Run Terminus"), role: .destructive) {
+            Button(terminusIntentButton, role: .destructive) {
                 let intent = pendingTerminusIntent
                 pendingTerminusIntent = nil
                 switch intent {
                 case .run:
                     model.startTerminus(retry: true, userInitiated: true)
+                case .stop:
+                    model.stopTerminus()
                 case .none:
                     break
                 }
@@ -297,7 +317,18 @@ struct SettingsView: View {
         }
     }
 
+    private var terminusIntentTitle: String {
+        pendingTerminusIntent == .stop ? L("Stop Terminus?") : L("Run Terminus?")
+    }
+
+    private var terminusIntentButton: String {
+        pendingTerminusIntent == .stop ? L("Stop Terminus") : L("Run Terminus")
+    }
+
     private var terminusRunMessage: String {
+        if pendingTerminusIntent == .stop {
+            return L("This releases the Terminus kernel/ANE session and stops any active SpringBoard session or Live Tweaks. File access tokens remain until Samae closes. Run Terminus starts a fresh session.")
+        }
         let prefix = L("This starts a fresh Terminus kernel/ANE session.")
         var parts = [prefix]
         if SamaeTerminusAccess.requiresManualStart {

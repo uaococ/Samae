@@ -44,7 +44,7 @@ final class SamaeTerminusDeviceTweaksModel: ObservableObject {
             var error: NSString?
             let ok = SamaeTerminusApplyCarPlayWithoutSiri(&error)
             return ok
-                ? (true, L("CarPlay now works without Siri until the car disconnects."))
+                ? (true, L("CarPlay now works without Siri and should stay running after the car disconnects."))
                 : (false, (error as String?) ?? "CarPlay did not accept the change.")
         }
     }
@@ -202,7 +202,7 @@ struct SamaeTerminusDeviceTweaksTool: View {
             }
 
             Section {
-                Text(L("CarPlay refuses to start while Siri is off. This lifts the CarPlay Siri check for the current connection; Siri itself stays off."))
+                Text(L("CarPlay refuses to start while Siri is off. This lifts the CarPlay Siri check; Siri itself stays off."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 if namedProcessSessionsSupported {
@@ -220,7 +220,7 @@ struct SamaeTerminusDeviceTweaksTool: View {
             } header: {
                 Text(L("CarPlay without Siri"))
             } footer: {
-                Text(L("Start CarPlay first, then apply while the car shows “CarPlay Not Available.” Apply again for each new connection."))
+                Text(L("Start CarPlay first, then apply while the car shows “CarPlay Not Available.” CarPlay should stay running after the car disconnects, until a restart. If the message comes back, apply again. Not tested in a car yet."))
             }
             .themedCard()
 

@@ -12,6 +12,8 @@
 //
 
 import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
 
 extension SamaeTerminusOneShotModel {
     func applyGrid(columns: Int, rows: Int) async {
@@ -58,6 +60,56 @@ extension SamaeTerminusOneShotModel {
         }
     }
 
+    func readIconLayoutBackup() async -> Data? {
+        guard !busy else { return nil }
+        if let errorText = ensureTerminus() {
+            alertMessage = errorText
+            return nil
+        }
+        busy = true
+        let result: (Data?, String?) = await Task.detached(priority: .userInitiated) {
+            var problem: NSString?
+            let data = SamaeTerminusIconLayoutBackupRead(&problem)
+            return (data, problem as String?)
+        }.value
+        busy = false
+        if let data = result.0 { return data }
+        alertMessage = result.1 ?? "The saved icon layout could not be read."
+        return nil
+    }
+
+    func importIconLayoutBackup(_ data: Data) async -> Bool {
+        guard !busy else { return false }
+        if let errorText = ensureTerminus() {
+            alertMessage = errorText
+            return false
+        }
+        busy = true
+        let result: (Bool, String?) = await Task.detached(priority: .userInitiated) {
+            var problem: NSString?
+            let ok = SamaeTerminusIconLayoutBackupImport(data, &problem)
+            return (ok, problem as String?)
+        }.value
+        busy = false
+        if result.0 {
+            status = L("Icon layout imported. The next restore asks whether to apply it.")
+            return true
+        }
+        alertMessage = result.1 ?? "The icon layout could not be imported."
+        return false
+    }
+
+    func restoreImportedIconLayoutBackup() async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusIconLayoutBackupRestoreImported(&error)
+            return ok
+                ? (true, L("Imported icon layout restored."))
+                : (false, (error as String?) ?? "SpringBoard did not restore the imported layout.")
+        }
+    }
+
     func stopIconLayoutBackup() async -> Bool {
         await run {
             if let errorText = self.ensureTerminus() { return (false, errorText) }
@@ -72,7 +124,9 @@ extension SamaeTerminusOneShotModel {
     func applyLayout(
         homeExtraLeft: Int, homeExtraRight: Int, homeExtraTop: Int,
         homeExtraBottom: Int, dockExtraLeft: Int, dockExtraRight: Int,
-        homeScalePercent: Int, dockScalePercent: Int
+        homeScalePercent: Int, dockScalePercent: Int,
+        homeBadgeScalePercent: Int, dockBadgeScalePercent: Int,
+        badgesMatchIcons: Bool
     ) async -> Bool {
         // The layout code reads UIScreen and UIDevice; upstream requires this on
         // the main thread before the SpringBoard-side resize starts.
@@ -85,7 +139,10 @@ extension SamaeTerminusOneShotModel {
                 Double(homeExtraTop), Double(homeExtraBottom),
                 Double(dockExtraLeft), Double(dockExtraRight),
                 Double(homeScalePercent) / 100.0,
-                Double(dockScalePercent) / 100.0, &error)
+                Double(dockScalePercent) / 100.0,
+                badgesMatchIcons ? 0.0 : Double(homeBadgeScalePercent) / 100.0,
+                badgesMatchIcons ? 0.0 : Double(dockBadgeScalePercent) / 100.0,
+                &error)
             return ok
                 ? (true, L("Home layout extras applied."))
                 : (false, (error as String?) ?? L("SpringBoard did not accept the layout."))
@@ -114,11 +171,21 @@ struct HomeScreenOptionsTool: View {
     @AppStorage(SamaeOneShotSelection.Key.disableIconFlyIn) private var disableIconFlyIn = false
     @AppStorage(SamaeOneShotSelection.Key.hideNewAppDots) private var hideNewAppDots = false
     @AppStorage(SamaeOneShotSelection.Key.hideDockBackground) private var hideDockBackground = false
+    @AppStorage(SamaeOneShotSelection.Key.dockColorEnabled) private var dockColorEnabled = false
+    @AppStorage(SamaeOneShotSelection.Key.dockColorRed) private var dockColorRed = 0.12
+    @AppStorage(SamaeOneShotSelection.Key.dockColorGreen) private var dockColorGreen = 0.32
+    @AppStorage(SamaeOneShotSelection.Key.dockColorBlue) private var dockColorBlue = 0.55
+    @AppStorage(SamaeOneShotSelection.Key.dockColorAlpha) private var dockColorAlpha = 0.85
     @AppStorage(SamaeOneShotSelection.Key.hidePageDots) private var hidePageDots = false
     @AppStorage(SamaeOneShotSelection.Key.hidePageDotsEmpty) private var hidePageDotsEmpty = false
     @AppStorage(SamaeOneShotSelection.Key.disableTodayView) private var disableTodayView = false
+    @AppStorage(SamaeOneShotSelection.Key.spotlightDismiss) private var spotlightDismiss = false
     @AppStorage(SamaeOneShotSelection.Key.circleIconsEnabled) private var circleIconsEnabled = false
     @AppStorage(SamaeOneShotSelection.Key.circleIconsRoundness) private var circleIconsRoundness = 100
+    @AppStorage(SamaeOneShotSelection.Key.circleIconsHome) private var circleIconsHome = true
+    @AppStorage(SamaeOneShotSelection.Key.circleIconsDock) private var circleIconsDock = true
+    @AppStorage(SamaeOneShotSelection.Key.circleIconsFolders) private var circleIconsFolders = true
+    @AppStorage(SamaeOneShotSelection.Key.circleIconsLibrary) private var circleIconsLibrary = true
 
     @State private var columns = 4
     @State private var rows = 6
@@ -131,7 +198,32 @@ struct HomeScreenOptionsTool: View {
     @AppStorage("Samae.oneShot.dockExtraRight") private var dockExtraRight = 0
     @AppStorage("Samae.oneShot.homeScalePercent") private var homeScalePercent = 100
     @AppStorage("Samae.oneShot.dockScalePercent") private var dockScalePercent = 100
+    @AppStorage(SamaeOneShotSelection.Key.badgesMatchIcons) private var badgesMatchIcons = true
+    @AppStorage(SamaeOneShotSelection.Key.homeBadgeScalePercent) private var homeBadgeScalePercent = 100
+    @AppStorage(SamaeOneShotSelection.Key.dockBadgeScalePercent) private var dockBadgeScalePercent = 100
     @State private var confirmIconLayoutRestore = false
+    @State private var layoutDocument = SamaeIconLayoutDocument()
+    @State private var showLayoutExporter = false
+    @State private var showLayoutImporter = false
+
+    private var dockColorBinding: Binding<Color> {
+        Binding(
+            get: {
+                Color(.sRGB, red: dockColorRed, green: dockColorGreen,
+                      blue: dockColorBlue, opacity: dockColorAlpha)
+            },
+            set: { newValue in
+                let ui = UIColor(newValue)
+                var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+                if ui.getRed(&red, green: &green, blue: &blue, alpha: &alpha) {
+                    dockColorRed = Double(red)
+                    dockColorGreen = Double(green)
+                    dockColorBlue = Double(blue)
+                    dockColorAlpha = Double(alpha)
+                }
+            }
+        )
+    }
     @State private var query = ""
 
     private let homeDomains: Set<PlistDomain> = [.globalPreferences]
@@ -209,11 +301,19 @@ struct HomeScreenOptionsTool: View {
                 Toggle(L("Disable Icon Fly-In"), isOn: $disableIconFlyIn)
                 Toggle(L("Hide New App Dots"), isOn: $hideNewAppDots)
                 Toggle(L("Hide Dock Background"), isOn: $hideDockBackground)
+                if hideDockBackground {
+                    Toggle(L("Use a Dock color"), isOn: $dockColorEnabled)
+                    if dockColorEnabled {
+                        ColorPicker(L("Dock color"), selection: dockColorBinding,
+                                    supportsOpacity: true)
+                    }
+                }
                 Toggle(L("Hide Page Dots"), isOn: $hidePageDots)
                 if hidePageDots {
                     Toggle(L("Keep the empty page slider"), isOn: $hidePageDotsEmpty)
                 }
                 Toggle(L("Disable Today View"), isOn: $disableTodayView)
+                Toggle(L("Don't Return to Spotlight"), isOn: $spotlightDismiss)
                 Toggle(L("Circle Icons"), isOn: $circleIconsEnabled)
                 if circleIconsEnabled {
                     VStack(alignment: .leading, spacing: 6) {
@@ -232,6 +332,10 @@ struct HomeScreenOptionsTool: View {
                     Text(L("100% is a full circle; 60% is only slightly rounder than the usual icon shape."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                    Toggle(L("Home Screen"), isOn: $circleIconsHome)
+                    Toggle(L("Dock"), isOn: $circleIconsDock)
+                    Toggle(L("Open folders"), isOn: $circleIconsFolders)
+                    Toggle(L("App Library"), isOn: $circleIconsLibrary)
                 }
                 Button {
                     Task { _ = await model.applyOneShot() }
@@ -242,9 +346,12 @@ struct HomeScreenOptionsTool: View {
             } header: {
                 Text(L("SpringBoard One-Shots"))
             } footer: {
-                Text(SamaeTerminusSessionReuseSupported()
-                     ? L("Applied to SpringBoard for this session; a respring resets them. You can apply again or restore without reopening Samae.")
-                     : L("Applied to SpringBoard for this session; a respring resets them. This A13 build allows one SpringBoard session per Samae launch, so reopen Samae before another Apply or Restore."))
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(SamaeTerminusSessionReuseSupported()
+                         ? L("Applied to SpringBoard for this session; a respring resets them. You can apply again or restore without reopening Samae.")
+                         : L("Applied to SpringBoard for this session; a respring resets them. This A13 build allows one SpringBoard session per Samae launch, so reopen Samae before another Apply or Restore."))
+                    Text(L("Dock color, Spotlight Dismiss and the Circle Icons place options are experimental and not yet confirmed on a device."))
+                }
             }
             .themedCard()
 
@@ -299,6 +406,29 @@ struct HomeScreenOptionsTool: View {
                     Label(L("Restore Layout From Before the Last Restore"), systemImage: "clock.arrow.circlepath")
                 }
                 .disabled(model.busy || !app.isTerminusUser)
+                Button {
+                    Task {
+                        if let data = await model.readIconLayoutBackup() {
+                            layoutDocument = SamaeIconLayoutDocument(data: data)
+                            showLayoutExporter = true
+                        }
+                    }
+                } label: {
+                    Label(L("Export Saved Layout"), systemImage: "square.and.arrow.up")
+                }
+                .disabled(model.busy || !app.isTerminusUser)
+                Button {
+                    showLayoutImporter = true
+                } label: {
+                    Label(L("Import Icon Layout"), systemImage: "square.and.arrow.down")
+                }
+                .disabled(model.busy || !app.isTerminusUser)
+                Button {
+                    Task { _ = await model.restoreImportedIconLayoutBackup() }
+                } label: {
+                    Label(L("Restore Imported Layout"), systemImage: "arrow.down.doc")
+                }
+                .disabled(model.busy || !app.isTerminusUser)
                 Button(role: .destructive) {
                     Task { _ = await model.stopIconLayoutBackup() }
                 } label: {
@@ -308,7 +438,7 @@ struct HomeScreenOptionsTool: View {
             } header: {
                 Text(L("Icon Layout Backup"))
             } footer: {
-                Text(L("SpringBoard saves the Home Screen layout to Samae's file when an app opens or the device locks, even if Samae is closed. After a respring or restart, restore the saved layout before applying anything else. The current layout is saved before a restore so it can be brought back. Saving stops after a respring or restart."))
+                Text(L("SpringBoard saves the Home Screen layout to Samae's file when an app opens or the device locks, even if Samae is closed. After a respring or restart, restore the saved layout before applying anything else. The current layout is saved before a restore so it can be brought back. Saving stops after a respring or restart. Export and import are experimental and not yet confirmed on a device."))
             }
             .themedCard()
 
@@ -337,6 +467,15 @@ struct HomeScreenOptionsTool: View {
                 Stepper(value: $dockScalePercent, in: 25...250) {
                     LabeledContent(L("Dock icon scale"), value: "\(dockScalePercent)%")
                 }
+                Toggle(L("Badges match icon scale"), isOn: $badgesMatchIcons)
+                if !badgesMatchIcons {
+                    Stepper(value: $homeBadgeScalePercent, in: 25...250) {
+                        LabeledContent(L("Home badge scale"), value: "\(homeBadgeScalePercent)%")
+                    }
+                    Stepper(value: $dockBadgeScalePercent, in: 25...250) {
+                        LabeledContent(L("Dock badge scale"), value: "\(dockBadgeScalePercent)%")
+                    }
+                }
                 HStack {
                     Button {
                         Task {
@@ -345,7 +484,10 @@ struct HomeScreenOptionsTool: View {
                                 homeExtraTop: homeExtraTop, homeExtraBottom: homeExtraBottom,
                                 dockExtraLeft: dockExtraLeft, dockExtraRight: dockExtraRight,
                                 homeScalePercent: homeScalePercent,
-                                dockScalePercent: dockScalePercent)
+                                dockScalePercent: dockScalePercent,
+                                homeBadgeScalePercent: homeBadgeScalePercent,
+                                dockBadgeScalePercent: dockBadgeScalePercent,
+                                badgesMatchIcons: badgesMatchIcons)
                         }
                     } label: {
                         Label(L("Apply Layout"), systemImage: "square.dashed.inset.filled")
@@ -361,7 +503,7 @@ struct HomeScreenOptionsTool: View {
             } header: {
                 Text(L("Home Layout Extras"))
             } footer: {
-                Text(L("Adds padding around the Home Screen and Dock and scales icons. Negative Home extra values move icons toward the edge; they stop before leaving the screen. A respring restores the stock layout. If Circle Icons is on, apply it again after changing the layout."))
+                Text(L("Adds padding around the Home Screen and Dock and scales icons. Negative Home extra values move icons toward the edge; they stop before leaving the screen. A respring restores the stock layout. If Circle Icons is on, apply it again after changing the layout. Badge scaling is experimental and not yet confirmed on a device."))
             }
             .themedCard()
         }
@@ -405,6 +547,28 @@ struct HomeScreenOptionsTool: View {
             Button(L("Cancel"), role: .cancel) {}
         } message: {
             Text(L("The current layout is saved first, so Restore Layout From Before the Last Restore can bring it back."))
+        }
+        .fileExporter(isPresented: $showLayoutExporter, document: layoutDocument,
+                      contentType: .propertyList, defaultFilename: "SamaeIconLayout") { result in
+            if case .failure(let error) = result {
+                model.alertMessage = error.localizedDescription
+            }
+        }
+        .fileImporter(isPresented: $showLayoutImporter,
+                      allowedContentTypes: [.propertyList, .data]) { result in
+            switch result {
+            case .success(let url):
+                let scoped = url.startAccessingSecurityScopedResource()
+                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                do {
+                    let data = try Data(contentsOf: url)
+                    Task { _ = await model.importIconLayoutBackup(data) }
+                } catch {
+                    model.alertMessage = error.localizedDescription
+                }
+            case .failure(let error):
+                model.alertMessage = error.localizedDescription
+            }
         }
     }
 
