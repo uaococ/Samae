@@ -14,7 +14,6 @@ struct SamaeApp: App {
     @StateObject private var springboard = SpringBoardModel()
     @StateObject private var statusBar = StatusBarModel()
     @StateObject private var tones = ToneModel()
-    @StateObject private var iconTheme = IconThemeModel()
     @StateObject private var localization = LocalizationManager.shared
 
     init() {
@@ -33,7 +32,6 @@ struct SamaeApp: App {
                 .environmentObject(springboard)
                 .environmentObject(statusBar)
                 .environmentObject(tones)
-                .environmentObject(iconTheme)
                 .environment(\.locale, localization.code.isEmpty
                              ? Locale.autoupdatingCurrent
                              : Locale(identifier: localization.code))

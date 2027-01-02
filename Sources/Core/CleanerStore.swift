@@ -172,7 +172,7 @@ enum CleanerStore {
         if isGroup { return raw }
         // Extensions whose parent app is absent from the name table still get
         // the parent-id fallback; the raw bundle id stays in the row detail.
-        return IconThemeStore.friendlyName(for: norm)
+        return AppCatalog.friendlyName(for: norm)
     }
 
     /// "NotificationServiceExtension" -> "Notification Service"; "widget" ->
@@ -204,7 +204,7 @@ enum CleanerStore {
                               log: (String) -> Void = { SamaeLog.shared.append("[cleaner] " + $0) }) throws -> AppCacheScan {
         let lsNames = AppCatalog.nameByBundleID()
         let lsContainers = AppCatalog.containerBundleIDs()
-        let known = Set(IconThemeStore.displayNameMap().keys).union(lsNames.keys)
+        let known = Set(AppCatalog.displayNameMap().keys).union(lsNames.keys)
         log("LaunchServices store: \(lsNames.count) app name(s)")
 
         // Grant the Containers parent once: a single subtree grant covers

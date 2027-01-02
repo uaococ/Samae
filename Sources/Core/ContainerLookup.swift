@@ -144,7 +144,7 @@ enum ContainerLookup {
     /// Installed bundle ids, used to recognise a container from its Preferences
     /// plists when the metadata plist can't be read (the App Caches method).
     static func knownInstalledIDs() -> Set<String> {
-        Set(AppCatalog.nameByBundleID().keys).union(IconThemeStore.displayNameMap().keys)
+        Set(AppCatalog.nameByBundleID().keys).union(AppCatalog.displayNameMap().keys)
     }
 
     /// Whether `container` belongs to `bundleID`. Checks the app's own

@@ -244,31 +244,10 @@ enum SamaeAccessCore {
         return Unmanaged<AnyObject>.fromOpaque(valueRaw).takeRetainedValue()
     }
 
-    private static func entitles(_ name: String) -> Bool {
-        guard let value = selfEntitlementValue(name) else { return false }
-        if let number = value as? NSNumber { return number.boolValue }
-        return value as? Bool ?? false
-    }
-
     /// App Group IDs declared in our own code signature's
     /// `com.apple.security.application-groups` entitlement.
     private static func entitledAppGroups() -> [String] {
         selfEntitlementValue("com.apple.security.application-groups") as? [String] ?? []
-    }
-
-    /// WebClips lives in its own sandbox storage class. A Terminus root token
-    /// covers its path but still does not open that class; only a signed
-    /// WebClips entitlement, an unsandboxed binary, or the helper service can.
-    /// Exposed so Icon Themes can choose a Terminus-native engine instead of
-    /// calling the helper when these entitlements were stripped at signing.
-    static var hasWebClipsEntitlement: Bool {
-        entitles("com.apple.private.WebClips.read-write") ||
-            entitles("com.apple.private.security.storage.WebClips")
-    }
-
-    /// True when ordinary syscalls can write the WebClips storage class.
-    static var canUseWebClipsDirectly: Bool {
-        isUnsandboxed || hasWebClipsEntitlement
     }
 
     /// Human-readable route used by diagnostics.

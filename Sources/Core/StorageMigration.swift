@@ -89,7 +89,7 @@ enum AppDataReset: String {
         let ownedFolder = documents.appendingPathComponent("Samae", isDirectory: true)
         let backupPaths = [
             "StatusBarBackup", "PreferenceBackups", "ToneBackups", "DialerBackups", "CarPlayWallpaperBackups",
-            "IconTheme/Backups", "IconTheme/records.json", "PosterBoardBackups",
+            "PosterBoardBackups",
             "ControlCenterBackups"
         ]
         try remove(ownedFolder, keeping: self == .keepBackups ? backupPaths : [], fm: fm)

@@ -1,20 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
-//  IconThemeRepoBrowser.swift
-//  Online theme repos (Cowabunga format) for both app-icon themes (.zip) and
-//  passcode themes (.passthm), with a custom JSON URL, grid/list views, and
-//  on-device saving of downloaded themes.
+//  PasscodeThemeRepoBrowser.swift
+//  Online passcode theme repos (Cowabunga format, .passthm), with a custom
+//  JSON URL, grid/list views, and on-device saving of downloaded themes.
+//  Used by the passcode and dialer theme pages.
 //
 
 import SwiftUI
 import UIKit
-import ImageIO
-import UniformTypeIdentifiers
-import ZIPFoundation
+
+enum PasscodeThemeError: LocalizedError {
+    case invalidInput(String)
+    case io(String)
+    var errorDescription: String? {
+        switch self {
+        case .invalidInput(let m), .io(let m): return m
+        }
+    }
+}
 
 // MARK: - Model
 
-struct IconTheme: Codable, Identifiable, Hashable {
+struct PasscodeTheme: Codable, Identifiable, Hashable {
     let name: String
     let description: String?
     let url: String
@@ -50,20 +57,15 @@ struct IconTheme: Codable, Identifiable, Hashable {
 // MARK: - Theme kind
 
 enum ThemeKind {
-    case icon, passcode
+    case passcode
 
     var defaultRepoURL: String {
-        switch self {
-        case .icon:
-            return "https://raw.githubusercontent.com/sourcelocation/Cowabunga-theme-repo/refs/heads/main/icon-themes.json"
-        case .passcode:
-            return "https://raw.githubusercontent.com/sourcelocation/Cowabunga-theme-repo/refs/heads/main/passcode-themes.json"
-        }
+        "https://raw.githubusercontent.com/sourcelocation/Cowabunga-theme-repo/refs/heads/main/passcode-themes.json"
     }
-    var customURLKey: String { self == .icon ? "iconThemeRepoURL" : "passcodeThemeRepoURL" }
-    var savedSubdir: String { self == .icon ? "icon" : "passcode" }
-    var fileExtension: String { self == .icon ? "zip" : "passthm" }
-    var title: String { self == .icon ? L("Icon Themes") : L("Passcode Themes") }
+    var customURLKey: String { "passcodeThemeRepoURL" }
+    var savedSubdir: String { "passcode" }
+    var fileExtension: String { "passthm" }
+    var title: String { L("Passcode Themes") }
 }
 
 // MARK: - Saved themes on disk
@@ -97,9 +99,7 @@ enum ThemeStorage {
 
 // MARK: - Repo service + theme reading
 
-enum IconThemeRepo {
-    static let defaultRepoURL = ThemeKind.icon.defaultRepoURL
-
+enum PasscodeThemeRepo {
     static func savedCustomURL(_ kind: ThemeKind) -> String {
         UserDefaults.standard.string(forKey: kind.customURLKey) ?? ""
     }
@@ -107,15 +107,15 @@ enum IconThemeRepo {
         UserDefaults.standard.set(value, forKey: kind.customURLKey)
     }
 
-    static func fetch(from urlString: String) async throws -> (themes: [IconTheme], base: URL) {
+    static func fetch(from urlString: String) async throws -> (themes: [PasscodeTheme], base: URL) {
         guard let url = URL(string: urlString.trimmingCharacters(in: .whitespacesAndNewlines)) else {
-            throw IconThemeError.invalidInput(L("Invalid repository URL."))
+            throw PasscodeThemeError.invalidInput(L("Invalid repository URL."))
         }
         let (data, response) = try await URLSession.shared.data(from: url)
         guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
-            throw IconThemeError.io(L("Could not load the repository."))
+            throw PasscodeThemeError.io(L("Could not load the repository."))
         }
-        let themes = try JSONDecoder().decode([IconTheme].self, from: data)
+        let themes = try JSONDecoder().decode([PasscodeTheme].self, from: data)
         return (themes, url.deletingLastPathComponent())
     }
 
@@ -128,7 +128,7 @@ enum IconThemeRepo {
     static func download(from url: URL) async throws -> URL {
         let (data, response) = try await URLSession.shared.data(from: url)
         guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
-            throw IconThemeError.io(L("Could not download the theme."))
+            throw PasscodeThemeError.io(L("Could not download the theme."))
         }
         let dest = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
@@ -137,75 +137,19 @@ enum IconThemeRepo {
         return dest
     }
 
-    // MARK: Icon extraction (.zip / theme folder)
-
-    static func icons(fromZipAt zipURL: URL) throws -> [IconImport] {
-        let out = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: out) }
-        do { try FileManager.default.unzipItem(at: zipURL, to: out) }
-        catch { throw IconThemeError.io(L("The theme archive could not be opened.")) }
-        return try icons(fromFolder: out, scoped: false)
-    }
-
-    static func icons(fromFolder folder: URL, scoped: Bool = true) throws -> [IconImport] {
-        let stop = scoped ? folder.startAccessingSecurityScopedResource() : false
-        defer { if stop { folder.stopAccessingSecurityScopedResource() } }
-
-        guard let walker = FileManager.default.enumerator(
-            at: folder, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else {
-            throw IconThemeError.io(L("The folder could not be read."))
-        }
-        var seen = Set<String>()
-        var result: [IconImport] = []
-        for case let file as URL in walker {
-            guard file.pathExtension.lowercased() == "png",
-                  let bundleID = bundleID(fromFileName: file.lastPathComponent),
-                  seen.insert(bundleID.lowercased()).inserted,
-                  let png = render(file) else { continue }
-            result.append(IconImport(id: bundleID, title: IconThemeStore.friendlyName(for: bundleID), png: png))
-        }
-        guard !result.isEmpty else {
-            throw IconThemeError.invalidInput(L("No icons named by Bundle ID were found."))
-        }
-        return result.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
-    }
-
-    static func bundleID(fromFileName name: String) -> String? {
-        var base = (name as NSString).deletingPathExtension.trimmingCharacters(in: .whitespaces)
-        for suffix in ["-large", "@3x", "@2x"] where base.hasSuffix(suffix) {
-            base = String(base.dropLast(suffix.count)); break
-        }
-        base = base.trimmingCharacters(in: .whitespaces)
-        return IconLayout.validBundleID(base) ? base : nil
-    }
-
-    static func render(_ fileURL: URL) -> Data? {
-        autoreleasepool {
-            let options: [CFString: Any] = [
-                kCGImageSourceCreateThumbnailFromImageAlways: true,
-                kCGImageSourceCreateThumbnailWithTransform: true,
-                kCGImageSourceThumbnailMaxPixelSize: 512,
-            ]
-            guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
-                  let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
-            return Skins.png(from: UIImage(cgImage: cg), size: CGSize(width: 256, height: 256))
-        }
-    }
 }
 
 // MARK: - Generic theme browser (grid / list + saved)
 
 struct ThemeRepoBrowser: View {
     let kind: ThemeKind
-    var onIcons: (([IconImport]) -> Void)? = nil
     var onPasscode: ((URL) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage("Samae.themeRepoGrid") private var gridMode = true
     @State private var repoURL: String
-    @State private var themes: [IconTheme] = []
+    @State private var themes: [PasscodeTheme] = []
     @State private var base: URL?
     @State private var loading = false
     @State private var working: String?
@@ -216,7 +160,7 @@ struct ThemeRepoBrowser: View {
 
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    private var filteredThemes: [IconTheme] {
+    private var filteredThemes: [PasscodeTheme] {
         guard !term.isEmpty else { return themes }
         return themes.filter {
             $0.name.localizedStandardContains(term)
@@ -230,11 +174,10 @@ struct ThemeRepoBrowser: View {
         return savedURLs.filter { $0.deletingPathExtension().lastPathComponent.localizedStandardContains(term) }
     }
 
-    init(kind: ThemeKind, onIcons: (([IconImport]) -> Void)? = nil, onPasscode: ((URL) -> Void)? = nil) {
+    init(kind: ThemeKind, onPasscode: ((URL) -> Void)? = nil) {
         self.kind = kind
-        self.onIcons = onIcons
         self.onPasscode = onPasscode
-        let saved = IconThemeRepo.savedCustomURL(kind)
+        let saved = PasscodeThemeRepo.savedCustomURL(kind)
         _repoURL = State(initialValue: saved.isEmpty ? kind.defaultRepoURL : saved)
     }
 
@@ -259,7 +202,7 @@ struct ThemeRepoBrowser: View {
 
                             Button(L("Reset to default source"), systemImage: "arrow.uturn.backward") {
                                 repoURL = kind.defaultRepoURL
-                                IconThemeRepo.setCustomURL("", kind)
+                                PasscodeThemeRepo.setCustomURL("", kind)
                                 Task { await load() }
                             }
                             .disabled(loading || working != nil)
@@ -392,7 +335,7 @@ struct ThemeRepoBrowser: View {
 
     /// Tappable developer credit — opens the theme author's X or GitHub profile.
     @ViewBuilder
-    private func authorCredit(_ theme: IconTheme) -> some View {
+    private func authorCredit(_ theme: PasscodeTheme) -> some View {
         if let handle = theme.authorHandle, let url = theme.authorURL {
             let shown = theme.authorIsTwitter
                 ? (handle.hasPrefix("@") ? handle : "@\(handle)")
@@ -406,8 +349,8 @@ struct ThemeRepoBrowser: View {
     }
 
     @ViewBuilder
-    private func preview(_ theme: IconTheme) -> some View {
-        if let p = theme.preview, let b = base, let url = IconThemeRepo.absoluteURL(p, base: b) {
+    private func preview(_ theme: PasscodeTheme) -> some View {
+        if let p = theme.preview, let b = base, let url = PasscodeThemeRepo.absoluteURL(p, base: b) {
             AsyncImage(url: url) { phase in
                 if let image = phase.image { image.resizable().scaledToFill() }
                 else { Color(.secondarySystemFill) }
@@ -425,20 +368,20 @@ struct ThemeRepoBrowser: View {
         defer { loading = false }
         do {
             let trimmed = repoURL.trimmingCharacters(in: .whitespaces)
-            let (list, baseURL) = try await IconThemeRepo.fetch(from: trimmed)
+            let (list, baseURL) = try await PasscodeThemeRepo.fetch(from: trimmed)
             themes = list; base = baseURL
-            IconThemeRepo.setCustomURL(trimmed == kind.defaultRepoURL ? "" : trimmed, kind)
+            PasscodeThemeRepo.setCustomURL(trimmed == kind.defaultRepoURL ? "" : trimmed, kind)
         } catch { self.error = error.localizedDescription }
     }
 
-    private func pick(_ theme: IconTheme) async {
-        guard let b = base, let url = IconThemeRepo.absoluteURL(theme.url, base: b) else {
+    private func pick(_ theme: PasscodeTheme) async {
+        guard let b = base, let url = PasscodeThemeRepo.absoluteURL(theme.url, base: b) else {
             error = L("This theme has no valid download URL."); return
         }
         working = L("Downloading") + " \(theme.name)…"
         defer { working = nil }
         do {
-            let tmp = try await IconThemeRepo.download(from: url)
+            let tmp = try await PasscodeThemeRepo.download(from: url)
             let saved = try ThemeStorage.save(tmp, kind: kind, name: theme.name)
             try? FileManager.default.removeItem(at: tmp)
             savedURLs = ThemeStorage.saved(kind)
@@ -454,44 +397,8 @@ struct ThemeRepoBrowser: View {
     }
 
     private func handle(_ fileURL: URL) async throws {
-        switch kind {
-        case .icon:
-            let icons = try await Task.detached(priority: .userInitiated) {
-                try IconThemeRepo.icons(fromZipAt: fileURL)
-            }.value
-            onIcons?(icons)
-        case .passcode:
-            onPasscode?(fileURL)
-        }
+        onPasscode?(fileURL)
         dismiss()
     }
 }
 
-// MARK: - Theme folder picker (On My iPhone / Files)
-
-struct ThemeFolderPicker: UIViewControllerRepresentable {
-    let onPick: @MainActor (URL) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
-
-    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false)
-        picker.allowsMultipleSelection = false
-        picker.delegate = context.coordinator
-        return picker
-    }
-
-    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
-
-    @MainActor
-    final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        private let onPick: @MainActor (URL) -> Void
-        private var done = false
-        init(onPick: @escaping @MainActor (URL) -> Void) { self.onPick = onPick }
-        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-            guard !done, let url = urls.first else { return }
-            done = true
-            onPick(url)
-        }
-    }
-}

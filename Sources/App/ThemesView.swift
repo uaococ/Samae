@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  ThemesView.swift
-//  Themes tab: fonts, home screen, wallpapers, icon/passcode/dialer artwork.
+//  Themes tab: fonts, home screen, wallpapers, passcode/dialer artwork.
 //
 
 import SwiftUI
@@ -28,9 +28,6 @@ struct ThemesView: View {
                 SamaeToolEntry(icon: "photo.stack.fill", tint: .pink,
                     title: L("Wallpapers"), detail: L("Create, download and manage wallpapers"),
                     destination: AnyView(WallpapersHome())),
-                SamaeToolEntry(icon: "app.badge.checkmark", tint: .pink,
-                    title: L("Icon Themes"), detail: L("Replace real app icons"),
-                    destination: AnyView(IconThemeTool())),
                 SamaeToolEntry(icon: "circle.grid.3x3.fill", tint: .purple,
                     title: L("Passcode Theme"), detail: L("Customize system passcode key artwork"),
                     destination: AnyView(LockScreenTool(refreshSpringBoard: { model.respring() }))),

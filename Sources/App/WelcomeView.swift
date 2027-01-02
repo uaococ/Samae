@@ -34,8 +34,6 @@ struct WelcomeView: View {
                                L("Private UIKit keys, per-app or global"))
                     featureRow("circle.hexagongrid.fill", .pink, L("Liquid Glass"),
                                L("Glass switches for the system and X"))
-                    featureRow("app.badge.checkmark", .pink, L("Icon Themes"),
-                               L("Theme your app icons & auto-hide originals"))
                     featureRow("cellularbars", .blue, L("Status Bar"),
                                L("Carrier, battery and bars (dual-SIM)"))
                     featureRow("photo.on.rectangle.angled", .cyan, L("Wallpapers"),
