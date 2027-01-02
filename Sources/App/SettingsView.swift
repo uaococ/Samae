@@ -237,38 +237,14 @@ struct SettingsView: View {
                 }
             } header: {
                 Text(L("Access"))
-            } footer: {
-                if SamaeTerminusAccess.isSupported && SamaeTerminusAccess.requiresManualStart &&
-                    (!SamaeTerminusAccess.isActive || !kernelSessionActive) {
-                    Text(L("A18/M4 requires a manual Terminus start because a fresh run can restart the iPhone. Save your work, then use Run Terminus."))
-                        .font(.footnote)
-                } else if !model.accessReady {
-                    if model.isTerminusMode {
-                        Text(L("Tap Set Up Access to start Terminus and open full file access. Use Test Access to check the route."))
-                            .font(.footnote)
-                    } else {
-                        Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))
-                            .font(.footnote)
-                    }
-                }
-                if SamaeTerminusAccess.isSupported {
-                    Text(L("After a respring, Samae automatically restores Terminus access and re-warms the kernel session. Tokens are cached for this boot; if iOS has ended Samae's kernel carrier, the carrier is restored safely before the next session starts."))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                if experimentalAvailable {
-                    Text(L("Experimental Terminus uses a provisional device profile. A run can fail or restart the iPhone. Save your work before using Run Terminus."))
-                        .font(.footnote)
-                        .foregroundStyle(.orange)
-                }
             }
             .themedCard()
 
 
             Section {
                 NavigationLink { SourcesView() } label: {
-                    ToolRow(icon: "shippingbox.fill", tint: .blue, title: L("Sources"),
-                            detail: L("Font store and Sileo theme/font repositories"))
+                    ToolRow(icon: "shippingbox.fill", tint: .blue, title: L("Theme and Font Sources"),
+                            detail: "")
                 }
             }
             .themedCard()

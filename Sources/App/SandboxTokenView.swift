@@ -37,6 +37,20 @@ struct SandboxTokenView: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
+                    if !tokens.isEmpty {
+                        Spacer(minLength: 8)
+                        Button {
+                            UIPasteboard.general.string = tokens.map(\.line).joined(separator: "\n")
+                            statusMessage = L("All tokens copied.")
+                        } label: {
+                            Image(systemName: "doc.on.doc")
+                                .font(.title3)
+                                .padding(8)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(L("Copy All Tokens"))
+                    }
                 }
                 .padding(.vertical, 4)
             }
@@ -45,29 +59,20 @@ struct SandboxTokenView: View {
             if !tokens.isEmpty {
                 Section(L("Covered Paths")) {
                     ForEach(tokens, id: \.path) { token in
-                        HStack {
-                            Text(token.path)
-                                .font(.body.monospaced())
-                            Spacer()
-                            Button(L("Copy")) {
-                                UIPasteboard.general.string = token.line
-                                statusMessage = L("Token copied.")
+                        Button {
+                            UIPasteboard.general.string = token.line
+                            statusMessage = L("Token copied.")
+                        } label: {
+                            HStack {
+                                Text(token.path)
+                                    .font(.body.monospaced())
+                                    .foregroundStyle(.primary)
+                                Spacer()
                             }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
-                }
-                .themedCard()
-
-                Section {
-                    Button {
-                        UIPasteboard.general.string = tokens.map(\.line).joined(separator: "\n")
-                        statusMessage = L("All tokens copied.")
-                    } label: {
-                        Label(L("Copy All Tokens"), systemImage: "doc.on.doc")
-                    }
-                    .buttonStyle(SamaeActionStyle(prominent: true))
-                } footer: {
-                    Text(L("Paste into WQManager or another tool to import. Anyone holding a token can use it, so do not send it to other people."))
                 }
                 .themedCard()
             }

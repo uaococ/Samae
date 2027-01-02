@@ -111,14 +111,12 @@ struct SourcesView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(SamaeActionStyle(prominent: true))
-            } header: {
-                Text(L("Sources"))
             } footer: {
                 Text(L("Built-in sources are always available. Added Sileo repositories and a custom font store appear here."))
             }
             .themedCard()
         }
-        .navigationTitle(L("Sources"))
+        .navigationTitle(L("Theme and Font Sources"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
         .task {
@@ -229,12 +227,10 @@ struct SourcesView: View {
         HStack(alignment: .top, spacing: 12) {
             SamaeIconBadge(icon: icon, tint: tint, size: 38)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(title).font(.headline)
-                    Text(purpose)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
+                Text(title).font(.headline)
+                Text(purpose)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
                 Text(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)

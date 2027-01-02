@@ -3843,6 +3843,10 @@
 "How it works" = "工作原理";
 "Open Sources" = "打开源";
 "Sources" = "来源";
+"Theme and Font Sources" = "主题与字体源";
+"Add Source" = "添加源";
+"Browse Themes" = "浏览主题";
+"Browse Fonts" = "浏览字体";
 "Samae Native mode is active. Installed scripts start when the native runtime is injected; use its Log tab to inject if needed." = "Samae Native 模式已启用。注入原生运行时后，已安装的脚本会启动；如有需要，请在其日志页进行注入。";
 "Sources can be added without starting the native runtime. Installed scripts run only after you start the native runtime and inject." = "无需启动原生运行时也可以添加源。已安装的脚本只有在启动并注入原生运行时后才会运行。";
 "Native hooks are still active" = "原生钩子仍处于活动状态";
