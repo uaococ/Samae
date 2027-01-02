@@ -37,7 +37,6 @@
 "Lock tone files" = "Lock tone files";
 "Locking files…" = "Locking files…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked.";
-"No .pkpass found in the Passes directory" = "No .pkpass found in the Passes directory";
 "No backups yet" = "No backups yet";
 "No original tone backup is available." = "No original tone backup is available.";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing.";

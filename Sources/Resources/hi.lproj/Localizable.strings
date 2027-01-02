@@ -38,7 +38,6 @@
 "Lock tone files" = "टोन फ़ाइलें लॉक करें";
 "Locking files…" = "फ़ाइलें लॉक हो रही हैं…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "फ़ाइलों को अपरिवर्तनीय चिह्नित करता है ताकि सिस्टम मौजूदा टोन बनाए रखे। लॉक रहने पर साइलेंस और रिस्टोर अवरुद्ध रहते हैं।";
-"No .pkpass found in the Passes directory" = "Passes डायरेक्टरी में कोई .pkpass नहीं मिला";
 "No backups yet" = "अभी तक कोई बैकअप नहीं";
 "No original tone backup is available." = "मूल टोन का कोई बैकअप उपलब्ध नहीं है।";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "कोई पेयरिंग फ़ाइल नहीं, कोई कंप्यूटर नहीं और कोई जेलब्रेक नहीं। Siri एंटाइटलमेंट वाला एक सेल्फ़-साइन्ड सर्टिफ़िकेट पर्याप्त है। उपलब्ध सुविधाएँ iOS संस्करण, डिवाइस और साइनिंग के अनुसार बदलती हैं।";

@@ -9,6 +9,7 @@
 //
 
 import Foundation
+import Darwin
 import UIKit
 import CryptoKit
 
@@ -16,14 +17,12 @@ enum CardStoreError: LocalizedError {
     case lease(String)
     case list(String)
     case io(String)
-    case noCards
 
     var errorDescription: String? {
         switch self {
         case .lease(let s): return L("Could not obtain a lease: ") + s
         case .list(let s): return L("Could not list cards: ") + s
         case .io(let s): return L("Read/write failed: ") + s
-        case .noCards: return L("No .pkpass found in the Passes directory")
         }
     }
 }
@@ -58,16 +57,27 @@ final class CardStore {
 
     @discardableResult
     func acquire() throws -> String {
-        if let root = cardsRoot, fm.fileExists(atPath: root) {
-            return root
+        if let root = cardsRoot {
+            var isDir: ObjCBool = false
+            if fm.fileExists(atPath: root, isDirectory: &isDir), isDir.boolValue {
+                return root
+            }
+            cardsRoot = nil
+            passesRoot = nil
         }
         var failures: [String] = []
+        var seenMessages: Set<String> = []
+        func record(_ candidate: String, _ message: String) {
+            // Both candidates fail with the same reason when Terminus is
+            // not enabled yet; report that reason once, not twice.
+            guard seenMessages.insert(message).inserted else { return }
+            failures.append("\(candidate): \(message)")
+        }
         for candidate in candidates {
             do {
-                // Same AirBeep shim the other tools use: one clean XPC client.
                 try SamaeAccessCore.grant(candidate)
             } catch {
-                failures.append("\(candidate): \(error.localizedDescription)")
+                record(candidate, error.localizedDescription)
                 continue
             }
             var root = candidate
@@ -77,7 +87,10 @@ final class CardStore {
             }
             var isDir: ObjCBool = false
             guard fm.fileExists(atPath: root, isDirectory: &isDir), isDir.boolValue else {
-                failures.append("\(candidate): grant acquired but directory could not be opened")
+                errno = 0
+                _ = access(root, F_OK)
+                let reason = String(cString: strerror(errno))
+                record(candidate, "grant acquired but directory could not be opened (\(reason))")
                 continue
             }
             cardsRoot = root
@@ -92,17 +105,24 @@ final class CardStore {
 
     // MARK: - 扫描
 
+    /// Lists the passes in the Cards directory. An empty result means the
+    /// directory was read successfully and really holds no pass; every
+    /// failure to obtain access or list the directory throws instead, so
+    /// the caller never shows an error as "no cards".
     func scan() throws -> [WalletCard] {
         let root = try acquire()
         let names: [String]
         do {
             names = try fm.contentsOfDirectory(atPath: root)
         } catch {
-            throw CardStoreError.list(error.localizedDescription)
+            throw CardStoreError.list("\(root): \(error.localizedDescription)")
         }
         let applied = loadAppliedIndex()
         var cards: [WalletCard] = []
         for name in names.sorted() where name.hasSuffix(".pkpass") {
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: root + "/" + name, isDirectory: &isDir),
+                  isDir.boolValue else { continue }
             let id = String(name.dropLast(".pkpass".count))
             let dir = root + "/" + name
             let meta = readPassJSON(dir)
@@ -121,11 +141,8 @@ final class CardStore {
                 artworkHash: hash
             ))
         }
-        if cards.isEmpty { throw CardStoreError.noCards }
+        // Count only: card names and ids never go into the session log.
         SamaeLog.shared.append("[wallet] scan: \(cards.count) pass(es) in \(root)")
-        for card in cards {
-            SamaeLog.shared.append("[wallet] \(card.displayName) · \(card.id.prefix(10)) · art=\(card.artworkHash.prefix(10))")
-        }
         return cards
     }
 

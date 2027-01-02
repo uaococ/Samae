@@ -38,7 +38,7 @@ struct WalletCardTool: View {
                     Text(error).font(.callout).foregroundStyle(.secondary)
                     Button(L("Retry")) { Task { await model.rescan() } }
                 } header: {
-                    Text(L("Not connected"))
+                    Text(L("Could not scan Wallet cards"))
                         .foregroundStyle(.orange)
                 }
                 .themedCard()
@@ -77,11 +77,26 @@ struct WalletCardTool: View {
                 .themedCard()
             } else if model.errorText == nil {
                 Section {
-                    ToolRow(icon: "creditcard", tint: .secondary, title: L("No Wallet cards found"),
-                            detail: L("Use Create Card Artwork to design an image from your photos."))
+                    if model.hasScannedCards {
+                        ToolRow(icon: "creditcard", tint: .secondary, title: L("No Wallet cards found"),
+                                detail: L("Use Create Card Artwork to design an image from your photos."))
+                    } else {
+                        HStack(spacing: 12) {
+                            ProgressView().controlSize(.small)
+                            Text(L("Scanning Wallet…")).foregroundStyle(.secondary)
+                        }
+                    }
                 }
                 .themedCard()
             }
+        }
+        .task {
+            // Scan on entry every time: the page previously never scanned
+            // by itself, so its initial empty list rendered as
+            // "No Wallet cards found". This does not start Terminus; when
+            // access is not enabled yet the scan fails and the real reason
+            // is shown above instead.
+            await model.rescan(showSpinner: false)
         }
         .onChange(of: artworkPhoto) { _, item in
             guard let item else { return }

@@ -64,6 +64,12 @@ final class LineCollector: @unchecked Sendable {
 final class AppModel: ObservableObject {
     @Published var cards: [WalletCard] = []
     @Published var backups: [BackupEntry] = []
+    /// Wallet scan outcome for the card-face page: `errorText` is set only
+    /// when a scan actually failed, and an empty `cards` means "no cards"
+    /// only once `hasScannedCards` is true. Before the first scan the page
+    /// shows the scanning state, never "no cards".
+    @Published private(set) var hasScannedCards = false
+    private var isScanningCards = false
     @Published var errorText: String?
     @Published var alertMessage: String?
     @Published var log: [String] = []
@@ -395,6 +401,9 @@ final class AppModel: ObservableObject {
                 self.accessEstablished = true
                 self.terminusStatus = outcome.1
                 self.warmTerminusKernelInBackground()
+                // Same refresh the already-connected Settings tap performs,
+                // so the Wallet page is not left with a stale empty list.
+                await self.rescan(showSpinner: false)
             } else {
                 self.accessEstablished = false
             }
@@ -731,12 +740,16 @@ final class AppModel: ObservableObject {
     }
 
     func rescan(showSpinner: Bool = true) async {
+        guard !isScanningCards else { return }
+        isScanningCards = true
+        defer { isScanningCards = false }
         if showSpinner { busy = true; busyTitle = L("Scanning Wallet…") }
-        defer { busy = false }
+        defer { if showSpinner { busy = false } }
         let store = CardStore.shared
         let result: Result<[WalletCard], Error> = await Task.detached(priority: .userInitiated) {
             do { return .success(try store.scan()) } catch { return .failure(error) }
         }.value
+        hasScannedCards = true
         switch result {
         case .success(let cards):
             self.cards = cards

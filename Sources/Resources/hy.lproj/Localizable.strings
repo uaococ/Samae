@@ -37,7 +37,6 @@
 "Lock tone files" = "Կողպել ազդանշանների ֆայլերը";
 "Locking files…" = "Ֆայլերի կողպում…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Ֆայլերը նշում է որպես անփոփոխ, որպեսզի համակարգը պահի ընթացիկ ազդանշանները։ Կողպված վիճակում լռեցումն ու վերականգնումը արգելափակված են։";
-"No .pkpass found in the Passes directory" = "Passes պանակում .pkpass չգտնվեց";
 "No backups yet" = "Դեռ պահուստներ չկան";
 "No original tone backup is available." = "Բնօրինակ ազդանշանի պահուստ հասանելի չէ։";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "Առանց զուգակցման ֆայլի, առանց համակարգչի և առանց jailbreak-ի։ Siri entitlement-ով ինքնաստորագրված վկայականը բավարար է։ Հասանելի գործառույթները տարբերվում են ըստ iOS-ի տարբերակի, սարքի և ստորագրման։";

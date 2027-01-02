@@ -37,7 +37,6 @@
 "Lock tone files" = "Blocca i file dei suoni";
 "Locking files…" = "Blocco dei file in corso…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Contrassegna i file come immutabili così il sistema mantiene i suoni attuali. Il silenziamento e il ripristino sono bloccati mentre i file sono bloccati.";
-"No .pkpass found in the Passes directory" = "Nessun file .pkpass trovato nella cartella Passes";
 "No backups yet" = "Ancora nessun backup";
 "No original tone backup is available." = "Nessun backup dei suoni originali disponibile.";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "Nessun file di pairing, nessun computer e nessun jailbreak. È sufficiente un certificato autofirmato con l'entitlement Siri. Le funzioni disponibili variano in base a versione di iOS, dispositivo e firma.";

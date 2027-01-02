@@ -38,7 +38,6 @@
 "Lock tone files" = "トーンファイルをロック";
 "Locking files…" = "ファイルをロック中…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "ファイルを変更不可にして、システムが現在のトーンを保持するようにします。ロック中は消音と復元がブロックされます。";
-"No .pkpass found in the Passes directory" = "Passes ディレクトリに .pkpass が見つかりません";
 "No backups yet" = "まだバックアップがありません";
 "No original tone backup is available." = "元のトーンのバックアップがありません。";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "ペアリングファイルも、コンピュータも、脱獄も不要です。Siri エンタイトルメント付きの自己署名証明書があれば十分です。利用できる機能は iOS のバージョン・デバイス・署名によって異なります。";

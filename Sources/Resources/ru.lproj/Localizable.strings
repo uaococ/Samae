@@ -38,7 +38,6 @@
 "Lock tone files" = "Заблокировать файлы тонов";
 "Locking files…" = "Блокировка файлов…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Помечает файлы как неизменяемые, чтобы система сохранила текущие тоны. Пока заблокировано, отключение и восстановление недоступны.";
-"No .pkpass found in the Passes directory" = "В папке Passes не найдено ни одного .pkpass";
 "No backups yet" = "Пока нет резервных копий";
 "No original tone backup is available." = "Резервная копия исходного тона недоступна.";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "Без файла сопряжения, без компьютера и без джейлбрейка. Достаточно самоподписанного сертификата с правом Siri. Доступные функции зависят от версии iOS, устройства и подписи.";

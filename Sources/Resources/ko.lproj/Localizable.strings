@@ -37,7 +37,6 @@
 "Lock tone files" = "알림음 파일 잠금";
 "Locking files…" = "파일 잠그는 중…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "파일을 변경 불가로 표시하여 시스템이 현재 알림음을 유지하도록 합니다. 잠겨 있는 동안에는 무음 설정과 복원이 차단됩니다.";
-"No .pkpass found in the Passes directory" = "Passes 디렉터리에서 .pkpass를 찾을 수 없습니다";
 "No backups yet" = "아직 백업이 없습니다";
 "No original tone backup is available." = "사용 가능한 원본 알림음 백업이 없습니다.";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "페어링 파일도, 컴퓨터도, 탈옥도 필요 없습니다. Siri 권한이 있는 자체 서명 인증서만 있으면 됩니다. 사용 가능한 기능은 iOS 버전, 기기, 서명에 따라 다릅니다.";
