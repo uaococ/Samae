@@ -206,7 +206,6 @@ enum DebianFields {
 }
 
 enum SileoPackageIndex {
-    static let defaultRepository = "https://siieo.github.io/"
 
     static func normalizeRepositoryURL(_ raw: String) -> URL? {
         var value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -394,20 +393,14 @@ enum SileoPackageStorage {
     static let savedPackagesKey = "Samae.sileo.savedPackages"
 
     static func loadRepositoryURLs() -> [URL] {
-        if let data = UserDefaults.standard.data(forKey: repositoriesKey),
-           let raw = try? JSONDecoder().decode([String].self, from: data) {
-            let saved = raw.compactMap(SileoPackageIndex.normalizeRepositoryURL)
-            // The built-in repository is always offered from the unified
-            // Sources screen, so it cannot accidentally disappear after an
-            // older build removed it.
-            if let builtIn = SileoPackageIndex.normalizeRepositoryURL(
-                SileoPackageIndex.defaultRepository),
-               !saved.contains(builtIn) {
-                return [builtIn] + saved
-            }
-            return saved
+        guard let data = UserDefaults.standard.data(forKey: repositoriesKey),
+              let raw = try? JSONDecoder().decode([String].self, from: data) else {
+            return []
         }
-        return SileoPackageIndex.normalizeRepositoryURL(SileoPackageIndex.defaultRepository).map { [$0] } ?? []
+        // The former built-in repository is gone; drop it from saved lists
+        // written by older builds so it does not reappear as a custom source.
+        return raw.compactMap(SileoPackageIndex.normalizeRepositoryURL)
+            .filter { $0.host != "siieo.github.io" }
     }
 
     static func saveRepositoryURLs(_ urls: [URL]) {

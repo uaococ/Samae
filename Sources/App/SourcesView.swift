@@ -81,14 +81,7 @@ struct SourcesView: View {
     @StateObject private var model = SourcesModel()
     @State private var showingAdd = false
 
-    private var builtInSileoURL: String {
-        SileoPackageIndex.normalizeRepositoryURL(SileoPackageIndex.defaultRepository)?.absoluteString
-            ?? SileoPackageIndex.defaultRepository
-    }
-
-    private var customSileoRepositories: [SileoRepositoryState] {
-        sileo.repositories.filter { $0.url.absoluteString != builtInSileoURL }
-    }
+    private var customSileoRepositories: [SileoRepositoryState] { sileo.repositories }
 
     var body: some View {
         List {
@@ -114,7 +107,7 @@ struct SourcesView: View {
             }
             .themedCard()
         }
-        .navigationTitle(L("Source Management"))
+        .navigationTitle(L("Font Sources"))
         .navigationBarTitleDisplayMode(.inline)
         .samaeScreen()
         .task {

@@ -14,7 +14,7 @@ struct ThemesView: View {
             titleKey: "Themes",
             entries: [
                 SamaeToolEntry(icon: "shippingbox.fill", tint: .blue,
-                    title: L("Source Management"), detail: L("Add or remove theme and font sources"),
+                    title: L("Font Sources"), detail: L("Add or remove font sources"),
                     destination: AnyView(SourcesView())),
                 SamaeToolEntry(icon: "textformat", tint: .purple,
                     title: L("Fonts"), detail: L("Download and apply fonts"),
