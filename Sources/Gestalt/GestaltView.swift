@@ -7,6 +7,9 @@
 
 import SwiftUI
 
+let fm = FileManager.default
+var weOnADebugBuild = false
+
 import UniformTypeIdentifiers
 
 struct GestaltView: View {
