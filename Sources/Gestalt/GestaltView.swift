@@ -14,6 +14,7 @@ import UniformTypeIdentifiers
 
 struct GestaltView: View {
     @EnvironmentObject private var app: AppModel
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var store = GestaltStore.shared
     @AppStorage("mgOverrideGates") private var mgOverrideGates = false
     @Environment(\.dismiss) private var dismiss
@@ -96,6 +97,7 @@ struct GestaltView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .themedCard()
 
                 Section {
                     HStack {
@@ -139,6 +141,7 @@ struct GestaltView: View {
                         .font(.body)
                     }
                 }
+                .themedCard()
 
                 Section {
                     let greenTeaReady = store.canModifyGreenTeaCache()
@@ -150,6 +153,7 @@ struct GestaltView: View {
                     PlainToggle("无线局域网显示为Wi-Fi", isOn: store.mgWapiWifiBinding())
                         .disabled(!wapiReady)
                 }
+                .themedCard()
 
                 Section {
                     Button("一键注销设备") {
@@ -173,11 +177,13 @@ struct GestaltView: View {
                         }
                     }
                 }
+                .themedCard()
             }
             .listSectionSpacing(16)
             .font(.body)
             .environment(\.defaultMinListRowHeight, 40)
-            .navigationTitle("Gestalt")
+            .navigationTitle("MobileGestalt")
+            .themedScreenBackground(themeID)
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 if hasPendingChanges {
