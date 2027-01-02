@@ -374,7 +374,6 @@ See [the changelog](CHANGELOG.md) for every source change. In the app, open **Se
 | **Software Updates** | Software update and beta controls with grouped options and clearer fields. |
 | **OTA Update** | Block or restore iOS software updates. |
 | **System Actions** | Maintenance actions for Screen Time and watchOS compatibility. |
-| **Configuration Profiles** | Edit device restriction and supervision switches stored in configuration profiles and user settings. Search the switches, back up originals before the first edit, and restore them later. **UserSettings** changes apply after a reboot. |
 | **Call Recording Tones** | Silence the call-recording start and stop beeps, with backup and restore. |
 
 ### Themes & personalization
@@ -504,7 +503,6 @@ DERIVED_DATA_PATH=/tmp/SamaeDD IPA_PATH=/tmp/Samae.ipa ./scripts/build-ipa.sh
 | I want my original icons back | Open **Themes → Icon Themes → Restore All & Original Layout**, or use **Restore icon layout from backup**. |
 | The app is stuck in the wrong language | Go to **Settings → Language**, choose a language, quit Samae, and reopen it. |
 | A change didn’t stick after Apply | Reboot the device. Some keys are only read on a fresh boot. |
-| A Configuration Profiles switch didn’t change anything | **UserSettings** changes only apply after a full reboot. Use **Restore original** in that editor to undo a change. |
 | A wallpaper preview won’t animate, or the page feels heavy | Turn off **Animate previews** from the **⋯** menu. |
 | Installed Wallpapers is empty or misses an original | Apply or install a wallpaper, then reopen **Wallpapers → Installed Wallpapers** to rescan. Samae selects the newest `versions/<N>` snapshot rather than assuming `versions/0`. |
 | Anything else | [Open an issue on GitHub](https://github.com/Mikasa-san/Samae/issues). |

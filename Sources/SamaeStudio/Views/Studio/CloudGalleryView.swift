@@ -146,7 +146,7 @@ struct CloudGalleryView: View {
             .padding(.top, 12)
             .padding(.bottom, 96)
         }
-        .themedScreenBackground(AppThemeStore.fixedThemeID)
+        .samaeScreen()
         .navigationTitle(L("云端 .tendies 图库"))
         .navigationBarTitleDisplayMode(.inline)
 

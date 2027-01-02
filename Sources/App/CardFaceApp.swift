@@ -21,7 +21,7 @@ struct SamaeApp: App {
     init() {
         StorageMigration.run()
         AppDataReset.applyPending()
-        ThemeStyle.applyFixedPreferences()
+        SamaeStyle.applyFixedLanguage()
         UINavigationBar.appearance().tintColor = UIColor.black
         UIToolbar.appearance().tintColor = UIColor.black
         UIDocumentPickerViewController.samaeInstallFolderPickerFix()

@@ -13,7 +13,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct SystemStatusView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject private var bridge = PosterBoardBridge.shared
 
     @State private var confirmResetTarget: PBExtensionTarget?
@@ -82,7 +81,7 @@ struct SystemStatusView: View {
             .themedCard()
         }
         .navigationTitle(L("PosterBoard Status"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .confirmationDialog(
             L("Remove Samae Wallpapers?"),
             isPresented: $confirmCleanSamaeOnly,

@@ -164,7 +164,6 @@ extension SamaeTerminusOneShotModel {
 struct HomeScreenOptionsTool: View {
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var sb: SpringBoardModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusOneShotModel()
 
     @AppStorage(SamaeOneShotSelection.Key.disableAppLibrary) private var disableAppLibrary = false
@@ -510,7 +509,7 @@ struct HomeScreenOptionsTool: View {
         .samaeSearch(text: $query, prompt: L("Search options"))
         .navigationTitle(L("Home Screen Options"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await sb.apply(domains: homeDomains, keys: homeKeys) } }

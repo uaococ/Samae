@@ -14,7 +14,6 @@ import UniformTypeIdentifiers
 
 struct GestaltView: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var store = GestaltStore.shared
     @AppStorage("mgOverrideGates") private var mgOverrideGates = false
     @Environment(\.dismiss) private var dismiss
@@ -183,7 +182,7 @@ struct GestaltView: View {
             .font(.body)
             .environment(\.defaultMinListRowHeight, 40)
             .navigationTitle("MobileGestalt")
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if hasPendingChanges {

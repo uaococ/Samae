@@ -168,7 +168,6 @@ private struct SamaeCarrierRule: Identifiable, Codable, Equatable {
 
 struct SamaeTerminusDeviceTweaksTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusDeviceTweaksModel()
 
     @AppStorage("samae.terminus.powercuff.level") private var powercuffLevel = "nominal"
@@ -394,7 +393,7 @@ struct SamaeTerminusDeviceTweaksTool: View {
         }
         .navigationTitle(L("Device Tweaks"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.busy { BusyOverlay(title: L("Talking to Terminus…"), log: []) }
         }

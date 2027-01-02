@@ -9,7 +9,6 @@ import SwiftUI
 import UIKit
 
 struct InstalledWallpapersView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @Environment(\.samaeInterfaceSize) private var interfaceSize
     @Environment(\.dynamicTypeSize) private var typeSize
     @ObservedObject private var store = SystemPosterStore.shared
@@ -57,7 +56,7 @@ struct InstalledWallpapersView: View {
                 ContentUnavailableView(L("Wallpaper unavailable"), systemImage: "photo.stack")
             }
         }
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .navigationTitle(L("Installed Wallpapers"))
         .refreshable { await store.refresh() }
         .toolbar {

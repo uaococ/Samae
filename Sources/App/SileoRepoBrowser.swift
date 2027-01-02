@@ -24,7 +24,6 @@ struct SileoRepoBrowser: View {
 
     @ObservedObject private var store = SileoRepoStore.shared
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var query = ""
     @State private var showingDebPicker = false
     @State private var errorMessage: String?
@@ -87,7 +86,7 @@ struct SileoRepoBrowser: View {
             }
             .navigationTitle(L(kind.title))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .samaeSearch(text: $query, prompt: "Search packages")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

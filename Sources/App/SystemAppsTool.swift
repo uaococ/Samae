@@ -179,7 +179,6 @@ final class SystemAppsModel: ObservableObject {
 }
 
 struct SystemAppsTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @StateObject private var model = SystemAppsModel()
     @State private var query = ""
@@ -255,7 +254,7 @@ struct SystemAppsTool: View {
             .themedCard()
         }
         .navigationTitle(L("System Apps"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .samaeSearch(text: $query, prompt: L("Search system apps"))
         .overlay { if model.busy { BusyOverlay(title: L("Adding…"), log: []) } }
         .resultBubble(message: Binding(get: { model.alert }, set: { model.alert = $0 }), when: !model.offerRespring)

@@ -121,7 +121,6 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
 
 struct SamaeTerminusRemoteTweaksTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusRemoteTweaksModel()
 
     @State private var dateFormat = "HH:mm"
@@ -221,7 +220,7 @@ struct SamaeTerminusRemoteTweaksTool: View {
         }
         .navigationTitle(L("Terminus Remote Tweaks"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.busy { BusyOverlay(title: L("Talking to SpringBoard…"), log: []) }
         }

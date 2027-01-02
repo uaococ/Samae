@@ -20,7 +20,6 @@ def text(path):
 
 tools_view = text(SRC / "App/ToolsView.swift")
 fonts = text(SRC / "App/FontsHubView.swift")
-springboard = text(SRC / "App/SpringBoardHubView.swift")
 icon_tool = text(SRC / "App/IconThemeTool.swift")
 themes = text(SRC / "App/ThemesView.swift")
 
@@ -32,8 +31,8 @@ check(group_titles == [
     "Display & Interface", "Home Screen", "System Tweaks", "Software Updates",
     "Maintenance", "Utilities", "Native Tweaks", "App Tweaks",
 ], "Tools groups are ordered consistently")
-check("FontsHubView()" in catalog and "SpringBoardHubView()" in catalog,
-      "Tools links to the two new hubs")
+check("FontsHubView()" in catalog,
+      "Tools links to the Fonts hub")
 removed = [
     "SamaeFontStoreView()", "SamaeFontPacksTool()", "SamaeTerminusSystemFontTool()",
     "SamaeTerminusLockScreenClockTool()", "SamaeTerminusKeyboardSkinTool()",
@@ -58,18 +57,6 @@ check("title: L(\"Fonts\")" in fonts
       and all(section in fonts for section in ["Font Store", "System Fonts", "Keyboard"]),
       "the Fonts hub contains every font, clock-font and keyboard-font surface")
 
-check(all(destination in springboard for destination in [
-    "SamaeTerminusSpringBoardTweakTool(kind: .fiveAppDock)",
-    "SamaeTerminusSpringBoardTweakTool(kind: .hideLabels)",
-    "SamaeTerminusRemoteTweaksTool()", "SamaeTerminusExtrasTool()",
-    "SamaeTerminusLiveTweaksTool()", "SamaeTerminusCylinderTool()",
-    "SamaeTerminusOneShotTool()", "SamaeTerminusDeviceTweaksTool()",
-    "SamaeDaemonManagerTool()",
-])
-      and all(section in springboard for section in [
-          "Home Screen", "Clock, Grid & Overlays", "Effects", "Device & Services",
-      ]),
-      "the SpringBoard hub re-sorts dock/labels, clock/overlays, effects and device services")
 
 check("SnowBoardThemeTool()" in icon_tool and "SamaeTerminusAppIconTool()" in icon_tool
       and "Icon Themes" in icon_tool

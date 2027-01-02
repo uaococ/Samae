@@ -213,7 +213,6 @@ final class SamaeTerminusOneShotModel: ObservableObject {
 
 struct SamaeTerminusOneShotTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusOneShotModel()
 
     @AppStorage(SamaeOneShotSelection.Key.zeroWakeAnimation) private var zeroWakeAnimation = false
@@ -284,7 +283,7 @@ struct SamaeTerminusOneShotTool: View {
         }
         .navigationTitle(L("One-Shot Tweaks"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.busy { BusyOverlay(title: L("Talking to SpringBoard…"), log: []) }
         }

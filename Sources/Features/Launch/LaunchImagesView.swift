@@ -9,7 +9,6 @@ import SwiftUI
 import PhotosUI
 
 struct LaunchImagesView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @State private var scanError: String?
     @State private var scanResult: LaunchImagesStore.ScanResult?
@@ -81,7 +80,7 @@ struct LaunchImagesView: View {
             }
         }
         .navigationTitle(L("App Launch Images"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .samaeSearch(text: $query, prompt: L("Search apps"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -169,7 +168,6 @@ struct LaunchImagesView: View {
 
 struct LaunchImagesDetailView: View {
     let app: LaunchImageApp
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var slots: [LaunchImageSlot]
     @State private var thumbnailVersion = UUID()
     @State private var loading = false
@@ -238,7 +236,7 @@ struct LaunchImagesDetailView: View {
         }
         .navigationTitle(app.name)
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .refreshable { await reload() }
         .sheet(item: $selectedSlot) { slot in
             LaunchSnapshotPreview(slot: slot) { photo in

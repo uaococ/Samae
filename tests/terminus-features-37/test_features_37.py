@@ -120,7 +120,6 @@ check("TerminusA13LegacyDevice" in vm and "krw_op_error_count" in vm,
 # Tool placement and branding
 # ---------------------------------------------------------------------------
 tools = text(SRC / "App/ToolsView.swift")
-springboard_hub = text(SRC / "App/SpringBoardHubView.swift")
 maintenance_start = tools.index('ToolGroup(title: "Maintenance"')
 maintenance_end = tools.index('ToolGroup(title: "Utilities"', maintenance_start)
 app_start = tools.index('let appGroup = ToolGroup(title: "App Tweaks"')

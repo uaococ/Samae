@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ResolutionTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @State private var width = ""
     @State private var height = ""
@@ -113,7 +112,7 @@ struct ResolutionTool: View {
         }
         .navigationTitle(L("Change Resolution"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if busy {
                 ProgressView().padding(20)
@@ -240,7 +239,6 @@ struct ResolutionTool: View {
 // MARK: - Preset picker (ported from ResSet's DisplayPicker)
 
 private struct DisplayPresetPicker: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
     @State private var padsExpanded = false
@@ -288,7 +286,7 @@ private struct DisplayPresetPicker: View {
             .samaeSearch(text: $search, prompt: L("Search devices or dimensions"))
             .navigationTitle(L("Presets"))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
     }

@@ -6,7 +6,6 @@ import PhotosUI
 
 @MainActor
 struct LockScreenTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var design = LockScreenDesign()
     @StateObject private var themeImport = KeypadThemeImportSession(log: { message in
         SamaeLog.shared.append("[KeypadImport] \(message)")
@@ -79,7 +78,7 @@ struct LockScreenTool: View {
         .disabled(busy || themeImport.isWorking || loadingKeyImage)
         .navigationTitle(Text(L("Passcode Theme")))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -888,7 +887,6 @@ struct KeypadArtworkPreview: View {
     var lightBackground: Bool = false
     let chooseImage: (String) -> Void
 
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     private let letters = ["2": "ABC", "3": "DEF", "4": "GHI", "5": "JKL", "6": "MNO",
                            "7": "PQRS", "8": "TUV", "9": "WXYZ"]
@@ -926,7 +924,7 @@ struct KeypadArtworkPreview: View {
         .frame(maxWidth: 360)
         .background {
             let shape = RoundedRectangle(cornerRadius: 28)
-            let accent = AppThemeStore.theme(for: themeID).accent
+            let accent = SamaeStyle.accent
             shape.fill(lightBackground ? Color(white: 0.96) : Color(white: 0.09))
                 .overlay { shape.fill(.linearGradient(colors: [accent.opacity(lightBackground ? 0.12 : 0.22), .clear],
                                                        startPoint: .topLeading, endPoint: .bottomTrailing)) }

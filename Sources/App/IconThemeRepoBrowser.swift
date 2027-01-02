@@ -197,7 +197,6 @@ enum IconThemeRepo {
 // MARK: - Generic theme browser (grid / list + saved)
 
 struct ThemeRepoBrowser: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let kind: ThemeKind
     var onIcons: (([IconImport]) -> Void)? = nil
     var onPasscode: ((URL) -> Void)? = nil
@@ -310,7 +309,7 @@ struct ThemeRepoBrowser: View {
                 }
             }
             .navigationTitle(L(kind.title))
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .samaeSearch(text: $query, prompt: L("Search themes"))
             .refreshable { await load() }
             .toolbar {

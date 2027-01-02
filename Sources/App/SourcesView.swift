@@ -77,7 +77,6 @@ extension Notification.Name {
 }
 
 struct SourcesView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject private var sileo = SileoRepoStore.shared
     @StateObject private var model = SourcesModel()
     @State private var showingAdd = false
@@ -118,7 +117,7 @@ struct SourcesView: View {
         }
         .navigationTitle(L("Theme and Font Sources"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .task {
             model.refresh()
             await sileo.refreshIfNeeded()

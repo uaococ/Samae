@@ -9,7 +9,6 @@ import PhotosUI
 import UIKit
 
 struct WalletCardTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: AppModel
     @State private var artworkPhoto: PhotosPickerItem?
     @State private var artwork: UIImage?
@@ -117,7 +116,7 @@ struct WalletCardTool: View {
         .resultBubble(flag: $artworkError, text: L("Could not open that photo."), kind: .failure)
         .navigationTitle(L("Wallet Card Face"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { Task { await model.rescan() } } label: {
@@ -135,7 +134,6 @@ struct WalletCardTool: View {
 // MARK: - Card detail (second-level page)
 
 struct CardDetailView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let cardID: String
 
     @EnvironmentObject private var model: AppModel
@@ -259,7 +257,7 @@ struct CardDetailView: View {
         }
         .navigationTitle(card?.displayName ?? L("Card"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .photosPicker(isPresented: $showPicker, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
@@ -350,7 +348,6 @@ struct CardThumbnail: View {
 // MARK: - Interactive crop & write
 
 struct SkinPreviewSheet: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let image: UIImage
     var card: WalletCard? = nil
     var onApply: ((Data) -> Void)? = nil
@@ -530,7 +527,7 @@ struct SkinPreviewSheet: View {
             }
             .navigationTitle(L("Artwork"))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("Cancel")) { dismiss() }.disabled(rendering)
@@ -643,7 +640,6 @@ private struct CropGridOverlay: View {
 // MARK: - Busy overlay
 
 struct BusyOverlay: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let title: String
     let log: [String]
 

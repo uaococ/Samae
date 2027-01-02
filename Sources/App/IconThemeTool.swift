@@ -9,7 +9,6 @@ import PhotosUI
 import UIKit
 
 struct IconThemeTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: IconThemeModel
     @EnvironmentObject private var app: AppModel
     @State private var showBatch = false
@@ -206,7 +205,7 @@ struct IconThemeTool: View {
             .themedCard()
         }
         .navigationTitle(L("Icon Themes"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .task { await model.refreshApps() }
         .sheet(isPresented: $showBatch) {
             IconBatchView()
@@ -300,7 +299,6 @@ struct IconThemeTool: View {
 }
 
 struct IconThumb: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let data: Data?
     var size: CGFloat = 44
 
@@ -326,7 +324,6 @@ struct IconThumb: View {
 // MARK: - Editor & Interactive Square Crop
 
 private struct IconThemeEditorSheet: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let homeApps: [HomeScreenApp]
     let onApply: (String, String, Data, Bool) -> Void
 
@@ -490,7 +487,7 @@ private struct IconThemeEditorSheet: View {
             }
             .navigationTitle(L("New Custom Icon"))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("Cancel")) { dismiss() }
@@ -564,7 +561,6 @@ private struct IconThemeEditorSheet: View {
 }
 
 private struct HomeScreenAppPickerSheet: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let apps: [HomeScreenApp]
     let onSelect: (HomeScreenApp) -> Void
 
@@ -603,7 +599,7 @@ private struct HomeScreenAppPickerSheet: View {
             }
             .samaeSearch(text: $query, prompt: L("Search apps or Bundle ID"))
             .navigationTitle(L("Home Screen Apps"))
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("Cancel")) { dismiss() }

@@ -118,7 +118,6 @@ check("SamaeTerminusApplyCylinder" in cyl_tool and "Combine effects" in cyl_tool
 
 # Tools are registered.
 tools = text(SRC / "App/ToolsView.swift")
-springboard_hub = text(SRC / "App/SpringBoardHubView.swift")
 for name in ("SamaeTerminusDeviceTweaksTool", "SamaeTerminusLiveTweaksTool",
              "SamaeTerminusCylinderTool"):
     check(name + "()" in tools, f"Tools tab lists {name}")

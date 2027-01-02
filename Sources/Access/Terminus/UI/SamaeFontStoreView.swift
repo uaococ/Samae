@@ -15,7 +15,6 @@ import UIKit
 
 struct SamaeFontStoreView: View {
     @EnvironmentObject private var model: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @AppStorage(SamaeFontStore.sourceKey) private var sourceKey = ""
     @AppStorage("samae.font.autoRespring") private var autoRespring = true
 
@@ -51,7 +50,7 @@ struct SamaeFontStoreView: View {
         if !selected.isEmpty { return selected }
         return Locale.preferredLanguages.first ?? "en"
     }
-    private var accent: Color { AppThemeStore.theme(for: themeID).accent }
+    private var accent: Color { SamaeStyle.accent }
 
     var body: some View {
         ScrollView {
@@ -513,10 +512,9 @@ private struct SamaeFontStoreCard: View {
     let cacheTick: Int
     let iosVersion: String
     let languageCode: String
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     private var tint: Color {
-        AppThemeStore.theme(for: themeID).accent
+        SamaeStyle.accent
     }
 
     var body: some View {
@@ -580,10 +578,9 @@ private struct SamaeFontStoreDetail: View {
     let onAction: () -> Void
     let onClose: () -> Void
 
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var zoomed = false
 
-    private var tint: Color { AppThemeStore.theme(for: themeID).accent }
+    private var tint: Color { SamaeStyle.accent }
     private var supported: Bool { item.supports(iosVersion: iosVersion) }
 
     var body: some View {

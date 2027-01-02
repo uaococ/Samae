@@ -70,7 +70,6 @@ final class OTAModel: ObservableObject {
 }
 
 struct OTATool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = OTAModel()
 
     var body: some View {
@@ -130,7 +129,7 @@ struct OTATool: View {
         }
         .navigationTitle(L("OTA Update"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }

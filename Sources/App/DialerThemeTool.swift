@@ -10,7 +10,6 @@ import UIKit
 import UniformTypeIdentifiers
 
 struct DialerThemeTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     // Persisted value is the *applied* zoom; the slider is session state,
     // seeded from it in load() so an unapplied change does not stick.
     @AppStorage("Samae.dialer.iconZoom") private var appliedZoom = 1.0
@@ -150,7 +149,7 @@ struct DialerThemeTool: View {
         }
         .navigationTitle(L("Dialer Theme"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -545,7 +544,6 @@ struct DialerThemeTool: View {
 
 /// Lists saved passcode themes so their key images can be applied to the dialer.
 private struct PasscodeThemePickerForDialer: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @Environment(\.dismiss) private var dismiss
     let onPick: ([Data]) -> Void
 
@@ -576,7 +574,7 @@ private struct PasscodeThemePickerForDialer: View {
             }
             .navigationTitle(L("Passcode Themes"))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } } }
             .task { await load() }
         }

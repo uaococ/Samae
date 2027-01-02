@@ -83,7 +83,7 @@ struct ToolsView: View {
                         destination: AnyView(OTATool())),
                 ToolDef(icon: "switch.2", tint: .indigo,
                         title: L("System Tweaks"), detail: L("Hidden preference toggles"),
-                        destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI, .tapToRadar, .wifiApp, .chronod], titleKey: "System Tweaks", hiddenGroups: SBProfileCatalog.experimentalGroups.union(["Liquid Glass", "Glass Debug", "Status Bar", "Phone", "Home Screen", "Apple TV Profile"]).union(ControlCenterPreferences.groups)))),
+                        destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .camera, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI, .tapToRadar, .wifiApp, .chronod], titleKey: "System Tweaks", hiddenGroups: SBProfileCatalog.experimentalGroups.union(["Liquid Glass", "Glass Debug", "Status Bar", "Phone", "Home Screen", "Apple TV Profile"]).union(ControlCenterPreferences.groups)))),
                 ToolDef(icon: "flask", tint: .orange,
                         title: L("Experimental"), detail: L("Diagnostic profile keys & experimental toggles"),
                         destination: AnyView(SpringBoardTool(domains: [.globalPreferences, .mobileBluetoothDebug, .coreCaptureBT, .apsd, .persistentConnection, .assistantLogging, .voiceTrigger, .voiceServicesLogging, .commcenter, .ccPerformanceTrace, .coreAudioCAReporting, .tailspin, .powerlogd, .locationd, .gpsd, .homed], titleKey: "Experimental", onlyGroups: SBProfileCatalog.experimentalGroups))),
@@ -95,6 +95,9 @@ struct ToolsView: View {
                         destination: AnyView(ShortcutOptionsTool())),
             ]),
             ToolGroup(title: L("Maintenance"), tools: [
+                ToolDef(icon: "phone.badge.waveform", tint: .orange,
+                        title: L("Call Recording Tones"), detail: L("Silence the disclosure beeps"),
+                        destination: AnyView(CallToneTool())),
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
                         title: L("Process Viewer"),
                         detail: L("Userspace process list and live telemetry"),

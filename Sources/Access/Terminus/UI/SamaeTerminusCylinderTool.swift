@@ -62,7 +62,6 @@ final class SamaeTerminusCylinderModel: ObservableObject {
 
 struct SamaeTerminusCylinderTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusCylinderModel()
 
     @State private var effects: [String] = []
@@ -186,7 +185,7 @@ struct SamaeTerminusCylinderTool: View {
         .samaeSearch(text: $query, prompt: L("Search effects"))
         .navigationTitle(L("Cylinder"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.busy { BusyOverlay(title: L("Baking Cylinder effect…"), log: []) }
         }

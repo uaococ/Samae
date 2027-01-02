@@ -6,7 +6,6 @@
 import SwiftUI
 
 struct StatusBarTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: StatusBarModel
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var preferences: SpringBoardModel
@@ -382,7 +381,7 @@ struct StatusBarTool: View {
         .disabled(isBusy)
         .navigationTitle(L("Status Bar"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }

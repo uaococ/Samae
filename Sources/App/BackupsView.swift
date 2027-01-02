@@ -14,7 +14,6 @@ struct BackupsView: View {
     @State private var confirmRestore: BackupEntry?
     @State private var confirmDelete: BackupEntry?
     @State private var persistentStorage = SamaePersistentBackups.isPersistent
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     private var systemBackupCount: Int {
         [statusBar.hasBackup, springboard.hasBackup(for: [.camera]),
@@ -119,7 +118,7 @@ struct BackupsView: View {
             }
         }
         .navigationTitle(L("Backups"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .task {
             if !SamaePersistentBackups.isPersistent {
                 _ = await model.ensureAccessReady()

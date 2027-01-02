@@ -258,7 +258,6 @@ final class ThreeAppBypassModel: ObservableObject {
 
 struct ThreeAppBypassTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = ThreeAppBypassModel()
 
     var body: some View {
@@ -325,7 +324,7 @@ struct ThreeAppBypassTool: View {
         }
         .navigationTitle(L("3 App Bypass"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

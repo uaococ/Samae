@@ -33,8 +33,8 @@ struct RootView: View {
                     .tabItem { Label(L("Settings"), systemImage: "gearshape.fill") }
                     .tag(4)
             }
-            .tint(AppThemeStore.fixedTheme.accent)
-            .accentColor(AppThemeStore.fixedTheme.accent)
+            .tint(SamaeStyle.accent)
+            .accentColor(SamaeStyle.accent)
 
             // First-run welcome is rendered inline, not as a modal sheet.
             startupOverlay

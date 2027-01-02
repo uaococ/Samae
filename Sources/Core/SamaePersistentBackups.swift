@@ -49,7 +49,6 @@ enum SamaePersistentBackups {
         Item(base: .documents, relativePath: "Samae/PreferenceBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/ToneBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/ResolutionBackup", isDirectory: true),
-        Item(base: .documents, relativePath: "Samae/ProfileBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/SystemActionsBackup", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/DialerBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/CarPlayWallpaperBackups", isDirectory: true),

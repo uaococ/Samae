@@ -8,7 +8,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct AppSoundsView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @State private var scanResult: AppSoundsStore.ScanResult?
     @State private var query = ""
@@ -81,7 +80,7 @@ struct AppSoundsView: View {
             }
         }
         .navigationTitle(L("App Sound Files"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .samaeSearch(text: $query, prompt: L("Search apps"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -134,7 +133,6 @@ struct AppSoundsView: View {
 
 struct AppSoundsDetailView: View {
     let app: AppSoundApp
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var player = AppSoundPreviewPlayer()
     @State private var files: [AppSoundFile]
     @State private var loading = false
@@ -177,7 +175,7 @@ struct AppSoundsDetailView: View {
         }
         .navigationTitle(app.name)
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .refreshable { await reload() }
         .sheet(item: $pickerTarget) { target in
             DocumentPicker(contentTypes: documentTypes) { url in

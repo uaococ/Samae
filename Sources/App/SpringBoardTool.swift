@@ -7,7 +7,6 @@ import SwiftUI
 import UIKit
 
 struct SpringBoardTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: SpringBoardModel
     @EnvironmentObject private var app: AppModel
     var domains: Set<PlistDomain> = [.globalPreferences]
@@ -93,7 +92,7 @@ struct SpringBoardTool: View {
         .samaeSearch(text: $query, prompt: L("Search options"))
         .navigationTitle(L(titleKey))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply(domains: domains, keys: preferenceKeys) } }

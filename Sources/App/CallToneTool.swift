@@ -6,7 +6,6 @@
 import SwiftUI
 
 struct CallToneTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: ToneModel
     @EnvironmentObject private var app: AppModel
 
@@ -81,7 +80,7 @@ struct CallToneTool: View {
         }
         .navigationTitle(L("Call Recording Tones"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .task {
             _ = await app.ensureAccessReady()
             await model.refresh()

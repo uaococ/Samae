@@ -7,7 +7,6 @@
 import SwiftUI
 
 struct SystemActionsView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var busy = false
     @State private var message: String?
     @State private var screenTimeBackup = SystemActionsStore.hasAnyScreenTimeBackup()
@@ -65,7 +64,7 @@ struct SystemActionsView: View {
         }
         .navigationTitle(L("System Actions"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .disabled(busy)
         .overlay { if busy { ProgressView() } }
         .resultBubble(message: Binding(get: { message }, set: { message = $0 }))

@@ -27,7 +27,6 @@ private struct SettingsFile: FileDocument {
 }
 
 struct SettingsTransfer: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var status: StatusBarModel
     @EnvironmentObject private var springboard: SpringBoardModel
     @State private var document: SettingsFile?
@@ -90,7 +89,7 @@ struct SettingsTransfer: View {
             }
         }
         .navigationTitle(L("Transfer settings"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .task {
             await springboard.load()
         }

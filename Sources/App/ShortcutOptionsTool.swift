@@ -2,7 +2,6 @@
 import SwiftUI
 
 struct ShortcutOptionsTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @State private var busy = false
     @State private var count: Int?
@@ -54,7 +53,7 @@ struct ShortcutOptionsTool: View {
         .disabled(busy)
         .navigationTitle(L("Shortcut Options"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .task { await scan() }
         .onChange(of: notice?.id) { _, _ in
             if case .result(let message, let respring) = notice, !respring {

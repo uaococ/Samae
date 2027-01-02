@@ -649,7 +649,7 @@ struct SamaeTerminusSystemFontTool: View {
                             .padding(.horizontal, 14)
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
-                            .background(ThemeStyle.searchFieldBackground, in: Capsule())
+                            .background(SamaeStyle.searchFieldBackground, in: Capsule())
                         }
                     }
 

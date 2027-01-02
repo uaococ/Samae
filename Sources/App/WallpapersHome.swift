@@ -9,7 +9,6 @@
 import SwiftUI
 
 struct WallpapersHome: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     var body: some View {
         List {

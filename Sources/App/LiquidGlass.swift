@@ -50,9 +50,3 @@ extension View {
         self.buttonStyle(SamaeActionStyle(prominent: prominent))
     }
 }
-
-/// Shared appearance preference: glass vs. colored tool icons.
-enum IconStyleSetting {
-    static let key = "Samae.useGlassIcons"
-    static let isEnabled = true
-}

@@ -89,7 +89,7 @@ enum AppDataReset: String {
         let ownedFolder = documents.appendingPathComponent("Samae", isDirectory: true)
         let backupPaths = [
             "StatusBarBackup", "PreferenceBackups", "ToneBackups", "ResolutionBackup",
-            "ProfileBackups", "SystemActionsBackup", "DialerBackups", "CarPlayWallpaperBackups",
+            "SystemActionsBackup", "DialerBackups", "CarPlayWallpaperBackups",
             "Badges/Backups", "IconTheme/Backups", "IconTheme/records.json", "PosterBoardBackups",
             "LayoutBackups", "ControlCenterBackups", "DaemonBackups"
         ]

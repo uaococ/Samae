@@ -10,7 +10,6 @@ import UIKit
 
 struct SamaeAppDecryptTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeAppDecryptModel()
     @State private var query = ""
     @State private var section = 0
@@ -79,7 +78,7 @@ struct SamaeAppDecryptTool: View {
         .samaeSearch(text: $query, prompt: L("Search apps or IPAs"))
         .navigationTitle(L("App Decrypt"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.loadingApps {
                 BusyOverlay(title: L("Finding installed apps…"), log: [])

@@ -151,7 +151,6 @@ struct HomeScreenLayoutTool: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var model = HomeLayoutModel()
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     @State private var pageIndex = 0
     @State private var wallpaperItem: PhotosPickerItem?
@@ -236,7 +235,7 @@ struct HomeScreenLayoutTool: View {
         }
         .navigationTitle(L("Home Screen Layout"))
         .navigationBarTitleDisplayMode(.automatic)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }
@@ -356,7 +355,7 @@ struct HomeScreenLayoutTool: View {
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .overlay(.black.opacity(0.22))
                 } else {
-                    let accent = AppThemeStore.theme(for: themeID).accent
+                    let accent = SamaeStyle.accent
                     LinearGradient(colors: [accent, .indigo, .black], startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
             }

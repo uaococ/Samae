@@ -473,7 +473,6 @@ final class UIKitDefaultsModel: ObservableObject {
 }
 
 struct UIKitTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = UIKitDefaultsModel()
     @StateObject private var glassStore = GlassStore()
     @EnvironmentObject private var app: AppModel
@@ -559,7 +558,7 @@ struct UIKitTool: View {
         }
         .samaeSearch(text: $query, prompt: L("Search UIKit options"))
         .navigationTitle(L("UIKit"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }

@@ -11,7 +11,6 @@ import SwiftUI
 
 struct FontsHubView: View {
     @EnvironmentObject private var model: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     var body: some View {
         List {
@@ -78,6 +77,6 @@ struct FontsHubView: View {
         }
         .navigationTitle(L("Fonts"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
     }
 }

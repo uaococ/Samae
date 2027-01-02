@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct SamaeProcessViewerTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeProcessViewerModel()
     @Environment(\.scenePhase) private var scenePhase
 
@@ -102,7 +101,7 @@ struct SamaeProcessViewerTool: View {
         .samaeSearch(text: $model.query, prompt: L("Filter by name, PID or path"))
         .navigationTitle(L("Process Viewer"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -193,7 +192,6 @@ struct SamaeProcessViewerTool: View {
 private struct SamaeProcessDetailView: View {
     let process: SamaeTerminusProcessInfo
     let cpu: Double?
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var metricSections: [SamaeTerminusProcessMetricSection] = []
     @State private var loadingMetrics = false
     @State private var metricError: String?
@@ -352,7 +350,7 @@ private struct SamaeProcessDetailView: View {
         }
         .navigationTitle(process.displayName)
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

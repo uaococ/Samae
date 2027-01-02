@@ -10,7 +10,6 @@ import SwiftUI
 import UIKit
 
 struct SandboxTokenView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var tokens: [(path: String, line: String)] = []
     @State private var statusMessage: String?
     @State private var failureReason: String?
@@ -79,7 +78,7 @@ struct SandboxTokenView: View {
         }
         .navigationTitle(L("Sandbox Token"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .onAppear {
             failureReason = SamaeAccessCore.refreshTerminusTokenCache()
             tokens = SamaeAccessCore.terminusExportTokens

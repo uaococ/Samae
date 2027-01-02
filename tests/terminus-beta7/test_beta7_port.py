@@ -72,13 +72,9 @@ check("SamaeTerminusGrantPath" in three_app
       "3-App Bypass uses per-path access and restores owner/mode")
 
 hotd0g = text(SRC / "Core/Hotd0g.swift")
-profile_store = text(SRC / "Core/ProfileStore.swift")
 check("terminusSystemGroupRoot" in hotd0g and "SamaeTerminusGrantPath" in hotd0g
       and "grantTerminusSystemGroupPath" in hotd0g,
       "SystemGroup paths get a per-path Terminus grant")
-check("withFileLocksCleared" in profile_store
-      and profile_store.count("withFileLocksCleared([directory") >= 4,
-      "configuration-profile and footnote writes clear and restore lock flags")
 
 one_shot = text(SRC / "Access/Terminus/Tweaks/SamaeTerminusOneShotTweaks.m")
 check('kDSHomeTapKey = "SamaeTerminusDoubleTapLockHomeScreen"' in one_shot

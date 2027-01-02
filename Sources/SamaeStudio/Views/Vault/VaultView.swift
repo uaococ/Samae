@@ -51,7 +51,7 @@ struct VaultView: View {
         .safeAreaInset(edge: .bottom) {
             if !vault.items.isEmpty { batchApplyBar }
         }
-        .themedScreenBackground(AppThemeStore.fixedThemeID)
+        .samaeScreen()
         .navigationTitle(L("Tendies Vault"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {

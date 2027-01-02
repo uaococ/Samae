@@ -150,7 +150,7 @@ check('fileURLWithPath: "/private/var/mobile/Media/Samae/Backups"' in backup,
       "backups use a persistent folder outside the app container")
 for item in [
     "Samae/StatusBarBackup", "Samae/PreferenceBackups", "Samae/ToneBackups",
-    "Samae/ResolutionBackup", "Samae/ProfileBackups", "Samae/SystemActionsBackup",
+    "Samae/ResolutionBackup", "Samae/SystemActionsBackup",
     "Samae/DialerBackups", "Samae/CarPlayWallpaperBackups", "Samae/Badges/Backups",
     "Samae/IconTheme/Backups", "Samae/IconTheme/records.json",
     "Samae/PosterBoardBackups", "Samae/LayoutBackups", "Samae/ControlCenterBackups",

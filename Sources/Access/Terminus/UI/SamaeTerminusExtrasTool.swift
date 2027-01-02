@@ -139,7 +139,6 @@ final class SamaeTerminusExtrasModel: ObservableObject {
 
 struct SamaeTerminusExtrasTool: View {
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusExtrasModel()
 
     @State private var dockIcons = 4
@@ -323,7 +322,7 @@ struct SamaeTerminusExtrasTool: View {
         }
         .navigationTitle(L("Terminus Extras"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.busy { BusyOverlay(title: L("Talking to SpringBoard…"), log: []) }
         }

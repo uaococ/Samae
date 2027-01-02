@@ -7,7 +7,6 @@
 import SwiftUI
 
 struct BadgeTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: BadgeModel
     @EnvironmentObject private var app: AppModel
     @State private var query = ""
@@ -75,7 +74,7 @@ struct BadgeTool: View {
         }
         .samaeSearch(text: $query, prompt: L("Search apps or Bundle ID"))
         .navigationTitle(L("App Badges"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

@@ -106,7 +106,6 @@ final class SpringBoardTweakModel: ObservableObject {
 struct SamaeTerminusSpringBoardTweakTool: View {
     let kind: SamaeTerminusSpringBoardTweakKind
     @EnvironmentObject private var app: AppModel
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model: SpringBoardTweakModel
 
     init(kind: SamaeTerminusSpringBoardTweakKind) {
@@ -140,7 +139,7 @@ struct SamaeTerminusSpringBoardTweakTool: View {
         }
         .navigationTitle(kind.title)
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay {
             if model.busy { BusyOverlay(title: kind.busyTitle, log: []) }
         }

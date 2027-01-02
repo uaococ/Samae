@@ -9,7 +9,6 @@ import PhotosUI
 import UIKit
 
 struct CarPlayWallpaperTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @AppStorage("Samae.carplay.channelOrder") private var channelOrderRaw = CPBitmapTemplate.ChannelOrder.bgra.rawValue
     @AppStorage("Samae.carplay.seenGuide") private var seenGuide = false
@@ -90,7 +89,7 @@ struct CarPlayWallpaperTool: View {
         }
         .navigationTitle(L("CarPlay Wallpaper"))
         .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .overlay { if busy { ProgressView().padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
         .task { await load(); if !seenGuide { showGuide = true } }
         .photosPicker(isPresented: $showPicker, selection: $pickerItem, matching: .images)
@@ -173,7 +172,7 @@ struct CarPlayWallpaperTool: View {
             }
             .navigationTitle(L("Quick Start"))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("Done")) { seenGuide = true; showGuide = false } } }
         }
     }

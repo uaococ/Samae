@@ -12,7 +12,6 @@ import PhotosUI
 
 @MainActor
 struct PosterTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var imports = PosterImports()
     @State private var busy = false
     @State private var showImporter = false
@@ -127,7 +126,7 @@ struct PosterTool: View {
 
         }
         .navigationTitle(L("Import"))
-        .themedScreenBackground(themeID)
+        .samaeScreen()
         .disabled(busy)
         .overlay { if busy { busyOverlay } }
         .onAppear { imports.reload() }
@@ -285,7 +284,6 @@ struct PosterTool: View {
 
 @MainActor
 struct TendiesBrowser: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject var imports: PosterImports
     @Environment(\.dismiss) private var dismiss
     @StateObject private var vm = TendiesVM()
@@ -315,7 +313,7 @@ struct TendiesBrowser: View {
             }
                 .navigationTitle(L("Custom Catalogue"))
                 .navigationBarTitleDisplayMode(.inline)
-                .themedScreenBackground(themeID)
+                .samaeScreen()
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button(L("Done")) { dismiss() }

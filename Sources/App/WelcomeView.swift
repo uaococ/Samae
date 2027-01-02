@@ -7,12 +7,10 @@
 import SwiftUI
 
 struct WelcomeView: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let onContinue: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let theme = AppThemeStore.theme(for: themeID)
         NavigationStack {
             List {
                 Section {
@@ -58,8 +56,6 @@ struct WelcomeView: View {
                                L("Block or restore iOS software updates"))
                     featureRow("sparkles", .mint, L("Cleaner"),
                                L("Free app caches and logs"))
-                    featureRow("checklist", .gray, L("Configuration Profiles"),
-                               L("Edit restriction & supervision switches"))
                 }
                 .themedCard()
 
@@ -82,13 +78,13 @@ struct WelcomeView: View {
             }
             .navigationTitle(L("Welcome"))
             .navigationBarTitleDisplayMode(.inline)
-            .themedScreenBackground(themeID)
+            .samaeScreen()
             .toolbarBackground(.visible, for: .navigationBar)
             .safeAreaInset(edge: .bottom) {
                 Button(action: { onContinue(); dismiss() }) {
                     Text(L("Continue"))
                         .font(.headline)
-                        .foregroundStyle(theme.accent)
+                        .foregroundStyle(SamaeStyle.accent)
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
                 }
@@ -98,7 +94,7 @@ struct WelcomeView: View {
                 .background(.ultraThinMaterial)
             }
         }
-        .tint(theme.accent)
+        .tint(SamaeStyle.accent)
         .interactiveDismissDisabled()
     }
 
