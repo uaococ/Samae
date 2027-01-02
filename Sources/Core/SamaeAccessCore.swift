@@ -88,7 +88,7 @@ enum SamaeAccessCore {
 
     static var terminusExportTokens: [(path: String, line: String)] {
         guard SamaeTerminusAccess.isActive else { return [] }
-        let tokens = terminus_sbx_export_tokens()
+        let tokens = terminus_sbx_export_tokens() ?? [:]
         return ["/", "/private/var"].compactMap { path in
             guard let token = tokens[path], !token.isEmpty else { return nil }
             let line = token.hasSuffix(";" + path) ? token : token + ";" + path
