@@ -23,10 +23,6 @@ struct WallpapersHome: View {
                 NavigationLink { PosterTool().toolbar(.visible, for: .navigationBar) } label: {
                     row("square.and.arrow.down.fill", .blue, L("Import"), L("Add wallpaper packs from Files or the catalogue"))
                 }
-            } header: { Text(L("Create & Discover")) }
-            .themedCard()
-
-            Section {
                 NavigationLink { VaultView().toolbar(.visible, for: .navigationBar) } label: {
                     row("sparkles.rectangle.stack.fill", .purple, L("Vault"), L("Preview and share saved wallpaper packs"))
                 }
@@ -39,7 +35,7 @@ struct WallpapersHome: View {
                 NavigationLink { SystemStatusView().toolbar(.visible, for: .navigationBar) } label: {
                     row("cpu", .gray, L("System"), L("PosterBoard status & maintenance"))
                 }
-            } header: { Text(L("Manage Wallpapers")) }
+            }
             .themedCard()
         }
         .navigationTitle(L("Wallpapers"))
