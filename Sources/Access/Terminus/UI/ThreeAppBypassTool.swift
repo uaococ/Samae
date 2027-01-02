@@ -68,7 +68,10 @@ private func scanSideloadedApps() -> [ThreeAppBypassApp] {
             }
         }
     }
-    return apps.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    return apps.sorted {
+        if $0.bypassed != $1.bypassed { return !$0.bypassed }
+        return $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
+    }
 }
 
 private func bypassSideloadedApps(_ paths: [String]) -> (Int, [String]) {
@@ -261,6 +264,18 @@ struct ThreeAppBypassTool: View {
     var body: some View {
         List {
 
+            Section {
+                Button {
+                    Task { await model.bypassAll() }
+                } label: {
+                    Label(L("Bypass 3 App Limit"), systemImage: "app.badge.checkmark")
+                }
+                .disabled(model.busy || model.pendingCount == 0)
+            } footer: {
+                Text(L("Removes the free-profile marker from apps with an embedded mobileprovision. Requires Terminus access."))
+            }
+            .themedCard()
+
             if !app.isTerminusUser {
                 Section {
                     Label(L("This tool is available only while Terminus access is active."),
@@ -307,17 +322,6 @@ struct ThreeAppBypassTool: View {
             }
             .themedCard()
 
-            Section {
-                Button {
-                    Task { await model.bypassAll() }
-                } label: {
-                    Label(L("Bypass 3 App Limit"), systemImage: "app.badge.checkmark")
-                }
-                .disabled(model.busy || model.pendingCount == 0)
-            } footer: {
-                Text(L("Removes the free-profile marker from apps with an embedded mobileprovision. Requires Terminus access."))
-            }
-            .themedCard()
         }
         .navigationTitle(L("3 App Bypass"))
         .navigationBarTitleDisplayMode(.inline)

@@ -15,14 +15,6 @@ struct SpringBoardHubView: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(
-                    icon: "square.stack.3d.up.fill", tint: .indigo,
-                    title: L("SpringBoard Tweaks"),
-                    detail: L("Home Screen, clock and overlays, effects and device behavior"))
-            }
-            .samaeBannerRow()
-
             SamaeTerminusAccessNotice(isActive: model.isTerminusUser)
 
             Section {
@@ -63,14 +55,7 @@ struct SpringBoardHubView: View {
                 } label: {
                     ToolRow(icon: "square.stack.3d.up.fill", tint: .teal,
                             title: L("Terminus Extras"),
-                            detail: L("SBCustomizer, StatBar, NSBar, NiceBar and Home Bar"))
-                }
-                NavigationLink {
-                    SamaeTerminusLiveTweaksTool()
-                } label: {
-                    ToolRow(icon: "bolt.horizontal.circle.fill", tint: .green,
-                            title: L("Live Tweaks"),
-                            detail: L("Keep StatBar, NSBar and NiceBar updating"))
+                            detail: L("SBCustomizer and Home Bar"))
                 }
             } header: {
                 Text(L("Clock, Grid & Overlays"))

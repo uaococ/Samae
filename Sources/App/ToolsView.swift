@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  ToolsView.swift
-//  The Tools home: a hero header, grouped sections, and shared glass styling.
+//  The Tools home: a grouped sections, and shared glass styling.
 //
 
 import SwiftUI
@@ -36,6 +36,18 @@ struct ToolsView: View {
 
     private var groups: [ToolGroup] {
         var all: [ToolGroup] = [
+            ToolGroup(title: L("App Tweaks"), tools: [
+                ToolDef(icon: "lock.open.display", tint: .blue,
+                        title: L("App Decrypt"),
+                        detail: L("Make an unsigned decrypted IPA of an installed app"),
+                        destination: AnyView(SamaeAppDecryptTool())),
+                ToolDef(icon: "app.badge.checkmark", tint: .pink,
+                        title: L("Real App Icon"), detail: L("Replace an app's actual Home Screen icon"),
+                        destination: AnyView(SamaeTerminusAppIconTool())),
+                ToolDef(icon: "app.badge.checkmark", tint: .green,
+                        title: L("3 App Bypass"), detail: L("Remove the free-profile 3 app limit marker"),
+                        destination: AnyView(ThreeAppBypassTool())),
+            ]),
             ToolGroup(title: L("Display & Interface"), tools: [
                 ToolDef(icon: "rectangle.ratio.3.to.4", tint: .indigo,
                         title: L("Change Resolution"), detail: L("Set a custom render resolution"),
@@ -47,9 +59,6 @@ struct ToolsView: View {
                         title: L("Fonts"),
                         detail: L("Store, system fonts, packs, clock and keyboard options"),
                         destination: AnyView(FontsHubView())),
-                ToolDef(icon: "circle.hexagongrid.fill", tint: .pink,
-                        title: L("Liquid Glass"), detail: L("Glass switches for the system and X"),
-                        destination: AnyView(LiquidGlassTool())),
                 ToolDef(icon: "cellularbars", tint: .blue,
                         title: L("Status Bar"), detail: L("Carrier, battery and bars (dual-SIM)"),
                         destination: AnyView(StatusBarTool())),
@@ -63,7 +72,7 @@ struct ToolsView: View {
                         destination: AnyView(HomeScreenLayoutTool())),
                 ToolDef(icon: "square.grid.2x2", tint: .blue,
                         title: L("Home Screen Options"), detail: L("Large icons, Live Icons, dimming, dock App Library"),
-                        destination: AnyView(SpringBoardTool(domains: [.globalPreferences], titleKey: "Home Screen", onlyGroups: ["Home Screen"], flatGroups: true))),
+                        destination: AnyView(HomeScreenOptionsTool())),
                 ToolDef(icon: "square.grid.2x2.fill", tint: .purple,
                         title: L("System Apps"), detail: L("Open hidden apps or add them to the Home Screen"),
                         destination: AnyView(SystemAppsTool())),
@@ -84,9 +93,6 @@ struct ToolsView: View {
                 ToolDef(icon: "app.badge", tint: .purple,
                         title: L("Shortcut Options"), detail: L("Shortcut banners and App Clip flags"),
                         destination: AnyView(ShortcutOptionsTool())),
-                ToolDef(icon: "camera.fill", tint: .gray,
-                        title: L("Camera"), detail: L("Hidden camera switches"),
-                        destination: AnyView(SpringBoardTool(domains: [.globalPreferences], titleKey: "Camera", onlyGroups: ["Camera"], flatGroups: true))),
             ]),
             ToolGroup(title: L("Maintenance"), tools: [
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
@@ -114,16 +120,12 @@ struct ToolsView: View {
                             title: L("Terminus Remote Tweaks"), detail: L("Clock format, grid, rotation and HUD"),
                             destination: AnyView(SamaeTerminusRemoteTweaksTool())),
                     ToolDef(icon: "square.stack.3d.up.fill", tint: .teal,
-                            title: L("Terminus Extras"), detail: L("SBCustomizer, StatBar, NSBar and more"),
+                            title: L("Terminus Extras"), detail: L("SBCustomizer and more"),
                             destination: AnyView(SamaeTerminusExtrasTool())),
                     ToolDef(icon: "antenna.radiowaves.left.and.right", tint: .green,
                             title: L("Device Tweaks"),
                             detail: L("CarPlay, Powercuff, Carrier Alias and FastLockX Lite"),
                             destination: AnyView(SamaeTerminusDeviceTweaksTool())),
-                    ToolDef(icon: "bolt.horizontal.circle.fill", tint: .green,
-                            title: L("Live Tweaks"),
-                            detail: L("Keep StatBar, NSBar and NiceBar updating"),
-                            destination: AnyView(SamaeTerminusLiveTweaksTool())),
                     ToolDef(icon: "cube.transparent", tint: .purple,
                             title: L("Cylinder"),
                             detail: L("3D Home Screen page effects"),
@@ -131,18 +133,6 @@ struct ToolsView: View {
                     ToolDef(icon: "wand.and.stars", tint: .orange,
                             title: L("One-Shot Tweaks"), detail: L("App Library, dots, wake, layout and animation speed"),
                             destination: AnyView(SamaeTerminusOneShotTool())),
-                ]),
-                ToolGroup(title: L("App Tweaks"), tools: [
-                    ToolDef(icon: "lock.open.display", tint: .blue,
-                            title: L("App Decrypt"),
-                            detail: L("Make an unsigned decrypted IPA of an installed app"),
-                            destination: AnyView(SamaeAppDecryptTool())),
-                    ToolDef(icon: "app.badge.checkmark", tint: .pink,
-                            title: L("Real App Icon"), detail: L("Replace an app's actual Home Screen icon"),
-                            destination: AnyView(SamaeTerminusAppIconTool())),
-                    ToolDef(icon: "app.badge.checkmark", tint: .green,
-                            title: L("3 App Bypass"), detail: L("Remove the free-profile 3 app limit marker"),
-                            destination: AnyView(ThreeAppBypassTool())),
                 ]),
             ]
             all.append(contentsOf: terminusGroups)
@@ -256,45 +246,3 @@ struct SamaeIconBadge: View {
     }
 }
 
-struct SamaeTabHero: View {
-    let icon: String
-    let tint: Color
-    let title: String
-    let detail: String
-    var showsBrandMark = false
-
-    var body: some View {
-        HStack(spacing: 14) {
-            SamaeIconBadge(icon: icon, tint: tint, size: 54)
-            VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
-            ZStack {
-                shape.fill(Color.white)
-                shape.fill(LinearGradient(
-                    colors: [tint.opacity(0.09), tint.opacity(0.18)],
-                    startPoint: .topLeading, endPoint: .bottomTrailing))
-                shape.strokeBorder(tint.opacity(0.28), lineWidth: 1)
-            }
-        }
-    }
-}
-
-private struct SamaeBannerRow: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
-    }
-}
-
-extension View {
-    func samaeBannerRow() -> some View { modifier(SamaeBannerRow()) }
-}

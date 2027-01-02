@@ -58,38 +58,71 @@ static NSString * const kTSReadWriteClass = @"com.apple.app-sandbox.read-write";
 static NSString * const kTSTokenCacheKey = @"TerminusRootFileTokens";
 static void TSSaveTokens(NSDictionary<NSString *, NSString *> *tokens);
 
-// The token strings are the only part of a sandbox grant that can outlive the
-// issuing process in the same boot. Keep them in a protected file rather than
-// relying on cfprefsd flushing UserDefaults before a SpringBoard respring.
+// Token cache, rewritten 3.9.3.12 after on-device failure: tokens issued
+// fine but the export page stayed empty. Root causes in the old code:
+//  1. TSReadTokenCache returned the file copy whenever it parsed, even when
+//     it was from a previous boot. When the file write then failed,
+//     TSSaveTokens fell back to UserDefaults, but reads kept returning the
+//     stale file, so the fresh tokens were shadowed and export saw a boot
+//     mismatch -> empty.
+//  2. Every write error was swallowed (error:NULL), so the real NSError
+//     never reached the page.
+//  3. The cache directory was created once inside dispatch_once with its
+//     error ignored; a failed creation poisoned every later write.
+// Fix: tokens issued/consumed in this process are kept in memory and are
+// what export returns; the file/defaults cache is only persistence for a
+// later launch in the same boot. Reads consider both stores and prefer a
+// current-boot copy. Writes recreate the directory each time, capture the
+// real error, and verify by reading back.
+static NSDictionary<NSString *, NSString *> *gTSExportTokens = nil;
+static NSString *gTSLastCacheWriteError = nil;
+
 static NSString *TSTokenCachePath(void)
 {
-    static NSString *path = nil;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        NSArray<NSURL *> *support = [[NSFileManager defaultManager]
-            URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask];
-        NSURL *directory = [support.firstObject URLByAppendingPathComponent:@"Samae" isDirectory:YES];
-        [[NSFileManager defaultManager] createDirectoryAtURL:directory
-                                 withIntermediateDirectories:YES
-                                                  attributes:nil error:NULL];
-        path = [[directory URLByAppendingPathComponent:@"TerminusRootFileTokens.plist"] path];
-    });
-    return path;
+    NSArray<NSURL *> *support = [[NSFileManager defaultManager]
+        URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask];
+    NSURL *directory = [support.firstObject URLByAppendingPathComponent:@"Samae" isDirectory:YES];
+    if (!directory) return nil;
+    return [[directory URLByAppendingPathComponent:@"TerminusRootFileTokens.plist"] path];
+}
+
+static NSDictionary<NSString *, id> *TSParseTokenCacheData(NSData *data)
+{
+    if (data.length == 0) return nil;
+    id plist = [NSPropertyListSerialization propertyListWithData:data
+                                                         options:0
+                                                          format:NULL
+                                                           error:NULL];
+    return [plist isKindOfClass:NSDictionary.class] ? plist : nil;
+}
+
+static BOOL TSCacheIsCurrentBoot(NSDictionary *cache, NSString *boot)
+{
+    if (!cache || !boot || ![cache[@"boot"] isEqual:boot]) return NO;
+    NSDictionary *tokens = cache[@"tokens"];
+    return [tokens isKindOfClass:NSDictionary.class] && tokens.count > 0;
 }
 
 static NSDictionary<NSString *, id> *TSReadTokenCache(void)
 {
-    NSString *path = TSTokenCachePath();
-    NSData *data = path.length ? [NSData dataWithContentsOfFile:path] : nil;
-    if (data.length > 0) {
-        id plist = [NSPropertyListSerialization propertyListWithData:data
-                                                             options:0
-                                                              format:NULL
-                                                               error:NULL];
-        if ([plist isKindOfClass:NSDictionary.class]) return plist;
+    NSString *boot = nil;
+    {
+        char value[128] = {0};
+        size_t size = sizeof(value) - 1;
+        if (sysctlbyname("kern.bootsessionuuid", value, &size, NULL, 0) == 0 && size > 0)
+            boot = @(value);
     }
-    // One-release fallback for tokens written by an earlier Samae build.
-    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:kTSTokenCacheKey];
+    NSString *path = TSTokenCachePath();
+    NSDictionary *fileCache = path.length
+        ? TSParseTokenCacheData([NSData dataWithContentsOfFile:path]) : nil;
+    if (TSCacheIsCurrentBoot(fileCache, boot)) return fileCache;
+    NSDictionary *defaultsCache =
+        [[NSUserDefaults standardUserDefaults] dictionaryForKey:kTSTokenCacheKey];
+    if (TSCacheIsCurrentBoot(defaultsCache, boot)) return defaultsCache;
+    // Neither is current-boot; return whichever exists so callers can tell
+    // stale from absent. A stale file must never shadow a fresh defaults
+    // copy, which the current-boot checks above guarantee.
+    return fileCache ?: defaultsCache;
 }
 
 static void TSRemoveTokenCache(void)
@@ -98,25 +131,63 @@ static void TSRemoveTokenCache(void)
     if (path.length) unlink(path.fileSystemRepresentation);
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:kTSTokenCacheKey];
     [[NSUserDefaults standardUserDefaults] synchronize];
+    gTSExportTokens = nil;
 }
 
 static BOOL TSWriteTokenCache(NSDictionary<NSString *, id> *cache)
 {
-    if (![cache isKindOfClass:NSDictionary.class] || cache.count == 0) return NO;
+    gTSLastCacheWriteError = nil;
+    if (![cache isKindOfClass:NSDictionary.class] || cache.count == 0) {
+        gTSLastCacheWriteError = @"empty cache";
+        return NO;
+    }
+    NSError *error = nil;
     NSData *data = [NSPropertyListSerialization dataWithPropertyList:cache
                                                               format:NSPropertyListBinaryFormat_v1_0
-                                                             options:0 error:NULL];
+                                                             options:0 error:&error];
     NSString *path = TSTokenCachePath();
-    if (!data || !path.length) return NO;
+    if (!data || !path.length) {
+        gTSLastCacheWriteError = error.localizedDescription ?: @"no cache path";
+        return NO;
+    }
+    NSString *directory = [path stringByDeletingLastPathComponent];
+    if (![[NSFileManager defaultManager] createDirectoryAtPath:directory
+                                   withIntermediateDirectories:YES
+                                                    attributes:nil error:&error]) {
+        gTSLastCacheWriteError = [NSString stringWithFormat:
+            @"createDirectory %@: %@ (%ld)", directory,
+            error.localizedDescription, (long)error.code];
+        return NO;
+    }
     NSDataWritingOptions options = NSDataWritingAtomic;
 #if TARGET_OS_IOS
     options |= NSDataWritingFileProtectionCompleteUntilFirstUserAuthentication;
 #endif
-    BOOL written = [data writeToFile:path options:options error:NULL];
-    if (!written) return NO;
+    if (![data writeToFile:path options:options error:&error]) {
+        // Atomic write needs a temp file + rename in the directory; retry
+        // direct so a rename/protection quirk cannot lose the cache.
+        NSError *directError = nil;
+        if (![data writeToFile:path options:0 error:&directError]) {
+            gTSLastCacheWriteError = [NSString stringWithFormat:
+                @"write %@: atomic %@ (%ld), direct %@ (%ld)", path,
+                error.localizedDescription, (long)error.code,
+                directError.localizedDescription, (long)directError.code];
+            return NO;
+        }
+    }
     chmod(path.fileSystemRepresentation, 0600);
-    NSURL *url = [NSURL fileURLWithPath:path];
-    [url setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:NULL];
+    [[NSURL fileURLWithPath:path] setResourceValue:@YES
+                                            forKey:NSURLIsExcludedFromBackupKey
+                                             error:NULL];
+    // Verify read-back before declaring success or dropping the fallback.
+    NSDictionary *readBack = TSParseTokenCacheData([NSData dataWithContentsOfFile:path]);
+    if (![readBack[@"boot"] isEqual:cache[@"boot"]] ||
+        ![readBack[@"tokens"] isKindOfClass:NSDictionary.class] ||
+        ((NSDictionary *)readBack[@"tokens"]).count != ((NSDictionary *)cache[@"tokens"]).count) {
+        gTSLastCacheWriteError = [NSString stringWithFormat:
+            @"read-back mismatch at %@", path];
+        return NO;
+    }
     [[NSUserDefaults standardUserDefaults] removeObjectForKey:kTSTokenCacheKey];
     [[NSUserDefaults standardUserDefaults] synchronize];
     return YES;
@@ -267,6 +338,7 @@ static BOOL TSConsumeCachedTokens(void)
 
 static void TSSaveTokens(NSDictionary<NSString *, NSString *> *tokens)
 {
+    if (tokens.count) gTSExportTokens = [tokens copy];
     NSString *boot = TSBootSessionUUID();
     if (!boot || !tokens.count) return;
     BOOL written = TSWriteTokenCache(@{ @"boot": boot, @"tokens": tokens });
@@ -497,6 +569,7 @@ NSString *terminus_sbx_token_cache_error(void)
 
 NSDictionary<NSString *, NSString *> *terminus_sbx_export_tokens(void)
 {
+    if (gTSExportTokens.count == 2) return gTSExportTokens;
     // Read the same protected file TSSaveTokens writes. The old
     // UserDefaults copy is deleted on every file write, so reading
     // UserDefaults here (as the export page once did) always came back
@@ -550,7 +623,9 @@ bool terminus_sbx_ensure_token_cache(void)
     }
     TSSaveTokens(tokens);
     if (terminus_sbx_export_tokens().count != 2) {
-        gTSTokenCacheError = @"Export tokens were issued but the token cache file could not be written or read back.";
+        gTSTokenCacheError = [NSString stringWithFormat:
+            @"Export tokens were issued but could not be cached: %@",
+            gTSLastCacheWriteError ?: @"unknown write error"];
         return NO;
     }
     gTSTokenCacheError = nil;

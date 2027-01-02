@@ -46,13 +46,6 @@ struct SileoRepoBrowser: View {
         NavigationStack {
             List {
                 Section {
-                    SamaeTabHero(icon: "shippingbox.fill", tint: .indigo,
-                                 title: L(kind.title),
-                                 detail: L("Download theme or font packages from Sileo repositories."))
-                }
-                .samaeBannerRow()
-
-                Section {
                     Button {
                         showingDebPicker = true
                     } label: {

@@ -3,12 +3,65 @@
 //  SamaeTerminusOneShotTool.swift
 //  Samae
 //
-//  One-shot SpringBoard tweaks: the one-shot switches, animation speed
-//  and Home Layout Extras. Selections are kept in AppStorage and applied as a
-//  set in one SpringBoard session. The Terminus Duo worker serves sequential
-//  sessions, so a second Apply or Restore can open its own session.
+//  One-shot SpringBoard tweaks that are not Home Screen options: wake,
+//  backlight, double-tap to lock and animation speed. The Home Screen
+//  one-shot switches live in HomeScreenOptionsTool. Both pages keep their
+//  selections in the same AppStorage keys and Apply always sends the full
+//  selection, because a tweak that is off is put back by the apply call —
+//  sending only one page's switches would undo the other page's. The
+//  Terminus Duo worker serves sequential sessions, so a second Apply or
+//  Restore can open its own session.
+//
 
 import SwiftUI
+
+/// AppStorage keys and stored values for every one-shot selection, shared
+/// by this page and HomeScreenOptionsTool.
+enum SamaeOneShotSelection {
+    enum Key {
+        static let disableAppLibrary = "Samae.oneShot.disableAppLibrary"
+        static let disableIconFlyIn = "Samae.oneShot.disableIconFlyIn"
+        static let hideNewAppDots = "Samae.oneShot.hideNewAppDots"
+        static let zeroWakeAnimation = "Samae.oneShot.zeroWakeAnimation"
+        static let zeroBacklightFade = "Samae.oneShot.zeroBacklightFade"
+        static let doubleTapToLock = "Samae.oneShot.doubleTapToLock"
+        static let hideDockBackground = "Samae.oneShot.hideDockBackground"
+        static let hidePageDots = "Samae.oneShot.hidePageDots"
+        static let hidePageDotsEmpty = "Samae.oneShot.hidePageDotsEmpty"
+        static let disableTodayView = "Samae.oneShot.disableTodayView"
+        static let circleIconsEnabled = "Samae.oneShot.circleIconsEnabled"
+        static let circleIconsRoundness = "Samae.oneShot.circleIconsRoundness"
+        static let dragEnabled = "Samae.oneShot.dragEnabled"
+        static let dragCoefficient = "Samae.oneShot.dragCoefficient"
+    }
+
+    private static func bool(_ key: String) -> Bool {
+        UserDefaults.standard.bool(forKey: key)
+    }
+
+    static var disableAppLibrary: Bool { bool(Key.disableAppLibrary) }
+    static var disableIconFlyIn: Bool { bool(Key.disableIconFlyIn) }
+    static var hideNewAppDots: Bool { bool(Key.hideNewAppDots) }
+    static var zeroWakeAnimation: Bool { bool(Key.zeroWakeAnimation) }
+    static var zeroBacklightFade: Bool { bool(Key.zeroBacklightFade) }
+    static var doubleTapToLock: Bool { bool(Key.doubleTapToLock) }
+    static var hideDockBackground: Bool { bool(Key.hideDockBackground) }
+    static var hidePageDots: Bool { bool(Key.hidePageDots) }
+    static var hidePageDotsEmpty: Bool { bool(Key.hidePageDotsEmpty) }
+    static var disableTodayView: Bool { bool(Key.disableTodayView) }
+    static var circleIconsEnabled: Bool { bool(Key.circleIconsEnabled) }
+    static var circleIconsRoundness: Int {
+        let defaults = UserDefaults.standard
+        return defaults.object(forKey: Key.circleIconsRoundness) == nil
+            ? 100 : defaults.integer(forKey: Key.circleIconsRoundness)
+    }
+    static var dragEnabled: Bool { bool(Key.dragEnabled) }
+    static var dragCoefficient: Double {
+        let defaults = UserDefaults.standard
+        return defaults.object(forKey: Key.dragCoefficient) == nil
+            ? 0.5 : defaults.double(forKey: Key.dragCoefficient)
+    }
+}
 
 @MainActor
 final class SamaeTerminusOneShotModel: ObservableObject {
@@ -16,7 +69,10 @@ final class SamaeTerminusOneShotModel: ObservableObject {
     @Published var alertMessage: String?
     @Published var status = ""
 
-    private func run(_ operation: @escaping () -> (Bool, String)) async -> Bool {
+    // Internal so HomeScreenOptionsTool's extension can run the Home Screen
+    // one-shot actions (grid, icon layout backup, layout extras) through the
+    // same busy/status/alert handling.
+    func run(_ operation: @escaping () -> (Bool, String)) async -> Bool {
         guard !busy else { return false }
         busy = true
         let outcome = await Task.detached(priority: .userInitiated) {
@@ -31,7 +87,7 @@ final class SamaeTerminusOneShotModel: ObservableObject {
         return outcome.0
     }
 
-    private func ensureTerminus() -> String? {
+    func ensureTerminus() -> String? {
         guard SamaeTerminusAccess.ensureAccess() else {
             return SamaeTerminusAccess.statusText.isEmpty
                 ? L("Terminus is not active.") : SamaeTerminusAccess.statusText
@@ -39,14 +95,24 @@ final class SamaeTerminusOneShotModel: ObservableObject {
         return nil
     }
 
-    func applyOneShot(
-        disableAppLibrary: Bool, disableIconFlyIn: Bool, hideNewAppDots: Bool,
-        zeroWakeAnimation: Bool, zeroBacklightFade: Bool, doubleTapToLock: Bool,
-        hideDockBackground: Bool, hidePageDots: Bool, hidePageDotsEmpty: Bool,
-        disableTodayView: Bool, circleIconsEnabled: Bool, circleIconsRoundness: Int,
-        dragEnabled: Bool, dragCoefficient: Double
-    ) async -> Bool {
-        await run {
+    /// Applies the full stored selection from both pages; see the file
+    /// header for why one page must not send only its own switches.
+    func applyOneShot() async -> Bool {
+        let disableAppLibrary = SamaeOneShotSelection.disableAppLibrary
+        let disableIconFlyIn = SamaeOneShotSelection.disableIconFlyIn
+        let hideNewAppDots = SamaeOneShotSelection.hideNewAppDots
+        let zeroWakeAnimation = SamaeOneShotSelection.zeroWakeAnimation
+        let zeroBacklightFade = SamaeOneShotSelection.zeroBacklightFade
+        let doubleTapToLock = SamaeOneShotSelection.doubleTapToLock
+        let hideDockBackground = SamaeOneShotSelection.hideDockBackground
+        let hidePageDots = SamaeOneShotSelection.hidePageDots
+        let hidePageDotsEmpty = SamaeOneShotSelection.hidePageDotsEmpty
+        let disableTodayView = SamaeOneShotSelection.disableTodayView
+        let circleIconsEnabled = SamaeOneShotSelection.circleIconsEnabled
+        let circleIconsRoundness = SamaeOneShotSelection.circleIconsRoundness
+        let dragEnabled = SamaeOneShotSelection.dragEnabled
+        let dragCoefficient = SamaeOneShotSelection.dragCoefficient
+        return await run {
             if let errorText = self.ensureTerminus() { return (false, errorText) }
             var error: NSString?
             let ok = SamaeTerminusApplyOneShotTweaks(
@@ -71,84 +137,6 @@ final class SamaeTerminusOneShotModel: ObservableObject {
                 : (false, (error as String?) ?? L("SpringBoard did not restore the tweaks."))
         }
     }
-
-    func saveIconLayoutBackup() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusIconLayoutBackupSaveAndWatch(&error)
-            return ok
-                ? (true, L("Icon layout saved. It will save again when an app opens or the device locks."))
-                : (false, (error as String?) ?? "SpringBoard did not save the icon layout.")
-        }
-    }
-
-    func restoreIconLayoutBackup() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusIconLayoutBackupRestore(&error)
-            return ok
-                ? (true, L("Saved icon layout restored."))
-                : (false, (error as String?) ?? "SpringBoard did not restore the icon layout.")
-        }
-    }
-
-    func restorePreviousIconLayoutBackup() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusIconLayoutBackupRestorePrevious(&error)
-            return ok
-                ? (true, L("Icon layout from before the last restore is back."))
-                : (false, (error as String?) ?? "SpringBoard did not restore the previous layout.")
-        }
-    }
-
-    func stopIconLayoutBackup() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusIconLayoutBackupStop(&error)
-            return ok
-                ? (true, L("Icon layout saving stopped. The saved files stay."))
-                : (false, (error as String?) ?? "SpringBoard did not stop saving the icon layout.")
-        }
-    }
-
-    func applyLayout(
-        homeExtraLeft: Int, homeExtraRight: Int, homeExtraTop: Int,
-        homeExtraBottom: Int, dockExtraLeft: Int, dockExtraRight: Int,
-        homeScalePercent: Int, dockScalePercent: Int
-    ) async -> Bool {
-        // The layout code reads UIScreen and UIDevice; upstream requires this on
-        // the main thread before the SpringBoard-side resize starts.
-        SamaeTerminusPrepareLayoutExtras()
-        return await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusApplyLayoutExtras(
-                Double(homeExtraLeft), Double(homeExtraRight),
-                Double(homeExtraTop), Double(homeExtraBottom),
-                Double(dockExtraLeft), Double(dockExtraRight),
-                Double(homeScalePercent) / 100.0,
-                Double(dockScalePercent) / 100.0, &error)
-            return ok
-                ? (true, L("Home layout extras applied."))
-                : (false, (error as String?) ?? L("SpringBoard did not accept the layout."))
-        }
-    }
-
-    func restoreLayout() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusRestoreLayoutExtras(&error)
-            return ok
-                ? (true, L("Home layout restored."))
-                : (false, (error as String?) ?? L("SpringBoard did not restore the layout."))
-        }
-    }
 }
 
 struct SamaeTerminusOneShotTool: View {
@@ -156,30 +144,11 @@ struct SamaeTerminusOneShotTool: View {
     @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = SamaeTerminusOneShotModel()
 
-    @AppStorage("Samae.oneShot.disableAppLibrary") private var disableAppLibrary = false
-    @AppStorage("Samae.oneShot.disableIconFlyIn") private var disableIconFlyIn = false
-    @AppStorage("Samae.oneShot.hideNewAppDots") private var hideNewAppDots = false
-    @AppStorage("Samae.oneShot.zeroWakeAnimation") private var zeroWakeAnimation = false
-    @AppStorage("Samae.oneShot.zeroBacklightFade") private var zeroBacklightFade = false
-    @AppStorage("Samae.oneShot.doubleTapToLock") private var doubleTapToLock = false
-    @AppStorage("Samae.oneShot.hideDockBackground") private var hideDockBackground = false
-    @AppStorage("Samae.oneShot.hidePageDots") private var hidePageDots = false
-    @AppStorage("Samae.oneShot.hidePageDotsEmpty") private var hidePageDotsEmpty = false
-    @AppStorage("Samae.oneShot.disableTodayView") private var disableTodayView = false
-    @AppStorage("Samae.oneShot.circleIconsEnabled") private var circleIconsEnabled = false
-    @AppStorage("Samae.oneShot.circleIconsRoundness") private var circleIconsRoundness = 100
-    @AppStorage("Samae.oneShot.dragEnabled") private var dragEnabled = false
-    @AppStorage("Samae.oneShot.dragCoefficient") private var dragCoefficient = 0.5
-
-    @AppStorage("Samae.oneShot.homeExtraLeft") private var homeExtraLeft = 0
-    @AppStorage("Samae.oneShot.homeExtraRight") private var homeExtraRight = 0
-    @AppStorage("Samae.oneShot.homeExtraTop") private var homeExtraTop = 0
-    @AppStorage("Samae.oneShot.homeExtraBottom") private var homeExtraBottom = 0
-    @AppStorage("Samae.oneShot.dockExtraLeft") private var dockExtraLeft = 0
-    @AppStorage("Samae.oneShot.dockExtraRight") private var dockExtraRight = 0
-    @AppStorage("Samae.oneShot.homeScalePercent") private var homeScalePercent = 100
-    @AppStorage("Samae.oneShot.dockScalePercent") private var dockScalePercent = 100
-    @State private var confirmIconLayoutRestore = false
+    @AppStorage(SamaeOneShotSelection.Key.zeroWakeAnimation) private var zeroWakeAnimation = false
+    @AppStorage(SamaeOneShotSelection.Key.zeroBacklightFade) private var zeroBacklightFade = false
+    @AppStorage(SamaeOneShotSelection.Key.doubleTapToLock) private var doubleTapToLock = false
+    @AppStorage(SamaeOneShotSelection.Key.dragEnabled) private var dragEnabled = false
+    @AppStorage(SamaeOneShotSelection.Key.dragCoefficient) private var dragCoefficient = 0.5
 
     var body: some View {
         List {
@@ -195,34 +164,6 @@ struct SamaeTerminusOneShotTool: View {
             }
 
             Section {
-                Toggle(L("Disable App Library"), isOn: $disableAppLibrary)
-                Toggle(L("Disable Icon Fly-In"), isOn: $disableIconFlyIn)
-                Toggle(L("Hide New App Dots"), isOn: $hideNewAppDots)
-                Toggle(L("Hide Dock Background"), isOn: $hideDockBackground)
-                Toggle(L("Hide Page Dots"), isOn: $hidePageDots)
-                if hidePageDots {
-                    Toggle(L("Keep the empty page slider"), isOn: $hidePageDotsEmpty)
-                }
-                Toggle(L("Disable Today View"), isOn: $disableTodayView)
-                Toggle(L("Circle Icons"), isOn: $circleIconsEnabled)
-                if circleIconsEnabled {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(L("Roundness"))
-                            Spacer()
-                            Text("\(circleIconsRoundness)%")
-                                .monospacedDigit()
-                                .foregroundStyle(.secondary)
-                        }
-                        Slider(value: Binding(
-                            get: { Double(circleIconsRoundness) },
-                            set: { circleIconsRoundness = Int($0) }
-                        ), in: 60...100, step: 5)
-                    }
-                    Text(L("100% is a full circle; 60% is only slightly rounder than the usual icon shape."))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
                 Toggle(L("Zero Wake Animation"), isOn: $zeroWakeAnimation)
                 Toggle(L("Zero Backlight Fade"), isOn: $zeroBacklightFade)
                 Toggle(L("Double-Tap to Lock"), isOn: $doubleTapToLock)
@@ -243,23 +184,7 @@ struct SamaeTerminusOneShotTool: View {
                         .foregroundStyle(.secondary)
                 }
                 Button {
-                    Task {
-                        _ = await model.applyOneShot(
-                            disableAppLibrary: disableAppLibrary,
-                            disableIconFlyIn: disableIconFlyIn,
-                            hideNewAppDots: hideNewAppDots,
-                            zeroWakeAnimation: zeroWakeAnimation,
-                            zeroBacklightFade: zeroBacklightFade,
-                            doubleTapToLock: doubleTapToLock,
-                            hideDockBackground: hideDockBackground,
-                            hidePageDots: hidePageDots,
-                            hidePageDotsEmpty: hidePageDotsEmpty,
-                            disableTodayView: disableTodayView,
-                            circleIconsEnabled: circleIconsEnabled,
-                            circleIconsRoundness: circleIconsRoundness,
-                            dragEnabled: dragEnabled,
-                            dragCoefficient: dragCoefficient)
-                    }
+                    Task { _ = await model.applyOneShot() }
                 } label: {
                     Label(L("Apply Selected Tweaks"), systemImage: "wand.and.stars")
                 }
@@ -284,91 +209,6 @@ struct SamaeTerminusOneShotTool: View {
                 Text(L("Puts back every one-shot tweak that is still held in SpringBoard."))
             }
             .themedCard()
-
-            Section {
-                Button {
-                    Task { _ = await model.saveIconLayoutBackup() }
-                } label: {
-                    Label(L("Save Layout and Keep Saving"), systemImage: "square.and.arrow.down.on.square")
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-                Button {
-                    confirmIconLayoutRestore = true
-                } label: {
-                    Label(L("Restore Saved Layout"), systemImage: "arrow.uturn.backward.circle")
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-                Button {
-                    Task { _ = await model.restorePreviousIconLayoutBackup() }
-                } label: {
-                    Label(L("Restore Layout From Before the Last Restore"), systemImage: "clock.arrow.circlepath")
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-                Button(role: .destructive) {
-                    Task { _ = await model.stopIconLayoutBackup() }
-                } label: {
-                    Label(L("Stop Saving Layout"), systemImage: "stop.circle")
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-            } header: {
-                Text(L("Icon Layout Backup"))
-            } footer: {
-                Text(L("SpringBoard saves the Home Screen layout to Samae's file when an app opens or the device locks, even if Samae is closed. After a respring or restart, restore the saved layout before applying anything else. The current layout is saved before a restore so it can be brought back. Saving stops after a respring or restart."))
-            }
-            .themedCard()
-
-            Section {
-                Stepper(value: $homeExtraLeft, in: -40...300) {
-                    LabeledContent(L("Home extra left"), value: "\(homeExtraLeft) pt")
-                }
-                Stepper(value: $homeExtraRight, in: -40...300) {
-                    LabeledContent(L("Home extra right"), value: "\(homeExtraRight) pt")
-                }
-                Stepper(value: $homeExtraTop, in: -40...400) {
-                    LabeledContent(L("Home extra top"), value: "\(homeExtraTop) pt")
-                }
-                Stepper(value: $homeExtraBottom, in: -40...400) {
-                    LabeledContent(L("Home extra bottom"), value: "\(homeExtraBottom) pt")
-                }
-                Stepper(value: $dockExtraLeft, in: 0...200) {
-                    LabeledContent(L("Dock extra left"), value: "\(dockExtraLeft) pt")
-                }
-                Stepper(value: $dockExtraRight, in: 0...200) {
-                    LabeledContent(L("Dock extra right"), value: "\(dockExtraRight) pt")
-                }
-                Stepper(value: $homeScalePercent, in: 25...250) {
-                    LabeledContent(L("Home icon scale"), value: "\(homeScalePercent)%")
-                }
-                Stepper(value: $dockScalePercent, in: 25...250) {
-                    LabeledContent(L("Dock icon scale"), value: "\(dockScalePercent)%")
-                }
-                HStack {
-                    Button {
-                        Task {
-                            _ = await model.applyLayout(
-                                homeExtraLeft: homeExtraLeft, homeExtraRight: homeExtraRight,
-                                homeExtraTop: homeExtraTop, homeExtraBottom: homeExtraBottom,
-                                dockExtraLeft: dockExtraLeft, dockExtraRight: dockExtraRight,
-                                homeScalePercent: homeScalePercent,
-                                dockScalePercent: dockScalePercent)
-                        }
-                    } label: {
-                        Label(L("Apply Layout"), systemImage: "square.dashed.inset.filled")
-                    }
-                    Spacer()
-                    Button(role: .destructive) {
-                        Task { _ = await model.restoreLayout() }
-                    } label: {
-                        Label(L("Restore"), systemImage: "arrow.uturn.backward")
-                    }
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-            } header: {
-                Text(L("Home Layout Extras"))
-            } footer: {
-                Text(L("Adds padding around the Home Screen and Dock and scales icons. Negative Home extra values move icons toward the edge; they stop before leaving the screen. A respring restores the stock layout. If Circle Icons is on, apply it again after changing the layout."))
-            }
-            .themedCard()
         }
         .navigationTitle(L("One-Shot Tweaks"))
         .navigationBarTitleDisplayMode(.inline)
@@ -384,14 +224,6 @@ struct SamaeTerminusOneShotTool: View {
             Button(L("OK")) { model.alertMessage = nil }
         } message: {
             Text(model.alertMessage ?? "")
-        }
-        .alert(L("Restore saved icon layout?"), isPresented: $confirmIconLayoutRestore) {
-            Button(L("Restore"), role: .destructive) {
-                Task { _ = await model.restoreIconLayoutBackup() }
-            }
-            Button(L("Cancel"), role: .cancel) {}
-        } message: {
-            Text(L("The current layout is saved first, so Restore Layout From Before the Last Restore can bring it back."))
         }
     }
 }

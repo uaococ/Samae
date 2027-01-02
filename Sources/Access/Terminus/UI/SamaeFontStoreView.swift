@@ -56,11 +56,6 @@ struct SamaeFontStoreView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                SamaeTabHero(
-                    icon: "square.grid.2x2.fill", tint: .green,
-                    title: L("Font Store"),
-                    detail: L("Preview a system-font pack, then download and apply it in one tap."))
-
                 if !model.isTerminusUser {
                     SamaeTerminusAccessCard()
                 }

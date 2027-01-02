@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
-//  LiquidGlassTool.swift
-//  Liquid Glass: the native iOS glass switches (moved here from System Tweaks)
-//  plus the X (Twitter) in-app glass redesign. Data-layer only — no injection,
-//  no re-signing.
+//  Liquid glass sections embedded in the UIKit page: the native iOS glass
+//  switches (moved here from System Tweaks) plus the X (Twitter) in-app glass
+//  redesign. Data-layer only — no injection, no re-signing.
 //
 
 import SwiftUI
 
-struct LiquidGlassTool: View {
-    @AppStorage(AppThemeStore.key) private var themeID = "default"
-    @StateObject private var store = GlassStore()
+/// The liquid glass sections of the UIKit page. Not a page of its own: the
+/// host page provides the List, title and background, and these sections are
+/// embedded in that List as-is.
+struct LiquidGlassSections: View {
+    /// Owned by the host page so its pull-to-refresh can re-check X.
+    @ObservedObject var store: GlassStore
     @EnvironmentObject private var sb: SpringBoardModel
     @EnvironmentObject private var app: AppModel
 
@@ -28,16 +30,11 @@ struct LiquidGlassTool: View {
     }
 
     var body: some View {
-        List {
+        Group {
             previewSection
             warningSection
             systemGlassSection
             Section {
-                NavigationLink {
-                    UIKitTool(glassOnly: true)
-                } label: {
-                    Label(L("UIKit Glass"), systemImage: "square.on.square.dashed")
-                }
                 NavigationLink {
                     SpringBoardTool(domains: [.globalPreferences], titleKey: "Glass Debug",
                                     onlyGroups: ["Glass Debug"], flatGroups: true)
@@ -48,21 +45,8 @@ struct LiquidGlassTool: View {
             .themedCard()
             xSection
         }
-        .navigationTitle(L("Liquid Glass"))
-        .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
         .task { if store.phase == .idle { await store.bootstrap() } }
         .task { await sb.load() }
-        .refreshable { await store.bootstrap() }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await sb.apply(domains: glassDomains, keys: glassKeys) } }
-                    .buttonStyle(.plain)
-                    .fontWeight(.semibold)
-                    .disabled(sb.busy || !sb.isDirty(for: glassDomains, keys: glassKeys))
-            }
-        }
-        .overlay { if sb.busy { BusyOverlay(title: sb.busyTitle, log: sb.log) } }
         .alert(L("Liquid Glass"), isPresented: Binding(
             get: { store.message != nil || store.errorText != nil },
             set: { if !$0 { store.message = nil; store.errorText = nil } }
@@ -162,6 +146,12 @@ struct LiquidGlassTool: View {
                     }
                 }
             }
+            // The system glass switches keep their own Apply (the host page's
+            // toolbar Apply writes the UIKit keys): same domains, keys and
+            // dirty check as when this was a page of its own.
+            Button(L("Apply")) { Task { await sb.apply(domains: glassDomains, keys: glassKeys) } }
+                .fontWeight(.semibold)
+                .disabled(sb.busy || !sb.isDirty(for: glassDomains, keys: glassKeys))
         } header: {
             Text(L("System glass"))
         } footer: {

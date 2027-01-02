@@ -34,14 +34,6 @@ struct SamaeFontPacksTool: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(
-                    icon: "shippingbox.fill", tint: .green,
-                    title: L("System Font Packs"),
-                    detail: L("Apply a ZIP pack or matching font files, then re-apply the keyboard or restore originals."))
-            }
-            .samaeBannerRow()
-
             SamaeTerminusAccessNotice(isActive: model.isTerminusUser)
 
             Section {

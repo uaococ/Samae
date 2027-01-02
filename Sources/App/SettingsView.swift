@@ -265,7 +265,7 @@ struct SettingsView: View {
             .themedCard()
 
 
-            Section(L("Sources")) {
+            Section {
                 NavigationLink { SourcesView() } label: {
                     ToolRow(icon: "shippingbox.fill", tint: .blue, title: L("Sources"),
                             detail: L("Font store and Sileo theme/font repositories"))

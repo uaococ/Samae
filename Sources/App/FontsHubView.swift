@@ -15,14 +15,6 @@ struct FontsHubView: View {
 
     var body: some View {
         List {
-            Section {
-                SamaeTabHero(
-                    icon: "textformat", tint: .purple,
-                    title: L("Fonts"),
-                    detail: L("Store, system fonts, packs, the Lock Screen clock and the keyboard in one place"))
-            }
-            .samaeBannerRow()
-
             SamaeTerminusAccessNotice(isActive: model.isTerminusUser)
 
             Section {

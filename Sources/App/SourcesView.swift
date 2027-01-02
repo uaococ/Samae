@@ -95,13 +95,6 @@ struct SourcesView: View {
     var body: some View {
         List {
             Section {
-                SamaeTabHero(icon: "shippingbox.fill", tint: .indigo,
-                             title: L("Sources"),
-                             detail: L("Font store and Sileo theme/font repositories"))
-            }
-            .samaeBannerRow()
-
-            Section {
                 ForEach(model.builtIns) { source in
                     builtInRow(source)
                 }

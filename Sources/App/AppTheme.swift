@@ -107,9 +107,7 @@ enum ThemeStyle {
     static let buttonBorderKey = "Samae.buttonBorder"
     static let cardColorKey = "Samae.cardColorHex"
     static let cardOpacityKey = "Samae.cardOpacity"
-    static let bannerOpacityKey = "Samae.bannerOpacity"
     static let defaultCardOpacity = 1.0
-    static let defaultBannerOpacity = 0.2
     static let flatBackground = Color(red: 242.0 / 255.0, green: 242.0 / 255.0, blue: 242.0 / 255.0)
     static let searchFieldBackground = Color(red: 237.0 / 255.0, green: 237.0 / 255.0, blue: 237.0 / 255.0)
 

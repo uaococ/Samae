@@ -12,10 +12,46 @@ struct StatusBarTool: View {
     @EnvironmentObject private var preferences: SpringBoardModel
     @State private var showAdvanced = false
 
+    // Terminus status bar overlays (formerly in Terminus Extras) and the
+    // live mode that keeps them updating (formerly Live Tweaks).
+    @StateObject private var overlayModel = StatusBarOverlayModel()
+    @ObservedObject private var live = SamaeTerminusLiveMode.shared
+
+    @State private var statCelsius = true
+    @State private var statNetwork = true
+    @State private var statCPU = false
+    @State private var statLabels = true
+    @State private var statNetworkOnly = false
+
+    @State private var nsBarPosition = 2
+    @AppStorage("Samae.extras.nsBarTransparent") private var nsBarTransparent = false
+
+    @AppStorage("samae.live.statBar") private var useStatBar = false
+    @AppStorage("samae.live.statCelsius") private var liveStatCelsius = true
+    @AppStorage("samae.live.statNetwork") private var liveStatNetwork = true
+    @AppStorage("samae.live.statCPU") private var liveStatCPU = false
+    @AppStorage("samae.live.statLabels") private var liveStatLabels = true
+    @AppStorage("samae.live.statNetworkOnly") private var liveStatNetworkOnly = false
+    @AppStorage("samae.live.nsBar") private var useNSBar = false
+    @AppStorage("samae.live.nsBarPosition") private var liveNSBarPosition = 2
+    @AppStorage("samae.live.nsBarTransparent") private var liveNSBarTransparent = false
+    @AppStorage("samae.live.niceBar") private var useNiceBar = false
+
+    @State private var liveBusy = false
+    @State private var liveAlertMessage: String?
+    @State private var confirmStartLive = false
+
+    private var selectedLiveCount: Int {
+        [useStatBar, useNSBar, useNiceBar].filter { $0 }.count
+    }
+
     private var preferenceKeys: Set<String> { Set(StatusBarPreferenceCatalog.tweaks.map(\.key)) }
     private var preferenceDomains: Set<PlistDomain> { Set(StatusBarPreferenceCatalog.tweaks.map(\.domain)) }
-    private var isBusy: Bool { model.busy || preferences.busy }
-    private var alertMessage: String? { model.alertMessage ?? preferences.alertMessage }
+    private var isBusy: Bool { model.busy || preferences.busy || overlayModel.busy || liveBusy }
+    private var alertMessage: String? {
+        model.alertMessage ?? preferences.alertMessage
+            ?? overlayModel.alertMessage ?? liveAlertMessage
+    }
 
     var body: some View {
         List {
@@ -147,6 +183,176 @@ struct StatusBarTool: View {
             }
             .themedCard()
 
+            SamaeTerminusAccessNotice(isActive: app.isTerminusUser)
+
+            if !overlayModel.status.isEmpty {
+                Section {
+                    ToolRow(icon: "info.circle", tint: .indigo, title: L("Status"), detail: overlayModel.status)
+                }
+                .themedCard()
+            }
+
+            Section {
+                Toggle(L("Celsius"), isOn: $statCelsius)
+                Toggle(L("Network traffic"), isOn: $statNetwork)
+                Toggle(L("CPU usage"), isOn: $statCPU)
+                Toggle(L("Labels"), isOn: $statLabels)
+                Toggle(L("Network only"), isOn: $statNetworkOnly)
+                HStack {
+                    Button {
+                        Task {
+                            _ = await overlayModel.applyStatBar(
+                                celsius: statCelsius, showNetwork: statNetwork,
+                                showCPU: statCPU, showLabels: statLabels,
+                                networkOnly: statNetworkOnly)
+                        }
+                    } label: {
+                        Label(L("Apply StatBar"), systemImage: "thermometer.medium")
+                    }
+                    Spacer()
+                    Button(role: .destructive) {
+                        Task { _ = await overlayModel.stopStatBar() }
+                    } label: {
+                        Label(L("Stop"), systemImage: "stop.circle")
+                    }
+                }
+                .disabled(overlayModel.busy || !app.isTerminusUser)
+            } header: {
+                Text(L("StatBar"))
+            } footer: {
+                Text(L("Shows battery temperature, free RAM, network and CPU in the status bar."))
+            }
+            .themedCard()
+
+            Section {
+                Picker(L("Position"), selection: $nsBarPosition) {
+                    Text(L("Top Left")).tag(0)
+                    Text(L("Bottom Left")).tag(1)
+                    Text(L("Top Right")).tag(2)
+                    Text(L("Bottom Right")).tag(3)
+                    Text(L("Center")).tag(4)
+                }
+                Toggle(L("Transparent background"), isOn: $nsBarTransparent)
+                HStack {
+                    Button {
+                        Task {
+                            _ = await overlayModel.applyNSBar(
+                                position: nsBarPosition,
+                                transparent: nsBarTransparent)
+                        }
+                    } label: {
+                        Label(L("Apply NSBar"), systemImage: "network")
+                    }
+                    Spacer()
+                    Button(role: .destructive) {
+                        Task { _ = await overlayModel.stopNSBar() }
+                    } label: {
+                        Label(L("Stop"), systemImage: "stop.circle")
+                    }
+                }
+                .disabled(overlayModel.busy || !app.isTerminusUser)
+            } header: {
+                Text(L("NSBar"))
+            } footer: {
+                Text(L("Shows real-time network speed in a status bar text slot."))
+            }
+            .themedCard()
+
+            Section {
+                HStack {
+                    Button {
+                        Task { _ = await overlayModel.applyNiceBarLiteDefault() }
+                    } label: {
+                        Label(L("Apply Default NiceBar Lite"), systemImage: "textformat.size")
+                    }
+                    Spacer()
+                    Button(role: .destructive) {
+                        Task { _ = await overlayModel.stopNiceBarLite() }
+                    } label: {
+                        Label(L("Stop"), systemImage: "stop.circle")
+                    }
+                }
+                .disabled(overlayModel.busy || !app.isTerminusUser)
+            } header: {
+                Text(L("NiceBar Lite"))
+            } footer: {
+                Text(L("Uses Samae's default layout: clock at top left, battery percent at top right, and free RAM at bottom left."))
+            }
+            .themedCard()
+
+            Section {
+                LabeledContent(L("Mode"), value: live.isActive ? L("Running") : L("Off"))
+                if !live.status.isEmpty {
+                    Text(live.status)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                if live.isActive {
+                    Button(role: .destructive) {
+                        live.stop()
+                    } label: {
+                        Label(L("Stop Live Tweaks"), systemImage: "stop.fill")
+                    }
+                    .disabled(liveBusy)
+                } else {
+                    Button {
+                        confirmStartLive = true
+                    } label: {
+                        Label(L("Start Live Tweaks"), systemImage: "play.fill")
+                    }
+                    .disabled(liveBusy || !app.isTerminusUser || !live.isSupported || selectedLiveCount == 0)
+                }
+            } header: {
+                Text(L("Session"))
+            } footer: {
+                Text(live.isSupported
+                     ? L("Live Tweaks keeps a SpringBoard session open while it runs. After you stop it, you can start again or use another Terminus session without reopening Samae.")
+                     : L("Live Tweaks requires the local Duo SpringBoard session and its main-run-loop pump. It is unavailable on this device or route."))
+            }
+            .themedCard()
+
+            Section {
+                Toggle(L("StatBar"), isOn: $useStatBar)
+                if useStatBar {
+                    Toggle(L("Celsius"), isOn: $liveStatCelsius)
+                    Toggle(L("Network speed"), isOn: $liveStatNetwork)
+                    Toggle(L("CPU usage"), isOn: $liveStatCPU)
+                    Toggle(L("Labels"), isOn: $liveStatLabels)
+                    Toggle(L("Network only"), isOn: $liveStatNetworkOnly)
+                }
+                Toggle(L("NSBar"), isOn: $useNSBar)
+                if useNSBar {
+                    Picker(L("NSBar position"), selection: $liveNSBarPosition) {
+                        Text(L("Top left")).tag(0)
+                        Text(L("Bottom left")).tag(1)
+                        Text(L("Top right")).tag(2)
+                        Text(L("Bottom right")).tag(3)
+                        Text(L("Center")).tag(4)
+                    }
+                    Toggle(L("Transparent NSBar background"), isOn: $liveNSBarTransparent)
+                }
+                Toggle(L("NiceBar Lite (default layout)"), isOn: $useNiceBar)
+                if useNiceBar {
+                    Text(L("Clock top left, battery percent top right, and free RAM bottom left."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            } header: {
+                Text(L("Live Tweaks"))
+            } footer: {
+                Text(L("Changes here take effect when you start Live Tweaks. Stop Live Tweaks before changing the selection."))
+            }
+            .themedCard()
+
+            Section {
+                Label(L("Samae must stay running in the background."), systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                Text(L("Live Tweaks uses a silent audio keep-alive and will use more battery. Turn it off before force-closing Samae. Force-quitting or crashing while it is on can leave SpringBoard frozen until iOS restarts it. Stop Live Tweaks or respring to remove the overlays."))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .themedCard()
+
             Section {
                 if preferences.hasBackup(for: preferenceDomains, keys: preferenceKeys) {
                     Button(role: .destructive) {
@@ -186,12 +392,27 @@ struct StatusBarTool: View {
             }
         }
         .task { await preferences.load() }
+        .onAppear {
+            live.syncWithNative()
+        }
         .overlay {
             if model.busy {
                 BusyOverlay(title: model.busyTitle, log: model.log)
             } else if preferences.busy {
                 BusyOverlay(title: preferences.busyTitle, log: preferences.log)
+            } else if overlayModel.busy {
+                BusyOverlay(title: L("Talking to SpringBoard…"), log: [])
+            } else if liveBusy {
+                BusyOverlay(title: L("Starting Live Tweaks…"), log: [])
             }
+        }
+        .confirmationDialog(L("Start Live Tweaks?"), isPresented: $confirmStartLive, titleVisibility: .visible) {
+            Button(L("Start")) {
+                Task { await startLive() }
+            }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            Text(L("Live Tweaks keeps a connection into SpringBoard open. Samae must keep running in the background and will use more battery. Turn it off before force-closing Samae."))
         }
         .animation(.easeInOut(duration: 0.18), value: isBusy)
         .alert(Brand.name, isPresented: Binding(
@@ -214,6 +435,31 @@ struct StatusBarTool: View {
         model.offerRespring = false
         preferences.alertMessage = nil
         preferences.suggestRespring = false
+        overlayModel.alertMessage = nil
+        liveAlertMessage = nil
+    }
+
+    private func startLive() async {
+        guard !liveBusy else { return }
+        liveBusy = true
+        let access = await Task.detached(priority: .userInitiated) {
+            SamaeTerminusAccess.ensureAccess()
+        }.value
+        guard access else {
+            liveBusy = false
+            liveAlertMessage = SamaeTerminusAccess.statusText.isEmpty
+                ? L("Terminus is not active.")
+                : SamaeTerminusAccess.statusText
+            return
+        }
+        let outcome = await live.start(
+            statBar: useStatBar, statCelsius: liveStatCelsius,
+            statNetwork: liveStatNetwork, statCPU: liveStatCPU,
+            statLabels: liveStatLabels, statNetworkOnly: liveStatNetworkOnly,
+            nsBar: useNSBar, nsBarPosition: liveNSBarPosition,
+            nsBarTransparent: liveNSBarTransparent, niceBar: useNiceBar)
+        liveBusy = false
+        if !outcome.0 { liveAlertMessage = outcome.1 }
     }
 
     private func preferenceRows(_ tweaks: [SBTweak]) -> some View {
@@ -303,5 +549,105 @@ private struct StatusBarPreview: View {
         guard config.batteryOn else { return "battery.100percent" }
         let level = min(100, max(0, ((config.battery + 12) / 25) * 25))
         return "battery.\(level)percent"
+    }
+}
+
+/// One-shot StatBar / NSBar / NiceBar Lite overlays, moved here from
+/// Terminus Extras so every status bar entry lives on this page.
+@MainActor
+private final class StatusBarOverlayModel: ObservableObject {
+    @Published var busy = false
+    @Published var alertMessage: String?
+    @Published var status = ""
+
+    private func run(_ operation: @escaping () -> (Bool, String)) async -> Bool {
+        guard !busy else { return false }
+        busy = true
+        let outcome = await Task.detached(priority: .userInitiated) {
+            operation()
+        }.value
+        busy = false
+        if outcome.0 {
+            status = outcome.1
+        } else {
+            alertMessage = outcome.1
+        }
+        return outcome.0
+    }
+
+    private func ensureTerminus() -> String? {
+        guard SamaeTerminusAccess.ensureAccess() else {
+            return SamaeTerminusAccess.statusText.isEmpty
+                ? L("Terminus is not active.") : SamaeTerminusAccess.statusText
+        }
+        return nil
+    }
+
+    func applyStatBar(celsius: Bool, showNetwork: Bool, showCPU: Bool,
+                      showLabels: Bool, networkOnly: Bool) async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusApplyStatBar(celsius, showNetwork, showCPU,
+                                               showLabels, networkOnly, &error)
+            return ok
+                ? (true, L("StatBar applied."))
+                : (false, (error as String?) ?? L("SpringBoard did not accept StatBar."))
+        }
+    }
+
+    func stopStatBar() async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusStopStatBar(&error)
+            return ok
+                ? (true, L("StatBar stopped."))
+                : (false, (error as String?) ?? L("SpringBoard did not stop StatBar."))
+        }
+    }
+
+    func applyNSBar(position: Int, transparent: Bool) async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusApplyNSBar(position, transparent, &error)
+            return ok
+                ? (true, L("NSBar applied."))
+                : (false, (error as String?) ?? L("SpringBoard did not accept NSBar."))
+        }
+    }
+
+    func stopNSBar() async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusStopNSBar(&error)
+            return ok
+                ? (true, L("NSBar stopped."))
+                : (false, (error as String?) ?? L("SpringBoard did not stop NSBar."))
+        }
+    }
+
+    func applyNiceBarLiteDefault() async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusApplyNiceBarLiteDefault(&error)
+            return ok
+                ? (true, L("NiceBar Lite applied with the default layout."))
+                : (false, (error as String?) ?? L("SpringBoard did not accept NiceBar Lite."))
+        }
+    }
+
+    func stopNiceBarLite() async -> Bool {
+        await run {
+            if let errorText = self.ensureTerminus() { return (false, errorText) }
+            var error: NSString?
+            let ok = SamaeTerminusStopNiceBarLite(&error)
+            return ok
+                ? (true, L("NiceBar Lite stopped."))
+                : (false, (error as String?) ?? L("SpringBoard did not stop NiceBar Lite."))
+        }
     }
 }

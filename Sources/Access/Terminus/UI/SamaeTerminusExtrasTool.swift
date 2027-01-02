@@ -3,8 +3,8 @@
 //  SamaeTerminusExtrasTool.swift
 //  Samae
 //
-//  Terminus-only Terminus tweaks: SBCustomizer, springboard extras, and the
-//  StatBar/NSBar status bar overlays.
+//  Terminus-only Terminus tweaks: SBCustomizer and springboard extras.
+//  The StatBar/NSBar/NiceBar status bar overlays live on the Status Bar page.
 
 import SwiftUI
 
@@ -114,74 +114,6 @@ final class SamaeTerminusExtrasModel: ObservableObject {
         }
     }
 
-    func applyStatBar(celsius: Bool, showNetwork: Bool, showCPU: Bool,
-                      showLabels: Bool, networkOnly: Bool) async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusApplyStatBar(celsius, showNetwork, showCPU,
-                                               showLabels, networkOnly, &error)
-            return ok
-                ? (true, L("StatBar applied."))
-                : (false, (error as String?) ?? L("SpringBoard did not accept StatBar."))
-        }
-    }
-
-    func stopStatBar() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusStopStatBar(&error)
-            return ok
-                ? (true, L("StatBar stopped."))
-                : (false, (error as String?) ?? L("SpringBoard did not stop StatBar."))
-        }
-    }
-
-    func applyNSBar(position: Int, transparent: Bool) async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusApplyNSBar(position, transparent, &error)
-            return ok
-                ? (true, L("NSBar applied."))
-                : (false, (error as String?) ?? L("SpringBoard did not accept NSBar."))
-        }
-    }
-
-    func stopNSBar() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusStopNSBar(&error)
-            return ok
-                ? (true, L("NSBar stopped."))
-                : (false, (error as String?) ?? L("SpringBoard did not stop NSBar."))
-        }
-    }
-
-    func applyNiceBarLiteDefault() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusApplyNiceBarLiteDefault(&error)
-            return ok
-                ? (true, L("NiceBar Lite applied with the default layout."))
-                : (false, (error as String?) ?? L("SpringBoard did not accept NiceBar Lite."))
-        }
-    }
-
-    func stopNiceBarLite() async -> Bool {
-        await run {
-            if let errorText = self.ensureTerminus() { return (false, errorText) }
-            var error: NSString?
-            let ok = SamaeTerminusStopNiceBarLite(&error)
-            return ok
-                ? (true, L("NiceBar Lite stopped."))
-                : (false, (error as String?) ?? L("SpringBoard did not stop NiceBar Lite."))
-        }
-    }
-
     func enableJIT(_ bundleID: String) async -> Bool {
         await run {
             if let errorText = self.ensureTerminus() { return (false, errorText) }
@@ -218,14 +150,6 @@ struct SamaeTerminusExtrasTool: View {
     @State private var lockedPreviews = false
     @State private var hideHomeBar = false
 
-    @State private var statCelsius = true
-    @State private var statNetwork = true
-    @State private var statCPU = false
-    @State private var statLabels = true
-    @State private var statNetworkOnly = false
-
-    @State private var nsBarPosition = 2
-    @AppStorage("Samae.extras.nsBarTransparent") private var nsBarTransparent = false
     @State private var jitBundleID = ""
 
     var body: some View {
@@ -358,94 +282,6 @@ struct SamaeTerminusExtrasTool: View {
             }
             .themedCard()
             .disabled(model.busy || !app.isTerminusUser)
-
-            Section {
-                Toggle(L("Celsius"), isOn: $statCelsius)
-                Toggle(L("Network traffic"), isOn: $statNetwork)
-                Toggle(L("CPU usage"), isOn: $statCPU)
-                Toggle(L("Labels"), isOn: $statLabels)
-                Toggle(L("Network only"), isOn: $statNetworkOnly)
-                HStack {
-                    Button {
-                        Task {
-                            _ = await model.applyStatBar(
-                                celsius: statCelsius, showNetwork: statNetwork,
-                                showCPU: statCPU, showLabels: statLabels,
-                                networkOnly: statNetworkOnly)
-                        }
-                    } label: {
-                        Label(L("Apply StatBar"), systemImage: "thermometer.medium")
-                    }
-                    Spacer()
-                    Button(role: .destructive) {
-                        Task { _ = await model.stopStatBar() }
-                    } label: {
-                        Label(L("Stop"), systemImage: "stop.circle")
-                    }
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-            } header: {
-                Text(L("StatBar"))
-            } footer: {
-                Text(L("Shows battery temperature, free RAM, network and CPU in the status bar."))
-            }
-            .themedCard()
-
-            Section {
-                Picker(L("Position"), selection: $nsBarPosition) {
-                    Text(L("Top Left")).tag(0)
-                    Text(L("Bottom Left")).tag(1)
-                    Text(L("Top Right")).tag(2)
-                    Text(L("Bottom Right")).tag(3)
-                    Text(L("Center")).tag(4)
-                }
-                Toggle(L("Transparent background"), isOn: $nsBarTransparent)
-                HStack {
-                    Button {
-                        Task {
-                            _ = await model.applyNSBar(
-                                position: nsBarPosition,
-                                transparent: nsBarTransparent)
-                        }
-                    } label: {
-                        Label(L("Apply NSBar"), systemImage: "network")
-                    }
-                    Spacer()
-                    Button(role: .destructive) {
-                        Task { _ = await model.stopNSBar() }
-                    } label: {
-                        Label(L("Stop"), systemImage: "stop.circle")
-                    }
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-            } header: {
-                Text(L("NSBar"))
-            } footer: {
-                Text(L("Shows real-time network speed in a status bar text slot."))
-            }
-            .themedCard()
-
-            Section {
-                HStack {
-                    Button {
-                        Task { _ = await model.applyNiceBarLiteDefault() }
-                    } label: {
-                        Label(L("Apply Default NiceBar Lite"), systemImage: "textformat.size")
-                    }
-                    Spacer()
-                    Button(role: .destructive) {
-                        Task { _ = await model.stopNiceBarLite() }
-                    } label: {
-                        Label(L("Stop"), systemImage: "stop.circle")
-                    }
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-            } header: {
-                Text(L("NiceBar Lite"))
-            } footer: {
-                Text(L("Uses Samae's default layout: clock at top left, battery percent at top right, and free RAM at bottom left."))
-            }
-            .themedCard()
 
             Section {
                 TextField(L("App bundle ID"), text: $jitBundleID)

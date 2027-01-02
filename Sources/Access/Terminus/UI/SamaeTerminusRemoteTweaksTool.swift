@@ -4,7 +4,8 @@
 //  Samae
 //
 //  Additional Terminus TaskRop SpringBoard actions that are available only
-//  while Terminus access is active.
+//  while Terminus access is active. The Home Screen grid lives in
+//  HomeScreenOptionsTool.
 
 import SwiftUI
 
@@ -45,21 +46,6 @@ final class SamaeTerminusRemoteTweaksModel: ObservableObject {
             return ok
                 ? (true, L("The status bar time format was applied."))
                 : (false, (error as String?) ?? L("SpringBoard did not accept the format."))
-        }
-    }
-
-    func applyGrid(columns: Int, rows: Int) async {
-        guard !busy else { return }
-        await run {
-            guard SamaeTerminusAccess.ensureAccess() else {
-                return (false, SamaeTerminusAccess.statusText.isEmpty
-                    ? L("Terminus is not active.") : SamaeTerminusAccess.statusText)
-            }
-            var error: NSString?
-            let ok = SamaeTerminusSetHomeScreenGrid(columns, rows, &error)
-            return ok
-                ? (true, L("The Home Screen grid was applied."))
-                : (false, (error as String?) ?? L("SpringBoard did not accept the grid."))
         }
     }
 
@@ -140,8 +126,6 @@ struct SamaeTerminusRemoteTweaksTool: View {
 
     @State private var dateFormat = "HH:mm"
     @AppStorage("samae.terminus.liveSeconds") private var liveSeconds = false
-    @State private var columns = 4
-    @State private var rows = 6
     @State private var hudSelection = -1
 
     private let hudOptions: [(String, Int)] = [
@@ -184,26 +168,6 @@ struct SamaeTerminusRemoteTweaksTool: View {
                 Text(L("Status Bar"))
             } footer: {
                 Text(L("Example: HH:mm or HH:mm:ss. Live ticking is off by default so a seconds format updates once a minute."))
-            }
-            .themedCard()
-
-            Section {
-                Stepper(value: $columns, in: 1...10) {
-                    LabeledContent(L("Columns"), value: "\(columns)")
-                }
-                Stepper(value: $rows, in: 1...10) {
-                    LabeledContent(L("Rows"), value: "\(rows)")
-                }
-                Button {
-                    Task { await model.applyGrid(columns: columns, rows: rows) }
-                } label: {
-                    Label(L("Apply Home Screen Grid"), systemImage: "square.grid.3x3")
-                }
-                .disabled(model.busy || !app.isTerminusUser)
-            } header: {
-                Text(L("Home Screen Grid"))
-            } footer: {
-                Text(L("Changes SpringBoard at runtime. The grid returns after a respring."))
             }
             .themedCard()
 

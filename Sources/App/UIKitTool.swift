@@ -3,7 +3,9 @@
 //  UIKitTool.swift
 //  Writes private UIKit preference keys into a chosen preference domain —
 //  .GlobalPreferences (all apps), a system app such as com.apple.Preferences,
-//  or a user app's own container — through Terminus. Experimental.
+//  or a user app's own container — through Terminus. Experimental. The liquid
+//  glass sections (system glass switches and the X glass toggle) are embedded
+//  at the bottom of this page's List.
 //
 
 import SwiftUI
@@ -221,14 +223,16 @@ enum UIKitCatalog {
     static var global: [UIKitKey] { keys.filter { globalKeyNames.contains($0.key) } }
     static var perApp: [UIKitKey] { keys.filter { !globalKeyNames.contains($0.key) } }
 
-    static func global(glassOnly: Bool) -> [UIKitKey] {
-        global.filter { key in
-            let isGlass = key.key.hasPrefix("UISolarium") || [
-                "UseFloatingTabBar", "IgnoreFloatingTabBarLinkCheck", "FloatingTabBarExtendBarHeight"
-            ].contains(key.key)
-            return isGlass == glassOnly
-        }
+    /// The global keys that tune Liquid Glass, shown in their own section
+    /// above the liquid glass sections; the rest of the global keys are shown
+    /// at the top of the page. Both sections write to com.apple.UIKit.
+    private static func isGlass(_ key: UIKitKey) -> Bool {
+        key.key.hasPrefix("UISolarium") || [
+            "UseFloatingTabBar", "IgnoreFloatingTabBarLinkCheck", "FloatingTabBarExtendBarHeight"
+        ].contains(key.key)
     }
+    static var globalNonGlass: [UIKitKey] { global.filter { !isGlass($0) } }
+    static var globalGlass: [UIKitKey] { global.filter(isGlass) }
 
     static func perApp(for bundleID: String) -> [UIKitKey] {
         perApp.filter { bundleID != PlistDomain.preferences.rawValue || $0.key != "UseDesktopNavigationBar" }
@@ -389,7 +393,7 @@ final class UIKitDefaultsModel: ObservableObject {
         loadedDoubles = dv
     }
 
-    func apply(glassOnly: Bool) async {
+    func apply() async {
         guard !busy else { return }
         busy = true
         let bid = bundleID, en = enabled, base = loaded
@@ -432,8 +436,8 @@ final class UIKitDefaultsModel: ObservableObject {
                 return (set, remove)
             }
             do {
-                let g = buildChanges(UIKitCatalog.global(glassOnly: glassOnly))
-                let a = buildChanges(glassOnly ? [] : UIKitCatalog.perApp(for: bid))
+                let g = buildChanges(UIKitCatalog.global)
+                let a = buildChanges(UIKitCatalog.perApp(for: bid))
                 var ok = true
                 if !g.set.isEmpty || !g.remove.isEmpty {
                     let r = try UIKitDefaultsStore.apply(bid: UIKitCatalog.globalDomain, set: g.set, remove: g.remove) {
@@ -469,10 +473,11 @@ final class UIKitDefaultsModel: ObservableObject {
 }
 
 struct UIKitTool: View {
-    var glassOnly = false
     @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = UIKitDefaultsModel()
+    @StateObject private var glassStore = GlassStore()
     @EnvironmentObject private var app: AppModel
+    @EnvironmentObject private var sb: SpringBoardModel
     @State private var showPicker = false
     @State private var query = ""
 
@@ -488,11 +493,10 @@ struct UIKitTool: View {
     }
 
     var body: some View {
-        let globalHits = filtered(UIKitCatalog.global(glassOnly: glassOnly))
-        let appHits = glassOnly ? [] : filtered(UIKitCatalog.perApp(for: model.bundleID))
-        let title = L(glassOnly ? "UIKit Glass" : "UIKit")
+        let globalHits = filtered(UIKitCatalog.globalNonGlass)
+        let glassHits = filtered(UIKitCatalog.globalGlass)
+        let appHits = filtered(UIKitCatalog.perApp(for: model.bundleID))
         List {
-
             if !globalHits.isEmpty {
                 Section {
                     ForEach(globalHits) { k in optionRow(k) }
@@ -504,56 +508,78 @@ struct UIKitTool: View {
                 .themedCard()
             }
 
-            if !glassOnly {
-                Section {
-                    Button { showPicker = true } label: {
-                        SamaeAppRow(name: targetName, detail: L("Choose app")) {
-                            if model.bundleID.isEmpty {
-                                SamaeIconBadge(icon: "globe", tint: .blue, size: 46)
-                            } else {
-                                AppIconView(bundleID: model.bundleID, name: targetName, size: 46)
-                            }
-                        } accessory: {
-                            Image(systemName: "chevron.up.chevron.down")
-                                .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                                .accessibilityHidden(true)
+            Section {
+                Button { showPicker = true } label: {
+                    SamaeAppRow(name: targetName, detail: L("Choose app")) {
+                        if model.bundleID.isEmpty {
+                            SamaeIconBadge(icon: "globe", tint: .blue, size: 46)
+                        } else {
+                            AppIconView(bundleID: model.bundleID, name: targetName, size: 46)
                         }
+                    } accessory: {
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(L("Choose app"))
-                } header: {
-                    Text(L("Apps"))
                 }
-                .themedCard()
-                .disabled(model.busy)
+                .buttonStyle(.plain)
+                .accessibilityHint(L("Choose app"))
+            } header: {
+                Text(L("Apps"))
             }
+            .themedCard()
+            .disabled(model.busy)
 
-            if globalHits.isEmpty && appHits.isEmpty {
-                ContentUnavailableView.search(text: term)
-                    .listRowBackground(Color.clear)
-            } else if !appHits.isEmpty {
+            if !appHits.isEmpty {
                 Section(L("Interface options")) {
                     ForEach(appHits) { k in optionRow(k) }
                 }
                 .themedCard()
             }
+
+            if !glassHits.isEmpty {
+                Section {
+                    ForEach(glassHits) { k in optionRow(k) }
+                } header: {
+                    Text(L("UIKit Glass"))
+                } footer: {
+                    Text(L("Written to com.apple.UIKit and applied across the whole system. Refresh SpringBoard after applying."))
+                }
+                .themedCard()
+            }
+
+            // The liquid glass sections are not part of the UIKit search, so
+            // they only show while no search is running.
+            if term.isEmpty {
+                LiquidGlassSections(store: glassStore)
+            } else if globalHits.isEmpty && appHits.isEmpty && glassHits.isEmpty {
+                ContentUnavailableView.search(text: term)
+                    .listRowBackground(Color.clear)
+            }
         }
         .samaeSearch(text: $query, prompt: L("Search UIKit options"))
-        .navigationTitle(title)
+        .navigationTitle(L("UIKit"))
         .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply(glassOnly: glassOnly) } }
+                Button(L("Apply")) { Task { await model.apply() } }
                     .buttonStyle(.plain)
                     .fontWeight(.semibold)
                     .disabled(model.busy)
             }
         }
         .task {
-            if !glassOnly { model.loadApps() }
+            model.loadApps()
             await model.reload()
         }
-        .overlay { if model.busy { BusyOverlay(title: L("Applying\u{2026}"), log: []) } }
+        .refreshable { await glassStore.bootstrap() }
+        .overlay {
+            if model.busy {
+                BusyOverlay(title: L("Applying\u{2026}"), log: [])
+            } else if sb.busy {
+                BusyOverlay(title: sb.busyTitle, log: sb.log)
+            }
+        }
         .sheet(isPresented: $showPicker) {
             UIKitAppPicker(apps: model.apps, selectedID: model.bundleID) { bid in
                 model.bundleID = bid
@@ -561,7 +587,7 @@ struct UIKitTool: View {
                 Task { await model.reload() }
             }
         }
-        .alert(title, isPresented: Binding(
+        .alert(L("UIKit"), isPresented: Binding(
             get: { model.alert != nil }, set: { if !$0 { model.alert = nil; model.offerRespring = false } }
         )) {
             if model.offerRespring {
