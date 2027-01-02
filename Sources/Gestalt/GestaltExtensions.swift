@@ -40,16 +40,6 @@ extension String: @retroactive LocalizedError {
     }
 }
 
-// ButtonRole++
-extension ButtonRole {
-    static var adaptiveConfirm: ButtonRole? {
-        if #available(iOS 19.0, *) {
-            return .confirm
-        }
-        return nil
-    }
-}
-
 // yuck
 
 // LSApplicationSuprise!!! Yayyyyy!!!!!

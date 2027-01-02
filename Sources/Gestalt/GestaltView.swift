@@ -184,14 +184,15 @@ struct GestaltView: View {
             .environment(\.defaultMinListRowHeight, 40)
             .navigationTitle("MobileGestalt")
             .themedScreenBackground(themeID)
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if hasPendingChanges {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button("应用", role: .adaptiveConfirm) {
+                        Button("应用") {
                             showApplyConfirmation()
                         }
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
+                        .foregroundStyle(Color.blue)
                     }
                 }
             }
