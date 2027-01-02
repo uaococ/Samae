@@ -48,7 +48,6 @@ enum SamaePersistentBackups {
         Item(base: .documents, relativePath: "Samae/StatusBarBackup", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/PreferenceBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/ToneBackups", isDirectory: true),
-        Item(base: .documents, relativePath: "Samae/DialerBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/CarPlayWallpaperBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/PosterBoardBackups", isDirectory: true),
         Item(base: .documents, relativePath: "Samae/ControlCenterBackups", isDirectory: true),
@@ -57,9 +56,6 @@ enum SamaePersistentBackups {
         Item(base: .documents, relativePath: "mobilegestalt-backup.plist", isDirectory: false),
         // Application Support/versioned container
         Item(base: .applicationSupport, relativePath: "ShortcutOptionsBackups", isDirectory: true),
-        Item(base: .applicationSupport, relativePath: "FontBackup", isDirectory: true),
-        Item(base: .applicationSupport, relativePath: "AppliedFonts", isDirectory: true),
-        Item(base: .applicationSupport, relativePath: "KeypadArtworkOriginals", isDirectory: true),
         Item(base: .applicationSupport, relativePath: "Samae/AppSounds", isDirectory: true),
         Item(base: .applicationSupport, relativePath: "Samae/LaunchImages", isDirectory: true),
     ]

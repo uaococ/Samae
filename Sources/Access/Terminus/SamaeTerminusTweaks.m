@@ -31,17 +31,10 @@
 #import "Tweaks/SamaeTerminusHideHomeBar.h"
 #import "Tweaks/SamaeTerminusNiceBarLite.h"
 #import "Tweaks/SamaeTerminusRemoteObjC.h"
-#import "Tweaks/SamaeTerminusOneShotTweaks.h"
-#import "Tweaks/SamaeTerminusLayoutExtras.h"
-#import "Tweaks/SamaeTerminusDragCoefficient.h"
 #import "Tweaks/SamaeTerminusCarPlaySiri.h"
 #import "Tweaks/SamaeTerminusPowercuff.h"
 #import "Tweaks/SamaeTerminusCarrierAlias.h"
 #import "Tweaks/SamaeTerminusFastLockX.h"
-#import "Tweaks/SamaeTerminusCylinder.h"
-#import "Tweaks/SamaeTerminusCircleIcons.h"
-#import "Tweaks/SamaeTerminusIconLayoutBackup.h"
-#import "Tweaks/SamaeTerminusIconLayoutFile.h"
 #import "SamaeTerminusAppDecrypt.h"
 
 #import <fcntl.h>
@@ -410,20 +403,6 @@ BOOL SamaeTerminusPublishStatusBarLiveArchiveData(NSData *archiveData,
     return PublishStatusBarLiveArchiveData(archiveData, error);
 }
 
-BOOL SamaeTerminusSetHomeScreenGrid(NSInteger columns, NSInteger rows,
-                                    NSString **error) {
-    if (columns < 1 || columns > 10 || rows < 1 || rows > 10) {
-        SetError(error, @"Home Screen rows and columns must be between 1 and 10.");
-        return NO;
-    }
-    __block BOOL applied = NO;
-    BOOL ran = RunSpringBoardHandler(^int(RemoteCall *proc) {
-        applied = SamaeTerminusSpringBoardPatchHomeScreenGrid(proc, (int)columns, (int)rows);
-        return applied ? 0 : -1;
-    }, error);
-    return ran && applied;
-}
-
 BOOL SamaeTerminusEnableUpsideDown(NSString **error) {
     return RunSpringBoardHandler(^int(RemoteCall *proc) {
         return SamaeTerminusSpringBoardEnableUpsideDown(proc);
@@ -657,52 +636,6 @@ static BOOL RunSpringBoardSession(BOOL (^work)(void), NSString **error) {
     }, error);
 }
 
-// Cylinder bakes its keyframes in this process while SpringBoard is parked.
-// Let the target main run loop run in short slices during that work so the
-// Home Screen stays responsive, then turn the pump off before closing.
-static BOOL RunCylinderSession(BOOL (^work)(void), NSString **error) {
-    if (terminus_backend_file_tools_only()) {
-        SetError(error, @"SpringBoard tweaks are not available on iOS 27 beta "
-            @"builds. Terminus still provides file access.");
-        return NO;
-    }
-    if (!SessionSlotAvailable(error)) return NO;
-    if (!BeginSession(error)) return NO;
-    if (TerminusDuoRemoteCallSupported()) {
-        if (!EnsureDuoSpringBoardSession(error)) {
-            EndSession();
-            return NO;
-        }
-        const BOOL canPump = TerminusDuoLiveSessionSupported();
-        if (canPump) remote_call_set_live_main_loop_pump(YES, 25);
-        BOOL ok = work();
-        if (canPump) remote_call_set_live_main_loop_pump(NO, 0);
-        TerminusDuoGeneralSessionStop();
-        EndSession();
-        if (!ok) SetError(error, @"Cylinder could not install the effect on this Home Screen.");
-        return ok;
-    }
-    RemoteCallSession *session = [[RemoteCallSession alloc]
-        initWithProcess:@"SpringBoard" useMigFilterBypass:NO];
-    if (!session) {
-        EndSession();
-        const char *reason = remote_call_init_failure_description(
-            remote_call_last_init_failure());
-        SetError(error, LocalizedFormat(
-            @"Terminus could not open a SpringBoard RemoteCall session (%s).",
-            reason ?: "unknown"));
-        return NO;
-    }
-    __block BOOL ok = NO;
-    remote_call_with_session(session, ^{
-        ok = work();
-    });
-    (void)[session destroyRemoteCall];
-    EndSession();
-    if (!ok) SetError(error, @"Cylinder could not install the effect on this Home Screen.");
-    return ok;
-}
-
 // MARK: - App Decrypt session
 
 // App Decrypt needs SpringBoard for its whole run: launch is dispatched to
@@ -764,77 +697,6 @@ NSString *SamaeTerminusDecryptApp(NSDictionary *app,
     (void)[session destroyRemoteCall];
     EndSession();
     return ipa;
-}
-
-NSArray<NSString *> *SamaeTerminusCylinderEffectNames(void) {
-    return SamaeTerminusCylinderAllEffects();
-}
-
-NSString *SamaeTerminusCylinderAuthorForEffect(NSString *effect) {
-    return SamaeTerminusCylinderEffectAuthor(effect);
-}
-
-static _Atomic(BOOL) gSamaeCylinderApplied = NO;
-static _Atomic(unsigned) gSamaeCylinderTurnGeneration = 0;
-static dispatch_once_t gSamaeCylinderTurnOnce;
-
-// The Duo's inner Home Screen turns with the phone. When the effect has been
-// made for one width, turn it into the other after the phone settles. The
-// effect stays applied and each turn opens its own (short) SpringBoard
-// session, so Live Tweaks and other tweaks are left alone.
-static void SamaeTerminusCylinderWatchTurns(void) {
-    dispatch_once(&gSamaeCylinderTurnOnce, ^{
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [UIDevice.currentDevice beginGeneratingDeviceOrientationNotifications];
-            [NSNotificationCenter.defaultCenter
-                addObserverForName:UIDeviceOrientationDidChangeNotification
-                            object:nil
-                             queue:NSOperationQueue.mainQueue
-                        usingBlock:^(__unused NSNotification *note) {
-                const unsigned turn =
-                    atomic_fetch_add(&gSamaeCylinderTurnGeneration, 1) + 1;
-                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC),
-                               dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
-                    if (!atomic_load(&gSamaeCylinderApplied)) return;
-                    if (turn != atomic_load(&gSamaeCylinderTurnGeneration)) return;
-                    if (atomic_load(&gSamaeLiveActive)) return;
-                    if (!SamaeTerminusCylinderMayTurn()) return;
-                    if (TerminusDuoSessionUsedUp()) return;
-                    NSString *turnError = nil;
-                    const BOOL ok = RunCylinderSession(^BOOL {
-                        return SamaeTerminusCylinderFitTurnedInSession();
-                    }, &turnError);
-                    printf("[CYLINDER] refit after turning: %s%s%s\n",
-                           ok ? "ok" : "failed",
-                           turnError ? " - " : "",
-                           turnError ? turnError.UTF8String : "");
-                });
-            }];
-        });
-    });
-}
-
-BOOL SamaeTerminusApplyCylinder(NSString *effect, NSString **error) {
-    NSString *setting = [effect copy] ?: @"";
-    const BOOL ok = RunCylinderSession(^BOOL {
-        return SamaeTerminusCylinderApplyInSession(setting);
-    }, error);
-    if (ok) {
-        const BOOL mayTurn = SamaeTerminusCylinderMayTurn();
-        atomic_store(&gSamaeCylinderApplied, mayTurn);
-        if (mayTurn) SamaeTerminusCylinderWatchTurns();
-    } else {
-        atomic_store(&gSamaeCylinderApplied, NO);
-    }
-    return ok;
-}
-
-BOOL SamaeTerminusStopCylinder(NSString **error) {
-    const BOOL ok = RunCylinderSession(^BOOL {
-        return SamaeTerminusCylinderStopInSession();
-    }, error);
-    atomic_store(&gSamaeCylinderApplied, NO);
-    return ok;
 }
 
 BOOL SamaeTerminusApplyAppSwitcherGrid(BOOL enable, NSString **error) {
@@ -1230,189 +1092,6 @@ BOOL SamaeTerminusTestFastLockX(BOOL diagnosticLogging,
 NSArray<NSDictionary<NSString *, NSString *> *> *
 SamaeTerminusCleanedCarrierAliasRules(NSArray<NSDictionary<NSString *, NSString *> *> *rules) {
     return SamaeTerminusCarrierAliasCleanRules(rules ?: @[]);
-}
-
-// MARK: - One-shot SpringBoard tweaks
-
-typedef bool (*SamaeTerminusTweakApplyFunction)(void);
-
-BOOL SamaeTerminusApplyOneShotTweaks(
-    BOOL disableAppLibrary, BOOL hideNewAppDots,
-    BOOL zeroWakeAnimation, BOOL zeroBacklightFade, BOOL doubleTapToLock,
-    BOOL hideDockBackground, BOOL dockColorEnabled,
-    double dockColorRed, double dockColorGreen, double dockColorBlue,
-    double dockColorAlpha,
-    BOOL hidePageDots, BOOL hidePageDotsEmpty,
-    BOOL disableTodayView, BOOL spotlightDismiss,
-    BOOL circleIconsEnabled, long circleIconsRoundness,
-    unsigned circleIconsPlaces,
-    BOOL dragCoefficientEnabled, double dragCoefficient,
-    NSString **error) {
-    if (dragCoefficient < 0.01) dragCoefficient = 0.01;
-    if (dragCoefficient > 2.0) dragCoefficient = 2.0;
-    if (circleIconsRoundness < SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MIN)
-        circleIconsRoundness = SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MIN;
-    if (circleIconsRoundness > SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MAX)
-        circleIconsRoundness = SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MAX;
-    static const struct {
-        SamaeTerminusTweak tweak;
-        SamaeTerminusTweakApplyFunction apply;
-    } tweaks[] = {
-        { SamaeTerminusTweakAppLibrary,    SamaeTerminusTweakDisableAppLibraryInSession },
-        { SamaeTerminusTweakNewAppDots,    SamaeTerminusTweakHideNewAppDotsInSession },
-        { SamaeTerminusTweakWakeAnimation, SamaeTerminusTweakZeroWakeAnimationInSession },
-        { SamaeTerminusTweakBacklightFade, SamaeTerminusTweakZeroBacklightFadeInSession },
-        { SamaeTerminusTweakDoubleTapLock, SamaeTerminusTweakDoubleTapToLockInSession },
-        { SamaeTerminusTweakDockBackground, SamaeTerminusTweakHideDockBackgroundInSession },
-        { SamaeTerminusTweakTodayView,    SamaeTerminusTweakDisableTodayViewInSession },
-        { SamaeTerminusTweakSpotlightReturn, SamaeTerminusTweakNoSpotlightReturnInSession },
-    };
-    // Blocks cannot capture C arrays, so keep the selection in a scalar mask.
-    uint32_t selectionMask =
-        (disableAppLibrary ? (1u << 0) : 0u) |
-        (hideNewAppDots ? (1u << 1) : 0u) |
-        (zeroWakeAnimation ? (1u << 2) : 0u) |
-        (zeroBacklightFade ? (1u << 3) : 0u) |
-        (doubleTapToLock ? (1u << 4) : 0u) |
-        (hideDockBackground ? (1u << 5) : 0u) |
-        (disableTodayView ? (1u << 6) : 0u) |
-        (spotlightDismiss ? (1u << 7) : 0u);
-    return RunSpringBoardSession(^BOOL {
-        BOOL ok = YES;
-        for (NSUInteger i = 0; i < sizeof(tweaks) / sizeof(tweaks[0]); i++) {
-            if (selectionMask & (1u << i)) {
-                if (!tweaks[i].apply()) ok = NO;
-            } else if (SamaeTerminusTweakUndoPending(tweaks[i].tweak)) {
-                if (!SamaeTerminusTweakUndoInSession(tweaks[i].tweak)) ok = NO;
-            }
-        }
-        if (hidePageDots) {
-            if (!SamaeTerminusTweakHidePageDotsInSession(hidePageDotsEmpty)) ok = NO;
-        } else if (SamaeTerminusTweakUndoPending(SamaeTerminusTweakPageDots)) {
-            if (!SamaeTerminusTweakUndoInSession(SamaeTerminusTweakPageDots)) ok = NO;
-        }
-        if (hideDockBackground) {
-            const double rgba[4] = {
-                dockColorRed, dockColorGreen, dockColorBlue, dockColorAlpha
-            };
-            if (!SamaeTerminusTweakColorDockInSession(dockColorEnabled ? rgba : NULL))
-                ok = NO;
-        }
-        if (dragCoefficientEnabled) {
-            if (!SamaeTerminusDragCoefficientApply(dragCoefficient)) ok = NO;
-        } else if (SamaeTerminusTweakUndoPending(SamaeTerminusTweakDragCoefficient)) {
-            if (!SamaeTerminusTweakUndoInSession(SamaeTerminusTweakDragCoefficient)) ok = NO;
-        }
-        if (circleIconsEnabled) {
-            if (!SamaeTerminusCircleIconsApplyInSession(circleIconsRoundness,
-                                                         circleIconsPlaces)) ok = NO;
-        } else {
-            (void)SamaeTerminusCircleIconsStopInSession();
-        }
-        return ok;
-    }, error);
-}
-
-BOOL SamaeTerminusUndoOneShotTweaks(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        BOOL ok = YES;
-        for (int i = 0; i < SamaeTerminusTweakCount; i++) {
-            SamaeTerminusTweak tweak = (SamaeTerminusTweak)i;
-            if (SamaeTerminusTweakUndoPending(tweak) &&
-                !SamaeTerminusTweakUndoInSession(tweak)) {
-                ok = NO;
-            }
-        }
-        (void)SamaeTerminusCircleIconsStopInSession();
-        return ok;
-    }, error);
-}
-
-BOOL SamaeTerminusApplyCircleIcons(long roundness, unsigned places, NSString **error) {
-    if (roundness < SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MIN)
-        roundness = SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MIN;
-    if (roundness > SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MAX)
-        roundness = SAMAETERMINUS_CIRCLE_ICONS_ROUNDNESS_MAX;
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusCircleIconsApplyInSession(roundness, places);
-    }, error);
-}
-
-BOOL SamaeTerminusStopCircleIcons(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusCircleIconsStopInSession();
-    }, error);
-}
-
-BOOL SamaeTerminusIconLayoutBackupSaveAndWatch(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusIconLayoutBackupSaveAndWatchInSession();
-    }, error);
-}
-
-BOOL SamaeTerminusIconLayoutBackupRestore(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusIconLayoutBackupRestoreInSession(false);
-    }, error);
-}
-
-BOOL SamaeTerminusIconLayoutBackupRestorePrevious(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusIconLayoutBackupRestoreInSession(true);
-    }, error);
-}
-
-BOOL SamaeTerminusIconLayoutBackupRestoreImported(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusIconLayoutBackupRestoreImportedInSession();
-    }, error);
-}
-
-NSData *SamaeTerminusIconLayoutBackupRead(NSString **problem) {
-    if (!SamaeTerminusIconLayoutFileReady()) {
-        if (problem) *problem = @"The icon layout folder could not be opened.";
-        return nil;
-    }
-    return SamaeTerminusIconLayoutFileRead(problem);
-}
-
-BOOL SamaeTerminusIconLayoutBackupImport(NSData *data, NSString **problem) {
-    if (!SamaeTerminusIconLayoutFileReady()) {
-        if (problem) *problem = @"The icon layout folder could not be opened.";
-        return NO;
-    }
-    return SamaeTerminusIconLayoutFileImport(data, problem);
-}
-
-BOOL SamaeTerminusIconLayoutBackupStop(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusIconLayoutBackupStopInSession();
-    }, error);
-}
-
-BOOL SamaeTerminusApplyLayoutExtras(
-    double homeExtraLeft, double homeExtraRight,
-    double homeExtraTop, double homeExtraBottom,
-    double dockExtraLeft, double dockExtraRight,
-    double homeScale, double dockScale,
-    double homeBadgeScale, double dockBadgeScale,
-    NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusLayoutExtrasApplyInSession(
-            homeExtraLeft, homeExtraRight, homeExtraTop, homeExtraBottom,
-            dockExtraLeft, dockExtraRight, homeScale, dockScale,
-            homeBadgeScale, dockBadgeScale);
-    }, error);
-}
-
-BOOL SamaeTerminusRestoreLayoutExtras(NSString **error) {
-    return RunSpringBoardSession(^BOOL {
-        return SamaeTerminusLayoutExtrasRestoreInSession();
-    }, error);
-}
-
-void SamaeTerminusPrepareLayoutExtras(void) {
-    SamaeTerminusLayoutExtrasPrepareDeviceInfo();
 }
 
 // MARK: - Live Tweaks session

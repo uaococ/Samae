@@ -54,8 +54,6 @@ FOUNDATION_EXPORT BOOL SamaeTerminusPublishStatusBarLiveArchive(
 /// nil archivePath to the function above to clear the live domain.
 FOUNDATION_EXPORT BOOL SamaeTerminusPublishStatusBarLiveArchiveData(
     NSData *archiveData, NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusSetHomeScreenGrid(
-    NSInteger columns, NSInteger rows, NSString * _Nullable * _Nullable error);
 FOUNDATION_EXPORT BOOL SamaeTerminusEnableUpsideDown(
     NSString * _Nullable * _Nullable error);
 FOUNDATION_EXPORT BOOL SamaeTerminusEnableDebugOverlay(
@@ -159,17 +157,6 @@ FOUNDATION_EXPORT BOOL SamaeTerminusTestFastLockX(
     BOOL diagnosticLogging, double retryIntervalSeconds,
     NSString * _Nullable * _Nullable error);
 
-/// All Cylinder effects available in this build, in picker order.
-FOUNDATION_EXPORT NSArray<NSString *> *SamaeTerminusCylinderEffectNames(void);
-FOUNDATION_EXPORT NSString *SamaeTerminusCylinderAuthorForEffect(NSString *effect);
-/// Bakes and installs one effect (or a newline-separated combination) on the
-/// Home Screen. It persists in SpringBoard until removed or SpringBoard
-/// restarts. Opens a SpringBoard session for the action.
-FOUNDATION_EXPORT BOOL SamaeTerminusApplyCylinder(
-    NSString *effect, NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusStopCylinder(
-    NSString * _Nullable * _Nullable error);
-
 /// Keeps one SpringBoard Duo session open and refreshes the selected live
 /// overlays every second. Available only on the local Duo engine with the
 /// main-run-loop pump. Stopping uses up this launch's session.
@@ -182,68 +169,6 @@ FOUNDATION_EXPORT BOOL SamaeTerminusStartLiveTweaks(
     BOOL nsBar, NSInteger nsBarPosition, BOOL nsBarTransparent, BOOL niceBar,
     NSString * _Nullable * _Nullable error);
 FOUNDATION_EXPORT void SamaeTerminusStopLiveTweaks(void);
-
-/// Applies Samae's one-shot SpringBoard tweaks in a single SpringBoard session.
-/// Tweak selections that are off are put back when they still hold a journal
-/// entry, so the toggles behave like a selection rather than an accumulation.
-FOUNDATION_EXPORT BOOL SamaeTerminusApplyOneShotTweaks(
-    BOOL disableAppLibrary, BOOL hideNewAppDots,
-    BOOL zeroWakeAnimation, BOOL zeroBacklightFade, BOOL doubleTapToLock,
-    BOOL hideDockBackground, BOOL dockColorEnabled,
-    double dockColorRed, double dockColorGreen, double dockColorBlue,
-    double dockColorAlpha,
-    BOOL hidePageDots, BOOL hidePageDotsEmpty,
-    BOOL disableTodayView, BOOL spotlightDismiss,
-    BOOL circleIconsEnabled, long circleIconsRoundness,
-    unsigned circleIconsPlaces,
-    BOOL dragCoefficientEnabled, double dragCoefficient,
-    NSString * _Nullable * _Nullable error);
-
-/// Rounds icons in the selected places, in a SpringBoard session. Roundness is
-/// 60 to 100 percent; 100 is a full circle. `places` is a mask of
-/// SAMAETERMINUS_CIRCLE_ICONS_HOME/DOCK/FOLDERS/LIBRARY.
-FOUNDATION_EXPORT BOOL SamaeTerminusApplyCircleIcons(
-    long roundness, unsigned places, NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusStopCircleIcons(
-    NSString * _Nullable * _Nullable error);
-
-/// Icon Layout Backup. Save and watch installs SpringBoard's own layout saver;
-/// the saved layout can then be restored after a respring or restart.
-FOUNDATION_EXPORT BOOL SamaeTerminusIconLayoutBackupSaveAndWatch(
-    NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusIconLayoutBackupRestore(
-    NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusIconLayoutBackupRestorePrevious(
-    NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusIconLayoutBackupRestoreImported(
-    NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusIconLayoutBackupStop(
-    NSString * _Nullable * _Nullable error);
-// Export/import the saved layout as a file, outside SpringBoard.
-FOUNDATION_EXPORT NSData * _Nullable SamaeTerminusIconLayoutBackupRead(
-    NSString * _Nullable * _Nullable problem);
-FOUNDATION_EXPORT BOOL SamaeTerminusIconLayoutBackupImport(
-    NSData *data, NSString * _Nullable * _Nullable problem);
-
-/// Undoes every one-shot tweak that still has a journal entry in SpringBoard.
-FOUNDATION_EXPORT BOOL SamaeTerminusUndoOneShotTweaks(
-    NSString * _Nullable * _Nullable error);
-
-/// Applies or restores Home Layout Extras (padding and icon scale) in one
-/// SpringBoard session. Scale values are fractions: 1.0 is the stock size.
-FOUNDATION_EXPORT BOOL SamaeTerminusApplyLayoutExtras(
-    double homeExtraLeft, double homeExtraRight,
-    double homeExtraTop, double homeExtraBottom,
-    double dockExtraLeft, double dockExtraRight,
-    double homeScale, double dockScale,
-    double homeBadgeScale, double dockBadgeScale,
-    NSString * _Nullable * _Nullable error);
-FOUNDATION_EXPORT BOOL SamaeTerminusRestoreLayoutExtras(
-    NSString * _Nullable * _Nullable error);
-
-/// Reads the device type and screen scale used by Home Layout Extras. Call on
-/// the main thread before applying the layout.
-FOUNDATION_EXPORT void SamaeTerminusPrepareLayoutExtras(void);
 
 /// True while this process has a live Terminus kernel/ANE session or a
 /// SpringBoard RemoteCall session that depends on it.

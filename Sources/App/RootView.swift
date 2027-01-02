@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  RootView.swift
-//  Samae root: Tools / Backups / Settings tabs, first-run welcome.
+//  Samae root: Tools / System / Wallpapers / Settings tabs, first-run welcome.
 //
 
 import SwiftUI
@@ -23,8 +23,8 @@ struct RootView: View {
                 NavigationStack { SystemView() }
                     .tabItem { Label(L("System"), systemImage: "square.grid.2x2.fill") }
                     .tag(1)
-                NavigationStack { ThemesView() }
-                    .tabItem { Label(L("Themes"), systemImage: "paintpalette.fill") }
+                NavigationStack { WallpapersHome() }
+                    .tabItem { Label(L("Wallpapers"), systemImage: "photo.stack.fill") }
                     .tag(2)
                 NavigationStack { SettingsView() }
                     .tabItem { Label(L("Settings"), systemImage: "gearshape.fill") }

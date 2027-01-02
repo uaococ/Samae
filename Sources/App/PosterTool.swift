@@ -347,7 +347,7 @@ struct TendiesBrowser: View {
         .sheet(isPresented: $showingSources, onDismiss: {
             vm.refreshSourceFromDefaults()
         }) {
-            NavigationStack { SourcesView() }
+            WallpaperSourceEditor()
         }
     }
 
@@ -594,6 +594,57 @@ struct TendiesBrowser: View {
             UINotificationFeedbackGenerator().notificationOccurred(.success)
         } catch {
             importError = error.localizedDescription
+        }
+    }
+}
+
+
+/// Add/remove the custom wallpaper catalogue feed. This is the wallpaper
+/// page's own source editor; there is no separate sources page.
+private struct WallpaperSourceEditor: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var url = UserDefaults.standard.string(forKey: "wallpaperRepoURL") ?? ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("https://example.com/", text: $url)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                } header: {
+                    Text(L("Wallpaper feed URL"))
+                } footer: {
+                    Text(L("Use a custom feed here. Built-in catalogues are available in Cloud."))
+                }
+                if !url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Section {
+                        Button(L("Remove Source"), role: .destructive) {
+                            UserDefaults.standard.removeObject(forKey: "wallpaperRepoURL")
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .navigationTitle(L("Wallpaper Source"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("Cancel")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("Save")) {
+                        let trimmed = url.trimmingCharacters(in: .whitespacesAndNewlines)
+                        if trimmed.isEmpty {
+                            UserDefaults.standard.removeObject(forKey: "wallpaperRepoURL")
+                        } else {
+                            UserDefaults.standard.set(trimmed, forKey: "wallpaperRepoURL")
+                        }
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 }
