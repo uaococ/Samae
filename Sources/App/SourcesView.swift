@@ -129,18 +129,12 @@ struct SourcesView: View {
     @ViewBuilder
     private func builtInRow(_ source: BuiltInSource) -> some View {
         switch source.kind {
-        case "sileo", "fontRepo":
+        case "sileo", "fontRepo", "fontStore":
+            // Info only here; downloading/applying fonts is Themes > Fonts
+            // (the font store), so this page does not duplicate that entry.
             sourceInfo(icon: source.symbol, tint: tint(source.tint),
                        title: source.name, purpose: builtInPurpose(source),
                        detail: source.description, url: source.url)
-        case "fontStore":
-            NavigationLink {
-                SamaeFontStoreView()
-            } label: {
-                sourceInfo(icon: source.symbol, tint: tint(source.tint),
-                           title: source.name, purpose: builtInPurpose(source),
-                           detail: source.description, url: source.url)
-            }
         default:
             EmptyView()
         }
@@ -160,15 +154,11 @@ struct SourcesView: View {
 
     private var customFontStoreRow: some View {
         HStack(spacing: 8) {
-            NavigationLink {
-                SamaeFontStoreView()
-            } label: {
-                sourceInfo(icon: "textformat.alt", tint: .green,
-                           title: L("Custom font store"),
-                           purpose: L("Font store") + " · " + L("Active"),
-                           detail: L("Overrides the built-in F0nt-Store until removed."),
-                           url: model.fontStoreURL)
-            }
+            sourceInfo(icon: "textformat.alt", tint: .green,
+                       title: L("Custom font store"),
+                       purpose: L("Font store") + " · " + L("Active"),
+                       detail: L("Overrides the built-in F0nt-Store until removed."),
+                       url: model.fontStoreURL)
             Spacer(minLength: 4)
             Menu {
                 Button(role: .destructive) {

@@ -4760,6 +4760,7 @@
 
 "write probe failed" = "写入探针失败";
 
+"Download and apply fonts" = "下载应用字体";
 "Download and apply fonts and manage sources" = "下载应用字体并管理源";
 
 "Replace system fonts" = "替换系统字体";

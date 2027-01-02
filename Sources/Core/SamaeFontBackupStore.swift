@@ -30,8 +30,6 @@ enum SamaeFontBackupStore {
     #if DEBUG
     static var testRootURL: URL?
     static var testBuildOverride: String?
-    static var testDocumentsURL: URL?
-    static var testApplicationSupportURL: URL?
     #endif
 
     static var build: String {
@@ -55,43 +53,6 @@ enum SamaeFontBackupStore {
         url.lastPathComponent.removingPercentEncoding
     }
 
-    /// The legacy per-tool originals Samae saved before this shared store
-    /// existed. Reusing them avoids treating an already-rendered page-cache
-    /// font as the stock original after an update.
-    private static func legacyBackup(for path: String) -> Data? {
-        let fm = FileManager.default
-        let docs: URL
-        let support: URL
-        #if DEBUG
-        if let testDocumentsURL, let testApplicationSupportURL {
-            docs = testDocumentsURL
-            support = testApplicationSupportURL
-        } else {
-            docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        }
-        #else
-        docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        #endif
-
-        if path == "/System/Library/Fonts/Core/SFUI.ttf" {
-            let url = docs.appendingPathComponent("SFUI-original.ttf")
-            if let data = try? Data(contentsOf: url), !data.isEmpty { return data }
-        }
-        if path == "/System/Library/Fonts/CoreUI/PingFang.ttc"
-            || path == "/System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc" {
-            let url = docs.appendingPathComponent("PingFangUI-original.ttc")
-            if let data = try? Data(contentsOf: url), !data.isEmpty { return data }
-        }
-        if SamaeClockFontBuilder.candidatePaths.contains(path) {
-            let url = support.appendingPathComponent("SamaeTerminusClockFontOriginals")
-                .appendingPathComponent("ADTNumeric.ttc.bak")
-            if let data = try? Data(contentsOf: url), !data.isEmpty { return data }
-        }
-        return nil
-    }
-
     /// Captures `path` once per iOS build. Returns true only when a non-empty
     /// original backup is available; callers refuse to overwrite otherwise.
     @discardableResult
@@ -101,14 +62,8 @@ enum SamaeFontBackupStore {
         if let existing = try? Data(contentsOf: target), !existing.isEmpty { return true }
         do {
             try fm.createDirectory(at: directory, withIntermediateDirectories: true)
-            let data: Data
-            if let legacy = legacyBackup(for: path), !legacy.isEmpty {
-                data = legacy
-            } else {
-                guard let current = try? Data(contentsOf: URL(fileURLWithPath: path)),
-                      !current.isEmpty else { return false }
-                data = current
-            }
+            guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
+                  !data.isEmpty else { return false }
             let temp = target.appendingPathExtension("part")
             try? fm.removeItem(at: temp)
             try data.write(to: temp, options: .atomic)
@@ -129,50 +84,6 @@ enum SamaeFontBackupStore {
         let url = backupURL(for: path)
         guard let data = try? Data(contentsOf: url), !data.isEmpty else { return nil }
         return data
-    }
-
-    /// Brings the per-tool originals from older Samae builds into the shared
-    /// per-build store without overwriting anything already backed up. This
-    /// lets the new pack screen restore fonts changed before it existed.
-    static func migrateLegacyBackups() {
-        let fm = FileManager.default
-        let docs: URL
-        let support: URL
-        #if DEBUG
-        if let testDocumentsURL = testDocumentsURL,
-           let testApplicationSupportURL = testApplicationSupportURL {
-            docs = testDocumentsURL
-            support = testApplicationSupportURL
-        } else {
-            docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        }
-        #else
-        docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        #endif
-
-        func migrateIfNeeded(path: String, legacy: URL) {
-            guard fm.fileExists(atPath: legacy.path),
-                  fm.fileExists(atPath: path),
-                  original(of: path) == nil else { return }
-            _ = ensureBackup(of: path)
-        }
-        migrateIfNeeded(path: "/System/Library/Fonts/Core/SFUI.ttf",
-                        legacy: docs.appendingPathComponent("SFUI-original.ttf"))
-        for path in [
-            "/System/Library/Fonts/CoreUI/PingFang.ttc",
-            "/System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc",
-        ] {
-            migrateIfNeeded(path: path,
-                            legacy: docs.appendingPathComponent("PingFangUI-original.ttc"))
-        }
-        for path in SamaeClockFontBuilder.candidatePaths {
-            migrateIfNeeded(
-                path: path,
-                legacy: support.appendingPathComponent("SamaeTerminusClockFontOriginals")
-                    .appendingPathComponent("ADTNumeric.ttc.bak"))
-        }
     }
 
     static func allBackups() -> [(path: String, backup: URL)] {

@@ -8,8 +8,6 @@
 #import "../Core/MGQuery.h"
 #import "../Core/SamaeTerminusCarIcon.h"
 #import "../Core/SamaeTerminusCarIconWriter.h"
-#import "../Core/SamaeTerminusClockFontEngine.h"
-#import "../Core/SamaeTerminusFontPatcher.h"
 #import "../Core/SamaeStatusBarLive.h"
 #import "../Core/SamaeCallToneAudio.h"
 #import "../SamaeStudio/Bridge/CAPackageHost.h"

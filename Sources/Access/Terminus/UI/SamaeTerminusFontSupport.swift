@@ -28,13 +28,6 @@ enum SamaeTerminusFontTypes {
 
     static let fontArchiveTypes: [UTType] = [.zip]
 
-    /// Local Fonts also accepts Debian packages from Sileo repositories. The
-    /// picker copies them into the app container before extraction.
-    static let fontAndDebTypes: [UTType] = {
-        var types = fontTypes
-        types.append(SileoDebType.deb)
-        return types
-    }()
 }
 
 struct SamaeTerminusCopyDocumentPicker: UIViewControllerRepresentable {
