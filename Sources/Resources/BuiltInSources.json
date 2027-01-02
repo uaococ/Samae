@@ -20,6 +20,16 @@
       "website": "https://github.com/YangJiiii/F0nt-Store",
       "symbol": "square.grid.2x2.fill",
       "tint": "green"
+    },
+    {
+      "id": "larafonts",
+      "name": "larafonts",
+      "kind": "fontRepo",
+      "purpose": "Font repository",
+      "description": "Built-in font repository by rooooot.",
+      "url": "https://raw.githubusercontent.com/rooootdev/larafonts/main/fonts.json",
+      "symbol": "textformat",
+      "tint": "purple"
     }
   ]
 }

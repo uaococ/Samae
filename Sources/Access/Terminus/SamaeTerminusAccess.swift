@@ -166,7 +166,7 @@ enum SamaeTerminusAccess {
         }
         let consumed = (terminus_consumed_paths() as? [String]) ?? []
         var text = manualOnly
-            ? L("A18/M4 requires a manual start. Open Settings → Access → Test Access.")
+            ? L("A18/M4 requires a manual start. Open Settings → Access → Access Permissions.")
             : ((terminus_last_status() as? String) ?? "")
         if text.isEmpty {
             text = ok ? L("OK: Terminus access active") : L("Terminus failed")

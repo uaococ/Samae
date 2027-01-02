@@ -180,7 +180,8 @@
 "Second SIM bars" = "副卡信号格数";
 "Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device." = "覆盖状态栏里显示的运营商名称。副卡只在双卡设备上显示。";
 "Carrier, battery and bars (dual-SIM)" = "运营商、电量、格数（双卡）";
-"Hidden preference toggles" = "隐藏偏好开关";
+"Hidden preference toggles" = "系统隐藏开关";
+"System hidden toggles" = "系统隐藏开关";
 "did not stick in cfprefsd" = "没有写进 cfprefsd";
 "This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "这个包签名里的 application-identifier 属于另一个 应用，siriactionsd 会拒绝连接。请用通配描述文件重新签名，或用 application-identifier 以 com.hitori.samae 结尾的描述文件。";
 "iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "iOS 27 的状态栏只支持运营商名和信号格；电量、时间、Wi-Fi 在这个格式里没有对应字段。请先设置运营商名。";
@@ -324,7 +325,8 @@
 "Tap to obtain access for this session" = "点按此处获取本次使用的访问权限";
 "Open Settings and tap Set Up Access first." = "请先打开“设置”，点按“设置访问权限”。";
 "Carrier Folder" = "载体文件夹";
-"Test Access" = "测试访问";
+"Access Permissions" = "访问权限";
+"Test Access" = "访问权限";
 "Pick any folder under On My iPhone" = "在「我的 iPhone」下任选一个文件夹";
 "Check the exploit against system folders" = "检查能否访问系统文件夹";
 "Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "在「我的 iPhone」下任选一个文件夹。Samae 只使用它的 FileProvider 标识，不会读取里面的内容。";
@@ -3178,7 +3180,6 @@
 "Essentials" = "基本";
 "Example: HH:mm. The clock updates at the next minute." = "示例：HH:mm。时钟会在下一分钟更新。";
 "Font Library" = "字体库";
-"Font Overwrite" = "字体覆盖";
 "Fonts" = "字体";
 
 // localization sweep batch 4
@@ -4540,7 +4541,8 @@
 "SpringBoard saves the Home Screen layout to Samae's file when an app opens or the device locks, even if Samae is closed. After a respring or restart, restore the saved layout before applying anything else. The current layout is saved before a restore so it can be brought back. Saving stops after a respring or restart. Export and import are experimental and not yet confirmed on a device." = "打开 App 或锁屏时，SpringBoard 会把主屏幕布局保存到 Samae 的文件，即使 Samae 已关闭。注销或重启后，先恢复已保存布局再应用其他调整。恢复前会保存当前布局，可再换回来。注销或重启后停止保存。导出和导入为实验功能，尚未真机确认。";
 "Adds padding around the Home Screen and Dock and scales icons. Negative Home extra values move icons toward the edge; they stop before leaving the screen. A respring restores the stock layout. If Circle Icons is on, apply it again after changing the layout. Badge scaling is experimental and not yet confirmed on a device." = "给主屏幕和 Dock 增加边距并缩放图标。主屏幕边距为负值时图标向边缘移动，不会移出屏幕。注销后恢复原布局。开着圆形图标时，改完布局再应用一次圆形图标。角标缩放为实验功能，尚未真机确认。";
 "App Switcher Grid and iPad Dock are runtime changes. Locked App Previews lets notification previews follow the normal preview settings. Hide Home Bar works immediately and lasts until the next respring. The iPad Dock distance is experimental and not yet confirmed on a device." = "“应用切换器网格”和“iPad 程序坞”会在运行时生效。“锁定应用预览”会让通知预览遵循常规预览设置。“隐藏主屏幕横条”立即生效，并持续到下次刷新 SpringBoard。iPad Dock 距离为实验功能，尚未真机确认。";
-"Hidden Options" = "隐藏选项";
+"Hidden Options" = "更多设置";
+"More Settings" = "更多设置";
 "Create, download and manage wallpapers" = "创建、下载和管理壁纸";
 "Packs use the same folder layout as the system Fonts folder, for example Core/SFUI.ttf and CoreUI/Keycaps.ttc. Every file is matched to an existing system font before anything is written." = "字体包使用与系统 Fonts 文件夹相同的目录结构，例如 Core/SFUI.ttf 和 CoreUI/Keycaps.ttc。写入前每个文件都会与现有系统字体匹配。";
 "Respring after applying" = "应用后注销";
@@ -4675,7 +4677,7 @@
 "Import .deb File" = "导入 .deb 文件";
 "Extract a package you already downloaded" = "解压已下载的包";
 "Local Package" = "本地包";
-"Themes are saved to On My iPhone > Samae > Themes. Fonts are added to Font Overwrite's local font library. The original .deb is kept in Samae > Packages." = "主题保存在我的 iPhone > Samae > Themes。字体加入字体覆盖的本地字体库。原 .deb 保存在 Samae > Packages。";
+"Themes are saved to On My iPhone > Samae > Themes. Fonts are added to Fonts local font library. The original .deb is kept in Samae > Packages." = "主题保存在我的 iPhone > Samae > Themes。字体加入字体的本地字体库。原 .deb 保存在 Samae > Packages。";
 "No theme sources" = "没有主题源";
 "Add a Sileo repository above, or import a local .deb file." = "在上面添加 Sileo 源，或导入本地 .deb 文件。";
 "Refresh Repositories" = "刷新源";
@@ -4765,3 +4767,7 @@
 "Replace real app icons" = "替换真实应用图标";
 
 "Import Font Pack" = "导入字体包";
+
+"Font repository" = "字体仓库";
+
+"Built-in font repository by rooooot." = "rooooot 内置字体仓库";

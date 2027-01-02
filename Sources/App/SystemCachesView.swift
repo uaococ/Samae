@@ -74,7 +74,7 @@ final class SystemCacheModel: ObservableObject {
             completedAt = .now
         case .failure(let error):
             scanError = ready ? error.localizedDescription
-                : L("Couldn't read the system caches yet — access is still starting. Pull down to refresh, or run Test Access in Settings.")
+                : L("Couldn't read the system caches yet — access is still starting. Pull down to refresh, or open Access Permissions in Settings.")
         }
     }
 

@@ -497,7 +497,7 @@ final class AppModel: ObservableObject {
             let terminusOK = SamaeTerminusAccess.isActive
             let terminusStatus = terminusOK
                 ? SamaeTerminusAccess.statusText
-                : L("Not started. Tap Terminus Access in Settings to start it manually.")
+                : L("Not started. Tap Run Terminus in Settings to start it manually.")
             var sections: [String] = []
             var checks: [AccessCheckReport.Check] = []
             func check(_ title: String, _ status: AccessCheckReport.Status, _ detail: String = "") {
@@ -637,7 +637,7 @@ final class AppModel: ObservableObject {
             let mgOK = !mgRoute.isEmpty
             let mgDetail = mgOK
                 ? mgPath + " · " + String(format: L("Readable and writable via %@"), mgRoute)
-                : mgPath + " · " + L("Not readable/writable via Terminus. Tap Terminus Access in Settings to enable it.")
+                : mgPath + " · " + L("Not readable/writable via Terminus. Tap Run Terminus in Settings to enable it.")
             check(L("MobileGestalt cache"), mgOK ? .works : .unavailable, mgDetail)
             sections.append("   " + badge(mgOK) + " " + mgDetail)
 
@@ -646,7 +646,7 @@ final class AppModel: ObservableObject {
             SamaeLog.shared.append("[access] " + text)
             let routeSummary = terminusOK
                 ? L("Access method: Terminus (iOS 27.0–27.2.1).")
-                : L("Terminus not started. Tap Terminus Access in Settings to enable it.")
+                : L("Terminus not started. Tap Run Terminus in Settings to enable it.")
             let accessSummary: String
             if mgOK && readableWritablePaths == checkedPaths {
                 accessSummary = L("Samae could read and write all the system locations it checked, including the MobileGestalt cache.")
@@ -655,7 +655,7 @@ final class AppModel: ObservableObject {
             } else if readableWritablePaths > 0 {
                 accessSummary = String(format: L("Samae could read and write %d of %d system locations. Some tools may be limited."), readableWritablePaths, checkedPaths)
             } else {
-                accessSummary = L("Samae couldn’t read/write the system locations it checked. Tap Terminus Access in Settings, then try again.")
+                accessSummary = L("Samae couldn’t read/write the system locations it checked. Tap Run Terminus in Settings, then try again.")
             }
             await MainActor.run {
                 self.terminusActive = terminusOK

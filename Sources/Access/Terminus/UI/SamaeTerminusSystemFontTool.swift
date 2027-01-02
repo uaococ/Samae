@@ -2,7 +2,7 @@
 //
 //  SamaeTerminusSystemFontTool.swift
 //  System font & Emoji manager: local import, CoreText live preview, and remote
-//  font repository catalog with serialized Terminus file writes.
+//  local font catalog with serialized Terminus file writes.
 //
 
 import CoreText
@@ -204,69 +204,17 @@ struct SamaeTerminusFontInspection {
     let cgFont: CGFont?
 }
 
-struct SamaeTerminusFontRepoFeed: Decodable, Identifiable {
-    var id: String { name }
-    let name: String
-    let author: String
-    let icon: String?
-    let fonts: [SamaeTerminusFontRepoEntry]
-    let emojis: [SamaeTerminusFontRepoEntry]
-
-    enum CodingKeys: String, CodingKey {
-        case name = "repo_name"
-        case author = "repo_author"
-        case icon = "repo_icon"
-        case fonts
-        case emojis
-        case emoji
-    }
-
-    init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        name = try c.decode(String.self, forKey: .name)
-        author = try c.decodeIfPresent(String.self, forKey: .author) ?? ""
-        icon = try c.decodeIfPresent(String.self, forKey: .icon)
-        fonts = try c.decodeIfPresent([SamaeTerminusFontRepoEntry].self, forKey: .fonts) ?? []
-        emojis = try c.decodeIfPresent([SamaeTerminusFontRepoEntry].self, forKey: .emojis)
-            ?? c.decodeIfPresent([SamaeTerminusFontRepoEntry].self, forKey: .emoji)
-            ?? []
-    }
-}
-
-struct SamaeTerminusFontRepoEntry: Decodable, Identifiable {
-    var id: String { url }
-    let name: String
-    let url: String
-    let format: String?
-}
-
-struct SamaeTerminusFontRepoState: Identifiable {
-    let id: String
-    let url: String
-    var isLoading: Bool
-    var error: String?
-    var feed: SamaeTerminusFontRepoFeed?
-}
-
 @MainActor
 final class SamaeTerminusFontCatalogStore: ObservableObject {
-    static let defaultRepoURL = "https://raw.githubusercontent.com/rooootdev/larafonts/main/fonts.json"
     private static let localFontsKey = "SamaeTerminus.Fonts.local"
-    private static let repoURLsKey = "SamaeTerminus.Fonts.repos"
 
     @Published var localFonts: [SamaeTerminusImportedFont] = []
-    @Published var repos: [SamaeTerminusFontRepoState] = []
-    @Published var downloadingURLs: Set<String> = []
     @Published private(set) var inspections: [String: SamaeTerminusFontInspection] = [:]
-    @Published private(set) var repoPreviewFonts: [String: CGFont] = [:]
 
     private var inspectingPaths: Set<String> = []
-    private var loadingRepoPreviews: Set<String> = []
-    private var repoURLs: [String] = []
 
     init() {
         localFonts = Self.loadLocalFonts()
-        repoURLs = Self.loadRepoURLs()
     }
 
     func importLocalFont(from url: URL) throws {
@@ -329,23 +277,8 @@ final class SamaeTerminusFontCatalogStore: ObservableObject {
         }
     }
 
-    func ensureRepoPreviewLoaded(at path: String) {
-        guard repoPreviewFonts[path] == nil, !loadingRepoPreviews.contains(path) else { return }
-        loadingRepoPreviews.insert(path)
-        Task.detached(priority: .utility) {
-            let cgFont = Self.loadCGFont(at: path)
-            await MainActor.run { [weak self] in
-                guard let self else { return }
-                self.loadingRepoPreviews.remove(path)
-                if let cgFont {
-                    self.repoPreviewFonts[path] = cgFont
-                }
-            }
-        }
-    }
-
     func previewFont(forPath path: String, size: CGFloat = 17) -> Font {
-        if let cgFont = inspections[path]?.cgFont ?? repoPreviewFonts[path] {
+        if let cgFont = inspections[path]?.cgFont {
             let ctFont = CTFontCreateWithGraphicsFont(cgFont, size, nil, nil)
             return Font(ctFont as UIFont)
         }
@@ -382,91 +315,6 @@ final class SamaeTerminusFontCatalogStore: ObservableObject {
         )
     }
 
-    func refreshRepos() async {
-        let urls = repoURLs
-        repos = urls.map { SamaeTerminusFontRepoState(id: $0, url: $0, isLoading: true, error: nil, feed: nil) }
-
-        await withTaskGroup(of: (String, Result<SamaeTerminusFontRepoFeed, Error>).self) { group in
-            for urlString in urls {
-                group.addTask {
-                    do {
-                        guard let url = URL(string: urlString) else { throw URLError(.badURL) }
-                        let (data, _) = try await URLSession.shared.data(from: url)
-                        let feed = try JSONDecoder().decode(SamaeTerminusFontRepoFeed.self, from: data)
-                        return (urlString, .success(feed))
-                    } catch {
-                        return (urlString, .failure(error))
-                    }
-                }
-            }
-
-            for await (urlString, result) in group {
-                guard let idx = repos.firstIndex(where: { $0.url == urlString }) else { continue }
-                repos[idx].isLoading = false
-                switch result {
-                case .success(let feed):
-                    repos[idx].feed = feed
-                    repos[idx].error = nil
-                case .failure(let error):
-                    repos[idx].feed = nil
-                    repos[idx].error = error.localizedDescription
-                }
-            }
-        }
-    }
-
-    func addRepo(_ urlString: String) async {
-        let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, URL(string: trimmed) != nil, !repoURLs.contains(trimmed) else { return }
-        repoURLs.append(trimmed)
-        Self.saveRepoURLs(repoURLs)
-        await refreshRepos()
-    }
-
-    func removeRepo(_ urlString: String) {
-        guard urlString != Self.defaultRepoURL else { return }
-        repoURLs.removeAll { $0 == urlString }
-        if repoURLs.isEmpty { repoURLs = [Self.defaultRepoURL] }
-        Self.saveRepoURLs(repoURLs)
-        Task { await refreshRepos() }
-    }
-
-    func localCacheURL(for entry: SamaeTerminusFontRepoEntry, repoName: String, isEmoji: Bool) -> URL? {
-        guard let remoteURL = URL(string: entry.url) else { return nil }
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let root = docs.appendingPathComponent(isEmoji ? "EmojiRepos" : "FontRepos", isDirectory: true)
-            .appendingPathComponent(Self.sanitize(repoName), isDirectory: true)
-        return root.appendingPathComponent(remoteURL.lastPathComponent)
-    }
-
-    func download(_ entry: SamaeTerminusFontRepoEntry, repoName: String, isEmoji: Bool) async throws -> URL {
-        guard let remoteURL = URL(string: entry.url),
-              let destURL = localCacheURL(for: entry, repoName: repoName, isEmoji: isEmoji) else {
-            throw URLError(.badURL)
-        }
-        if FileManager.default.fileExists(atPath: destURL.path) {
-            if !isEmoji { ensureRepoPreviewLoaded(at: destURL.path) }
-            return destURL
-        }
-        downloadingURLs.insert(entry.url)
-        defer { downloadingURLs.remove(entry.url) }
-
-        let (tempURL, _) = try await URLSession.shared.download(from: remoteURL)
-        let fm = FileManager.default
-        try fm.createDirectory(at: destURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if fm.fileExists(atPath: destURL.path) {
-            try fm.removeItem(at: destURL)
-        }
-        try fm.moveItem(at: tempURL, to: destURL)
-        if !isEmoji { ensureRepoPreviewLoaded(at: destURL.path) }
-        return destURL
-    }
-
-    private static func sanitize(_ name: String) -> String {
-        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "._-"))
-        return String(name.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" })
-    }
-
     private static func loadLocalFonts() -> [SamaeTerminusImportedFont] {
         guard let data = UserDefaults.standard.data(forKey: localFontsKey),
               let items = try? JSONDecoder().decode([SamaeTerminusImportedFont].self, from: data) else {
@@ -483,20 +331,6 @@ final class SamaeTerminusFontCatalogStore: ObservableObject {
         }
     }
 
-    private static func loadRepoURLs() -> [String] {
-        if let data = UserDefaults.standard.data(forKey: repoURLsKey),
-           let urls = try? JSONDecoder().decode([String].self, from: data),
-           !urls.isEmpty {
-            return urls
-        }
-        return [defaultRepoURL]
-    }
-
-    private static func saveRepoURLs(_ urls: [String]) {
-        if let data = try? JSONEncoder().encode(urls) {
-            UserDefaults.standard.set(data, forKey: repoURLsKey)
-        }
-    }
 }
 
 struct SamaeTerminusSystemFontTool: View {
@@ -510,7 +344,6 @@ struct SamaeTerminusSystemFontTool: View {
     @State private var showingCustomFontPicker = false
     @State private var showingSileoFonts = false
     @AppStorage("samae.terminus.font.customReplacePath") private var customReplacePath = ""
-    @State private var showingRepoSheet = false
     @State private var feedback: ToolOperationFeedback?
     @State private var isApplying = false
     @State private var applyingItemID: String?
@@ -720,42 +553,6 @@ struct SamaeTerminusSystemFontTool: View {
                 }
                 .themedCard()
 
-                ForEach(catalog.repos) { repo in
-                    Section {
-                        if repo.isLoading {
-                            HStack {
-                                Text(L("Loading font source…"))
-                                    .foregroundStyle(.secondary)
-                                Spacer()
-                                ProgressView()
-                            }
-                        } else if let error = repo.error {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(L("Failed to load font source"))
-                                    .font(.subheadline)
-                                Text(error)
-                                    .font(.caption)
-                                    .foregroundStyle(.orange)
-                            }
-                        } else if let feed = repo.feed {
-                            let items = target == .emoji ? feed.emojis : feed.fonts
-                            if items.isEmpty {
-                                Text(L("No matching entries in this source"))
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                            } else {
-                                ForEach(items) { entry in
-                                    repoRow(entry: entry, repoName: feed.name, isEmoji: target == .emoji)
-                                }
-                            }
-                        }
-                    } header: {
-                        Text(repo.feed?.name ?? repo.url)
-                            .textCase(nil)
-                    }
-                    .themedCard()
-                }
-
                 Section {
                     NavigationLink {
                         SamaeTerminusLockScreenClockTool()
@@ -797,24 +594,11 @@ struct SamaeTerminusSystemFontTool: View {
                 SamaeTerminusActionBottomBar(mode: bottomBarMode)
             }
         .samaeScreen()
-        .navigationTitle(L("Font Overwrite"))
+        .navigationTitle(L("Fonts"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    showingRepoSheet = true
-                } label: {
-                    Image(systemName: "shippingbox")
-                }
-                .accessibilityLabel(L("Font Repositories"))
-            }
-        }
         .task {
             refreshTargetSizes()
             catalog.inspectLocalFontsIfNeeded()
-            if catalog.repos.isEmpty {
-                await catalog.refreshRepos()
-            }
         }
         .onChange(of: target) { _ in
             if target == .emoji { applyToAllTargets = false }
@@ -849,9 +633,6 @@ struct SamaeTerminusSystemFontTool: View {
                 Task { await applyRawToCustomPath(url: url) }
             }
             .ignoresSafeArea()
-        }
-        .sheet(isPresented: $showingRepoSheet) {
-            FontRepoManagerSheet(catalog: catalog)
         }
         .alert(L("Restore Default Fonts"), isPresented: $showingRestoreFontsConfirm) {
             Button(L("Restore"), role: .destructive) {
@@ -1199,88 +980,6 @@ struct SamaeTerminusSystemFontTool: View {
         return false
     }
 
-    @ViewBuilder
-    private func repoRow(entry: SamaeTerminusFontRepoEntry, repoName: String, isEmoji: Bool) -> some View {
-        let localURL = catalog.localCacheURL(for: entry, repoName: repoName, isEmoji: isEmoji)
-        let isCached = localURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
-        let isDownloading = catalog.downloadingURLs.contains(entry.url)
-        let isThisApplying = applyingItemID == entry.id
-
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.name)
-                    .font(isCached && !isEmoji && localURL != nil
-                        ? catalog.previewFont(forPath: localURL!.path, size: 17)
-                        : .body)
-                    .foregroundStyle(.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .truncationMode(.tail)
-                Text(isCached ? L("Downloaded") : L("Available to download"))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            if isDownloading || isThisApplying {
-                ProgressView()
-                    .controlSize(.small)
-                    .frame(minWidth: 58)
-            } else if isCached, let localURL {
-                Button {
-                    Task {
-                        await applyFont(
-                            itemID: entry.id,
-                            url: localURL,
-                            name: entry.name,
-                            forcedTarget: isEmoji ? .emoji : nil
-                        )
-                    }
-                } label: {
-                    Text(L("Apply"))
-                        .font(.subheadline.weight(.semibold))
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .tint(.accentColor)
-                .controlSize(.small)
-                .fixedSize()
-                .disabled(isBusy || !model.isTerminusUser)
-            } else {
-                Button {
-                    Task {
-                        do {
-                            let downloaded = try await catalog.download(entry, repoName: repoName, isEmoji: isEmoji)
-                            feedback = ToolOperationFeedback(
-                                kind: .info,
-                                title: String(format: L("Downloaded %@"), downloaded.lastPathComponent)
-                            )
-                        } catch {
-                            feedback = ToolOperationFeedback(
-                                kind: .error,
-                                title: L("Download failed"),
-                                detail: error.localizedDescription
-                            )
-                        }
-                    }
-                } label: {
-                    Text(L("Download"))
-                        .font(.subheadline.weight(.medium))
-                }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
-                .fixedSize()
-                .disabled(isBusy)
-            }
-        }
-        .padding(.vertical, 2)
-        .onAppear {
-            if isCached, !isEmoji, let localURL {
-                catalog.ensureRepoPreviewLoaded(at: localURL.path)
-            }
-        }
-    }
-
     /// A CJK font must go to both SFUI (Latin) and PingFang (Chinese)
     /// because iOS renders Chinese UI text from PingFang, not from SFUI.
     private static func resolveTargets(
@@ -1604,7 +1303,7 @@ struct SamaeTerminusSystemFontTool: View {
             progressSubtitle = nil
         }
 
-        // Covers every font written by Font Overwrite, System Font Packs and
+        // Covers every font written by Fonts, System Font Packs and
         // the generated battery/clock companions. The shared per-build store
         // also imports older Samae backups without overwriting them.
         let result = await SamaeFontBackupStore.restoreAll()
@@ -1670,80 +1369,3 @@ struct SamaeTerminusSystemFontTool: View {
     }
 }
 
-private struct FontRepoManagerSheet: View {
-    @ObservedObject var catalog: SamaeTerminusFontCatalogStore
-    @Environment(\.dismiss) private var dismiss
-    @State private var showingAddAlert = false
-    @State private var newURL = ""
-
-    var body: some View {
-        NavigationStack {
-            List {
-                Section(L("Font Repositories")) {
-                    ForEach(catalog.repos) { repo in
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(repo.feed?.name ?? repo.url)
-                                    .font(.headline)
-                                if let author = repo.feed?.author, !author.isEmpty {
-                                    Text(author)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Text(repo.url)
-                                    .font(.caption2.monospaced())
-                                    .foregroundStyle(.secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            Spacer()
-                            if repo.isLoading {
-                                ProgressView()
-                            }
-                        }
-                        .swipeActions {
-                            if repo.url != SamaeTerminusFontCatalogStore.defaultRepoURL {
-                                Button(role: .destructive) {
-                                    catalog.removeRepo(repo.url)
-                                } label: {
-                                    Label(L("Delete"), systemImage: "trash")
-                                }
-                            }
-                        }
-                    }
-                }
-                .themedCard()
-            }
-            .samaeScreen()
-            .navigationTitle(L("Font Repositories"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(L("Done")) { dismiss() }
-                }
-                ToolbarItemGroup(placement: .navigationBarTrailing) {
-                    Button {
-                        Task { await catalog.refreshRepos() }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    Button {
-                        newURL = ""
-                        showingAddAlert = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                }
-            }
-            .alert(L("Add Font Repository"), isPresented: $showingAddAlert) {
-                TextField("https://…/fonts.json", text: $newURL)
-                    .textInputAutocapitalization(.never)
-                    .keyboardType(.URL)
-                    .autocorrectionDisabled()
-                Button(L("Add")) {
-                    Task { await catalog.addRepo(newURL) }
-                }
-                Button(L("Cancel"), role: .cancel) {}
-            }
-        }
-    }
-}

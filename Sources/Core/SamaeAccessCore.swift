@@ -17,7 +17,7 @@ enum SamaeAccessError: LocalizedError {
         switch self {
         case .access(let s):
             return L("Could not obtain access: ") + s + "\n\n"
-                + L("Open Settings and tap Terminus Access to enable access.")
+                + L("Open Settings and tap Run Terminus to enable access.")
         case .io(let s): return L("Read/write failed: ") + s
         }
     }

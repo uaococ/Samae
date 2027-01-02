@@ -3,7 +3,7 @@
 //  SileoRepoStore.swift
 //  Samae
 //
-//  Shared state for the Sileo browser and the Font Overwrite .deb importer.
+//  Shared state for the Sileo browser and the Fonts .deb importer.
 //  Repositories and downloaded-package records are persisted in UserDefaults;
 //  the .deb files and extracted .theme folders are persisted on disk.
 //

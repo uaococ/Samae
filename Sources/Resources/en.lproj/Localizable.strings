@@ -3442,3 +3442,9 @@
 
 // fix: curly-apostrophe scan key
 "Couldn’t Scan System Caches" = "Couldn’t Scan System Caches";
+
+"Access Permissions" = "Access Permissions";
+
+"More Settings" = "More Settings";
+
+"System hidden toggles" = "System hidden toggles";

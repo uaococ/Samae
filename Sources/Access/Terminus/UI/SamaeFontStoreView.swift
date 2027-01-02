@@ -429,7 +429,7 @@ private struct SamaeTerminusAccessCard: View {
         HStack(alignment: .top, spacing: 12) {
             SamaeIconBadge(icon: "exclamationmark.triangle.fill", tint: .orange, size: 38)
             VStack(alignment: .leading, spacing: 3) {
-                Text(L("Terminus Access"))
+                Text(L("Run Terminus"))
                     .font(.headline)
                 Text(L("Start Terminus on iOS 27.0–27.2.1 before applying a font. You can browse and download in the meantime."))
                     .font(.footnote)

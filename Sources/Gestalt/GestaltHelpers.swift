@@ -496,7 +496,7 @@ func mgEnsureCacheWriteAccess() -> (Bool, Int64, String) {
         mgLastAccessRoute = "Terminus"
         return (true, 0, "succeeded")
     }
-    return (false, -2, "无法获取 MobileGestalt 写入权限：请先在设置里点 Terminus 访问开通")
+    return (false, -2, "无法获取 MobileGestalt 写入权限：请先在设置里点运行 Terminus 开通")
 }
 
 func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) -> (Bool, String) {

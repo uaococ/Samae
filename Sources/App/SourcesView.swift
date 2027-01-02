@@ -129,7 +129,7 @@ struct SourcesView: View {
     @ViewBuilder
     private func builtInRow(_ source: BuiltInSource) -> some View {
         switch source.kind {
-        case "sileo":
+        case "sileo", "fontRepo":
             sourceInfo(icon: source.symbol, tint: tint(source.tint),
                        title: source.name, purpose: builtInPurpose(source),
                        detail: source.description, url: source.url)

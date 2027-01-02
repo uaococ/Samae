@@ -74,8 +74,8 @@ struct SamaeHomePageHeader: View {
             .font(.largeTitle.weight(.bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, 8)
-            .padding(.bottom, 8)
+            .padding(.top, 2)
+            .padding(.bottom, 0)
         .frame(maxWidth: .infinity, alignment: .leading)
         // List row bounds already sit at the card edges; no extra horizontal padding.
         .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
@@ -172,7 +172,8 @@ extension View {
     }
 
     func samaeHomeScreen() -> some View {
-        scrollContentBackground(.hidden)
+        listSectionSpacing(12)
+            .scrollContentBackground(.hidden)
             .background(SamaeStyle.flatBackground.ignoresSafeArea())
             .tint(SamaeStyle.accent)
             .accentColor(SamaeStyle.accent)

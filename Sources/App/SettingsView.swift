@@ -150,29 +150,10 @@ struct SettingsView: View {
                 } label: {
                     ToolRow(icon: model.accessReady ? "checkmark.shield.fill" : (model.isTerminusMode ? "cpu" : "folder.badge.plus"),
                             tint: model.accessReady ? .green : .orange,
-                            title: model.accessReady ? L("Access Connected") : (model.isTerminusMode ? L("Terminus Access") : L("Set Up Access")),
+                            title: model.accessReady ? L("Access Connected") : (model.isTerminusMode ? L("Run Terminus") : L("Set Up Access")),
                             detail: model.accessReady ? model.accessDetail : L("Tap to obtain access for this session"))
                 }
                 .buttonStyle(.plain)
-                if SamaeTerminusAccess.isSupported &&
-                    (!SamaeTerminusAccess.isActive ||
-                     (SamaeTerminusAccess.requiresManualStart && !kernelSessionActive) ||
-                     (model.isTerminusStopped && !kernelSessionActive)) {
-                    Button {
-                        pendingTerminusIntent = .run
-                    } label: {
-                        ToolRow(icon: "play.fill", tint: .purple,
-                                title: L("Run Terminus"),
-                                detail: model.isStartingTerminus
-                                    ? L("Starting Terminus…")
-                                    : (SamaeTerminusAccess.requiresManualStart
-                                        ? L("A18/M4: start the fresh kernel/ANE chain manually. A run can restart the iPhone.")
-                                        : L("Start a fresh Terminus kernel/ANE session.")))
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(model.isStartingTerminus || model.isTestingAccess ||
-                              model.isStoppingTerminus)
-                }
                 if model.isTerminusMode && kernelSessionActive {
                     Button {
                         pendingTerminusIntent = .stop
@@ -191,7 +172,7 @@ struct SettingsView: View {
                     AccessCheckView()
                 } label: {
                     ToolRow(icon: "stethoscope", tint: .blue,
-                            title: L("Test Access"),
+                            title: L("Access Permissions"),
                             detail: model.isTestingAccess
                                 ? L("Checking which locations Samae can read…")
                                 : L("See which system locations Samae can read"))

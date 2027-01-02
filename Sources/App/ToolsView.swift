@@ -35,7 +35,7 @@ struct ToolsView: View {
 
     private var groups: [ToolGroup] {
         [
-            ToolGroup(title: L("App Tweaks"), tools: [
+            ToolGroup(title: "", tools: [
                 ToolDef(icon: "lock.open.display", tint: .blue,
                         title: L("App Decrypt"),
                         detail: L("Make an unsigned decrypted IPA of an installed app"),
@@ -43,9 +43,6 @@ struct ToolsView: View {
                 ToolDef(icon: "app.badge.checkmark", tint: .green,
                         title: L("3 App Bypass"), detail: L("Remove the free-profile 3 app limit marker"),
                         destination: AnyView(ThreeAppBypassTool())),
-                ToolDef(icon: "square.grid.2x2.fill", tint: .purple,
-                        title: L("System Apps"), detail: L("Open hidden apps or add them to the Home Screen"),
-                        destination: AnyView(SystemAppsTool())),
                 ToolDef(icon: "photo.on.rectangle", tint: .pink,
                         title: L("App Launch Images"), detail: L("Replace per-app launch artwork"),
                         destination: AnyView(LaunchImagesView())),
@@ -55,8 +52,6 @@ struct ToolsView: View {
                 ToolDef(icon: "creditcard.fill", tint: .green,
                         title: L("Wallet Card Face"), detail: L("Replace Wallet pass artwork"),
                         destination: AnyView(WalletCardTool())),
-            ]),
-            ToolGroup(title: L("Maintenance"), tools: [
                 ToolDef(icon: "waveform.path.ecg.rectangle", tint: .teal,
                         title: L("Process Viewer"),
                         detail: L("Userspace process list and live telemetry"),
@@ -97,7 +92,7 @@ struct ToolsView: View {
             SamaeHomePageHeader(title: L("Tools"))
             ForEach(groups) { group in
                 if !group.tools.isEmpty {
-                    Section(L(group.title)) {
+                    Section {
                         ForEach(group.tools) { row($0) }
                     }
                 }

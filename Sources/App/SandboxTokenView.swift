@@ -32,7 +32,7 @@ struct SandboxTokenView: View {
                              ? L("Valid for this boot only; they stop working after a restart.")
                              : SamaeTerminusAccess.isActive
                                  ? (failureReason ?? L("Access is live, but the token cache is empty."))
-                                 : L("Tap Terminus Access in Settings first. This page does not start it for you."))
+                                 : L("Tap Run Terminus in Settings first. This page does not start it for you."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

@@ -13,7 +13,7 @@ struct SamaeTerminusAccessNotice: View {
         if !isActive {
             Section {
                 ToolRow(icon: "exclamationmark.triangle.fill", tint: .orange,
-                        title: L("Terminus Access"),
+                        title: L("Run Terminus"),
                         detail: L("This tool is available only while Terminus access is active."))
             }
             .themedCard()

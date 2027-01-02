@@ -5,7 +5,7 @@
 //
 //  A shared browser for Sileo repositories and local .deb packages. It can
 //  hand extracted .theme folders to Icon Themes, or extracted
-//  fonts to Font Overwrite. Original .deb files and the repository list are
+//  fonts to Fonts. Original .deb files and the repository list are
 //  saved for later use.
 //
 
@@ -57,7 +57,7 @@ struct SileoRepoBrowser: View {
                 } header: {
                     Text(L("Local Package"))
                 } footer: {
-                    Text(L("Themes are saved to On My iPhone > Samae > Themes. Fonts are added to Font Overwrite's local font library. The original .deb is kept in Samae > Packages."))
+                    Text(L("Themes are saved to On My iPhone > Samae > Themes. Fonts are added to Fonts local font library. The original .deb is kept in Samae > Packages."))
                 }
                 .themedCard()
 

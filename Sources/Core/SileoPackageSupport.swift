@@ -6,7 +6,7 @@
 //  Sileo repository indexes and Debian package extraction for themes and
 //  fonts. Downloaded .deb files stay in Documents/Samae/Packages, extracted
 //  themes live in Documents/Themes (the same place the native Themes tweak
-//  reads), and extracted fonts are handed to Font Overwrite's persistent
+//  reads), and extracted fonts are handed to Fonts persistent
 //  custom-font library.
 //
 
