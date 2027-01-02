@@ -145,14 +145,7 @@ struct SamaeTerminusSpringBoardTweakTool: View {
             if model.busy { BusyOverlay(title: kind.busyTitle, log: []) }
         }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
-        .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
-            set: { if !$0 { model.alertMessage = nil } }
-        )) {
-            Button(L("OK")) { model.alertMessage = nil }
-        } message: {
-            Text(model.alertMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
     }
 }
 

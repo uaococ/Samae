@@ -128,7 +128,7 @@ struct WallpaperSnapshotView: View {
                 .textSelection(.enabled)
             Button(L("Copy UUID"), systemImage: "doc.on.doc") {
                 UIPasteboard.general.string = poster.uuid
-                SamaeHaptics.notify(.success)
+                ResultBubbleCenter.shared.show(L("Copied"), kind: .success)
             }
             .buttonStyle(.borderless)
         }

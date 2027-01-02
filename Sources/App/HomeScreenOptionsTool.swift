@@ -386,24 +386,15 @@ struct HomeScreenOptionsTool: View {
         }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
         .animation(.easeInOut(duration: 0.18), value: sb.busy)
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
+        .resultBubble(message: Binding(get: { sb.alertMessage }, set: { sb.alertMessage = $0 }), when: !sb.suggestRespring)
         .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
-            set: { if !$0 { model.alertMessage = nil } }
-        )) {
-            Button(L("OK")) { model.alertMessage = nil }
-        } message: {
-            Text(model.alertMessage ?? "")
-        }
-        .alert(Brand.name, isPresented: Binding(
-            get: { sb.alertMessage != nil },
+            get: { sb.alertMessage != nil && sb.suggestRespring },
             set: { if !$0 { sb.alertMessage = nil; sb.suggestRespring = false } }
         )) {
-            if sb.suggestRespring {
-                Button(L("Refresh SpringBoard")) { sb.alertMessage = nil; sb.suggestRespring = false; app.respring() }
-                Button(L("Later"), role: .cancel) { sb.alertMessage = nil; sb.suggestRespring = false }
-            } else {
-                Button(L("OK")) { sb.alertMessage = nil }
-            }
+            Button(L("Refresh SpringBoard")) { sb.alertMessage = nil; sb.suggestRespring = false; app.respring() }
+            Button(L("Later"), role: .cancel) { sb.alertMessage = nil; sb.suggestRespring = false }
+
         } message: {
             Text(sb.alertMessage ?? "")
         }

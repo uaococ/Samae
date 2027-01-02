@@ -227,11 +227,7 @@ struct IconThemeTool: View {
             ThemeFolderPicker { url in readFolder(url) }
                 .ignoresSafeArea()
         }
-        .alert(L("Import Failed"), isPresented: Binding(
-            get: { importError != nil }, set: { if !$0 { importError = nil } }
-        )) {
-            Button(L("OK"), role: .cancel) {}
-        } message: { Text(importError ?? "") }
+        .resultBubble(message: Binding(get: { importError }, set: { importError = $0 }), title: L("Import Failed"))
         .sheet(isPresented: $showEditor) {
             IconThemeEditorSheet(homeApps: model.homeApps) { bundleID, title, png, hideOriginal in
                 Task { await model.apply(bundleID: bundleID, title: title, iconPNG: png, hideOriginal: hideOriginal) }
@@ -239,23 +235,21 @@ struct IconThemeTool: View {
         }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }), when: !model.offerRespring)
         .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
+            get: { model.alertMessage != nil && model.offerRespring },
             set: { if !$0 { model.alertMessage = nil; model.offerRespring = false } }
         )) {
-            if model.offerRespring {
-                Button(L("Refresh SpringBoard")) {
-                    model.alertMessage = nil
-                    model.offerRespring = false
-                    app.respring()
-                }
-                Button(L("Later"), role: .cancel) {
-                    model.alertMessage = nil
-                    model.offerRespring = false
-                }
-            } else {
-                Button(L("OK")) { model.alertMessage = nil }
+            Button(L("Refresh SpringBoard")) {
+                model.alertMessage = nil
+                model.offerRespring = false
+                app.respring()
             }
+            Button(L("Later"), role: .cancel) {
+                model.alertMessage = nil
+                model.offerRespring = false
+            }
+
         } message: {
             Text(model.alertMessage ?? "")
         }

@@ -488,7 +488,6 @@ enum SamaeAccessCore {
         selfEntitlementValue("application-identifier") as? String ?? ""
     }
 
-    static func bundleMismatch() -> Bool { false }
 
     static func installLogger() {}
 }

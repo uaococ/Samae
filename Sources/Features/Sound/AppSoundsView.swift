@@ -139,7 +139,6 @@ struct AppSoundsDetailView: View {
     @State private var files: [AppSoundFile]
     @State private var loading = false
     @State private var loadError: String?
-    @State private var toast: String?
     @State private var busyPath: String?
     @State private var pickerTarget: AppSoundFile?
 
@@ -183,16 +182,6 @@ struct AppSoundsDetailView: View {
         .sheet(item: $pickerTarget) { target in
             DocumentPicker(contentTypes: documentTypes) { url in
                 Task { await apply(url: url, to: target) }
-            }
-        }
-        .overlay(alignment: .bottom) {
-            if let toast {
-                Text(toast)
-                    .font(.footnote)
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
-                    .padding(.bottom, 20)
-                    .transition(.opacity)
             }
         }
         .onDisappear { player.stop() }
@@ -295,11 +284,7 @@ struct AppSoundsDetailView: View {
     }
 
     private func showToast(_ text: String) {
-        withAnimation(.easeOut(duration: 0.2)) { toast = text }
-        Task {
-            try? await Task.sleep(nanoseconds: 1_600_000_000)
-            withAnimation(.easeIn(duration: 0.2)) { toast = nil }
-        }
+        ResultBubbleCenter.shared.show(text)
     }
 
     private func sizeString(_ bytes: Int64) -> String {

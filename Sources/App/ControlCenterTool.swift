@@ -125,16 +125,14 @@ private struct ControlCenterEditor: View {
             Button(L("Restore"), role: .destructive) { Task { await run(.restore) } }
             Button(L("Cancel"), role: .cancel) {}
         }
+        .resultBubble(message: Binding(get: { message }, set: { message = $0 }), when: !offerRefresh)
         .alert(Brand.name, isPresented: Binding(
-            get: { message != nil },
+            get: { message != nil && offerRefresh },
             set: { if !$0 { message = nil } }
         )) {
-            if offerRefresh {
-                Button(L("Refresh SpringBoard")) { message = nil; app.respring() }
-                Button(L("Later"), role: .cancel) {}
-            } else {
-                Button(L("OK"), role: .cancel) {}
-            }
+            Button(L("Refresh SpringBoard")) { message = nil; app.respring() }
+            Button(L("Later"), role: .cancel) {}
+
         } message: {
             Text(message ?? "")
         }

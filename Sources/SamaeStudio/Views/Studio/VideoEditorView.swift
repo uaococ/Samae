@@ -221,7 +221,12 @@ struct VideoEditorView: View {
         .onChange(of: canvasProfile) { _, _ in
             if !isBuilding, let url = sourceVideoURL { runExtraction(from: url) }
         }
-        .alert(alertTitle, isPresented: $showResultAlert) {
+        .resultBubble(flag: $showResultAlert, title: alertTitle, message: alertMessage,
+                      when: !showOpenPosterBoardAction)
+        .alert(alertTitle, isPresented: Binding(
+            get: { showResultAlert && showOpenPosterBoardAction },
+            set: { showResultAlert = $0 }
+        )) {
             if showOpenPosterBoardAction {
                 Button(L("Respring Now to Reload (Recommended)")) {
                     bridge.triggerRespring()

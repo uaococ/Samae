@@ -586,13 +586,14 @@ struct UIKitTool: View {
                 Task { await model.reload() }
             }
         }
+        .resultBubble(message: Binding(get: { model.alert }, set: { model.alert = $0 }),
+                      title: L("UIKit"), when: !model.offerRespring)
         .alert(L("UIKit"), isPresented: Binding(
-            get: { model.alert != nil }, set: { if !$0 { model.alert = nil; model.offerRespring = false } }
+            get: { model.alert != nil && model.offerRespring },
+            set: { if !$0 { model.alert = nil; model.offerRespring = false } }
         )) {
-            if model.offerRespring {
-                Button(L("Refresh SpringBoard")) { model.alert = nil; model.offerRespring = false; app.respring() }
-            }
-            Button(L("OK")) { model.alert = nil; model.offerRespring = false }
+            Button(L("Refresh SpringBoard")) { model.alert = nil; model.offerRespring = false; app.respring() }
+            Button(L("Later"), role: .cancel) { model.alert = nil; model.offerRespring = false }
         } message: {
             Text(model.alert ?? "")
         }

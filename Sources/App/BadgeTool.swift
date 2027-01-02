@@ -111,23 +111,21 @@ struct BadgeTool: View {
         } message: {
             Text(editingApp?.bundleID ?? "")
         }
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }), when: !model.suggestRespring)
         .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
+            get: { model.alertMessage != nil && model.suggestRespring },
             set: { if !$0 { model.alertMessage = nil; model.suggestRespring = false } }
         )) {
-            if model.suggestRespring {
-                Button(L("Refresh SpringBoard")) {
-                    model.alertMessage = nil
-                    model.suggestRespring = false
-                    app.respring()
-                }
-                Button(L("Later"), role: .cancel) {
-                    model.alertMessage = nil
-                    model.suggestRespring = false
-                }
-            } else {
-                Button(L("OK")) { model.alertMessage = nil }
+            Button(L("Refresh SpringBoard")) {
+                model.alertMessage = nil
+                model.suggestRespring = false
+                app.respring()
             }
+            Button(L("Later"), role: .cancel) {
+                model.alertMessage = nil
+                model.suggestRespring = false
+            }
+
         } message: {
             Text(model.alertMessage ?? "")
         }

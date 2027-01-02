@@ -154,8 +154,14 @@ struct LockScreenTool: View {
                     themeImport.pickerDismissed(attempt: presentation.id)
                 }
         }
+        .onChange(of: feedback?.message) { _, _ in
+            if let notice = feedback, !notice.offersRefresh {
+                ResultBubbleCenter.shared.show(notice.message)
+                feedback = nil
+            }
+        }
         .alert(Brand.name, isPresented: Binding(
-            get: { feedback != nil },
+            get: { feedback?.offersRefresh == true },
             set: { if !$0 { feedback = nil } }
         ), presenting: feedback) { notice in
             if notice.offersRefresh {
@@ -172,13 +178,6 @@ struct LockScreenTool: View {
                     Text(L("Later"))
                 }
                 .accessibilityIdentifier("keypad-refresh-later")
-            } else {
-                Button(role: .cancel) {
-                    feedback = nil
-                } label: {
-                    Text(L("OK"))
-                }
-                .accessibilityIdentifier("keypad-alert-ok")
             }
         } message: { notice in
             Text(verbatim: notice.message)

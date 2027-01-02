@@ -248,14 +248,7 @@ struct SystemCachesView: View {
         .sheet(item: $folderDetails) { item in
             SystemCacheFolderDetails(item: item)
         }
-        .alert(L("System Caches"), isPresented: Binding(
-            get: { model.alertMessage != nil },
-            set: { if !$0 { model.alertMessage = nil } }
-        )) {
-            Button(L("OK")) { model.alertMessage = nil }
-        } message: {
-            Text(model.alertMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }), title: L("System Caches"))
     }
 
     private var overview: some View {

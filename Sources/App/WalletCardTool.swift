@@ -114,9 +114,7 @@ struct WalletCardTool: View {
         .sheet(isPresented: $showArtworkEditor, onDismiss: { artwork = nil }) {
             if let artwork { SkinPreviewSheet(image: artwork) }
         }
-        .alert(L("Could not open that photo."), isPresented: $artworkError) {
-            Button(L("OK"), role: .cancel) {}
-        }
+        .resultBubble(flag: $artworkError, text: L("Could not open that photo."), kind: .failure)
         .navigationTitle(L("Wallet Card Face"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
@@ -130,14 +128,7 @@ struct WalletCardTool: View {
         }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
-        .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
-            set: { if !$0 { model.alertMessage = nil } }
-        )) {
-            Button(L("OK")) { model.alertMessage = nil }
-        } message: {
-            Text(model.alertMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
     }
 }
 
@@ -305,16 +296,7 @@ struct CardDetailView: View {
         }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
-        .background(
-            Color.clear.alert(Brand.name, isPresented: Binding(
-                get: { model.alertMessage != nil },
-                set: { if !$0 { model.alertMessage = nil } }
-            )) {
-                Button(L("OK")) { model.alertMessage = nil }
-            } message: {
-                Text(model.alertMessage ?? "")
-            }
-        )
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
     }
 }
 
@@ -562,9 +544,8 @@ struct SkinPreviewSheet: View {
             }
         }
         .sheet(item: $export) { ShareSheet(export: $0) }
-        .alert(L("Could not render the artwork."), isPresented: $renderError) {
-            Button(L("OK"), role: .cancel) {}
-        }
+        .resultBubble(flag: $renderError, text: L("Could not render the artwork."), kind: .failure)
+        .resultBubbleOverlay()
         .task(id: caption) { [caption] in
             guard !caption.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 overlayPreview = nil

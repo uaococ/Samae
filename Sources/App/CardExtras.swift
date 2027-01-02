@@ -980,16 +980,7 @@ struct SkinPacksView: View {
             Text(String(format: L("Saves the current artwork of all %d card(s)."), model.cards.count))
         }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
-        .background(
-            Color.clear.alert(Brand.name, isPresented: Binding(
-                get: { model.alertMessage != nil },
-                set: { if !$0 { model.alertMessage = nil } }
-            )) {
-                Button(L("OK")) { model.alertMessage = nil }
-            } message: {
-                Text(model.alertMessage ?? "")
-            }
-        )
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
     }
 
     private func apply(_ pack: SkinPack) {

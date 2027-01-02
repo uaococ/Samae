@@ -68,13 +68,7 @@ struct SystemActionsView: View {
         .themedScreenBackground(themeID)
         .disabled(busy)
         .overlay { if busy { ProgressView() } }
-        .alert(Brand.name, isPresented: Binding(
-            get: { message != nil }, set: { if !$0 { message = nil } }
-        )) {
-            Button(L("OK")) { message = nil }
-        } message: {
-            Text(message ?? "")
-        }
+        .resultBubble(message: Binding(get: { message }, set: { message = $0 }))
     }
 
     private func run(_ success: String, _ work: @escaping () throws -> Void, after: @escaping () -> Void) {

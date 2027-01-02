@@ -47,24 +47,18 @@ struct LiquidGlassSections: View {
         }
         .task { if store.phase == .idle { await store.bootstrap() } }
         .task { await sb.load() }
-        .alert(L("Liquid Glass"), isPresented: Binding(
-            get: { store.message != nil || store.errorText != nil },
-            set: { if !$0 { store.message = nil; store.errorText = nil } }
-        )) {
-            Button(L("OK")) { store.message = nil; store.errorText = nil }
-        } message: {
-            Text(store.errorText ?? store.message ?? "")
-        }
+        .resultBubble(message: Binding(
+            get: { store.errorText ?? store.message },
+            set: { if $0 == nil { store.message = nil; store.errorText = nil } }
+        ), title: L("Liquid Glass"))
+        .resultBubble(message: Binding(get: { sb.alertMessage }, set: { sb.alertMessage = $0 }), when: !sb.suggestRespring)
         .alert(Brand.name, isPresented: Binding(
-            get: { sb.alertMessage != nil },
+            get: { sb.alertMessage != nil && sb.suggestRespring },
             set: { if !$0 { sb.alertMessage = nil; sb.suggestRespring = false } }
         )) {
-            if sb.suggestRespring {
-                Button(L("Refresh SpringBoard")) { sb.alertMessage = nil; sb.suggestRespring = false; app.respring() }
-                Button(L("Later"), role: .cancel) { sb.alertMessage = nil; sb.suggestRespring = false }
-            } else {
-                Button(L("OK")) { sb.alertMessage = nil }
-            }
+            Button(L("Refresh SpringBoard")) { sb.alertMessage = nil; sb.suggestRespring = false; app.respring() }
+            Button(L("Later"), role: .cancel) { sb.alertMessage = nil; sb.suggestRespring = false }
+
         } message: {
             Text(sb.alertMessage ?? "")
         }

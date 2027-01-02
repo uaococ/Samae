@@ -56,23 +56,35 @@ struct ShortcutOptionsTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
         .task { await scan() }
-        .alert(item: $notice) { item in
+        .onChange(of: notice?.id) { _, _ in
+            if case .result(let message, let respring) = notice, !respring {
+                ResultBubbleCenter.shared.show(message, title: L("Shortcut Options"))
+                notice = nil
+            }
+        }
+        .alert(item: Binding<Notice?>(
+            get: {
+                switch notice {
+                case .confirm, .result(_, true):
+                    return notice
+                default:
+                    return nil
+                }
+            },
+            set: { notice = $0 }
+        )) { item in
             switch item {
             case .confirm(let option, let restore):
                 return Alert(title: Text(restore ? L("Restore shortcut settings?") : L("Apply shortcut option?")),
                              message: Text(restore ? L("Restore this option's original values from Samae's backups.")
-                                                   : L("This changes existing WebClip settings. A backup is saved before each change.")),
+                                                    : L("This changes existing WebClip settings. A backup is saved before each change.")),
                              primaryButton: .default(Text(restore ? L("Restore") : L("Apply"))) {
                                  Task { await perform(option, restore: restore) }
                              }, secondaryButton: .cancel(Text(L("Cancel"))))
-            case .result(let message, let respring):
-                if respring {
-                    return Alert(title: Text(L("Shortcut Options")), message: Text(message),
-                                 primaryButton: .default(Text(L("Respring"))) { app.respring() },
-                                 secondaryButton: .cancel(Text(L("Later"))))
-                }
+            case .result(let message, _):
                 return Alert(title: Text(L("Shortcut Options")), message: Text(message),
-                             dismissButton: .default(Text(L("OK"))))
+                             primaryButton: .default(Text(L("Respring"))) { app.respring() },
+                             secondaryButton: .cancel(Text(L("Later"))))
             }
         }
     }

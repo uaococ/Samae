@@ -147,15 +147,30 @@ struct ResolutionTool: View {
         } message: {
             Text(L("Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply."))
         }
-        .alert(item: $alert) { kind in
+        .onChange(of: alert?.id) { _, _ in
+            switch alert {
+            case .message(let message, let respring) where !respring:
+                ResultBubbleCenter.shared.show(message)
+                alert = nil
+            case .error(let message):
+                ResultBubbleCenter.shared.show(message, kind: .failure)
+                alert = nil
+            default:
+                break
+            }
+        }
+        .alert(item: Binding<AlertKind?>(
+            get: {
+                if case .message(_, let respring) = alert, respring { return alert }
+                return nil
+            },
+            set: { alert = $0 }
+        )) { kind in
             switch kind {
-            case .message(let message, let respring):
-                if respring {
-                    return Alert(title: Text(Brand.name), message: Text(message),
-                                 primaryButton: .default(Text(L("Respring now"))) { app.respring() },
-                                 secondaryButton: .cancel(Text(L("Later"))))
-                }
-                return Alert(title: Text(Brand.name), message: Text(message), dismissButton: .default(Text(L("OK"))))
+            case .message(let message, _):
+                return Alert(title: Text(Brand.name), message: Text(message),
+                             primaryButton: .default(Text(L("Respring now"))) { app.respring() },
+                             secondaryButton: .cancel(Text(L("Later"))))
             case .error(let message):
                 return Alert(title: Text(Brand.name), message: Text(message), dismissButton: .default(Text(L("OK"))))
             }

@@ -258,16 +258,14 @@ struct SystemAppsTool: View {
         .themedScreenBackground(themeID)
         .samaeSearch(text: $query, prompt: L("Search system apps"))
         .overlay { if model.busy { BusyOverlay(title: L("Adding…"), log: []) } }
+        .resultBubble(message: Binding(get: { model.alert }, set: { model.alert = $0 }), when: !model.offerRespring)
         .alert(Brand.name, isPresented: Binding(
-            get: { model.alert != nil },
+            get: { model.alert != nil && model.offerRespring },
             set: { if !$0 { model.alert = nil; model.offerRespring = false } }
         )) {
-            if model.offerRespring {
-                Button(L("Refresh SpringBoard")) { model.alert = nil; model.offerRespring = false; app.respring() }
-                Button(L("Later"), role: .cancel) { model.alert = nil; model.offerRespring = false }
-            } else {
-                Button(L("OK")) { model.alert = nil }
-            }
+            Button(L("Refresh SpringBoard")) { model.alert = nil; model.offerRespring = false; app.respring() }
+            Button(L("Later"), role: .cancel) { model.alert = nil; model.offerRespring = false }
+
         } message: {
             Text(model.alert ?? "")
         }

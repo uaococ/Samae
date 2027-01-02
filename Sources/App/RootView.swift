@@ -39,6 +39,11 @@ struct RootView: View {
             // First-run welcome is rendered inline, not as a modal sheet.
             startupOverlay
 
+            // Global result bubble (success/failure, no choice to make).
+            ResultBubbleOverlay()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .zIndex(2)
+
             if model.isPreparingRespring {
                 Color.black.ignoresSafeArea().zIndex(2)
             }

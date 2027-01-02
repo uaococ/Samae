@@ -100,7 +100,12 @@ struct VaultView: View {
         } message: {
             Text(L("Injecting more than 5 animated descriptors at once may slow down PosterBoard gallery loading. Proceed?"))
         }
-        .alert(alertTitle, isPresented: $showAlert) {
+        .resultBubble(flag: $showAlert, title: alertTitle, message: alertMessage,
+                      when: !showOpenPB)
+        .alert(alertTitle, isPresented: Binding(
+            get: { showAlert && showOpenPB },
+            set: { showAlert = $0 }
+        )) {
             if showOpenPB {
                 Button(L("Respring Now to Reload (Recommended)")) {
                     bridge.triggerRespring()

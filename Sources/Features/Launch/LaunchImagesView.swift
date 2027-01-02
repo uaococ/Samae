@@ -175,7 +175,6 @@ struct LaunchImagesDetailView: View {
     @State private var loading = false
     @State private var loadError: String?
     @State private var busySlot: String?
-    @State private var toast: String?
     @State private var selectedSlot: LaunchImageSlot?
     @State private var confirmDeleteAll = false
 
@@ -251,16 +250,6 @@ struct LaunchImagesDetailView: View {
             Button(L("Delete"), role: .destructive) { Task { await deleteAllSnapshots() } }
         } message: {
             Text(L("Deletes this app's launch snapshot files. iOS recreates them the next time you open the app."))
-        }
-        .overlay(alignment: .bottom) {
-            if let toast {
-                Text(toast)
-                    .font(.footnote)
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
-                    .padding(.bottom, 20)
-                    .transition(.opacity)
-            }
         }
     }
 
@@ -392,11 +381,7 @@ struct LaunchImagesDetailView: View {
     }
 
     private func showToast(_ text: String) {
-        withAnimation(.easeOut(duration: 0.2)) { toast = text }
-        Task {
-            try? await Task.sleep(nanoseconds: 1_600_000_000)
-            withAnimation(.easeIn(duration: 0.2)) { toast = nil }
-        }
+        ResultBubbleCenter.shared.show(text)
     }
 
     private func sizeString(_ bytes: Int64) -> String {

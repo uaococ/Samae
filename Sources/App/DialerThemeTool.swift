@@ -243,16 +243,16 @@ struct DialerThemeTool: View {
         } message: {
             Text(L("Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer."))
         }
-        .alert(item: $alert) { kind in
-            switch kind {
+        .onChange(of: alert?.id) { _, _ in
+            switch alert {
             case .applied:
-                return Alert(title: Text(Brand.name),
-                             message: Text(L("Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app.")),
-                             dismissButton: .default(Text(L("OK"))))
+                ResultBubbleCenter.shared.show(L("Applied"), kind: .success)
             case .error(let message):
-                return Alert(title: Text(Brand.name), message: Text(message),
-                             dismissButton: .default(Text(L("OK"))))
+                ResultBubbleCenter.shared.show(message, kind: .failure)
+            case nil:
+                break
             }
+            alert = nil
         }
     }
 

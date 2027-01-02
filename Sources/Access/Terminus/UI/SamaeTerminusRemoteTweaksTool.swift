@@ -226,14 +226,7 @@ struct SamaeTerminusRemoteTweaksTool: View {
             if model.busy { BusyOverlay(title: L("Talking to SpringBoard…"), log: []) }
         }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
-        .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
-            set: { if !$0 { model.alertMessage = nil } }
-        )) {
-            Button(L("OK")) { model.alertMessage = nil }
-        } message: {
-            Text(model.alertMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
         .onAppear {
             guard app.isTerminusUser else { return }
             Task {

@@ -170,7 +170,7 @@ final class AppSourceManager: ObservableObject {
     func copyRepoURL(esignFormat: Bool) -> String {
         let targetURL = esignFormat ? activeESignRepoURL : activeAltStoreRepoURL
         UIPasteboard.general.string = targetURL
-        SamaeHaptics.notify(.success)
+        ResultBubbleCenter.shared.show(L("Copied"), kind: .success)
         return targetURL
     }
 

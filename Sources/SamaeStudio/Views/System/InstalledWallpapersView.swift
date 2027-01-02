@@ -131,14 +131,7 @@ struct InstalledWallpapersView: View {
         } message: {
             Text(String(format: L("Removed %d wallpapers. Refresh SpringBoard to update the gallery."), lastDeletedCount))
         }
-        .alert(L("Action Failed"), isPresented: Binding(
-            get: { errorAlertMessage != nil },
-            set: { if !$0 { errorAlertMessage = nil } }
-        )) {
-            Button(L("OK"), role: .cancel) {}
-        } message: {
-            Text(errorAlertMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { errorAlertMessage }, set: { errorAlertMessage = $0 }), title: L("Action Failed"))
         .task {
             if store.records.isEmpty {
                 await store.refresh()
@@ -241,7 +234,7 @@ struct InstalledWallpapersView: View {
             if !isSelecting {
                 Button(L("Copy UUID"), systemImage: "doc.on.doc") {
                     UIPasteboard.general.string = poster.uuid
-                    SamaeHaptics.notify(.success)
+                    ResultBubbleCenter.shared.show(L("Copied"), kind: .success)
                 }
                 Button(L("Delete from System"), systemImage: "trash", role: .destructive) {
                     requestDelete([poster])

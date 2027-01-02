@@ -414,16 +414,16 @@ struct StatusBarTool: View {
             Text(L("Live Tweaks keeps a connection into SpringBoard open. Samae must keep running in the background and will use more battery. Turn it off before force-closing Samae."))
         }
         .animation(.easeInOut(duration: 0.18), value: isBusy)
+        .resultBubble(message: Binding(
+            get: { alertMessage },
+            set: { if $0 == nil { clearAlert() } }
+        ), when: !(model.offerRespring || preferences.suggestRespring))
         .alert(Brand.name, isPresented: Binding(
-            get: { alertMessage != nil },
+            get: { alertMessage != nil && (model.offerRespring || preferences.suggestRespring) },
             set: { if !$0 { clearAlert() } }
         )) {
-            if model.offerRespring || preferences.suggestRespring {
-                Button(L("Restart SpringBoard")) { clearAlert(); app.respring() }
-                Button(L("Later"), role: .cancel) { clearAlert() }
-            } else {
-                Button(L("OK")) { clearAlert() }
-            }
+            Button(L("Restart SpringBoard")) { clearAlert(); app.respring() }
+            Button(L("Later"), role: .cancel) { clearAlert() }
         } message: {
             Text(alertMessage ?? "")
         }

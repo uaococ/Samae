@@ -32,9 +32,7 @@ struct SystemLogControls: View {
         } message: {
             Text(L("This removes system diagnostic and crash logs from this device."))
         }
-        .alert(L("System Logs"), isPresented: Binding(
-            get: { model.message != nil }, set: { if !$0 { model.message = nil } }
-        )) { Button(L("OK")) { model.message = nil } } message: { Text(model.message ?? "") }
+        .resultBubble(message: Binding(get: { model.message }, set: { model.message = $0 }), title: L("System Logs"))
     }
 }
 
@@ -214,13 +212,7 @@ struct AppCachesView: View {
         } message: {
             Text(L("This clears cache and temporary files from the selected locations."))
         }
-        .alert(L("App Caches"), isPresented: Binding(
-            get: { model.message != nil }, set: { if !$0 { model.message = nil } }
-        )) {
-            Button(L("OK")) { model.message = nil }
-        } message: {
-            Text(model.message ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.message }, set: { model.message = $0 }), title: L("App Caches"))
     }
 
     private var overview: some View {

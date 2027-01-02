@@ -123,11 +123,7 @@ struct SystemStatusView: View {
         } message: {
             Text(L("Clears all descriptor folders in the selected PosterBoard extension."))
         }
-        .alert(alertTitle, isPresented: $showAlert) {
-            Button(L("OK"), role: .cancel) {}
-        } message: {
-            Text(alertMessage)
-        }
+        .resultBubble(flag: $showAlert, title: alertTitle, message: alertMessage)
     }
 }
 
@@ -206,13 +202,7 @@ private struct PosterBoardBackupsView: View {
         } message: {
             Text(L("This replaces the current PosterBoard app data with the selected backup."))
         }
-        .alert(L("PosterBoard App Data Backup"), isPresented: Binding(
-            get: { message != nil }, set: { if !$0 { message = nil } }
-        )) {
-            Button(L("OK"), role: .cancel) { message = nil }
-        } message: {
-            Text(message ?? "")
-        }
+        .resultBubble(message: Binding(get: { message }, set: { message = $0 }), title: L("PosterBoard App Data Backup"))
     }
 
     private func scan() {

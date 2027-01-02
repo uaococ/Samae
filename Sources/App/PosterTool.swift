@@ -145,16 +145,18 @@ struct PosterTool: View {
                 Button(L("Cancel"), role: .cancel) {}
             }
         )
+        .onChange(of: feedback?.message) { _, _ in
+            if let notice = feedback, !notice.offersOpen {
+                ResultBubbleCenter.shared.show(notice.message)
+                feedback = nil
+            }
+        }
         .alert(Brand.name, isPresented: Binding(
-            get: { feedback != nil },
+            get: { feedback?.offersOpen == true },
             set: { if !$0 { feedback = nil } }
         ), presenting: feedback) { notice in
-            if notice.offersOpen {
-                Button(L("Open PosterBoard")) { Self.openPosterBoard() }
-                Button(L("OK"), role: .cancel) {}
-            } else {
-                Button(L("OK"), role: .cancel) {}
-            }
+            Button(L("Open PosterBoard")) { Self.openPosterBoard() }
+            Button(L("Later"), role: .cancel) {}
         } message: { Text($0.message) }
     }
 
@@ -343,11 +345,7 @@ struct TendiesBrowser: View {
                 }
                 .task { if vm.wallpapers.isEmpty { await vm.load() } }
         }
-        .alert(L("Import Failed"), isPresented: Binding(
-            get: { importError != nil }, set: { if !$0 { importError = nil } }
-        )) {
-            Button(L("OK"), role: .cancel) {}
-        } message: { Text(importError ?? "") }
+        .resultBubble(message: Binding(get: { importError }, set: { importError = $0 }), title: L("Import Failed"))
         .sheet(isPresented: $showingSources, onDismiss: {
             vm.refreshSourceFromDefaults()
         }) {

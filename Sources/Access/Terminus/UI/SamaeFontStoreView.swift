@@ -117,13 +117,14 @@ struct SamaeFontStoreView: View {
             }
         }
         .disabled(applying)
-        .alert(alertTitle, isPresented: $showAlert) {
-            if alertOffersRespring {
-                Button(L("Respring")) { model.respring() }
-                Button(L("Later"), role: .cancel) {}
-            } else {
-                Button(L("OK"), role: .cancel) {}
-            }
+        .resultBubble(flag: $showAlert, title: alertTitle, message: alertMessage,
+                      when: !alertOffersRespring)
+        .alert(alertTitle, isPresented: Binding(
+            get: { showAlert && alertOffersRespring },
+            set: { showAlert = $0 }
+        )) {
+            Button(L("Respring")) { model.respring() }
+            Button(L("Later"), role: .cancel) {}
         } message: {
             Text(alertMessage)
         }

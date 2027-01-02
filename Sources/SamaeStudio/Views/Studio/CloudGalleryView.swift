@@ -198,7 +198,12 @@ struct CloudGalleryView: View {
         .sheet(item: $inspectItem) { item in
             TendiesDetailSheet(item: item)
         }
-        .alert(alertTitle, isPresented: $showAlert) {
+        .resultBubble(flag: $showAlert, title: alertTitle, message: alertMessage,
+                      when: !showApplyActions)
+        .alert(alertTitle, isPresented: Binding(
+            get: { showAlert && showApplyActions },
+            set: { showAlert = $0 }
+        )) {
             if showApplyActions {
                 Button(L("Respring Now to Reload (Recommended)")) {
                     bridge.triggerRespring()

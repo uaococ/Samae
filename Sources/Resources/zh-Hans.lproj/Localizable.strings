@@ -2431,8 +2431,8 @@
 "Samae could read %d of %d system locations. Some tools may be limited." = "Samae 已读取 %2$d 个系统位置中的 %1$d 个。部分工具可能受限。";
 "Samae couldn’t read the system locations it checked. Check Set Up Access and try again." = "Samae 无法读取已检查的系统位置。请检查访问设置后重试。";
 "Details are available in Session Log." = "详细信息请查看会话日志。";
-"See which system locations Samae can read" = "查看 Samae 可以读取哪些系统位置";
-"Checking which locations Samae can read…" = "正在检查 Samae 可以读取的位置…";
+"See which system locations Samae can read" = "查看 Samae 可以读写哪些系统位置";
+"Checking which locations Samae can read…" = "正在检查 Samae 可以读写的位置…";
 "Terminus (iOS 27.0–27.2.1)" = "Terminus（iOS 27.0–27.2.1）";
 "Kernel read/write and sandbox tokens" = "内核读写和沙盒令牌";
 "Covered roots: " = "涵盖的根目录：";
@@ -4821,7 +4821,7 @@
 "All tokens copied." = "全部令牌已复制。";
 "Paste into WQManager or another tool to import. Anyone holding a token can use it, so do not send it to other people." = "粘贴到 WQManager 等工具即可导入。拿到令牌的人能直接使用，不要发给别人。";
 "Not started. Tap Terminus Access in Settings to start it manually." = "未启动。在设置里点「Terminus 访问」手动启动。";
-"Readable and writable via %@" = "可读写，走 %@ 线路";
+"Readable and writable via %@" = "通过 %@ 可读写";
 "Not readable/writable via Terminus, hotd0g or worse_query" = "Terminus、hotd0g、worse_query 三条线路都不能读写";
 "hotd0g route" = "hotd0g 线路";
 "worse_query route" = "worse_query 线路";
@@ -4836,3 +4836,9 @@
 "Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable." = "检查的系统位置都能读，MobileGestalt 缓存也可读写。";
 "Terminus is on, but no export tokens are cached" = "Terminus 已开通，但没有可导出的令牌缓存";
 "Access is live, but the token cache is empty. Tap Run Terminus in Settings to re-issue tokens." = "权限已开通，但令牌缓存为空。在设置里点「运行 Terminus」重新签发。";
+"Not readable/writable via %@. Probe %@ failed: %@" = "通过 %@ 不能读写。探针 %@ 失败：%@";
+"Not readable/writable via Terminus. Tap Terminus Access in Settings to enable it." = "通过 Terminus 不能读写。点设置里的 Terminus 访问开通。";
+"Samae could read and write all the system locations it checked, including the MobileGestalt cache." = "Samae 检查的系统位置全部可读写，包括 MobileGestalt 缓存。";
+"MobileGestalt cache is readable and writable via %@. Some checked locations are not readable/writable yet." = "MobileGestalt 缓存通过 %@ 可读写。部分检查位置还不能读写。";
+"Samae could read and write %d of %d system locations. Some tools may be limited." = "Samae 可读写 %d/%d 个系统位置，部分工具可能受限。";
+"Samae couldn’t read/write the system locations it checked. Tap Terminus Access in Settings, then try again." = "Samae 不能读写检查的系统位置。点设置里的 Terminus 访问后重试。";

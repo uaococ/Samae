@@ -125,11 +125,14 @@ struct CarPlayWallpaperTool: View {
             }
         }
         .sheet(isPresented: $showGuide) { guideSheet }
-        .alert(item: $alert) { kind in
-            switch kind {
-            case .done(let m): return Alert(title: Text(Brand.name), message: Text(m), dismissButton: .default(Text(L("OK"))))
-            case .error(let m): return Alert(title: Text(Brand.name), message: Text(m), dismissButton: .default(Text(L("OK"))))
+        .onChange(of: alert?.id) { _, _ in
+            switch alert {
+            case .done(let m), .error(let m):
+                ResultBubbleCenter.shared.show(m)
+            case nil:
+                break
             }
+            alert = nil
         }
     }
 

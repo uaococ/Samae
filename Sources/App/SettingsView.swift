@@ -13,83 +13,73 @@ private enum SamaeTerminusRunIntent {
 }
 
 private struct AccessCheckView: View {
-    let report: AccessCheckReport
-    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var model: AppModel
     @ObservedObject private var log = SamaeLog.shared
     @State private var export: TemporaryExport?
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    Text(report.summary)
-                        .font(.subheadline)
-                } header: {
-                    Text(L("Summary"))
-                }
-                .themedCard()
+        List {
+            if let report = model.accessTestResult {
                 Section {
                     ForEach(report.checks) { check in
-                        HStack(alignment: .top, spacing: 12) {
-                            Text(check.status.emoji)
-                                .font(.title3)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(check.title).font(.headline)
-                                    .fixedSize(horizontal: false, vertical: true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 8) {
+                                Text(check.status.emoji)
+                                    .font(.subheadline)
+                                    .accessibilityHidden(true)
+                                Text(check.title).font(.subheadline.weight(.semibold))
+                                Spacer()
                                 Text(check.status.label)
-                                    .font(.subheadline.weight(.medium))
+                                    .font(.caption.weight(.medium))
                                     .foregroundStyle(statusColor(check.status))
-                                if !check.detail.isEmpty {
-                                    Text(check.detail)
-                                        .font(.footnote)
-                                        .foregroundStyle(.secondary)
-                                        .textSelection(.enabled)
-                                }
+                            }
+                            if !check.detail.isEmpty {
+                                Text(check.detail)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .textSelection(.enabled)
+                                    .padding(.leading, 28)
                             }
                         }
-                        .padding(.vertical, 3)
+                        .padding(.vertical, 1)
                     }
                 } header: {
                     Text(L("Access Checks"))
                 }
                 .themedCard()
+            } else {
                 Section {
-                    Text(report.signing)
-                        .font(.footnote)
-                        .textSelection(.enabled)
-                } header: {
-                    Text(L("Signing"))
-                } footer: {
-                    Text(L("Details are also available in Session Log. Use Share Logs to send this report with the session log."))
+                    HStack(spacing: 10) {
+                        ProgressView()
+                        Text(L("Checking…")).font(.subheadline)
+                    }
                 }
                 .themedCard()
             }
-            .samaeScreen()
-            .navigationTitle(L("Access Check"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { shareLogs() } label: {
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                    .accessibilityLabel(L("Share Logs"))
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(L("Done")) { dismiss() }
-                }
-            }
-            .sheet(item: $export) { ShareSheet(export: $0) }
         }
+        .samaeScreen()
+        .navigationTitle(L("Access Check"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { shareLogs() } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .accessibilityLabel(L("Share Logs"))
+                .disabled(model.accessTestResult == nil)
+            }
+        }
+        .sheet(item: $export) { ShareSheet(export: $0) }
+        .onAppear { model.testAccess() }
     }
 
     private func shareLogs() {
+        guard let report = model.accessTestResult else { return }
         var text = "Samae Test Access Report\n"
         text += "Generated: \(ISO8601DateFormatter().string(from: Date()))\n"
         text += "App: \(Brand.version) (\(Brand.build))\n"
         text += "Device: \(SamaeDevice.effectiveModelIdentifier), iOS \(SamaeDevice.osVersionString) (\(SamaeDevice.buildNumber))\n\n"
         text += "=== Summary ===\n\(report.summary)\n\n"
-        text += "=== Signing ===\n\(report.signing)\n\n"
         text += "=== Access Checks ===\n"
         for check in report.checks {
             text += "\(check.status.emoji) \(check.title): \(check.status.label)\n"
@@ -139,26 +129,6 @@ struct SettingsView: View {
     var body: some View {
         List {
             SamaeHomePageHeader(title: L("Settings"))
-            if !model.isTerminusMode && SamaeAccessCore.bundleMismatch() {
-                Section {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Label(L("Signature mismatch"), systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
-                        Text(L("The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MobileGestalt token only covers the MobileGestalt cache; Library tools need the matching signature."))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                        Text(SamaeAccessCore.signingSummary())
-                            .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
-                            .textSelection(.enabled)
-                    }
-                    .padding(.vertical, 4)
-                } header: {
-                    Text(L("Signing"))
-                }
-                .themedCard()
-            }
-
             Section {
                 Button {
                     model.beginManualAccessSession()
@@ -200,8 +170,8 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
                     .disabled(model.isStartingTerminus || model.isTestingAccess)
                 }
-                Button {
-                    model.testAccess()
+                NavigationLink {
+                    AccessCheckView()
                 } label: {
                     ToolRow(icon: "stethoscope", tint: .blue,
                             title: L("Test Access"),
@@ -209,8 +179,6 @@ struct SettingsView: View {
                                 ? L("Checking which locations Samae can read…")
                                 : L("See which system locations Samae can read"))
                 }
-                .buttonStyle(.plain)
-                .disabled(model.isTestingAccess)
                 if experimentalAvailable {
                     Toggle(isOn: Binding(
                         get: { experimentalEnabled },
@@ -308,9 +276,6 @@ struct SettingsView: View {
             Button(L("Cancel"), role: .cancel) {}
         } message: {
             Text(L("This clears Samae’s local settings, saved artwork, and imports when you reopen the app. Changes already applied to iOS remain in effect."))
-        }
-        .sheet(item: $model.accessTestResult) { report in
-            AccessCheckView(report: report)
         }
         .alert(L("Run Terminus?"), isPresented: Binding(
             get: { pendingTerminusIntent != nil },

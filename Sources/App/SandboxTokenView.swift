@@ -85,13 +85,6 @@ struct SandboxTokenView: View {
             tokens = SamaeAccessCore.terminusExportTokens
             if !tokens.isEmpty { failureReason = nil }
         }
-        .alert(Brand.name, isPresented: Binding(
-            get: { statusMessage != nil },
-            set: { if !$0 { statusMessage = nil } }
-        )) {
-            Button(L("OK")) { statusMessage = nil }
-        } message: {
-            Text(statusMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { statusMessage }, set: { statusMessage = $0 }))
     }
 }

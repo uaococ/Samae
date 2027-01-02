@@ -336,7 +336,12 @@ struct TendiesDetailSheet: View {
                 guard !Task.isCancelled else { return }
                 report = parsed
             }
-            .alert(alertTitle, isPresented: $showAlert) {
+            .resultBubble(flag: $showAlert, title: alertTitle, message: alertMessage,
+                          when: !showOpenPB)
+            .alert(alertTitle, isPresented: Binding(
+                get: { showAlert && showOpenPB },
+                set: { showAlert = $0 }
+            )) {
                 if showOpenPB {
                     Button(L("Respring Now to Reload (Recommended)")) {
                         bridge.triggerRespring()
@@ -349,6 +354,7 @@ struct TendiesDetailSheet: View {
             } message: {
                 Text(alertMessage)
             }
+            .resultBubbleOverlay()
         }
     }
 

@@ -140,12 +140,6 @@ struct OTATool: View {
         }
         .overlay { if model.busy { BusyOverlay(title: L("Applying…"), log: []) } }
         .task { await model.load() }
-        .alert(L("OTA Update"), isPresented: Binding(
-            get: { model.alert != nil }, set: { if !$0 { model.alert = nil } }
-        )) {
-            Button(L("OK")) { model.alert = nil }
-        } message: {
-            Text(model.alert ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.alert }, set: { model.alert = $0 }), title: L("OTA Update"))
     }
 }

@@ -11,25 +11,18 @@ import UIKit
 @MainActor
 public class Alertinator {
     public static let shared = Alertinator()
-    
+
     private var pendingAlerts: [UIAlertController] = []
     private var isDraining = false
-    
+
+    /// Result-only notice (single 确定, nothing to choose): shown as a
+    /// bottom bubble with vibration and shortened copy instead of an
+    /// alert. The action overload below stays a real alert because it
+    /// asks the user to confirm/cancel an action.
     public func alert(title: String, body: String, showCancel: Bool = true) {
-        Task { @MainActor in
-            let alert = UIAlertController(title: title, message: body, preferredStyle: .alert)
-            if showCancel {
-                alert.addAction(.init(title: "确定", style: .cancel) { _ in
-                    self.scheduleNextDrain()
-                })
-            }
-            // Gestalt original blue (0, 0.48, 1). UIColor(named: "AccentColor")
-            // would resolve to Samae's teal asset, not the theme accent.
-            alert.view.tintColor = UIColor(red: 0, green: 0.48, blue: 1, alpha: 1)
-            self.enqueue(alert)
-        }
+        ResultBubbleCenter.shared.show(body, title: title)
     }
-    
+
     public func alert(title: String, body: String, showCancel: Bool = true, actionLabel: String = "确定", action: @escaping () -> Void) {
         Task { @MainActor in
             let alert = UIAlertController(title: title, message: body, preferredStyle: .alert)

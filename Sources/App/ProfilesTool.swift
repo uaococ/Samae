@@ -154,18 +154,18 @@ private struct ProfileEditor: View {
             Text(L("Writes the backed-up copy from before your first edit.")
                  + (file.needsReboot ? " " + L("Reboot to apply.") : ""))
         }
-        .alert(item: $alert) { kind in
-            switch kind {
+        .onChange(of: alert?.id) { _, _ in
+            switch alert {
             case .applied:
-                return Alert(title: Text(Brand.name),
-                             message: Text(file.needsReboot
-                                            ? L("Saved. Reboot your device to apply the changes.")
-                                            : L("Saved.")),
-                             dismissButton: .default(Text(L("OK"))))
+                ResultBubbleCenter.shared.show(file.needsReboot
+                    ? L("Saved. Reboot your device to apply the changes.")
+                    : L("Saved."), kind: .success)
             case .error(let message):
-                return Alert(title: Text(Brand.name), message: Text(message),
-                             dismissButton: .default(Text(L("OK"))))
+                ResultBubbleCenter.shared.show(message, kind: .failure)
+            case nil:
+                break
             }
+            alert = nil
         }
     }
 
@@ -343,16 +343,17 @@ private struct FootnoteEditor: View {
         } message: {
             Text(L("Writes the backed-up copy from before your first edit.") + " " + L("Reboot to apply."))
         }
-        .alert(item: $alert) { kind in
-            switch kind {
+        .onChange(of: alert?.id) { _, _ in
+            switch alert {
             case .applied:
-                return Alert(title: Text(Brand.name),
-                             message: Text(L("Saved. Reboot your device to apply the changes.")),
-                             dismissButton: .default(Text(L("OK"))))
+                ResultBubbleCenter.shared.show(
+                    L("Saved. Reboot your device to apply the changes."), kind: .success)
             case .error(let message):
-                return Alert(title: Text(Brand.name), message: Text(message),
-                             dismissButton: .default(Text(L("OK"))))
+                ResultBubbleCenter.shared.show(message, kind: .failure)
+            case nil:
+                break
             }
+            alert = nil
         }
     }
 

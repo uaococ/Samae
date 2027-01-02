@@ -119,14 +119,7 @@ struct SileoRepoBrowser: View {
                     dismiss()
                 }
             }
-            .alert(Brand.name, isPresented: Binding(
-                get: { errorMessage != nil },
-                set: { if !$0 { errorMessage = nil } }
-            )) {
-                Button(L("OK")) { errorMessage = nil }
-            } message: {
-                Text(errorMessage ?? "")
-            }
+            .resultBubble(message: Binding(get: { errorMessage }, set: { errorMessage = $0 }))
         }
     }
 

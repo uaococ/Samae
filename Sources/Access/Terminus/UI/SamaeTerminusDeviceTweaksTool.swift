@@ -399,14 +399,7 @@ struct SamaeTerminusDeviceTweaksTool: View {
             if model.busy { BusyOverlay(title: L("Talking to Terminus…"), log: []) }
         }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
-        .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
-            set: { if !$0 { model.alertMessage = nil } }
-        )) {
-            Button(L("OK")) { model.alertMessage = nil }
-        } message: {
-            Text(model.alertMessage ?? "")
-        }
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }))
         .sheet(isPresented: $showingRuleEditor) {
             NavigationStack {
                 Form {

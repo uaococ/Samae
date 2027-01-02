@@ -255,16 +255,14 @@ struct HomeScreenLayoutTool: View {
         }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
+        .resultBubble(message: Binding(get: { model.alertMessage }, set: { model.alertMessage = $0 }), when: !model.offerRespring)
         .alert(Brand.name, isPresented: Binding(
-            get: { model.alertMessage != nil },
+            get: { model.alertMessage != nil && model.offerRespring },
             set: { if !$0 { model.alertMessage = nil } }
         )) {
-            if model.offerRespring {
-                Button(L("Refresh SpringBoard")) { model.alertMessage = nil; model.offerRespring = false; app.respring() }
-                Button(L("Later"), role: .cancel) { model.alertMessage = nil; model.offerRespring = false }
-            } else {
-                Button(L("OK")) { model.alertMessage = nil }
-            }
+            Button(L("Refresh SpringBoard")) { model.alertMessage = nil; model.offerRespring = false; app.respring() }
+            Button(L("Later"), role: .cancel) { model.alertMessage = nil; model.offerRespring = false }
+
         } message: {
             Text(model.alertMessage ?? "")
         }

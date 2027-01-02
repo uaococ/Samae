@@ -38,7 +38,6 @@ struct AccessCheckReport: Identifiable {
     let id = UUID()
     let checks: [Check]
     let summary: String
-    let signing: String
 }
 
 final class LineCollector: @unchecked Sendable {
@@ -410,11 +409,23 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Safe write probe: creates a uniquely named empty temp file in
+    /// the directory and deletes it immediately. No existing content
+    /// is modified; failure to delete also counts as not writable.
+    nonisolated static func writeProbe(directory: String) -> Bool {
+        let probe = directory + "/.samae-access-check-\(getpid())"
+        let fd = open(probe, O_CREAT | O_EXCL | O_WRONLY, 0o600)
+        guard fd >= 0 else { return false }
+        close(fd)
+        return unlink(probe) == 0
+    }
+
     /// Terminus only: probed only when already started manually in
     /// Settings (Test Access never enables it).
     func testAccess() {
         guard !isTestingAccess else { return }
         isTestingAccess = true
+        accessTestResult = nil
         Task.detached(priority: .userInitiated) {
             func badge(_ ok: Bool) -> String { ok ? "\u{2705}" : "\u{274C}" }
             let terminusBuild = SamaeTerminusAccess.isSupported
@@ -427,11 +438,6 @@ final class AppModel: ObservableObject {
             func check(_ title: String, _ status: AccessCheckReport.Status, _ detail: String = "") {
                 checks.append(.init(title: title, status: status, detail: detail))
             }
-
-            // --- Signing & process context ---
-            let signing = SamaeAccessCore.signingSummary()
-            sections.append("\u{1F527} " + L("Signing"))
-            sections.append("   " + signing)
 
             if terminusBuild {
                 check(L("Terminus access"), terminusOK ? .works : .unavailable, terminusStatus)
@@ -448,14 +454,15 @@ final class AppModel: ObservableObject {
             // --- App Group ---
             let hasGroup = SamaeAccessCore.hasAppGroup
             let groupID = SamaeAccessCore.appGroupIdentifier ?? "-"
-            let groupReadable = SamaeAccessCore.appGroupRoot.map {
+            let groupReadableWritable = SamaeAccessCore.appGroupRoot.map {
                 (try? FileManager.default.contentsOfDirectory(atPath: $0)) != nil
+                    && Self.writeProbe(directory: $0)
             } ?? false
-            check(L("App Groups"), groupReadable ? .works : (hasGroup ? .limited : .unavailable),
+            check(L("App Groups"), groupReadableWritable ? .works : (hasGroup ? .limited : .unavailable),
                   hasGroup ? groupID : L("No available App Group container."))
             sections.append("")
             sections.append("\u{1F4E6} " + L("App Group"))
-            sections.append("   " + badge(groupReadable) + " " + groupID)
+            sections.append("   " + badge(groupReadableWritable) + " " + groupID)
 
             // --- Representative paths, probed route by route ---
             // (Data/Application, Shared/AppGroup, MobileGestalt cache
@@ -463,7 +470,7 @@ final class AppModel: ObservableObject {
             sections.append("")
             sections.append("\u{1F4C2} " + L("Representative paths"))
             var checkedPaths = 0
-            var readablePaths = 0
+            var readableWritablePaths = 0
             // Probe a concrete child, not the root itself: the root
             // directory is not an authorizable target. Candidates are
             // known-stable children; container roots pick the first
@@ -500,27 +507,28 @@ final class AppModel: ObservableObject {
             ]
             for (short, path, target) in paths {
                 checkedPaths += 1
-                func readable() -> Bool {
+                func readableWritable() -> Bool {
                     access(target, R_OK) == 0
                         && (try? FileManager.default.contentsOfDirectory(atPath: target)) != nil
+                        && Self.writeProbe(directory: path)
                 }
                 var route = ""
                 var tried: [String] = []
                 if terminusOK {
                     tried.append("Terminus")
-                    if readable() { route = "Terminus" }
+                    if readableWritable() { route = "Terminus" }
                 }
                 let ok = !route.isEmpty
-                if ok { readablePaths += 1 }
+                if ok { readableWritablePaths += 1 }
                 let detail: String
                 if ok {
-                    detail = path + " · " + String(format: L("Readable via %@"), route)
+                    detail = path + " · " + String(format: L("Readable and writable via %@"), route)
                 } else {
                     errno = 0
                     _ = access(target, R_OK)
                     let reason = String(cString: strerror(errno))
                     detail = path + " · " + String(
-                        format: L("Not readable via %@. Probe %@ failed: %@"),
+                        format: L("Not readable/writable via %@. Probe %@ failed: %@"),
                         tried.joined(separator: "/"), target, reason)
                 }
                 check(short, ok ? .works : .unavailable, detail)
@@ -549,8 +557,8 @@ final class AppModel: ObservableObject {
             let mgRoute = terminusRouteOK ? "Terminus" : ""
             let mgOK = !mgRoute.isEmpty
             let mgDetail = mgOK
-                ? String(format: L("Readable and writable via %@"), mgRoute)
-                : L("Not readable/writable via Terminus. Tap Terminus Access in Settings to enable it.")
+                ? mgPath + " · " + String(format: L("Readable and writable via %@"), mgRoute)
+                : mgPath + " · " + L("Not readable/writable via Terminus. Tap Terminus Access in Settings to enable it.")
             check(L("MobileGestalt cache"), mgOK ? .works : .unavailable, mgDetail)
             sections.append("   " + badge(mgOK) + " " + mgDetail)
 
@@ -561,19 +569,19 @@ final class AppModel: ObservableObject {
                 ? L("Access method: Terminus (iOS 27.0–27.2.1).")
                 : L("Terminus not started. Tap Terminus Access in Settings to enable it.")
             let accessSummary: String
-            if mgOK && readablePaths == checkedPaths {
-                accessSummary = L("Samae could read all the system locations it checked, and the MobileGestalt cache is readable and writable.")
+            if mgOK && readableWritablePaths == checkedPaths {
+                accessSummary = L("Samae could read and write all the system locations it checked, including the MobileGestalt cache.")
             } else if mgOK {
-                accessSummary = String(format: L("MobileGestalt cache is readable and writable via %@. Some checked locations are not readable yet."), mgRoute)
-            } else if readablePaths > 0 {
-                accessSummary = String(format: L("Samae could read %d of %d system locations. Some tools may be limited."), readablePaths, checkedPaths)
+                accessSummary = String(format: L("MobileGestalt cache is readable and writable via %@. Some checked locations are not readable/writable yet."), mgRoute)
+            } else if readableWritablePaths > 0 {
+                accessSummary = String(format: L("Samae could read and write %d of %d system locations. Some tools may be limited."), readableWritablePaths, checkedPaths)
             } else {
-                accessSummary = L("Samae couldn’t read the system locations it checked. Tap Terminus Access in Settings, then try again.")
+                accessSummary = L("Samae couldn’t read/write the system locations it checked. Tap Terminus Access in Settings, then try again.")
             }
             await MainActor.run {
                 self.terminusActive = terminusOK
                 self.terminusStatus = terminusOK ? terminusStatus : self.terminusStatus
-                self.accessTestResult = AccessCheckReport(checks: checks, summary: [routeSummary, accessSummary].joined(separator: "\n"), signing: signing)
+                self.accessTestResult = AccessCheckReport(checks: checks, summary: [routeSummary, accessSummary].joined(separator: "\n"))
                 self.isTestingAccess = false
             }
         }
