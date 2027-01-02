@@ -85,7 +85,6 @@ targets:
     sources:
       - path: Sources/Widgets/SamaeWidgets.swift
       - path: Sources/Core/SamaeAccessCore.swift
-      - path: Sources/Core/BadgeStore.swift
       - path: Sources/App/RespringIntents.swift
       - path: Sources/Widgets/Resources
       - path: Sources/Resources/zh-Hans.lproj/AppShortcuts.strings

@@ -25,9 +25,9 @@ enum SamaeFontPackError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .invalidArchive(let reason): return "Invalid ZIP archive: \(reason)"
-        case .unsupportedArchive(let reason): return "Unsupported ZIP archive: \(reason)"
-        case .corruptEntry(let reason): return "Corrupt font entry: \(reason)"
+        case .invalidArchive(let reason): return "ZIP 包无效：\(reason)"
+        case .unsupportedArchive(let reason): return "不支持的 ZIP 包：\(reason)"
+        case .corruptEntry(let reason): return "字体条目损坏：\(reason)"
         }
     }
 }

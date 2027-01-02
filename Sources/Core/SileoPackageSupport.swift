@@ -129,29 +129,29 @@ enum SileoPackageError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .invalidRepositoryURL:
-            return "Enter a valid http(s) repository URL."
+            return "输入有效的 http(s) 源地址。"
         case .repositoryUnavailable:
-            return "The repository's Packages index could not be loaded."
+            return "无法加载源的 Packages 索引。"
         case .packageIndexUnreadable(let detail):
-            return detail.isEmpty ? "The repository index could not be read." : "The repository index could not be read: \(detail)"
+            return detail.isEmpty ? "无法读取源索引。" : "无法读取源索引：\(detail)"
         case .unsupportedArchive(let detail):
-            return detail.isEmpty ? "This package uses an unsupported archive format." : "This package uses an unsupported archive format: \(detail)"
+            return detail.isEmpty ? "此包使用不支持的压缩格式。" : "此包使用不支持的压缩格式：\(detail)"
         case .invalidPackage(let detail):
-            return detail.isEmpty ? "This is not a valid Debian package." : "This is not a valid Debian package: \(detail)"
+            return detail.isEmpty ? "这不是有效的 Debian 包。" : "这不是有效的 Debian 包：\(detail)"
         case .downloadFailed(let detail):
-            return detail.isEmpty ? "The package download failed." : "The package download failed: \(detail)"
+            return detail.isEmpty ? "包下载失败。" : "包下载失败：\(detail)"
         case .packageSizeMismatch:
-            return "The downloaded package size does not match the repository."
+            return "下载的包大小与源不符。"
         case .packageHashMismatch:
-            return "The downloaded package did not match the repository's checksum."
+            return "下载的包与源校验和不符。"
         case .packageTooLarge:
-            return "This package is too large to download safely."
+            return "此包太大，无法安全下载。"
         case .noThemes:
-            return "No .theme folders were found in this package."
+            return "此包里没有 .theme 文件夹。"
         case .noFonts:
-            return "No .ttf, .ttc or .otf fonts were found in this package."
+            return "此包里没有 .ttf、.ttc 或 .otf 字体。"
         case .invalidPath:
-            return "The package contains an unsafe path."
+            return "包里有不安全的路径。"
         }
     }
 }

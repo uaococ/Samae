@@ -71,19 +71,19 @@ enum SamaeFontStoreError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .badSource:
-            return "The font store address must be https://…/index.json."
+            return "字体商店地址必须是 https://…/index.json。"
         case .http(let code):
-            return "The server returned HTTP \(code)."
+            return "服务器返回 HTTP \(code)。"
         case .badIndex(let detail):
-            return "Invalid index.json: \(detail)"
+            return "index.json 无效：\(detail)"
         case .unsupportedVersion(let version):
-            return "index.json version \(version) is newer than this app. Update Samae."
+            return "index.json 版本 \(version) 比此 App 新，请更新 Samae。"
         case .tooLarge:
-            return "The font pack is too large."
+            return "字体包太大了。"
         case .sizeMismatch(let expected, let got):
-            return "Downloaded \(got) bytes; the index says \(expected). Try again."
+            return "下载了 \(got) 字节，索引说是 \(expected)，请重试。"
         case .hashMismatch:
-            return "SHA-256 doesn't match the index; the file changed or the download broke."
+            return "SHA-256 与索引不符，文件已变化或下载损坏。"
         }
     }
 }
